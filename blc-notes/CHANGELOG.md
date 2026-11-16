@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-11-14 (InstallrHub statics, copy, team page)
+
+### Ads / InstallrHub
+- Statics Burned Before (no price), Seasonality calendar, Quick Maths note built in HTML; in the Hub as InstallrHub 48 to 50.
+- GPT Meta copy for all 10 DTO ads with real won results; meta-copy.json; 8 "Ad: …" text sets in the Hub.
+- Team page artifact VbgHNv52nNjsdEioCJ5xRc; 23 B-roll clips and 6 testimonials uploaded. docs/handoff-ih-ad-copy-2026-11-14.md. [project: blc]
+
+## 2026-11-12 (InstallrHub video ads)
+
+### Ads / InstallrHub
+- Warm Homes Surge Ad (Callum, 74s) and Survey System Ad (James, 75.8s) finished and in the Hub: 150+ installer testimonial wall, slower process, "Every. Single. Week.", 300+ surveys last month. Surge ad primary text, headline, description written. docs/handoff-ad-videos-2026-11-12.md. [project: blc]
+
+## 2026-11-11 (webinar topics)
+
+### InstallrHub / Webinars
+- Webinar topic shortlist from Hub sales notes, webinar chat and survey cancellations: 5 topics plus slot 6 for "biggest challenge" answers. Shareable doc https://claude.ai/artifact/Dt4eQncCToxWMJzTB1j2kX, PDF docs/webinar-topic-shortlist.pdf, docs/handoff-webinar-topics-2026-11-11.md. [project: blc]
+
 ## 2026-11-03 (Webinar 2 reel ad)
 
 ### Ads / Webinar

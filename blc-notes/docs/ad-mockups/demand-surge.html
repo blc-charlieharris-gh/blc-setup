@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demand Surge Ad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#070d18; --bg2:#0c1626; --grid:rgba(148,170,200,.10); --txt:#eaf1fb; --muted:#8798b3; --mint:#5ef2a0; --brand:#3D9B4E; --red:#ff4d5e; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#000;font-family:Inter,system-ui,sans-serif;color:var(--txt)}
+  body{display:flex;align-items:center;justify-content:center;overflow:hidden}
+  #fit{transform-origin:center center}
+  #stage{width:1080px;height:1920px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 40%,#10203a 0%,var(--bg) 60%)}
+  #stage::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 2px,transparent 2px 4px);pointer-events:none}
+
+  /* news ticker */
+  #ticker{position:absolute;left:0;right:0;top:300px;height:64px;display:flex;align-items:center;gap:0;transform:translateX(-100%);transition:transform .7s cubic-bezier(.2,.9,.25,1)}
+  #ticker.on{transform:none}
+  #ticker .live{background:var(--red);color:#fff;font:800 24px Inter;letter-spacing:3px;padding:0 26px;height:100%;display:flex;align-items:center;gap:12px}
+  #ticker .live i{width:12px;height:12px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.2}}
+  #ticker .lab{background:#fff;color:#0b1220;font:800 24px Inter;letter-spacing:2px;padding:0 26px;height:100%;display:flex;align-items:center}
+  #ticker .run{flex:1;height:100%;background:rgba(255,255,255,.06);overflow:hidden;display:flex;align-items:center}
+  #ticker .run span{white-space:nowrap;font:500 24px 'JetBrains Mono';color:var(--muted);animation:run 18s linear infinite;padding-left:30px}
+  @keyframes run{to{transform:translateX(-50%)}}
+
+  /* headline */
+  #head{position:absolute;left:64px;right:64px;top:405px;min-height:200px}
+  .hd{font-size:88px;font-weight:900;line-height:1.02;letter-spacing:-3px}
+  .hd.out{opacity:0;transform:translateY(-20px);transition:all .3s}
+  .w{display:inline-block;opacity:0;transform:translateY(24px);animation:wIn .45s cubic-bezier(.2,1.3,.4,1) forwards}
+  @keyframes wIn{to{opacity:1;transform:none}}
+  .hl{color:var(--mint)}
+
+  /* chart */
+  #chart{position:absolute;left:40px;top:640px;width:1000px;height:600px}
+  #chart svg{width:100%;height:100%;overflow:visible}
+  .axis{font:500 22px 'JetBrains Mono';fill:var(--muted)}
+  .ylab{font:600 20px Inter;fill:var(--muted);letter-spacing:2px;text-transform:uppercase}
+  #line{fill:none;stroke:var(--mint);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 14px rgba(94,242,160,.6))}
+  #area{fill:url(#fade);opacity:0;transition:opacity 1s}
+  #area.on{opacity:1}
+  #proj{fill:none;stroke:var(--mint);stroke-width:5;stroke-dasharray:4 16;stroke-linecap:round;opacity:.75}
+  #launch line{stroke:#fff;stroke-width:2.5;stroke-dasharray:8 8}
+  #launch{opacity:0;transition:opacity .4s}
+  #launch.on{opacity:1}
+  .tag{opacity:0;transform:translateY(-14px);transition:all .45s cubic-bezier(.2,1.4,.4,1)}
+  .tag.on{opacity:1;transform:none}
+  #pin{opacity:0}
+  #pin.on{opacity:1}
+  #pin .drop{transform:translateY(-120px);transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
+  #pin.on .drop{transform:none}
+  #pin .pulse{fill:none;stroke:var(--mint);stroke-width:4;transform-box:fill-box;transform-origin:center;animation:pulse 1.4s ease-out infinite}
+  @keyframes pulse{from{transform:scale(.4);opacity:1}to{transform:scale(2.4);opacity:0}}
+
+  /* fact chips over the empty top-left of the chart */
+  #facts{position:absolute;left:64px;top:392px;display:flex;flex-direction:column;gap:12px;z-index:6}
+  .fact{display:flex;align-items:center;gap:16px;background:rgba(12,22,38,.96);border:1px solid rgba(94,242,160,.35);border-radius:18px;padding:13px 22px;font-size:28px;font-weight:700;opacity:0;transform:translateX(-30px);transition:all .5s cubic-bezier(.2,1.3,.4,1);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+  .fact.on{opacity:1;transform:none}
+  #facts.out .fact{opacity:0;transform:translateY(-16px)}
+  .fact b{color:var(--mint)}
+  .fact i{width:12px;height:12px;border-radius:50%;background:var(--mint);flex:none;box-shadow:0 0 12px var(--mint)}
+
+  /* how we help */
+  #how{position:absolute;inset:0;z-index:7;background:radial-gradient(ellipse at 50% 45%,#10203a 0%,var(--bg) 65%);opacity:0;transition:opacity .5s;pointer-events:none}
+  #how.on{opacity:1}
+  #how .k{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--mint);display:flex;align-items:center;justify-content:center;gap:18px}
+  #how .k img{height:40px}
+  #how .k span{opacity:.5;color:#fff}
+  #stepLab{position:absolute;left:60px;right:60px;top:350px;height:110px;text-align:center}
+  #stepLab .hd{font-size:76px}
+  #card{position:absolute;left:190px;top:478px;width:700px;height:700px;border-radius:40px;overflow:hidden;background:#eef5ef;box-shadow:0 0 0 2px rgba(94,242,160,.35),0 40px 90px rgba(0,0,0,.5);transform:scale(.9);opacity:0;transition:all .5s cubic-bezier(.2,1.2,.4,1)}
+  #how.on #card{transform:none;opacity:1}
+  #card canvas{position:absolute;inset:0;width:100%;height:100%}
+  #dots{position:absolute;left:0;right:0;top:1206px;display:flex;justify-content:center;gap:14px}
+  #dots i{width:14px;height:14px;border-radius:7px;background:rgba(255,255,255,.2);transition:all .3s}
+  #dots i.on{width:44px;background:var(--mint)}
+
+
+  /* 150+ installers wall */
+  #wallSec{position:absolute;inset:0;z-index:7;background:#070d18;opacity:0;transition:opacity .45s;pointer-events:none;overflow:hidden}
+  #wallSec.on{opacity:1}
+  #wallSec h3{position:absolute;left:50px;right:50px;top:300px;font-family:Inter,sans-serif;font-weight:900;font-size:80px;line-height:1.02;letter-spacing:-3px;color:#fff;text-align:center;opacity:0;transform:translateY(24px);transition:all .5s .15s cubic-bezier(.2,1.2,.4,1)}
+  #wallSec.on h3{opacity:1;transform:none}
+  #wallSec h3 b{color:#5ef2a0}
+  #wallCv{position:absolute;left:0;top:480px;width:1080px;height:630px}
+  #wallSec .wf{position:absolute;left:0;right:0;height:70px;pointer-events:none}
+  #logoRow{position:absolute;left:0;right:0;top:1132px;height:104px;overflow:hidden}
+  #logoTrack{display:flex;gap:16px;width:max-content}
+  #wallSec.on #logoTrack{animation:logoRun 7s linear forwards}
+  @keyframes logoRun{from{transform:translateX(0)}to{transform:translateX(-1900px)}}
+  #logoTrack .lg{width:196px;height:104px;background:#fff;border-radius:18px;display:flex;align-items:center;justify-content:center;padding:12px 16px;flex:none}
+  #logoTrack .lg img{max-width:100%;max-height:100%;object-fit:contain}
+
+  /* 300+ proof moment */
+  #proof{position:absolute;inset:0;z-index:6;background:rgba(5,9,16,0);transition:background .5s;pointer-events:none}
+  #proof.on{background:rgba(5,9,16,.88)}
+  #proof .n{position:absolute;left:0;right:0;top:330px;text-align:center;font-size:330px;font-weight:900;letter-spacing:-14px;line-height:.9;color:var(--mint);text-shadow:0 0 60px rgba(94,242,160,.35);opacity:0;transform:scale(.6);transition:all .55s cubic-bezier(.2,1.4,.4,1);font-variant-numeric:tabular-nums}
+  #proof.on .n{opacity:1;transform:none;animation:pPush 6s .8s ease-out forwards}
+  @keyframes pPush{to{transform:scale(1.08)}}
+  #proof .l{position:absolute;left:70px;right:70px;top:650px;text-align:center;font-size:58px;font-weight:900;line-height:1.08;letter-spacing:-1.5px;color:#fff;opacity:0;transform:translateY(20px);transition:all .5s .35s}
+  #proof .l b{color:var(--mint)}
+  #proof.on .l{opacity:1;transform:none}
+  #facts.low{top:860px;left:0;right:0;align-items:center}
+
+  /* end card */
+  #endDim{position:absolute;inset:0;background:rgba(5,9,16,0);transition:background .8s;z-index:8;pointer-events:none}
+  #endDim.on{background:rgba(5,9,16,.86)}
+  #end{position:absolute;left:70px;right:70px;top:430px;z-index:9}
+  #end > *{opacity:0;transform:translateY(26px);transition:all .55s cubic-bezier(.2,1.2,.4,1)}
+  #end.on > *{opacity:1;transform:none}
+  #end img{height:62px;display:block;margin-bottom:56px}
+  #end .k{font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--mint)}
+  #end h2{font-size:92px;line-height:1.03;letter-spacing:-3px;font-weight:900;margin-top:22px;transition-delay:.12s}
+  #end p{font-size:40px;font-weight:500;line-height:1.3;margin-top:30px;color:#c9d6ea;transition-delay:.3s}
+  #end .cta{display:inline-flex;align-items:center;gap:18px;margin-top:54px;background:var(--mint);color:#06210f;font-size:44px;font-weight:900;padding:30px 50px;border-radius:999px;transition-delay:.5s;box-shadow:0 0 50px rgba(94,242,160,.35)}
+  #end.on .cta{animation:cta 1.6s 1.2s ease-in-out infinite}
+  @keyframes cta{50%{transform:scale(1.04)}}
+
+  #guides{position:absolute;inset:0;z-index:60;pointer-events:none;display:none}
+  #guides.on{display:block}
+  #guides div{position:absolute;left:0;right:0;background:rgba(255,0,60,.18);border:2px dashed rgba(255,0,60,.7);color:#ff8fa0;font:700 24px Inter;display:flex;align-items:center;justify-content:center}
+  #ctrl{position:fixed;bottom:16px;right:16px;z-index:70;display:flex;gap:8px}
+  #ctrl button{font:600 14px Inter;padding:10px 16px;border-radius:10px;border:0;background:#fff;cursor:pointer}
+  #start{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;gap:16px;background:rgba(0,0,0,.6)}
+  #start button{font:800 22px Inter;padding:20px 34px;border-radius:999px;border:0;cursor:pointer;background:#5ef2a0;color:#06210f}
+  #start button.alt{background:#fff;color:#0b1220}
+  body.rec #ctrl,body.rec #start{display:none}
+</style>
+</head>
+<body>
+<div id="fit"><div id="stage">
+  <div id="ticker"><div class="live"><i></i>LIVE</div><div class="lab">HEAT PUMP AND SOLAR INSTALLERS</div><div class="run"><span id="runTxt"></span></div></div>
+  <div id="head"></div>
+
+  <div id="chart">
+    <svg viewBox="0 0 1000 600">
+      <defs>
+        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ef2a0" stop-opacity=".28"/><stop offset="1" stop-color="#5ef2a0" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g id="grid"></g>
+      <text class="ylab" x="0" y="-14">Homeowner demand: heat pumps &amp; solar</text>
+      <path id="area"/>
+      <path id="proj"/>
+      <path id="line"/>
+      <g id="launch">
+        <line id="lLine" y1="40" y2="520"/>
+        <g class="tag" id="lTag"></g>
+      </g>
+      <g id="pin"><g class="drop">
+        <circle class="pulse" id="pPulse" r="18"/>
+        <circle id="pDot" r="14" fill="#5ef2a0"/>
+        <g id="pTag"></g>
+      </g></g>
+      <g class="tag" id="projTag"></g>
+    </svg>
+  </div>
+
+  <div id="proof"><div class="n" id="proofN">0</div><div class="l">price-qualified surveys booked into installer diaries <b>last month</b></div></div>
+  <div id="facts">
+    <div class="fact" id="f1"><i></i>Built for <b>heat pump &amp; solar</b> installers</div>
+    <div class="fact" id="f2"><i></i>Every lead <b>called and price-qualified</b></div>
+    <div class="fact" id="f3"><i></i>Booked straight into <b>your diary</b></div>
+  </div>
+
+  <div id="how">
+    <div class="k"><img src="logo-white.svg" alt="InstallrHub"><span>·</span>How we fill your diary</div>
+    <div id="stepLab"></div>
+    <div id="card">
+      <canvas id="cv" width="720" height="720"></canvas>
+    </div>
+    <div id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div id="wallSec">
+    <h3>Trusted by <b id="wallN">150+</b> renewable installers</h3>
+    <canvas id="wallCv" width="1080" height="630"></canvas>
+    <div class="wf" style="top:480px;background:linear-gradient(#070d18,rgba(7,13,24,0))"></div>
+    <div class="wf" style="top:1040px;background:linear-gradient(rgba(7,13,24,0),#070d18)"></div>
+    <div id="logoRow"><div id="logoTrack"><div class="lg"><img src="logos/1.png" alt=""></div><div class="lg"><img src="logos/2.png" alt=""></div><div class="lg"><img src="logos/3.png" alt=""></div><div class="lg"><img src="logos/4.png" alt=""></div><div class="lg"><img src="logos/5.png" alt=""></div><div class="lg"><img src="logos/6.png" alt=""></div><div class="lg"><img src="logos/7.png" alt=""></div><div class="lg"><img src="logos/8.png" alt=""></div><div class="lg"><img src="logos/9.png" alt=""></div><div class="lg"><img src="logos/10.png" alt=""></div><div class="lg"><img src="logos/11.png" alt=""></div><div class="lg"><img src="logos/12.png" alt=""></div><div class="lg"><img src="logos/13.png" alt=""></div><div class="lg"><img src="logos/14.png" alt=""></div><div class="lg"><img src="logos/15.png" alt=""></div><div class="lg"><img src="logos/16.png" alt=""></div><div class="lg"><img src="logos/17.png" alt=""></div><div class="lg"><img src="logos/18.png" alt=""></div><div class="lg"><img src="logos/19.png" alt=""></div><div class="lg"><img src="logos/20.png" alt=""></div><div class="lg"><img src="logos/21.png" alt=""></div><div class="lg"><img src="logos/22.png" alt=""></div><div class="lg"><img src="logos/23.png" alt=""></div><div class="lg"><img src="logos/24.png" alt=""></div><div class="lg"><img src="logos/25.png" alt=""></div><div class="lg"><img src="logos/26.png" alt=""></div><div class="lg"><img src="logos/1.png" alt=""></div><div class="lg"><img src="logos/2.png" alt=""></div><div class="lg"><img src="logos/3.png" alt=""></div><div class="lg"><img src="logos/4.png" alt=""></div><div class="lg"><img src="logos/5.png" alt=""></div><div class="lg"><img src="logos/6.png" alt=""></div><div class="lg"><img src="logos/7.png" alt=""></div><div class="lg"><img src="logos/8.png" alt=""></div><div class="lg"><img src="logos/9.png" alt=""></div><div class="lg"><img src="logos/10.png" alt=""></div><div class="lg"><img src="logos/11.png" alt=""></div><div class="lg"><img src="logos/12.png" alt=""></div><div class="lg"><img src="logos/13.png" alt=""></div><div class="lg"><img src="logos/14.png" alt=""></div><div class="lg"><img src="logos/15.png" alt=""></div><div class="lg"><img src="logos/16.png" alt=""></div><div class="lg"><img src="logos/17.png" alt=""></div><div class="lg"><img src="logos/18.png" alt=""></div><div class="lg"><img src="logos/19.png" alt=""></div><div class="lg"><img src="logos/20.png" alt=""></div><div class="lg"><img src="logos/21.png" alt=""></div><div class="lg"><img src="logos/22.png" alt=""></div><div class="lg"><img src="logos/23.png" alt=""></div><div class="lg"><img src="logos/24.png" alt=""></div><div class="lg"><img src="logos/25.png" alt=""></div><div class="lg"><img src="logos/26.png" alt=""></div></div></div>
+  </div>
+  <div id="endDim"></div>
+  <div id="end">
+    <img src="logo-white.svg" alt="InstallrHub">
+    <div class="k">The Warm Homes surge</div>
+    <h2>The installers who are ready will win the next 12 months.</h2>
+    <p>Let's get your diary ready now.</p>
+    <div class="cta">Book a call <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  </div>
+  <div id="guides"><div style="top:0;height:270px">Top 14%: may be covered</div><div style="bottom:0;height:672px">Bottom 35%: Reels UI may cover</div></div>
+</div></div>
+<div id="start"><button onclick="start(true)">▶ Play with sound</button><button class="alt" onclick="start(false)">Play muted</button></div>
+<div id="ctrl"><button onclick="start(true)">Replay with sound</button><button onclick="start(false)">Replay muted</button><button onclick="document.getElementById('guides').classList.toggle('on')">Safe zones</button></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+if (params.has('rec')) document.body.classList.add('rec');
+function fit(){ const s = Math.min(innerWidth/1080, innerHeight/1920); $('fit').style.transform = `scale(${s})`; }
+addEventListener('resize', fit); fit();
+
+$('runTxt').textContent = ('WARM HOMES LOANS NOW OPEN  ·  LOW AND ZERO-INTEREST BORROWING FOR HEAT PUMPS AND SOLAR  ·  HEAT PUMP AND SOLAR ENQUIRIES CLIMBING  ·  ').repeat(2);
+
+// ---------- chart geometry (illustrative, no figures) ----------
+const X0 = 60, X1 = 980, Y0 = 520;            // plot area
+const months = ['JUL','AUG','SEP','OCT','NOV'];
+const mx = i => X0 + i * 130;
+const LAUNCH = mx(3) + (mx(4) - mx(3)) * 26 / 31;   // 27 Oct
+const NOW = mx(4) + (mx(5) - mx(4)) * 10 / 30;      // mid Nov
+// actual: flat and noisy, then a sharp climb after the launch
+const pts = [];
+for (let x = X0; x <= LAUNCH; x += 14) pts.push([x, 455 + Math.sin(x * .09) * 12 + Math.cos(x * .041) * 9]);
+const steps = 12;
+for (let k = 1; k <= steps; k++) { const p = k / steps; pts.push([LAUNCH - 20 + (NOW - LAUNCH + 20) * p, 452 - 230 * Math.pow(p, 1.8)]); }
+const last = pts[pts.length - 1];
+// projection: keeps climbing over the next 12 months
+const proj = [last]; for (let k = 1; k <= 10; k++) { const p = k / 10; proj.push([last[0] + (X1 - last[0]) * p, last[1] - 150 * Math.pow(p, .7)]); }
+function smooth(P){ // Catmull-Rom to Bezier
+  let d = `M${P[0][0]},${P[0][1]}`;
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+    d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`;
+  }
+  return d;
+}
+const lineD = smooth(pts);
+$('line').setAttribute('d', lineD);
+$('area').setAttribute('d', lineD + ` L${last[0]},${Y0} L${X0},${Y0} Z`);
+$('proj').setAttribute('d', smooth(proj));
+// grid + month labels
+let g = '';
+for (let i = 0; i < 5; i++) g += `<line x1="${X0}" x2="${X1}" y1="${60 + i * 115}" y2="${60 + i * 115}" stroke="rgba(148,170,200,.10)" stroke-width="2"/>`;
+months.forEach((m, i) => g += `<text class="axis" x="${mx(i)}" y="${Y0 + 44}" text-anchor="middle">${m}</text>`);
+  g += `<text class="axis" x="${X1}" y="${Y0 + 44}" text-anchor="end" fill="#5ef2a0">NEXT 12 MONTHS →</text>`;
+$('grid').innerHTML = g;
+// launch marker
+$('lLine').setAttribute('x1', LAUNCH); $('lLine').setAttribute('x2', LAUNCH);
+$('lTag').innerHTML = `<rect x="${LAUNCH - 150}" y="${Y0 - 2}" width="0" height="0"/>
+  <g transform="translate(${LAUNCH - 14},70)"><rect x="-300" y="-30" width="300" height="76" rx="14" fill="#fff"/>
+  <text x="-282" y="0" font-family="Inter" font-weight="800" font-size="22" fill="#0b1220" letter-spacing="1.5">WARM HOMES LOANS</text>
+  <text x="-282" y="30" font-family="JetBrains Mono" font-weight="500" font-size="20" fill="#475569">Launched 27 Oct</text></g>`;
+// pin
+$('pDot').setAttribute('cx', last[0]); $('pDot').setAttribute('cy', last[1]);
+$('pPulse').setAttribute('cx', last[0]); $('pPulse').setAttribute('cy', last[1]);
+$('pTag').innerHTML = `<g transform="translate(${last[0]},${last[1] - 44})"><rect x="-72" y="-46" width="144" height="58" rx="29" fill="#5ef2a0"/>
+  <text x="0" y="-8" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="#06210f" letter-spacing="2">NOW</text>
+  <path d="M-10 12 L0 24 L10 12 Z" fill="#5ef2a0"/></g>`;
+$('projTag').innerHTML = `<g transform="translate(${X1 - 6},${proj[proj.length - 1][1] - 26})"><text text-anchor="end" font-family="Inter" font-weight="800" font-size="26" fill="#5ef2a0">Next 12 months</text></g>`;
+
+// ---------- timeline ----------
+function words(text, gap = 90){
+  return text.split(' ').map((w, i) => { const hl = /^\*.*\*[.,?!]?$/.test(w); return `<span class="w${hl ? ' hl' : ''}" style="animation-delay:${i * gap}ms">${w.replace(/\*/g, '')}</span>`; }).join(' ');
+}
+function headline(text){
+  const h = $('head'), old = h.firstChild;
+  if (old) { old.classList.add('out'); setTimeout(() => old.remove(), 300); }
+  setTimeout(() => { const d = document.createElement('div'); d.className = 'hd'; d.innerHTML = words(text); h.appendChild(d); }, old ? 280 : 0);
+}
+function draw(el, ms){
+  const L = el.getTotalLength(); el.style.transition = 'none'; el.style.strokeDasharray = L; el.style.strokeDashoffset = L;
+  void el.getBoundingClientRect(); el.style.transition = `stroke-dashoffset ${ms}ms cubic-bezier(.55,0,.35,1)`; el.style.strokeDashoffset = 0;
+}
+let timers = [], LEAD = 0;
+const at = (s, fn) => timers.push(setTimeout(fn, s * 1000 + LEAD));
+const STOP = 74;
+
+// ---------- sound: Lyria bed + ElevenLabs voice + a few hits, pre-mixed into one track ----------
+const VO = [['s1', .4], ['s2', 2.7], ['s4', 10.5], ['p0', 13.0], ['p1', 15.4], ['p2', 23.9], ['p3', 31.7], ['p4', 41.1], ['p5', 47.1], ['w1', 52.9], ['s3', 58.8], ['s5', 66.2]];
+const raw = {};
+const ready = Promise.all([...VO.map(([n]) => fetch(`vo-surge2/${n}.wav`).then(r => r.arrayBuffer()).then(b => raw[n] = b)),
+  fetch('music/surge-bed5.mp3').then(r => r.arrayBuffer()).then(b => raw.music = b)]);
+const FX = [[.2, 'whoosh'], [1.8, 'tick'], [3.9, 'tick'], [6.3, 'hit'], [10.3, 'whoosh'], [12.9, 'whoosh'], [15.3, 'tick'], [23.8, 'tick'], [31.6, 'tick'], [41.0, 'tick'], [47.0, 'tick'], [52.5, 'whoosh'], [53.0, 'hit'], [58.3, 'whoosh'], [58.5, 'hit'], [61.2, 'pop'], [61.8, 'pop'], [62.4, 'pop'], [65.8, 'hit']];
+function noiseBuf(ctx){ const b = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), d = b.getChannelData(0); let s = 9; for (let i = 0; i < d.length; i++) { s = (s * 16807) % 2147483647; d[i] = s / 1073741823.5 - 1; } return b; }
+function fx(ctx, out, nb, t, kind){
+  const g = ctx.createGain(); g.connect(out);
+  if (kind === 'whoosh' || kind === 'tick') {
+    const s = ctx.createBufferSource(); s.buffer = nb; const f = ctx.createBiquadFilter();
+    const dur = kind === 'whoosh' ? .5 : .04; f.type = kind === 'whoosh' ? 'bandpass' : 'highpass';
+    f.frequency.setValueAtTime(kind === 'whoosh' ? 300 : 5000, t); if (kind === 'whoosh') f.frequency.exponentialRampToValueAtTime(4000, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(kind === 'whoosh' ? .3 : .25, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    s.connect(f).connect(g); s.start(t); s.stop(t + dur + .05);
+  } else {
+    const o = ctx.createOscillator(); o.type = 'sine';
+    const [f0, f1, vol, dur] = kind === 'hit' ? [140, 40, .8, .5] : [700, 1300, .25, .09];
+    o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); o.start(t); o.stop(t + dur + .05);
+  }
+}
+let mixCache = null;
+async function renderMix(){
+  if (mixCache) return mixCache;
+  await ready;
+  const sr = 44100, ctx = new OfflineAudioContext(2, Math.ceil(sr * STOP), sr);
+  const dec = async k => ctx.decodeAudioData(raw[k].slice(0));
+  const master = ctx.createGain(); master.gain.value = .9;
+  const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -12; comp.ratio.value = 3;
+  master.connect(comp).connect(ctx.destination);
+  const mus = ctx.createGain(); mus.gain.value = .6; mus.connect(master);
+  const fxg = ctx.createGain(); fxg.gain.value = .55; fxg.connect(master);
+  const m = ctx.createBufferSource(); m.buffer = await dec('music'); m.connect(mus); m.start(0);
+  const nb = noiseBuf(ctx); FX.forEach(([t, k]) => fx(ctx, fxg, nb, t, k));
+  const vg = ctx.createGain(); vg.gain.value = 1.2; vg.connect(master);
+  for (const [n, t] of VO) {
+    const b = await dec(n), s = ctx.createBufferSource(); s.buffer = b; s.connect(vg); s.start(t);
+    mus.gain.setValueAtTime(.6, Math.max(0, t - .25)); mus.gain.linearRampToValueAtTime(.2, t);
+    mus.gain.setValueAtTime(.2, t + b.duration); mus.gain.linearRampToValueAtTime(.6, t + b.duration + .35);
+  }
+  return mixCache = await ctx.startRendering();
+}
+window.renderAudioWav = async function(){
+  const buf = await renderMix(), sr = buf.sampleRate, L = buf.getChannelData(0), R = buf.getChannelData(1), n = L.length;
+  const ab = new ArrayBuffer(44 + n * 4), v = new DataView(ab);
+  const w = (o, s) => [...s].forEach((ch, i) => v.setUint8(o + i, ch.charCodeAt(0)));
+  w(0,'RIFF'); v.setUint32(4, 36 + n * 4, true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,2,true);
+  v.setUint32(24,sr,true); v.setUint32(28,sr*4,true); v.setUint16(32,4,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*4,true);
+  for (let i = 0, o = 44; i < n; i++, o += 4) { v.setInt16(o, Math.max(-1, Math.min(1, L[i])) * 32767, true); v.setInt16(o + 2, Math.max(-1, Math.min(1, R[i])) * 32767, true); }
+  let bin = ''; const u = new Uint8Array(ab); for (let i = 0; i < u.length; i += 32768) bin += String.fromCharCode.apply(null, u.subarray(i, i + 32768));
+  return btoa(bin);
+};
+let actx = null, curSrc = null;
+async function start(withSound){
+  timers.forEach(clearTimeout); timers = [];
+  if (curSrc) { try { curSrc.stop(); } catch (e) {} curSrc = null; }
+  LEAD = 50;
+  if (withSound) {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    $('start').innerHTML = '<button class="alt" disabled>Preparing sound…</button>';
+    const mix = await renderMix(); await actx.resume();
+    curSrc = actx.createBufferSource(); curSrc.buffer = mix; curSrc.connect(actx.destination); curSrc.start(actx.currentTime + .15); LEAD = 150;
+  }
+  $('start').style.display = 'none';
+  run(withSound);
+}
+function step(text){
+  const h = $('stepLab'), old = h.firstChild;
+  if (old) { old.classList.add('out'); setTimeout(() => old.remove(), 300); }
+  setTimeout(() => { const d = document.createElement('div'); d.className = 'hd'; d.innerHTML = words(text, 70); h.appendChild(d); }, old ? 250 : 0);
+}
+const NF = {c1: 323, c2: 234, c3: 282, c4: 180, c5: 168}, FR = {};
+for (const k in NF) { FR[k] = []; for (let i = 1; i <= NF[k]; i++) { const im = new Image(); im.src = `clips/${k}/${String(i).padStart(3, '0')}.jpg`; FR[k].push(im); } }
+let curClip = 0, clipT0 = 0;
+function clip(n){
+  curClip = n; clipT0 = performance.now();
+  [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i === n - 1));
+}
+(function draw(){
+  if (curClip) { const f = FR['c' + curClip], i = Math.min(f.length - 1, Math.floor((performance.now() - clipT0) / (1000 / 30))); if (f[i].complete) $('cv').getContext('2d').drawImage(f[i], 0, 0, 720, 720); }
+  requestAnimationFrame(draw);
+})();
+
+// ---------- 150+ installers wall ----------
+const WALLN = 168, WF = [];
+for (let i = 1; i <= WALLN; i++) { const im = new Image(); im.src = `wall/${String(i).padStart(3, '0')}.jpg`; WF.push(im); }
+let wallT0 = 0, wallOn = false;
+function wallShow(){
+  const s = document.getElementById('wallSec'); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on');
+  wallT0 = performance.now(); wallOn = true;
+  const n = document.getElementById('wallN'), t0 = performance.now();
+  (function cnt(){ const p = Math.min(1, (performance.now() - t0) / 1200); n.textContent = Math.round(150 * (1 - Math.pow(1 - p, 3))) + (p >= 1 ? '+' : ''); if (p < 1) requestAnimationFrame(cnt); })();
+}
+function wallHide(){ document.getElementById('wallSec').classList.remove('on'); setTimeout(() => wallOn = false, 500); }
+function wallReset(){ document.getElementById('wallSec').classList.remove('on'); wallOn = false; }
+(function wallDraw(){
+  if (wallOn) { const i = Math.min(WALLN - 1, Math.floor((performance.now() - wallT0) / (1000 / 30))); if (WF[i].complete) document.getElementById('wallCv').getContext('2d').drawImage(WF[i], 0, 0); }
+  requestAnimationFrame(wallDraw);
+})();
+function reset(){
+  timers.forEach(clearTimeout); timers = []; wallReset();
+  $('head').innerHTML = ''; ['ticker','area','launch','lTag','pin','projTag','f1','f2','f3','endDim','end','how'].forEach(id => $(id).classList.remove('on')); $('stepLab').innerHTML = ''; clip(0); $('facts').classList.remove('out','low'); $('proof').classList.remove('on'); $('proofN').textContent = '0';
+  ['line','proj'].forEach(id => { const el = $(id), L = el.getTotalLength(); el.style.transition = 'none'; el.style.strokeDasharray = L; el.style.strokeDashoffset = L; });
+  $('proj').style.strokeDasharray = '4 16'; $('proj').style.strokeDashoffset = 0; $('proj').style.clipPath = 'inset(0 100% 0 0)';
+}
+function run(withSound){
+  const keep = timers; timers = []; reset(); timers = [];
+  at(.2, () => $('ticker').classList.add('on'));
+  at(.5, () => headline('The surge has *started.*'));
+  at(1.8, () => draw($('line'), 4200));                       // line draws: flat, then kicks
+  at(3.9, () => { $('launch').classList.add('on'); $('lTag').classList.add('on'); });
+  at(5.4, () => $('area').classList.add('on'));
+  at(6.3, () => $('pin').classList.add('on'));
+  at(7.0, () => { const el = $('proj'); el.style.transition = 'none'; el.style.strokeDasharray = '4 16'; el.style.clipPath = 'inset(0 100% 0 0)'; void el.getBoundingClientRect(); el.style.transition = 'clip-path 1.8s cubic-bezier(.4,0,.2,1)'; el.style.clipPath = 'inset(0 0 0 0)'; });
+  at(10.2, () => { const h = $('head').firstChild; if (h) h.classList.add('out'); });
+  at(10.4, () => headline('Will your *diary* be ready?'));
+  at(12.9, () => { const h = $('head').firstChild; if (h) h.classList.add('out'); $('how').classList.add('on'); step('That\'s where *we* come in.'); clip(1); });
+  const STEPS = [[15.3, 'We run the *ads.*'], [23.8, 'We call *every* lead.'], [31.6, 'We *price-qualify* them.'], [41.0, 'We book *your* diary.'], [47.0, 'We *confirm* the visit.']];
+  STEPS.forEach(([t, txt], i) => at(t, () => { step(txt); if (i) clip(i + 1); }));
+  at(52.6, () => { wallShow(); setTimeout(() => { $('how').classList.remove('on'); $('head').innerHTML = ''; }, 450); });
+  at(58.4, () => wallHide());
+  at(58.5, () => { $('facts').classList.add('low'); $('proof').classList.add('on'); const n = $('proofN'), t0 = performance.now(); (function c(){ const p = Math.min(1, (performance.now() - t0) / 1300); n.textContent = Math.round(300 * (1 - Math.pow(1 - p, 3))) + (p >= 1 ? '+' : ''); if (p < 1) requestAnimationFrame(c); })(); });
+  at(61.2, () => $('f1').classList.add('on'));
+  at(61.8, () => $('f2').classList.add('on'));
+  at(62.4, () => $('f3').classList.add('on'));
+  at(65.6, () => { $('facts').classList.add('out'); $('proof').classList.remove('on'); });
+  at(65.8, () => { $('endDim').classList.add('on'); $('end').classList.add('on'); });
+  if (!params.has('rec')) at(STOP + .8, () => start(withSound));
+}
+reset();
+if (params.has('rec') && !params.has('manual')) start(false);
+</script>
+</body>
+</html>

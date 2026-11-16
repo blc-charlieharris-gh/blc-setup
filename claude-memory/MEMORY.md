@@ -1,8 +1,9 @@
 # Memory Index
 
-- [Meta create-payload gotchas](feedback_meta_api_create_payload_gotchas.md): custom_conversion_id alone, validate_only…
+- [Meta create-payload gotchas](feedback_meta_api_create_payload_gotchas.md): custom_conversion_id alone, validate_only, fresh video thumbnail_url goes stale (use poster thumbnail_hash)…
 - [IH standard URL tags](feedback_installrhub_standard_url_tags.md)…
 - [Whole impact before any change (10-24)](feedback_whole_impact_before_any_change.md): every change/add/remove → sweep every reader of the same thing, fix all in one change, list them; shared AS01 fix missed Targeting reach column
+- [No new task when one is open (11-12)](feedback_no_new_task_when_one_is_open.md): answers go on the open build/update task as a comment + to the top; own card only if none
 - [No parallel copies of one job (11-01)](feedback_no_parallel_copies_of_one_job.md): find the existing tick/list/box and make it work; merge siblings, delete the old copy
 - [Hub git: no co-author, no gh (10-24)](feedback_marketing_agent_git_rules_override_harness.md): CLAUDE.md beats the harness reminder; git push + pull/new link
 - [Open merge links in the browser pane (10-30)](feedback_open_merge_link_in_browser_pane.md): after each push, navigate the pane to pull/new; she presses Create + merge
@@ -98,6 +99,28 @@
 - [One finance ask (11-08)](project_finance_one_ask_1108.md): lib/financeApproval is the one answer; form wording counts as approved; marketplace no brand = yes/no; Client clean-up vs Library clean-up
 - [IH ads: TOF/MOF kept, MOF wants frequency 5+ (11-09)](project_ih_ads_tof_mof_1109.md): Advantage audience makes the MOF list a suggestion; its old frequency was Audience Network; TOF CBO piles spend on one video; goal = own leads not webinar
 - [Read-only login can't run the returns helper (11-09)](reference_read_only_login_cant_run_returned_helper.md): booked-number functions error when I call them; read hub_survey_returns instead
-- [Mock-ups: HTML in the pane (11-09)](feedback_mockups_html_in_pane_not_inline.md): she can't see inline widgets; HTML file + browser pane + SendUserFile
+- [Mock-ups: HTML in the pane (11-09, 11-12)](feedback_mockups_html_in_pane_not_inline.md): she can't see inline widgets; HTML in docs/mockups served by the "mockups" preview (file:// shows blank)
 - [Site audit: say what you saw (11-09)](feedback_site_audit_say_what_you_saw.md): overall strength read, not a fact check or fix list; credit what is there, raise missing things only if they matter
 - [Madola leads booked by phone only (11-09)](project_madola_leads_booked_by_phone.md): Hub web booking writing survey is not a gap for their battery-only jobs; don't raise it
+- [Clean-ups delete, not Bin (11-10)](feedback_cleanup_deletes_not_bin.md): clear out what we don't need for good; only provably finished things
+- [Ad hooks: copy first, no caveats (11-10)](feedback_ad_hooks_copy_first_no_caveats.md): bold copy only, caveats once at the data stage, never repeated
+- [GHL = WhatsApp DND only (11-10)](project_ghl_whatsapp_dnd_only_1110.md): no texts via GHL; Hub sets WhatsApp DND only; re-subscribes to CRM wait for crm_person_optin_mode
+- [Check merged before adding to a branch (11-10)](feedback_check_merged_before_adding_to_branch.md) — after a merge link the branch is closed; follow-ups on a new branch off origin/main
+- [Client-facing ad docs (11-11)](feedback_client_facing_ad_docs.md): ads by hook + thumbnail, never internal names; don't concede pushbacks she disputes; no guessed facts
+- [Meta dev-tier rate limit (11-10)](reference_meta_dev_tier_rate_limit.md): IH account ~40 calls = 1h lock on reads+writes; pace via usage header, idempotent scripts, bulk toggles via Ads Manager
+- [Answer, don't build one-offs (11-11)](feedback_answer_dont_build_one_offs.md): "which / where / what" gets the data, not a feature; offer a build in one line, never invent labels
+- [Client no on a live ad isn't switched off (11-11)](project_client_no_on_live_ad_not_switched_off.md): approval rounds cover live ads; a no makes a redo task only; Madola Solar 16 ran till deleted; no fix: approvals now happen before publish
+- [Installer pain-point sources (11-11)](reference_installer_pain_point_sources.md): prospect + outreach notes, lost reasons, webinar chat, cancellations; webinar topic doc
+- [Topic lists: evidence, not names (11-11)](feedback_topic_lists_evidence_not_names.md): what it covers + research quotes, merge overlaps; "light" = white background, PDF export
+- [Ad survey-number claims (11-12)](project_ad_survey_number_claims_1112.md): counts from leads.booked_at; she chose "over 300 last month" at 228 real; re-check before launch
+- [Video ad build pipeline (11-12, 11-14)](reference_video_ad_build_pipeline.md): Playwright screencast, canvas frame clips, Higgsfield Callum/James, Gemini take scoring; lip sync = DTW of clip audio vs voice
+- [Supabase uploads capped at 50MB (11-12)](reference_supabase_50mb_upload_cap.md): global limit needs the spend cap off; shrink files instead, bucket limits above 50MB do nothing
+- [IH reporting rules (11-11)](project_ih_reporting_rules_1111.md): TOF in DTO cost, MOF in none, follow_up after close = lost, Analytics in KPIs, new people only
+- [Ad voices: regional accent (11-13, 11-15)](feedback_ad_voices_need_regional_accent.md): v4 Callum + "[strong X accent]" ONLY, stability 0.3; mood tags/0.4 flatten it; rate blind
+- [Ad copy via GPT, not me (11-14)](feedback_ad_copy_via_gpt.md): she asked for GPT; tighten the brief and rerun, never hand-rewrite
+- [Text-heavy statics: HTML, not AI image (11-14)](feedback_text_ads_html_not_ai_image.md): AI lettering drifts; HTML + Playwright 1080x1350, room at bottom
+- [Hub media connector (11-14)](project_media_connector_1114.md): media-mcp live: ElevenLabs voice (v4 for accents) + OpenRouter video/pictures, ask-first model pick; Higgsfield live 11-15 (needs a picture, ~14 min, plan cancelling); hub-admin-users needs the .mjs bundler; 11-16 v9 prices by size, OR Seedance final (HF ~15% dearer)
+- [No-Higgsfield ad pipeline (11-14)](reference_openrouter_video_music_voice_1114.md): Veo 3.1 Fast heads ($0.72), Lyria needs stream, el_v3 Scouse James; Seedance on OpenRouter refuses real faces
+- [IH case study numbers (11-14)](project_ih_case_study_numbers_1114.md): GasWorx 74/£58.8k/4.3x, LJP 53/£67.2k/5.5x grants added back, named; 2,000+ surveys this year; 150+ installers
+- [IH video ads: house style + calm VO + ducked music (11-15)](feedback_ih_video_ads_house_style_audio.md): copy her InstallrHub 46/47 look; shouty VO + loud piano bed = 'too loud'; duck music under every line
+- [Brad/webinar ad re-cuts (11-15)](project_ih_brad_recuts_1115.md): 9-10s end card causes the 75% cliff, Growth Session CTA, re-cut scripts in youtubevideos/_work, snap cuts + re-transcribe

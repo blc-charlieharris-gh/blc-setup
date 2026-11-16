@@ -23,3 +23,7 @@ Also: validating an ad set against an existing CBO campaign fails with "same opt
 - validate_only IS honoured on `/adcreatives`. A dry run created nothing (checked by name afterwards).
 - Asset breakdowns (`title_asset`, `body_asset`) on these placement-rule (`asset_customization_rules`) creatives put ALL spend under one title and one body per ad, so you can't compare headlines from the API. Say so instead of naming a winner. `image_asset` does split correctly.
 - To change a live ad's images or copy, make a new creative from the live `asset_feed_spec` and POST `creative={"creative_id":X}` to the ad. It keeps the ad ID, its results and `{{ad.id}}` UTMs.
+
+**Added 2026-11-14 (Hydra build, `meta-access/outputs/strategy_1112/hydra_fix_thumbs_1114.py`):**
+- A video uploaded by `file_url` and used straight away: its `thumbnails` uri goes stale. The ads then show WITH_ISSUES 2446386 "Image not found". Upload the Hub `poster.jpg` to `/adimages` and give `thumbnail_hash` instead of `thumbnail_url` (never both).
+- 10 creatives plus 30 ads plus 21 uploads pushed the IH account's usage past 100%. Calls still went through, at about 2 minutes each. Budget around 1 hour for a 30-ad build.

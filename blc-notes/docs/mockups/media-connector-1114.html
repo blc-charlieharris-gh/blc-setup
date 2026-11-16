@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Media connector: mock-up</title>
+<script src="https://cdn.tailwindcss.com/3.4.10"></script>
+<style>
+body{font-family:Inter,system-ui,sans-serif}
+.lab{font-size:12px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.04em}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px}
+.th{text-align:left;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:#64748b;padding:6px 12px 6px 0}
+.td{padding:8px 12px 8px 0;font-size:14px;color:#334155;vertical-align:top}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.btn{background:#357539;color:#fff;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:500}
+.btn2{background:#fff;border:1px solid #e2e8f0;color:#334155;border-radius:8px;padding:8px 14px;font-size:14px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:500}
+.tab{padding:6px 12px;border-radius:6px;font-size:14px;color:#475569}
+.tab.on{background:#0f172a;color:#fff}
+.bub{border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;max-width:560px}
+.tool{border:1px dashed #cbd5e1;border-radius:10px;padding:8px 12px;font-size:12px;color:#475569;background:#f8fafc}
+</style>
+</head>
+<body class="bg-[#fbfbfc] text-slate-900 p-4 sm:p-8">
+<div class="max-w-[1100px] mx-auto">
+  <div class="text-xs text-slate-500 mb-1">Mock-up · Media connector (ElevenLabs + Higgsfield through the Hub) · example numbers</div>
+  <h1 class="text-xl font-semibold mb-4">Media connector</h1>
+  <div class="inline-flex flex-wrap rounded-lg border border-slate-200 bg-white p-1 mb-6 gap-1" id="tabs">
+    <button class="tab on" data-v="spend">1 · Settings › Media spend (admins)</button>
+    <button class="tab" data-v="person">2 · One person's jobs</button>
+    <button class="tab" data-v="models">3 · Parameters › Media models</button>
+    <button class="tab" data-v="users">4 · Users › tick + caps</button>
+    <button class="tab" data-v="connect">5 · Settings › Connect Claude (Erin)</button>
+    <button class="tab" data-v="claude">6 · In Erin's Claude</button>
+  </div>
+
+  <!-- 1 SPEND -->
+  <section data-view="spend" class="space-y-5">
+    <div class="card">
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+        <div><div class="text-base font-semibold">Media spend</div><div class="text-xs text-slate-500">Voices, videos and pictures made through the Hub. Everyone, this month.</div></div>
+        <select class="btn2 text-sm"><option>November 2026</option><option>October 2026</option></select>
+      </div>
+      <table class="w-full">
+        <thead><tr><th class="th">Person</th><th class="th">Today</th><th class="th">This month</th><th class="th">Jobs</th><th class="th">Voice</th><th class="th">Video</th><th class="th">Pictures</th><th class="th">Daily cap</th><th class="th"></th></tr></thead>
+        <tbody>
+          <tr class="border-t border-slate-100"><td class="td font-medium text-slate-900">Charlotte</td><td class="td mono">£1.84</td><td class="td mono">£23.10</td><td class="td mono">61</td><td class="td mono">£0.92</td><td class="td mono">£20.40</td><td class="td mono">£1.78</td><td class="td mono">£25</td><td class="td"><button class="text-sm text-green-700 underline" onclick="show('person')">See jobs</button></td></tr>
+          <tr class="border-t border-slate-100"><td class="td font-medium text-slate-900">Erin</td><td class="td mono">£6.20 <span class="pill bg-amber-100 text-amber-800 ml-1">62% of cap</span></td><td class="td mono">£41.75</td><td class="td mono">118</td><td class="td mono">£2.30</td><td class="td mono">£36.90</td><td class="td mono">£2.55</td><td class="td mono">£10</td><td class="td"><button class="text-sm text-green-700 underline" onclick="show('person')">See jobs</button></td></tr>
+          <tr class="border-t border-slate-200 font-medium"><td class="td text-slate-900">Total</td><td class="td mono">£8.04</td><td class="td mono">£64.85</td><td class="td mono">179</td><td class="td mono">£3.22</td><td class="td mono">£57.30</td><td class="td mono">£4.33</td><td class="td"></td><td class="td"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div class="card">
+        <div class="lab mb-2">Higgsfield balance (live)</div>
+        <div class="text-2xl font-semibold mono">$14.20</div>
+        <div class="text-xs text-slate-500 mt-1">Prepaid. Topped up $50 on 3 Nov. At this month's rate it lasts about 6 days.</div>
+        <a class="text-sm text-green-700 underline mt-2 inline-block">Top up at console.higgsfield.ai</a>
+      </div>
+      <div class="card">
+        <div class="lab mb-2">ElevenLabs this month (live)</div>
+        <div class="text-2xl font-semibold mono">41,200 <span class="text-sm text-slate-500 font-normal">of 275,000 characters</span></div>
+        <div class="w-full h-2 rounded bg-slate-100 mt-2"><div class="h-2 rounded bg-green-600" style="width:15%"></div></div>
+        <div class="text-xs text-slate-500 mt-1">Creator plan, resets 1 Dec. Includes call transcriptions, which use the same account.</div>
+      </div>
+    </div>
+    <div class="text-xs text-slate-500">An Actions card goes to admins when the Higgsfield balance drops under $5, or ElevenLabs passes 80% of its month.</div>
+  </section>
+
+  <!-- 2 PERSON -->
+  <section data-view="person" class="space-y-5 hidden">
+    <div class="card">
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+        <div><div class="text-base font-semibold">Erin · jobs this month</div><div class="text-xs text-slate-500">118 jobs · £41.75 · today £6.20 of her £10 cap</div></div>
+        <div class="flex gap-2"><select class="btn2 text-sm"><option>All kinds</option><option>Voice</option><option>Video</option><option>Pictures</option></select><button class="btn2 text-sm" onclick="show('spend')">Back to everyone</button></div>
+      </div>
+      <table class="w-full">
+        <thead><tr><th class="th">When</th><th class="th">Kind</th><th class="th">Model</th><th class="th">What</th><th class="th">Cost</th><th class="th">File</th></tr></thead>
+        <tbody id="jobs"></tbody>
+      </table>
+      <div class="text-xs text-slate-500 mt-3">Files are kept 30 days. Add to Library keeps one for good (as B-roll or a voice).</div>
+    </div>
+  </section>
+
+  <!-- 3 MODELS -->
+  <section data-view="models" class="space-y-5 hidden">
+    <div class="card">
+      <div class="text-base font-semibold">Media models</div>
+      <div class="text-xs text-slate-500 mb-3">What Claude can use. Switch a model off and Claude can't pick it. The default is what Claude uses when nobody asks for anything else.</div>
+      <table class="w-full">
+        <thead><tr><th class="th">On</th><th class="th">Kind</th><th class="th">Model</th><th class="th">Through</th><th class="th">Good for</th><th class="th">Price</th><th class="th">Default</th><th class="th">Who</th></tr></thead>
+        <tbody>
+          <tr class="border-t border-slate-100"><td class="td"><input type="checkbox" checked></td><td class="td">Voice</td><td class="td font-medium">Multilingual v2</td><td class="td"><select class="btn2 text-xs py-1"><option>ElevenLabs</option></select></td><td class="td text-xs">Ad voiceovers, accents</td><td class="td mono text-xs">£0.06 / 1,000 chars</td><td class="td"><input type="radio" name="dv" checked></td><td class="td text-xs">Everyone</td></tr>
+          <tr class="border-t border-slate-100"><td class="td"><input type="checkbox" checked></td><td class="td">Voice</td><td class="td font-medium">v3</td><td class="td"><select class="btn2 text-xs py-1"><option>ElevenLabs</option></select></td><td class="td text-xs">More emotion, tags like [laughs]</td><td class="td mono text-xs">£0.06 / 1,000 chars</td><td class="td"><input type="radio" name="dv"></td><td class="td text-xs">Everyone</td></tr>
+          <tr class="border-t border-slate-100"><td class="td"><input type="checkbox"></td><td class="td">Voice</td><td class="td font-medium text-slate-400">Flash</td><td class="td"><select class="btn2 text-xs py-1"><option>ElevenLabs</option></select></td><td class="td text-xs text-slate-400">Quick drafts, flatter</td><td class="td mono text-xs text-slate-400">£0.03 / 1,000 chars</td><td class="td"><input type="radio" name="dv"></td><td class="td text-xs text-slate-400">Off</td></tr>
+          <tr class="border-t border-slate-100"><td class="td"><input type="checkbox" checked></td><td class="td">Video</td><td class="td font-medium">Seedance 2.5</td><td class="td"><select class="btn2 text-xs py-1"><option>Higgsfield</option><option>ElevenLabs</option></select></td><td class="td text-xs">Talking heads from a picture + our voice</td><td class="td mono text-xs">£0.06 / second</td><td class="td"><input type="radio" name="dvv" checked></td><td class="td text-xs">Everyone</td></tr>
+          <tr class="border-t border-slate-100"><td class="td"><input type="checkbox" checked></td><td class="td">Video</td><td class="td font-medium">Kling 3.0</td><td class="td"><select class="btn2 text-xs py-1"><option>Higgsfield</option></select></td><td class="td text-xs">B-roll, motion shots</td><td class="td mono text-xs">£0.09 / second</td><td class="td"><input type="radio" name="dvv"></td><td class="td text-xs">Everyone</td></tr>
+          <tr class="border-t border-slate-100"><td class="td"><input type="checkbox" checked></td><td class="td">Video</td><td class="td font-medium">Veo 3</td><td class="td"><select class="btn2 text-xs py-1"><option>ElevenLabs</option></select></td><td class="td text-xs">Premium shots with sound</td><td class="td mono text-xs">£0.30 / second</td><td class="td"><input type="radio" name="dvv"></td><td class="td text-xs"><span class="pill bg-slate-100 text-slate-700">Admins only</span></td></tr>
+          <tr class="border-t border-slate-100"><td class="td"><input type="checkbox" checked></td><td class="td">Picture</td><td class="td font-medium">Soul 2</td><td class="td"><select class="btn2 text-xs py-1"><option>Higgsfield</option></select></td><td class="td text-xs">Realistic people and homes</td><td class="td mono text-xs">£0.04 each</td><td class="td"><input type="radio" name="dp" checked></td><td class="td text-xs">Everyone</td></tr>
+        </tbody>
+      </table>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 pt-4 border-t border-slate-200">
+        <label class="text-sm">Ask first above <input class="btn2 w-20 ml-2 mono" value="£2"> <span class="text-xs text-slate-500 block mt-1">One job costing more than this: Claude tells the person the price and waits for a yes.</span></label>
+        <label class="text-sm">New person's daily cap <input class="btn2 w-20 ml-2 mono" value="£10"> <span class="text-xs text-slate-500 block mt-1">Change anyone's own cap on the Users page.</span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 USERS -->
+  <section data-view="users" class="space-y-5 hidden">
+    <div class="card">
+      <div class="text-base font-semibold mb-3">Users</div>
+      <table class="w-full">
+        <thead><tr><th class="th">Person</th><th class="th">Marketing</th><th class="th">Crew</th><th class="th">Make changes on Meta</th><th class="th">Make media</th><th class="th">Daily cap</th><th class="th">Monthly cap</th><th class="th">Claude link</th></tr></thead>
+        <tbody>
+          <tr class="border-t border-slate-100"><td class="td font-medium">Charlotte <span class="pill bg-slate-900 text-white ml-1">Admin</span></td><td class="td">✓</td><td class="td">✓</td><td class="td">✓</td><td class="td">✓</td><td class="td"><input class="btn2 w-16 py-1 mono text-xs" value="£25"></td><td class="td"><input class="btn2 w-16 py-1 mono text-xs" placeholder="none"></td><td class="td text-xs text-green-700">On · used 2 min ago</td></tr>
+          <tr class="border-t border-slate-100"><td class="td font-medium">Erin</td><td class="td"><input type="checkbox" checked></td><td class="td"><input type="checkbox" checked></td><td class="td"><input type="checkbox"></td><td class="td"><input type="checkbox" checked></td><td class="td"><input class="btn2 w-16 py-1 mono text-xs" value="£10"></td><td class="td"><input class="btn2 w-16 py-1 mono text-xs" value="£150"></td><td class="td text-xs text-green-700">On · used today <button class="text-red-600 underline ml-1">Switch off</button></td></tr>
+          <tr class="border-t border-slate-100"><td class="td font-medium">Brad</td><td class="td"><input type="checkbox" checked></td><td class="td"><input type="checkbox"></td><td class="td"><input type="checkbox"></td><td class="td"><input type="checkbox"></td><td class="td text-slate-300">·</td><td class="td text-slate-300">·</td><td class="td text-xs text-slate-400">None</td></tr>
+        </tbody>
+      </table>
+      <div class="text-xs text-slate-500 mt-3">Switch off stops that person's link straight away. Untick Make media and their link stops working too.</div>
+    </div>
+  </section>
+
+  <!-- 5 CONNECT -->
+  <section data-view="connect" class="space-y-5 hidden">
+    <div class="max-w-[720px] space-y-5">
+      <div class="card">
+        <div class="text-base font-semibold">Connect Claude</div>
+        <div class="text-sm text-slate-600 mt-1">Lets your Claude make voices, videos and pictures for ads. It goes through the Hub, so no keys on your laptop, and every job is logged.</div>
+        <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4">
+          <div class="lab mb-1">Your link</div>
+          <div class="flex gap-2 items-center"><code class="mono text-xs bg-white border border-slate-200 rounded px-2 py-1.5 flex-1 truncate">https://ozmy….supabase.co/functions/v1/media-mcp?k=hm_7f3a…(shown once)</code><button class="btn text-sm">Copy</button></div>
+          <div class="text-xs text-amber-700 mt-2">Shown once. Treat it like a password: anyone with it can spend from your cap.</div>
+        </div>
+        <ol class="mt-4 space-y-3 text-sm text-slate-700 list-decimal pl-5">
+          <li><b>Claude app:</b> Settings › Connectors › Add custom connector. Name it <i>InstallrHub media</i>, paste the link, Add.</li>
+          <li><b>Claude Code:</b> run <code class="mono text-xs bg-slate-100 rounded px-1">claude mcp add --transport http installrhub-media &lt;your link&gt;</code></li>
+          <li>Ask Claude: <i>"What can InstallrHub media do?"</i> It will list the tools.</li>
+        </ol>
+        <div class="flex gap-2 mt-4"><button class="btn2 text-sm">Make a new link</button><button class="btn2 text-sm text-red-600">Switch my link off</button></div>
+      </div>
+      <div class="card">
+        <div class="lab mb-2">Your spend</div>
+        <div class="flex gap-8"><div><div class="text-2xl font-semibold mono">£6.20</div><div class="text-xs text-slate-500">today, of £10</div></div><div><div class="text-2xl font-semibold mono">£41.75</div><div class="text-xs text-slate-500">this month, of £150</div></div></div>
+        <button class="text-sm text-green-700 underline mt-3" onclick="show('person')">See my jobs</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 CLAUDE -->
+  <section data-view="claude" class="space-y-5 hidden">
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-5">
+      <div class="card space-y-3 bg-[#faf9f7]">
+        <div class="text-xs text-slate-500">Erin's Claude, after she added the link</div>
+        <div class="flex justify-end"><div class="bub bg-slate-900 text-white">Make a Scouse male voiceover of this and a 4 second clip of the founder saying it: "Every agency in renewables promises you leads."</div></div>
+        <div class="tool">🔧 InstallrHub media · list_voices (accent: scouse, gender: male)</div>
+        <div class="tool">🔧 InstallrHub media · make_voice (voice: Callum, model: Multilingual v2, text: "[strong Scouse accent] Every agency…")</div>
+        <div class="bub bg-white border border-slate-200">Here's the voiceover (3.1s): <span class="text-green-700 underline">voice-0412.mp3</span> · cost £0.01. Now the clip. That's Seedance 2.5 for 4 seconds, about <b>£0.24</b>. Using the founder picture from the Library.</div>
+        <div class="tool">🔧 InstallrHub media · make_video (model: Seedance 2.5, picture: Library › Founder desk, voice: voice-0412.mp3, seconds: 4)</div>
+        <div class="tool">🔧 InstallrHub media · job_status (job: vid-2291) · working… done</div>
+        <div class="bub bg-white border border-slate-200">Done: <span class="text-green-700 underline">clip-2291.mp4</span> (4s, 1080×1920) · £0.24. You've spent £6.45 of today's £10.</div>
+        <div class="flex justify-end"><div class="bub bg-slate-900 text-white">Do it again with Veo instead</div></div>
+        <div class="bub bg-white border border-slate-200">Veo 3 is set to admins only in the Hub, so I can't use it. Kling 3.0 is on: about £0.36 for 4 seconds. Want that?</div>
+      </div>
+      <div class="card h-fit space-y-3">
+        <div class="text-base font-semibold">How does her Claude know?</div>
+        <div class="text-sm text-slate-700">When she adds the link, Claude asks the Hub what it can do. The Hub answers with:</div>
+        <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5">
+          <li><b>The tools</b>, each with a plain description and its options (list_voices, make_voice, make_video, make_image, job_status, my_usage).</li>
+          <li><b>The models she's allowed</b>, read live from Parameters › Media models: name, what it's good for, price. Switch one off and her Claude stops seeing it.</li>
+          <li><b>Tips</b>, written in the Hub and editable by anyone with Make media: accent tag for natural voices, short clips for tight lip sync, our copy style. Defaults only: anything she asks for wins.</li>
+          <li><b>Money limits only</b>, set by admins: her caps, which models are on, and the price check above £2. Nothing creative is locked.</li>
+          <li><b>Her own spend and cap</b>, on every answer.</li>
+        </ul>
+        <div class="text-xs text-slate-500">Nothing to install or teach. Change a model, a price or a rule in the Hub and every connected Claude picks it up on the next job.</div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+const jobs=[
+ ['Today 14:02','Video','Seedance 2.5','Founder: "Every agency in renewables…" 4s','£0.24','clip-2291.mp4'],
+ ['Today 14:00','Voice','Multilingual v2','"Every agency in renewables promises you leads." Callum, Scouse','£0.01','voice-0412.mp3'],
+ ['Today 11:31','Video','Kling 3.0','Heat pump on a red brick house, slow push in, 5s','£0.45','clip-2280.mp4'],
+ ['Today 11:20','Picture','Soul 2','Installer kneeling by outdoor unit, overcast','£0.04','img-0991.png'],
+ ['Yesterday 16:44','Voice','v3','Burned Before hook, 3 takes','£0.04','voice-0398.mp3'],
+ ['Yesterday 09:12','Video','Seedance 2.5','Founder close, 4s ×2 takes','£0.48','clip-2241.mp4'],
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<tr class="border-t border-slate-100"><td class="td text-xs whitespace-nowrap">${j[0]}</td><td class="td">${j[1]}</td><td class="td text-xs">${j[2]}</td><td class="td text-xs">${j[3]}</td><td class="td mono">${j[4]}</td><td class="td text-xs"><span class="text-green-700 underline">${j[5]}</span> · <button class="underline text-slate-600">Add to Library</button></td></tr>`).join('');
+function show(v){document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('hidden',s.dataset.view!==v));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));window.scrollTo(0,0)}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.v));
+</script>
+</body></html>

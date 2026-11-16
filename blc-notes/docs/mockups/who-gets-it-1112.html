@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who gets it: mock-up</title>
+<script src="https://cdn.tailwindcss.com/3.4.10"></script>
+<style>
+body{font-family:Inter,system-ui,sans-serif}
+.chip{display:inline-block;border:1px solid #e2e8f0;border-radius:999px;padding:4px 10px;font-size:12px;color:#334155;background:#fff;cursor:pointer;user-select:none}
+.chip.in{background:#357539;border-color:#357539;color:#fff}
+.chip.out{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.chip.taken{background:#f1f5f9;color:#cbd5e1;border-color:#e2e8f0;cursor:not-allowed;text-decoration:line-through}
+.lab{font-size:11px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+</style>
+</head>
+<body class="bg-[#fbfbfc] text-slate-900 p-4 sm:p-8">
+<div class="max-w-[1100px] mx-auto">
+  <div class="text-xs text-slate-500 mb-1">Mock-up · Broadcasts › Who gets it · click the chips to try it</div>
+  <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+    <h1 class="text-xl font-semibold">Who gets it</h1>
+    <div class="inline-flex rounded-lg border border-slate-200 bg-white p-1 text-sm">
+      <button id="vA" class="px-3 py-1.5 rounded-md bg-slate-900 text-white">A · Two boxes, same options</button>
+      <button id="vB" class="px-3 py-1.5 rounded-md text-slate-600">B · One list, tap twice to leave out</button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-5">
+    <div id="main" class="space-y-5"></div>
+    <aside class="rounded-2xl bg-white border border-slate-200 p-4 h-fit lg:sticky lg:top-4">
+      <div class="lab">Who gets it</div>
+      <div id="summary" class="text-sm space-y-1.5"></div>
+      <div id="clashBox"></div>
+      <div class="mt-3 text-2xl font-semibold">94</div>
+      <div class="text-xs text-slate-600">88 can be emailed · 90 have a textable number</div>
+      <div class="text-[11px] text-slate-400 mt-1">(example numbers)</div>
+      <ul class="mt-3 pt-3 border-t border-slate-200 space-y-1 text-xs text-slate-600">
+        <li>Tom Wade · Horizon Energy systems</li><li>Iwan Matthews · Pivotal Plumbing</li><li class="text-slate-400">and 92 more</li>
+      </ul>
+      <div class="mt-3 pt-3 border-t border-slate-200 text-[11px] text-slate-500">Always left out: anyone who replied STOP, is on Do not contact or unsubscribed.</div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const ROWS = [
+  ['Trade', ['Heat pump','Solar','ECO4 / GBIS']],
+  ['Client', ['Current client','Past client','Not a client']],
+  ['Installs a month', ['10 or more','5 to 9','0 to 4',"Don't know"]],
+  ['Calls', ['Discovery / triage booked','Demo booked','Had a discovery call','Had a demo','Never booked a call']],
+  ['Tags', ['sms-noshow-demo-1112','sms-followup-long-1112','webinar-nov2026','installer']],
+  ['Nurture sequence', ['Webinar-Nov2026','Demo call booked','Lead Nurture - No Booked Call']],
+  ['Signed up for an event', ['Warm Homes Loan webinar 4 Nov','Warm Homes Loan webinar 6 Oct']],
+  ['Sales pipeline stage', ['New lead','Discovery','Demo','No-show demo','Follow-up','Lost']],
+];
+const inSet = new Set(['Tags|sms-noshow-demo-1112','Tags|sms-followup-long-1112','Trade|Heat pump']);
+const outSet = new Set(['Client|Current client']);
+let view = 'A';
+
+function chip(opt,state,onclick,taken){
+  const c=document.createElement('span'); c.className='chip'+(state?' '+state:'')+(taken?' taken':''); c.textContent=opt;
+  if(taken){ c.title=taken } else c.onclick=onclick; return c;
+}
+function rowsBox(kind){
+  const isIn = kind==='in'; const set = isIn?inSet:outSet;
+  const sec=document.createElement('section');
+  sec.className='rounded-2xl border-2 bg-white '+(isIn?'border-green-200':'border-red-200');
+  sec.innerHTML=`<div class="flex items-center gap-2 px-5 py-3 border-b rounded-t-2xl ${isIn?'border-green-100 bg-green-50':'border-red-100 bg-red-50'}">
+    <span class="inline-flex h-6 w-6 items-center justify-center rounded-full text-white text-sm font-bold ${isIn?'bg-green-600':'bg-red-600'}">${isIn?'+':'−'}</span>
+    <div><div class="font-semibold ${isIn?'text-green-900':'text-red-900'}">${isIn?"Who's in":"Who's left out"}</div>
+    <div class="text-xs ${isIn?'text-green-800':'text-red-800'}">${isIn?'Pick nothing in a row = everyone. Several in one row = any of them. Rows you use must all match.':'Anyone matching anything here is taken out. Anything picked in Who&#39;s in is greyed out here, and the other way round.'}</div></div></div>`;
+  const body=document.createElement('div'); body.className='p-5 space-y-4';
+  for(const [label,opts] of ROWS){
+    const d=document.createElement('div'); d.innerHTML=`<div class="lab">${label}</div>`;
+    const w=document.createElement('div'); w.className='flex flex-wrap gap-1.5';
+    const other = isIn?outSet:inSet;
+    for(const o of opts){ const k=label+'|'+o; const taken = other.has(k) ? (isIn?"Already in Who's left out":"Already in Who's in") : '';
+      w.appendChild(chip(o,set.has(k)?kind:'',()=>{set.has(k)?set.delete(k):set.add(k);render()},taken)); }
+    d.appendChild(w);
+    if(label==='Calls'){ const e=document.createElement('div'); e.className='mt-2 text-xs text-slate-600 flex items-center gap-2';
+      e.innerHTML=`Had or booked a call since <span class="border border-slate-200 rounded-lg px-2 py-1 text-slate-400">dd/mm/yyyy</span>`; d.appendChild(e); }
+    body.appendChild(d);
+  }
+  sec.appendChild(body); return sec;
+}
+function oneList(){
+  const sec=document.createElement('section'); sec.className='rounded-2xl border border-slate-200 bg-white';
+  sec.innerHTML=`<div class="px-5 py-3 border-b border-slate-100 text-xs text-slate-600 flex flex-wrap gap-3 items-center">
+    Tap once: <span class="chip in">in</span> Tap again: <span class="chip out">left out</span> Tap again: off.
+    <span class="text-slate-400">A choice can only be one or the other, so it can't clash.</span></div>`;
+  const body=document.createElement('div'); body.className='p-5 space-y-4';
+  for(const [label,opts] of ROWS){
+    const d=document.createElement('div'); d.innerHTML=`<div class="lab">${label}</div>`;
+    const w=document.createElement('div'); w.className='flex flex-wrap gap-1.5';
+    for(const o of opts){ const k=label+'|'+o; const st=inSet.has(k)?'in':outSet.has(k)?'out':'';
+      w.appendChild(chip((st==='out'?'not ':'')+o,st,()=>{ if(inSet.has(k)){inSet.delete(k);outSet.add(k)} else if(outSet.has(k)){outSet.delete(k)} else inSet.add(k); render() })); }
+    d.appendChild(w); body.appendChild(d);
+  }
+  sec.appendChild(body); return sec;
+}
+function words(set){ const by={}; for(const k of set){const [r,o]=k.split('|'); (by[r]=by[r]||[]).push(o)} return Object.entries(by).map(([r,o])=>`${r}: ${o.join(' or ')}`); }
+function render(){
+  if(view==='B'){ for(const k of [...inSet]) if(outSet.has(k)) outSet.delete(k); }
+  const main=document.getElementById('main'); main.innerHTML='';
+  if(view==='A'){ main.appendChild(rowsBox('in')); main.appendChild(rowsBox('out')); } else main.appendChild(oneList());
+  const i=words(inSet), o=words(outSet);
+  document.getElementById('summary').innerHTML=
+    `<div><span class="text-green-700 font-semibold">In:</span> ${i.length?i.join('; '):'everyone on the list'}</div>
+     <div><span class="text-red-700 font-semibold">Out:</span> ${o.length?o.join('; '):'nobody extra'}</div>`;
+  document.getElementById('vA').className='px-3 py-1.5 rounded-md '+(view==='A'?'bg-slate-900 text-white':'text-slate-600');
+  document.getElementById('vB').className='px-3 py-1.5 rounded-md '+(view==='B'?'bg-slate-900 text-white':'text-slate-600');
+}
+document.getElementById('vA').onclick=()=>{view='A';render()};
+document.getElementById('vB').onclick=()=>{view='B';render()};
+render();
+</script>
+</body></html>

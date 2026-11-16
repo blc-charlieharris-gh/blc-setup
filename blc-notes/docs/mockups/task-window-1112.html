@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task window mock-up</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{font-family:Inter,sans-serif}</style>
+</head>
+<body class="bg-slate-700 min-h-screen">
+
+<!-- Mock-up switcher (not part of the design) -->
+<div class="sticky top-0 z-30 flex flex-wrap items-center gap-2 bg-slate-900 px-4 py-2 text-sm text-white">
+  <span class="font-semibold">Task window mock-up, 12 Nov</span>
+  <button onclick="view('desk')" id="b-desk" class="rounded-md bg-white px-3 py-1 font-medium text-slate-900">Desktop</button>
+  <button onclick="view('phone')" id="b-phone" class="rounded-md bg-slate-700 px-3 py-1 font-medium">Phone</button>
+  <span class="text-slate-400">Example: Erin's Madola FB Comments task</span>
+</div>
+
+<!-- ============ DESKTOP ============ -->
+<div id="desk" class="flex justify-end">
+  <div class="w-full max-w-[1120px] min-h-screen bg-[#f6f8f7] shadow-2xl">
+    <!-- Header: title, what it is, who, status, the main buttons -->
+    <div class="sticky top-[44px] z-20 border-b border-slate-200 bg-white px-6 py-4">
+      <div class="flex items-start justify-between gap-4">
+        <div class="min-w-0">
+          <h1 class="text-xl font-semibold text-slate-900">Madola FB Comments</h1>
+          <div class="mt-1.5 flex flex-wrap items-center gap-2 text-sm">
+            <span class="rounded-full bg-slate-100 px-2.5 py-0.5 font-medium text-slate-700">Make 3 videos</span>
+            <span class="rounded-full bg-amber-100 px-2.5 py-0.5 font-medium text-amber-800">Solar</span>
+            <span class="text-slate-500">Added by Charlie Harris, 12 Nov</span>
+          </div>
+        </div>
+        <div class="flex shrink-0 items-center gap-2">
+          <button class="h-9 rounded-lg border border-slate-200 px-3 text-sm font-medium text-slate-700 hover:bg-slate-50">Open full page</button>
+          <button class="h-9 w-9 rounded-lg text-xl text-slate-400 hover:bg-slate-100">&times;</button>
+        </div>
+      </div>
+      <div class="mt-3 flex flex-wrap items-center gap-2">
+        <div class="flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white pl-1.5 pr-3 text-sm">
+          <span class="flex h-6 w-6 items-center justify-center rounded-full bg-green-600 text-[12px] font-semibold text-white">ET</span>
+          <span class="font-medium text-slate-800">Erin Tonkiss</span><span class="text-slate-400">&#9662;</span>
+        </div>
+        <button class="h-9 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700">To design &#9662;</button>
+        <button class="h-9 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700">+ Add person</button>
+        <button class="h-9 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700">&#9873; Priority</button>
+      </div>
+    </div>
+
+    <!-- Next step: one clear line -->
+    <div class="mx-6 mt-5 flex items-center justify-between gap-4 rounded-xl border border-green-200 bg-green-50 px-4 py-3">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wide text-green-800">Next</div>
+        <div class="text-[15px] font-medium text-slate-900">Upload a draft and send it for approval</div>
+        <div class="text-sm text-slate-600">0 of 3 videos made. The final video opens once a draft is approved.</div>
+      </div>
+      <button class="h-10 shrink-0 rounded-lg bg-[#357539] px-4 text-sm font-semibold text-white">Upload drafts</button>
+    </div>
+
+    <div class="grid grid-cols-[1fr_380px] gap-5 p-6">
+      <!-- LEFT: the work -->
+      <div class="space-y-5">
+        <!-- Brief -->
+        <section class="rounded-2xl border border-slate-200 bg-white p-5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-semibold text-slate-900">Brief</h2>
+            <button class="h-8 rounded-lg px-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100">&#9998; Edit</button>
+          </div>
+          <div class="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-semibold text-amber-900">&#128161; Erin Tonkiss's idea</div>
+              <a class="text-sm font-medium text-green-700 hover:underline" href="#">Open the idea</a>
+            </div>
+            <p class="mt-1.5 text-[15px] leading-relaxed text-slate-800">Madola get loads of really positive comments, worth making a static or video ad about for their account? Only question is would we need to blur the usernames? Could be like real comments from our customers.</p>
+          </div>
+          <button class="mt-3 h-9 rounded-lg border border-dashed border-slate-300 px-3 text-sm font-medium text-slate-600">+ Add a screenshot or PDF</button>
+        </section>
+
+        <!-- Drafts -->
+        <section class="rounded-2xl border border-slate-200 bg-white p-5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-semibold text-slate-900">Drafts for approval</h2>
+            <div class="flex rounded-lg bg-slate-100 p-0.5 text-sm font-medium">
+              <span class="rounded-md bg-white px-3 py-1 text-slate-900 shadow-sm">Drafts</span>
+              <span class="px-3 py-1 text-slate-400">Final video &#128274;</span>
+            </div>
+          </div>
+          <div class="mt-3 flex items-center justify-center rounded-xl border-2 border-dashed border-slate-200 py-8 text-center">
+            <div>
+              <div class="text-sm font-medium text-slate-700">Drop storyboard frames, a rough cut or mock-ups</div>
+              <button class="mt-3 h-9 rounded-lg bg-[#357539] px-4 text-sm font-semibold text-white">Upload drafts</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Checklist -->
+        <section class="rounded-2xl border border-slate-200 bg-white p-5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-semibold text-slate-900">Checklist <span class="ml-1 font-mono text-sm font-normal text-slate-500">0/5</span></h2>
+            <button class="h-8 rounded-lg px-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100">+ Add step</button>
+          </div>
+          <div class="mt-1 text-sm text-slate-500">Creative design</div>
+          <ul class="mt-2 divide-y divide-slate-100">
+            <li class="flex items-center gap-3 py-2.5"><span class="h-5 w-5 shrink-0 rounded-md border-2 border-slate-300"></span><span class="flex-1 text-[15px] text-slate-800">Brief agreed: angle, hook and tech</span><span class="text-sm text-slate-500">Erin</span><button class="h-8 rounded-md border border-slate-200 px-2.5 text-sm text-slate-600">N/A</button></li>
+            <li class="flex items-center gap-3 py-2.5"><span class="h-5 w-5 shrink-0 rounded-md border-2 border-slate-300"></span><span class="flex-1 text-[15px] text-slate-800">Right tech, angle and pricing for the client</span><span class="text-sm text-slate-500">Erin</span><button class="h-8 rounded-md border border-slate-200 px-2.5 text-sm text-slate-600">N/A</button></li>
+            <li class="flex items-center gap-3 py-2.5"><span class="h-5 w-5 shrink-0 rounded-md border-2 border-slate-300"></span><span class="flex-1 text-[15px] text-slate-800">Disclaimer and prices checked against Elements</span><span class="text-sm text-slate-500">Erin</span><button class="h-8 rounded-md border border-slate-200 px-2.5 text-sm text-slate-600">N/A</button></li>
+            <li class="flex items-center gap-3 py-2.5"><span class="h-5 w-5 shrink-0 rounded-md border-2 border-slate-300"></span><span class="flex-1 text-[15px] text-slate-800">Made in one size; the other two in the Library</span><span class="text-sm text-slate-500">Erin</span><button class="h-8 rounded-md border border-slate-200 px-2.5 text-sm text-slate-600">N/A</button></li>
+            <li class="flex items-center gap-3 py-2.5"><span class="h-5 w-5 shrink-0 rounded-md border-2 border-slate-300"></span><span class="flex-1 text-[15px] text-slate-800">Any B-roll added to the Library?</span><span class="text-sm text-slate-500">Erin</span><button class="h-8 rounded-md border border-slate-200 px-2.5 text-sm text-slate-600">N/A</button></li>
+          </ul>
+          <div class="mt-2 text-sm text-slate-500">Done once the final designs are approved.</div>
+        </section>
+      </div>
+
+      <!-- RIGHT: the conversation, always in view -->
+      <aside class="sticky top-[176px] flex h-[calc(100vh-200px)] flex-col rounded-2xl border border-slate-200 bg-white">
+        <div class="flex items-center justify-between border-b border-slate-100 px-4 py-3">
+          <h2 class="text-base font-semibold text-slate-900">Comments <span class="ml-1 rounded-full bg-slate-100 px-2 py-0.5 text-sm text-slate-600">1</span></h2>
+          <button class="text-sm font-medium text-slate-500 hover:text-slate-800">History (1)</button>
+        </div>
+        <div class="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+          <div class="rounded-xl bg-amber-50 p-3 ring-1 ring-amber-200">
+            <div class="flex items-center gap-2">
+              <span class="flex h-7 w-7 items-center justify-center rounded-full bg-slate-800 text-[12px] font-semibold text-white">CH</span>
+              <div class="text-sm"><span class="font-semibold text-slate-900">Charlie Harris</span> <span class="text-slate-500">12 Nov, 08:13</span></div>
+            </div>
+            <div class="mt-1.5 inline-flex rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">&#128161; On the idea</div>
+            <p class="mt-1.5 text-[15px] leading-relaxed text-slate-800">fantastic idea, yes would need to blur out names but lets create a video ad showcasing their reviews. would need to be embedded i think in an ad that discusses either pain point of solar, outcome of solar, or even, finding the right solar company maybe... try a few concepts but really good spot!</p>
+          </div>
+        </div>
+        <div class="border-t border-slate-100 p-3">
+          <textarea rows="2" placeholder="Write a comment" class="w-full resize-none rounded-lg border border-slate-200 px-3 py-2 text-[15px] focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+          <div class="mt-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 text-sm">
+              <span class="text-slate-500">Tell:</span>
+              <span class="rounded-full bg-green-100 px-2.5 py-1 font-medium text-green-800">&#10003; Erin</span>
+              <span class="rounded-full border border-slate-200 px-2.5 py-1 text-slate-600">+ Someone</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button title="Add a screenshot" class="h-9 w-9 rounded-lg border border-slate-200 text-slate-500">&#128206;</button>
+              <button class="h-9 rounded-lg bg-[#357539] px-4 text-sm font-semibold text-white">Send</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="flex items-center justify-between px-6 pb-8 text-sm text-slate-500">
+      <span>Created by Charlie Harris, 12 Nov, 08:14</span>
+      <button class="h-9 rounded-lg px-3 font-medium text-red-600 hover:bg-red-50">Delete task</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PHONE ============ -->
+<div id="phone" class="hidden py-6">
+  <div class="mx-auto w-[375px] overflow-hidden rounded-[28px] border-8 border-slate-900 bg-[#f6f8f7]">
+    <div class="border-b border-slate-200 bg-white px-4 pb-0 pt-3">
+      <div class="flex items-start justify-between gap-2">
+        <h1 class="text-lg font-semibold text-slate-900">Madola FB Comments</h1>
+        <button class="h-9 w-9 text-xl text-slate-400">&times;</button>
+      </div>
+      <div class="mt-1 flex flex-wrap gap-1.5 text-sm">
+        <span class="rounded-full bg-slate-100 px-2 py-0.5 font-medium text-slate-700">Make 3 videos</span>
+        <span class="rounded-full bg-amber-100 px-2 py-0.5 font-medium text-amber-800">Solar</span>
+        <span class="rounded-full bg-slate-100 px-2 py-0.5 text-slate-700">Erin</span>
+      </div>
+      <div class="mt-3 grid grid-cols-3 text-center text-sm font-semibold">
+        <span class="border-b-2 border-green-600 pb-2 text-green-700">Work</span>
+        <span class="pb-2 text-slate-500">Comments <span class="rounded-full bg-amber-100 px-1.5 text-amber-800">1</span></span>
+        <span class="pb-2 text-slate-500">History</span>
+      </div>
+    </div>
+    <div class="space-y-4 p-4">
+      <div class="rounded-xl border border-green-200 bg-green-50 p-3">
+        <div class="text-xs font-semibold uppercase tracking-wide text-green-800">Next</div>
+        <div class="text-[15px] font-medium text-slate-900">Upload a draft and send it for approval</div>
+        <button class="mt-2 h-10 w-full rounded-lg bg-[#357539] text-sm font-semibold text-white">Upload drafts</button>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4">
+        <h2 class="text-base font-semibold text-slate-900">Brief</h2>
+        <div class="mt-2 rounded-xl border border-amber-200 bg-amber-50 p-3">
+          <div class="text-sm font-semibold text-amber-900">&#128161; Erin Tonkiss's idea</div>
+          <p class="mt-1 text-[15px] text-slate-800">Madola get loads of really positive comments, worth making a static or video ad about for their account? ...</p>
+        </div>
+        <div class="mt-2 text-sm font-medium text-amber-800">&#128172; 1 comment on the idea: see Comments</div>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4">
+        <h2 class="text-base font-semibold text-slate-900">Checklist <span class="font-mono text-sm font-normal text-slate-500">0/5</span></h2>
+        <div class="mt-2 flex items-center gap-3 py-2"><span class="h-5 w-5 rounded-md border-2 border-slate-300"></span><span class="flex-1 text-[15px]">Brief agreed</span><button class="h-8 rounded-md border border-slate-200 px-2 text-sm">N/A</button></div>
+        <div class="text-sm text-slate-500">+ 4 more</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- What changes, for review -->
+<div class="mx-auto max-w-[1120px] px-6 pb-10">
+  <div class="rounded-2xl bg-white p-5 text-sm text-slate-700">
+    <h2 class="text-base font-semibold text-slate-900">What changes</h2>
+    <ol class="mt-2 list-decimal space-y-1 pl-5">
+      <li><b>Wider window, two columns on a computer:</b> the work on the left, Comments always in view on the right with the reply box under them. No scrolling past the checklist to find what someone said.</li>
+      <li><b>One Next box at the top</b> with its button, in place of the "Where it's at / Next / Stage" lines and the "On this card" counts.</li>
+      <li><b>Bigger controls everywhere:</b> buttons at least 32px tall, words at least 14px (today many are 11px).</li>
+      <li><b>Brief:</b> whose idea it was in its own box, with Open the idea next to it.</li>
+      <li><b>Shorter help text:</b> the long "Upload any drafts: storyboard frames..." paragraph becomes one line in the drop box.</li>
+      <li><b>Phone:</b> Work / Comments / History tabs, with the comment count on the tab.</li>
+      <li><b>Same window for every task type:</b> ad decisions, check-ins and client tasks keep their own panels on the left.</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+function view(v){
+  document.getElementById('desk').classList.toggle('hidden', v!=='desk');
+  document.getElementById('phone').classList.toggle('hidden', v!=='phone');
+  document.getElementById('b-desk').className = v==='desk' ? 'rounded-md bg-white px-3 py-1 font-medium text-slate-900' : 'rounded-md bg-slate-700 px-3 py-1 font-medium';
+  document.getElementById('b-phone').className = v==='phone' ? 'rounded-md bg-white px-3 py-1 font-medium text-slate-900' : 'rounded-md bg-slate-700 px-3 py-1 font-medium';
+}
+</script>
+</body>
+</html>

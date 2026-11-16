@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><title>IH ads 3-5</title>
+<style>body{margin:0;background:#0a1222;color:#eef2f8;font-family:Inter,system-ui,sans-serif}
+nav{display:flex;gap:10px;padding:12px 16px;position:sticky;top:0;background:#0a1222;z-index:2}
+nav button{background:#1b2a44;color:#eef2f8;border:0;border-radius:999px;padding:10px 18px;font-size:16px;font-weight:700;cursor:pointer}
+nav button.on{background:#4ADE80;color:#06210f}
+main{display:flex;justify-content:center;padding:8px 16px 24px}
+video{height:calc(100vh - 90px);max-width:100%;aspect-ratio:9/16;border-radius:14px;background:#000}</style></head><body>
+<nav><button data-v="3" class="on">3 Burned Before</button><button data-v="4">4 Social Proof 2027</button><button data-v="5">5 Case Study</button></nav>
+<main><video id="v" src="ih-ads-1115/3.mp4?v=1" controls playsinline></video></main>
+<script>document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const v=document.getElementById('v');v.src='ih-ads-1115/'+b.dataset.v+'.mp4?v='+Date.now();v.play()})</script>
+</body></html>

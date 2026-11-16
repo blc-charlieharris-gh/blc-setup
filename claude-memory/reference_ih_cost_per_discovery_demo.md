@@ -14,6 +14,6 @@ InstallrHub cost per call (6 Nov 2026), read only via f958 `execute_sql` (projec
 - **Spend:** `ad_performance_with_leads.spend` by campaign_name, client 6252dfdc-ba42-4f3a-b84d-558d4affc670, period ending yesterday.
 - TOF and MOF Retargeting never get direct credit; bookings land on DTO ads.
 
-Webinar results: Events > Report (`src/lib/eventReport.js`) counts calls from the event's `starts_at` by people who signed up (form `installrhub-webinar-oct6` from the previous webinar's end), carry the `webinar-nov26-*` attendance tags, or (from #3298) filled the booking page with utm_source=event + the slug. Compare with that, not whole-day counts. Every CRM booking is `booked_by='staff'`, so "how booked" shows all Telesales.
+Webinar results: Events > Report (`src/lib/eventReport.js`) counts calls from the event's `starts_at` by people who signed up (form `installrhub-webinar-oct6` from the previous webinar's end), carry the `webinar-nov26-*` attendance tags, or (from #3298) filled the booking page with utm_source=event + the slug. Compare with that, not whole-day counts. CRM bookings carry `booked_by` staff or online (11-11); the report now stops calls at the next webinar and splits by source ([[project-ih-reporting-rules-1111]]).
 
 Related: [[feedback_installrhub_signup_vs_lead_rule]], [[reference_lead_counting_model]]
