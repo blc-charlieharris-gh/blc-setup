@@ -82,21 +82,18 @@ section per call. The template:
 
 - **Lead (2 to 3 sentences):** the headline result since last update with its numbers, what we're doing this week, and
   the budget picture ("so overall Hydra stays at £300 a day").
-- **1. Results since last update:** one line: "The last update was on <day date>. This compares the <n> days since
-  then with the <n> days just before it." Then ONE table (Charlotte 30 Nov: "Hydra since last update / Hydra 3 days
-  before" rows were unclear): columns = blank | "Before the last update (<dates>)" | "Since the last update (<dates>)" |
-  a one-word verdict (Better, Worse, Same, First leads, Too early). Rows = **Strategy** cost per lead (with leads and
-  spend in brackets), **Strategy** cost per demo (with demos in brackets), for each strategy. Then 3 to 4 bullets on who
-  booked from which ad, and when the demos are. One line: how leads and demos are counted.
-- **2. Trend:** one lead sentence (which way cost per lead and cost per demo are heading), then one table per
-  strategy: rows Spend, Cost per lead (leads), Cost per demo (demos); columns Last 14 days | Last 7 days | Since last
-  update, each with dates. A strategy younger than 14 days shows "Since it started". Close with the targets and that
-  the newest cost per demo usually improves as recent leads book.
-- **3. <Strategy>: what we're doing** (one section per strategy, Hydra first): a line on how the strategy works, what's
-  booking demos (thumbnail strip), this week's change (thumbnail strip of new ads), then a budgets table: Ad set |
-  Budget a day | Ads live | Why. Say plainly what stays the same and why.
-- **4. Video funnel: what we're doing** (or the next strategy): a short table of its steps with budget and what each has
-  done, and when we'll judge it.
+- **One section per strategy** (Charlotte 30 Nov: "separate it per strategy"), Hydra first, then the video funnel,
+  then any other. Each section, under `## <Strategy>`, has one line on how the strategy works, then three `###` parts:
+  - **Results since last update:** ONE table: blank | Spend | Leads | Cost per lead | Demos booked | Cost per demo,
+    with two rows, "Since last update (<day date> to <day date>)" and "The <n> days before (<dates>)". Then 2 to 4
+    bullets: who booked from which ad and ad set, and when the demos are.
+  - **Trend:** one lead line (which way cost per lead and cost per demo are heading, and the targets), then ONE table:
+    rows Cost per lead (leads), Cost per demo (demos), Spend; columns Last 14 days | Last 7 days | Since last update,
+    each with dates. Younger than 14 days: "Since it started" instead, and say so in the lead line.
+  - **What we've done:** what changed and why, with thumbnail strips (what's been booking demos, the new ads) and a
+    table where it helps (budgets: Ad set | Budget a day | Ads live | Why; say plainly what stays the same and why).
+    **If nothing changed, say so and why** ("Nothing changed this week, on purpose": too early, still building the
+    audience, still testing) and when we'll judge it.
 
 End with a short line in chat and the link. Charlotte shares it herself.
 
