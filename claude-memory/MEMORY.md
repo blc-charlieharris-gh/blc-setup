@@ -101,3 +101,4 @@
 - [Crew pulled from Hub once proven (11-29)](project_crew_pullout_from_hub_1129.md): staff-side Crew to Claude incl. Read their page/Write the plan; portal, Library, ads stay; nothing out until end-to-end proven and Hub/Claude/portal match; gaps in _deploy/hub-crew-pullout-audit-1129.md
 - [One shared day-skill set with Erin (11-30)](feedback_main_session_vs_work_sessions_1130.md): Crew plugin /prime-project /session-start /session-end /handoff for both; Hub = shared record; never repeat other sessions' links
 - [Plain day-skill names on this Mac (11-30)](reference_plain_day_skill_names_1130.md): plugin skills always /crew:...; ~/.claude/skills symlinks to the marketplace clone give /session-start etc.; Gmail = charlieharris@ + access@
+- [Claude helps, never limits (11-30)](feedback_claude_helps_not_limits_1130.md): no "don't reply from Gmail"-style rules for people; describe options, Hub checks are the safeguard
