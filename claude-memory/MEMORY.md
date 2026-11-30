@@ -99,4 +99,4 @@
 - [Claude Hub connector + Crew skills (11-28)](project_claude_hub_connector_1128.md): all client doing in Claude; feat/claude-hub-connector tools, crew-skills 0.5.0, WhatsApp ask, steps in DAILY-ISSUES-1128
 - [Claude connector reuses Hub logic (11-29)](feedback_claude_connector_reuse_hub_logic.md): never rebuild what the Hub does (Actions, adAlertRules, live campaigns); say when something is genuinely new
 - [Crew pulled from Hub once proven (11-29)](project_crew_pullout_from_hub_1129.md): staff-side Crew to Claude incl. Read their page/Write the plan; portal, Library, ads stay; nothing out until end-to-end proven and Hub/Claude/portal match; gaps in _deploy/hub-crew-pullout-audit-1129.md
-- [Main session vs work sessions (11-30)](feedback_main_session_vs_work_sessions_1130.md): prime/handoff = main, jobs = /session-start/-end like Erin; never repeat other sessions' links, just "X has something waiting"
+- [One shared day-skill set with Erin (11-30)](feedback_main_session_vs_work_sessions_1130.md): Crew plugin /prime-project /session-start /session-end /handoff for both; Hub = shared record; never repeat other sessions' links

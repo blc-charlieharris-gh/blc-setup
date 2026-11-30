@@ -7,7 +7,7 @@ and is saved through PRs as usual.
 | Folder | What | Where the machine sees it |
 |---|---|---|
 | `claude-memory/` | Claude's memory for the BLC project (how Charlotte works, what we've learned) | `~/.claude/projects/-Users-<you>-code-BLC/memory` (link) |
-| `shared-agent-skills/` | BLC's prime-project, handoff, switch-devices | prime-project + handoff linked only in `~/code/BLC` and this repo (`.claude/skills`, `.agents/skills`); switch-devices machine-wide. Other projects use the generic `~/code/shared-agent-skills` (Mac only). `bin/blc-link-skills` sets it up. |
+| `shared-agent-skills/` | BLC's switch-devices and ad skills | Machine-wide. The day skills (prime-project, session-start, session-end, handoff) come from the Crew skills plugin on GitHub (`crew@blc-crew`), shared with Erin since 30 Nov. Other projects use the generic `~/code/shared-agent-skills` (Mac only). `bin/blc-link-skills` sets it up. |
 | `blc-notes/` | BLC-wide notes (CHANGELOG, SERVICES, CAC reports, lead routing, notes for Serafim) | `~/code/BLC/docs` (link) |
 | `bin/` | `blc-sync` and `blc-setup-machine` | run directly |
 

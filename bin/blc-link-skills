@@ -1,8 +1,8 @@
 #!/bin/zsh
 # blc-link-skills: point Claude and Codex at the right prime-project / handoff (run by blc-setup-machine and
 # `blc-sync pull`; safe to re-run).
-#   - BLC's own versions (this repo, shared-agent-skills/skills/) are linked ONLY inside BLC folders:
-#     ~/code/BLC (where BLC sessions start) and this setup repo, under .claude/skills and .agents/skills.
+#   - In BLC folders prime-project / handoff come from the Crew skills plugin (claude plugin install crew@blc-crew),
+#     shared with Erin since 11-30; old BLC-only links there are removed.
 #   - Everywhere else (Pulset, Vanessa Flow, Slow Life...) gets the generic versions in ~/code/shared-agent-skills
 #     through the machine-wide ~/.claude/skills and ~/.agents/skills links. A machine without the generic
 #     folder gets no machine-wide prime-project / handoff until it's copied there (it has no GitHub remote);
@@ -35,11 +35,12 @@ for dir in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
   done
 done
 
+# BLC folders: prime-project and handoff now come from the Crew skills plugin (crew@blc-crew, from the Hub repo on
+# GitHub), the same four day skills Erin uses (Charlotte 11-30). Remove the old BLC-only links so the plugin's win.
 for proj in "$CODE/BLC" "$SETUP"; do
   for sub in .claude/skills .agents/skills; do
-    mkdir -p "$proj/$sub"
     for name in "${PROJECT_ONLY[@]}"; do
-      [ "$(readlink "$proj/$sub/$name" 2>/dev/null)" = "$BLC_SKILLS/$name" ] || { ln -sfn "$BLC_SKILLS/$name" "$proj/$sub/$name" && echo "  $proj/$sub/$name -> BLC"; }
+      [ -L "$proj/$sub/$name" ] && rm "$proj/$sub/$name" && echo "  $proj/$sub/$name removed (Crew skills plugin has it)"
     done
   done
 done
