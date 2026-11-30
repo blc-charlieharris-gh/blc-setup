@@ -25,6 +25,10 @@ machines; only if a key changes does it need copying again (AirDrop, then delete
 
 1. Tell her to run `~/code/blc-setup/bin/blc-sync pull` (or run it yourself). Every repo should say up to date.
 2. Run `prime-project`.
+3. Crew skills (/crew:session-start, /crew:session-end) come from GitHub, not the sync. If they're missing on this
+   machine (`claude plugin list` has no `crew@blc-crew`), she runs once:
+   `claude plugin marketplace add serafimparente-blc/marketing-agent` then `claude plugin install crew@blc-crew`,
+   then starts a new session. The Mac has had them since 30 Nov.
 
 ## Rules to repeat to her
 

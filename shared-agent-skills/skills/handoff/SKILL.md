@@ -5,8 +5,14 @@ description: Write an end-of-session handoff so the next session can resume with
 
 Writes local files only. This skill must never commit, push, merge, open a pull request,
 change branches, deploy, publish, delete files, or write to any external system. It sends
-nothing either, with one exception: a short note to another session running on the same
-machine, and only when the operator picks that option in step 0.
+nothing either, with two exceptions: a short note to another session running on the same
+machine, and only when the operator picks that option in step 0; and the day's handoff saved
+to the Hub with `save_handoff` (step 1b), only on Charlotte's yes.
+
+**Main session vs work sessions (Charlotte 2026-11-30, same as Erin):** the day runs from one
+main session (/prime-project ... /handoff); each job is its own work session
+(/crew:session-start ... /crew:session-end), which saves a session note to the Hub. Run this
+skill in the main session. In a work session, use /crew:session-end instead.
 If the project wants work committed or pushed at the end of a session, the operator asks
 for that separately, as its own decision.
 
@@ -53,6 +59,14 @@ read, no longer matches git:
 - Lockfiles or generated files that changed without the session meaning them to.
 - A memory index approaching its size limit.
 
+**e. Today's work sessions.** If the Hub connector is there (installrhub-media), call
+`session_notes {}`: every work-session note saved since the last handoff. Add every session
+opened today (the linked sessions list). A work session that did work but saved no note: say
+which, and ask her to run /crew:session-end there first (or write its note here from what you
+can see). Each note becomes a line in "What we worked on" (client: job, where it is, what it
+waits on); every NOT FINISHED one goes under Next steps. When a session waits on her, one plain
+line naming the session and what it needs: never repeat that session's links or steps.
+
 **Report and wait.** Show one short table with the columns Finding, Whose, Risk and
 Suggested action. Each action is one of:
 - fix now (only the specific fix the operator approves)
@@ -95,6 +109,18 @@ committed, notes for other sessions. One line: "Clean" if nothing was found.]
 ```
 
 If a plan is active, say how far through it the session got.
+
+## 1b. Save the day's handoff to the Hub
+
+Main session only, with the Hub connector. From the handoff and step 0e, write the Hub version
+(under 200 words, plain words, no file paths):
+
+> **Done today:** one line per client or job.
+> **Not finished (picks up tomorrow):** what, where it's at, what's next.
+> **Messages going out:** what, to whom, text or WhatsApp, when.
+
+Show it, and on her yes save it with `save_handoff { text }`. Tomorrow's /prime-project
+(`my_day`) starts from it.
 
 ## 2. Update the changelog
 
@@ -190,7 +216,8 @@ done: nothing was committed, pushed, or deployed by this skill. Repeat any step 
 the operator chose to leave, and anything still uncommitted, so they can decide.
 
 Write the close for Charlotte in plain words (see the prime-project report rule): what is
-live, what she needs to merge or run (with links), what's next.
+live, what she needs to merge or run (with links for this session's own work only; another
+session's asks are one plain line each, no links or steps), what's next.
 
 Then check the clean-close list below and report each line as met, or not met with who owns it:
 - `git status --porcelain` is empty in every repo the session touched.

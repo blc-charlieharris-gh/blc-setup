@@ -72,6 +72,9 @@ Reply to their answers as they arrive during the session. No other sessions: say
   unpushed commits, recently modified files). These are blockers to raise before starting work,
   not footnotes.
 - **Other sessions**: who is running, in which folder, and that you've messaged them (step 2b).
+  If one needs something from her, one plain line each ("connector session: a merge waiting"),
+  never its links or steps: that session gives her those itself (Charlotte 2026-11-30). This is
+  the main session; each job of the day goes in its own session with /crew:session-start.
 - **Relevant files**: the three to five most likely to be touched, from the handoff's next steps.
 - **Risks**: open decisions or flagged assumptions from the handoff.
 - **Open issues**: count, flagging any HIGH or MEDIUM by name.
