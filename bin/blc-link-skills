@@ -44,3 +44,15 @@ for proj in "$CODE/BLC" "$SETUP"; do
     done
   done
 done
+
+# The four day skills under their plain names (/prime-project, /session-start, /session-end, /handoff), machine-wide,
+# pointing at the Crew plugin's own download of the GitHub repo, so they follow every `claude plugin update` (Charlotte
+# 11-30: plugin skills only show as /crew:...). Erin's Mac doesn't run this; the plugin gives her the same skills.
+CREW="$HOME/.claude/plugins/marketplaces/blc-crew/crew-skills/skills"
+if [ -d "$CREW" ]; then
+  for name in prime-project session-start session-end handoff; do
+    [ "$(readlink "$HOME/.claude/skills/$name" 2>/dev/null)" = "$CREW/$name" ] || { ln -sfn "$CREW/$name" "$HOME/.claude/skills/$name" && echo "  ~/.claude/skills/$name -> Crew skills"; }
+  done
+else
+  echo "  Crew skills plugin not installed: claude plugin marketplace add serafimparente-blc/marketing-agent && claude plugin install crew@blc-crew"
+fi
