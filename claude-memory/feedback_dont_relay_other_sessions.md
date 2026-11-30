@@ -13,3 +13,5 @@ Don't relay other Claude sessions' updates, merge links or to-dos to Charlotte (
 **Why:** a stream of other sessions' branches and checks buried what she actually had to do, and she lost track.
 
 **How to apply:** when asked "where are we", list only my own items and what each needs from her. Explain mechanisms with a simple example, not system internals ("only 2 people, calm down"). Keep the handoff as a quiet saved note; only give its link when she says she's finishing. See [[feedback_one_report_at_end]].
+
+11-16 repeat: this includes sub-sessions I started myself (ih-videos, ih-statics). Their questions to her (static 6 close rate, voice pick) stay in their session; I answered fact questions to them by message, then wrongly re-asked her the same things here ("isn't this for the static session? It's going to get confusing"). When a sub-session reports, say nothing to her about its open asks; only mention what THIS session needs from her.

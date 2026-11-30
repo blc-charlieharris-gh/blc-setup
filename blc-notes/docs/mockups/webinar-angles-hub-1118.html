@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webinar angles in the Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --sheet:#fbfbfc; --green:#4a9e4f; --greend:#357539; --greenl:#e8f5e9; --amber:#b45309; --amberl:#fef3c7; --frame:#0b1220; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, system-ui, sans-serif; color:var(--ink); background:var(--frame); }
+  .top { height:56px; display:flex; align-items:center; padding:0 24px; color:#fff; font-weight:600; gap:10px; }
+  .top small { color:#7dd87f; font-weight:500; }
+  .sheet { background:var(--sheet); border-top-left-radius:20px; min-height:calc(100vh - 56px); padding:28px 16px 60px; }
+  .wrap { max-width:860px; margin:0 auto; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:14px; margin:0 0 22px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:28px 0 8px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px; box-shadow:0 1px 4px rgba(0,0,0,.04); }
+  .card + .card { margin-top:14px; }
+  .label { display:block; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:4px; }
+  .help { font-size:12px; color:var(--muted); margin-top:4px; line-height:1.5; }
+  input[type=text], textarea { width:100%; font:inherit; font-size:14px; padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
+  textarea { resize:vertical; }
+  .faded { opacity:.45; }
+  .boxtitle { font-weight:600; font-size:15px; display:flex; align-items:center; gap:8px; }
+  .new { font-size:10px; font-weight:700; background:var(--greenl); color:var(--greend); padding:2px 7px; border-radius:99px; letter-spacing:.04em; }
+  .angle { border:1px solid var(--line); border-radius:12px; margin-top:10px; }
+  .angle-head { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:12px 14px; cursor:pointer; }
+  .angle-head .addr { font-family:'JetBrains Mono', monospace; font-size:13px; }
+  .angle-head .addr b { color:var(--greend); }
+  .pill { font-size:11px; font-weight:600; padding:2px 8px; border-radius:99px; }
+  .pill.ready { background:var(--greenl); color:var(--greend); }
+  .pill.draft { background:var(--amberl); color:var(--amber); }
+  .pill.def { background:#e0e7ff; color:#3730a3; }
+  .spacer { flex:1; }
+  .counts { font-size:12px; color:var(--muted); }
+  .counts b { color:var(--ink); font-family:'JetBrains Mono', monospace; }
+  .angle-body { border-top:1px solid var(--line); padding:14px; display:grid; gap:12px; }
+  .grid2 { display:grid; grid-template-columns:1fr; gap:12px; }
+  @media (min-width:700px){ .grid2 { grid-template-columns:1fr 1fr; } }
+  .row { display:flex; flex-wrap:wrap; gap:14px; align-items:center; font-size:13px; }
+  .row label { display:flex; gap:6px; align-items:center; }
+  .btn { font:inherit; font-size:13px; font-weight:500; border-radius:8px; padding:7px 12px; border:1px solid var(--line); background:#fff; cursor:pointer; color:var(--ink); }
+  .btn.primary { background:var(--greend); border-color:var(--greend); color:#fff; }
+  .btn.link { border:0; background:none; padding:0; color:var(--greend); text-decoration:underline; }
+  .preview { background:linear-gradient(135deg,#1a202c,#2d3748); color:#fff; border-radius:12px; padding:18px; }
+  .preview .h { font-size:24px; font-weight:800; line-height:1.15; }
+  .preview .h span { color:#7dd87f; }
+  .preview p { font-size:13px; color:#cbd5e1; margin:8px 0 0; }
+  .reason { display:grid; grid-template-columns:1fr auto auto; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .reason:last-of-type { border-bottom:0; }
+  .meta-yes { color:var(--greend); font-size:12px; font-weight:600; }
+  .meta-no { color:var(--amber); font-size:12px; font-weight:600; }
+  .x { color:#94a3b8; cursor:pointer; font-size:16px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); }
+  th { font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:600; }
+  td.n { font-family:'JetBrains Mono', monospace; }
+  .impact li { margin:0 0 10px; font-size:14px; line-height:1.55; }
+  .impact b { font-weight:600; }
+  .note { background:var(--amberl); color:#78350f; border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.5; margin-top:12px; }
+</style>
+</head>
+<body>
+<div class="top">InstallrHub Hub <small>· mock-up, not built</small></div>
+<div class="sheet"><div class="wrap">
+
+  <h1>Webinar angles and reasons, managed in the Hub</h1>
+  <p class="sub">Where it lives: Emails &gt; Events &gt; open the webinar (e.g. 25 Nov). A new box, <b>Webinar page</b>, sits under "This is the webinar people sign up for". It only shows on a webinar people sign up for.</p>
+
+  <span class="tag">1 · How it would look</span>
+
+  <div class="card faded">
+    <span class="label">Title (what shows in their calendar)</span>
+    <input type="text" value="Warm Homes Loan Scheme Webinar" disabled>
+    <div class="help">… the event's other fields stay exactly as they are today (date, join link, emails, replay) …</div>
+  </div>
+
+  <div class="card">
+    <div class="boxtitle">Webinar page <span class="new">NEW</span></div>
+    <div class="help">The angles running on this webinar, read straight from the website, so this list is always what's live. Each ad set's ads point at one address. To add, change or remove an angle, or change its words or design, ask Claude; it shows here once it's merged.</div>
+
+    <table style="margin-top:12px">
+      <tr><th>Angle</th><th>Address (for the ads)</th><th>Status</th><th>Sign-ups</th><th>Counted for Meta</th><th></th></tr>
+      <tr><td><b>Nationals</b> <span class="pill def">Main page</span></td><td class="n">installrhub.com/webinar/nationals</td><td><span class="pill ready">Live</span></td><td class="n">41</td><td class="n">33</td><td><button class="btn link">Copy</button> · <button class="btn link">Open</button></td></tr>
+      <tr><td><b>Surveys</b></td><td class="n">installrhub.com/webinar/surveys</td><td><span class="pill ready">Live</span></td><td class="n">28</td><td class="n">25</td><td><button class="btn link">Copy</button> · <button class="btn link">Open</button></td></tr>
+      <tr><td><b>Masterclass</b></td><td class="n">installrhub.com/webinar/masterclass</td><td><span class="pill draft">Not live yet</span></td><td class="n">0</td><td class="n">0</td><td><button class="btn link">Copy</button> · <button class="btn link">Open</button></td></tr>
+      <tr><td><b>Main page</b> <span class="help">(emails, links)</span></td><td class="n">installrhub.com/webinar</td><td class="help">shows Nationals</td><td class="n">52</td><td class="n">40</td><td><button class="btn link">Copy</button></td></tr>
+    </table>
+    <div class="help">"Not live yet" = its words aren't approved, so the address shows the old page. Sign-ups are this webinar's, by the address they signed up on (numbers made up for the mock-up).</div>
+
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 16px">
+
+    <div class="boxtitle">"Main reason for attending" <span class="new">NEW</span></div>
+    <div class="help">People pick one. Everyone is registered whatever they pick. Only the ticked answers tell Meta "this is a good sign-up", so the ads look for more people like them.</div>
+    <div style="margin-top:10px">
+      <div class="reason"><input type="text" value="Get more enquiries and booked surveys"><label><input type="checkbox" checked> Counts for Meta</label><span class="x">×</span></div>
+      <div class="reason"><input type="text" value="Close more of the quotes we send"><label><input type="checkbox" checked> Counts for Meta</label><span class="x">×</span></div>
+      <div class="reason"><input type="text" value="Use the loan scheme to win more installs"><label><input type="checkbox" checked> Counts for Meta</label><span class="x">×</span></div>
+      <div class="reason"><input type="text" value="Just the loan scheme rules and dates"><label><input type="checkbox"> Counts for Meta</label><span class="x">×</span></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn">+ Add a reason</button></div>
+
+    <div class="row" style="margin-top:22px"><span class="spacer"></span><button class="btn primary">Save</button></div>
+  </div>
+
+  <div class="card">
+    <div class="boxtitle">Set up the next webinar</div>
+    <div class="help">Unchanged button. It now also copies the reasons onto the new webinar. The angles carry on as they are on the website until you ask Claude to change them.</div>
+  </div>
+
+  <span class="tag">2 · What it would touch</span>
+  <div class="card">
+    <ol class="impact">
+      <li><b>Split:</b> the Hub shows the angles and runs the reasons. Claude adds, changes and removes angles and their words and design, as now.</li>
+      <li><b>Website:</b> one small new lookup that tells the Hub which angles exist, their addresses, which are live and which is the main page (from the same file Claude edits, so they can never disagree). The sign-up form builds its reason buttons from the Hub's list, falling back to today's four if the Hub doesn't answer. The page top still shows instantly; nothing waits on the Hub except the reasons, the same way the date already does.</li>
+      <li><b>Hub database (Hub only, not the app):</b> one new setting on each event, its reasons with their Counts for Meta ticks, added to the lookup the website already uses for the date. Nothing in the InstallrHub app reads events, so no Serafim review.</li>
+      <li><b>Hub event form:</b> the Webinar page box (read only) and the reasons list (editable).</li>
+      <li><b>Set up the next webinar:</b> copies the reasons too (it copies a fixed list of fields today).</li>
+      <li><b>Webinar results (event card, KPIs &gt; Events):</b> the sign-ups and counted for Meta per address come from the same numbers. "Why they signed up" still works with pick one.</li>
+      <li><b>Unchanged:</b> thank-you pages, emails, GHL, the Hub's sign-up records, and Meta (still a Lead on /webinar/thank-you; ad sets and links as they are).</li>
+    </ol>
+
+  </div>
+
+</div></div>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HHE Energy logo variations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Oxanium:wght@600;700&family=Russo+One&family=Michroma&family=Saira:wdth,wght@125,600&family=Zen+Dots&family=Tektur:wght@600&family=Quantico:wght@700&family=Exo+2:wght@700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#14171c;--sky:#3fbfe6;--deep:#1689c4;--paper:#ffffff;--bg:#eef1f4;--muted:#5d6876}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);font-family:Montserrat,system-ui,sans-serif;color:var(--ink)}
+  header{padding:28px 32px 8px}
+  h1{font-size:20px;margin:0 0 4px;font-weight:600}
+  header p{margin:0;color:var(--muted);font-size:14px}
+  nav{display:flex;gap:8px;flex-wrap:wrap;padding:16px 32px}
+  nav button{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid #c9d1da;background:#fff;cursor:pointer}
+  nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  section{display:none;padding:8px 32px 40px}
+  section.on{display:block}
+  .intro{font-size:14px;color:var(--muted);max-width:760px;margin:0 0 18px;line-height:1.5}
+  .wide{grid-column:1/-1}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px}
+  .tile{border-radius:14px;padding:36px 28px;display:flex;align-items:center;justify-content:center;min-height:220px;position:relative}
+  .tile .lbl{position:absolute;left:14px;top:12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+  .light{background:#fff}
+  .dark{background:#0b1726;color:#fff}
+  .slate{background:#f4f6f8}
+  .tile svg{max-width:100%;height:auto}
+  .icons{display:flex;gap:22px;align-items:flex-end}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .compare .tile img{max-width:100%}
+  @media (max-width:700px){.compare{grid-template-columns:1fr}header,nav,section{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>HHE Energy: logo variations</h1>
+  <p>Their current logo first, then two options. Both keep the crescents, the wide squared letters and the blue.</p>
+</header>
+<nav id="nav"></nav>
+
+<section data-name="Current logo">
+  <p class="intro">Taken from hhe-energy.co.uk. Two sky-blue crescents forming a ring, HHE in a wide squared typeface, ENERGY in blue, ENERGY SOLUTIONS spaced out underneath.</p>
+  <div class="compare">
+    <div class="tile light"><span class="lbl">Website logo</span><img src="logo.png" alt="HHE Energy current logo"></div>
+    <div class="tile light"><span class="lbl">Website icon</span><img src="fav.png" alt="HHE icon" style="width:160px"></div>
+  </div>
+</section>
+
+<section data-name="1. Signature">
+  <p class="intro"><b>Option 1: Signature.</b> The original logo, taken upmarket. Same two crescents, same layout, same letters, but with depth: the ring has a polished blue finish with a light catching the top, a fine inner line for precision, graphite lettering instead of flat black, a blue that deepens across ENERGY, and a hairline that fades out at the ends above the tagline. On navy the letters turn brushed silver.</p>
+  <div class="grid" id="v2"></div>
+</section>
+
+<section data-name="2. Badge">
+  <p class="intro"><b>Option 2: Badge.</b> The ring becomes a solid blue seal: a polished disc with a fine rim, the two crescents raised in white on top, and a light catching the top edge. Lettering is in Russo One, a bolder, rounder typeface closer to their current one (the buttons below still switch fonts for comparison), with the same graphite and blue fade and the fading line as Signature, so the two feel like one family. Strong at small sizes and on vans, uniforms and social icons.</p>
+  <div id="fontpick" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px"></div>
+  <div class="grid" id="v3"></div>
+</section>
+
+<section data-name="All side by side">
+  <div class="grid" id="all"></div>
+</section>
+
+<script>
+let uid = 0;
+// The ring: two crescents, same shape as their current mark.
+function ring({c1, c2, glow=false, stroke=null}) {
+  const id = 'm' + (++uid);
+  const fillA = c2 ? `url(#${id}gA)` : c1;
+  const fillB = c2 ? `url(#${id}gB)` : c1;
+  return `
+  <defs>
+    ${c2 ? `<linearGradient id="${id}gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c2}"/><stop offset="1" stop-color="${c1}"/></linearGradient>
+    <linearGradient id="${id}gB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${c2}"/><stop offset="1" stop-color="${c1}"/></linearGradient>` : ''}
+    <mask id="${id}a"><circle r="100" fill="#fff"/><circle cx="9" cy="-4" r="95" fill="#000"/></mask>
+    <mask id="${id}b"><circle cx="9" cy="7" r="85" fill="#fff"/><circle cx="-3" cy="3" r="82" fill="#000"/></mask>
+    ${glow ? `<filter id="${id}f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>` : ''}
+  </defs>
+  <g ${glow ? `filter="url(#${id}f)"` : ''}>
+    <circle r="100" fill="${fillA}" mask="url(#${id}a)"/>
+    <circle cx="9" cy="7" r="85" fill="${fillB}" mask="url(#${id}b)"/>
+  </g>`;
+}
+
+function mark({ink, c1, c2, glow, size=200}) {
+  return `<svg viewBox="-112 -112 224 224" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">
+    ${ring({c1, c2, glow})}
+    <text x="2" y="17" text-anchor="middle" font-family="Orbitron" font-weight="700" font-size="50" letter-spacing="1" fill="${ink}">HHE</text>
+  </svg>`;
+}
+
+function wide({ink, blue, c1, c2, tag, rule, glow, w=560}) {
+  return `<svg viewBox="0 0 900 230" width="${w}" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(115 115) scale(.92)">${ring({c1, c2, glow})}
+      <text x="2" y="17" text-anchor="middle" font-family="Orbitron" font-weight="700" font-size="50" letter-spacing="1" fill="${ink}">HHE</text></g>
+    <text x="252" y="118" font-family="Orbitron" font-weight="700" data-w="1" font-size="66" letter-spacing="2" fill="${ink}">HHE <tspan fill="${blue}">ENERGY</tspan></text>
+    ${rule ? `<rect data-r="1" x="254" y="140" width="586" height="2" fill="${rule}"/>` : ''}
+    <text data-t="1" x="254" y="${rule ? 176 : 165}" font-family="Montserrat" font-weight="500" font-size="23" textLength="586" lengthAdjust="spacing" fill="${tag}">ENERGY SOLUTIONS</text>
+  </svg>`;
+}
+
+function stacked({ink, blue, c1, c2, tag, rule, glow, w=340}) {
+  return `<svg viewBox="0 0 420 420" width="${w}" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(210 140) scale(1.05)">${ring({c1, c2, glow})}
+      <text x="2" y="17" text-anchor="middle" font-family="Orbitron" font-weight="700" font-size="50" letter-spacing="1" fill="${ink}">HHE</text></g>
+    <text x="210" y="320" text-anchor="middle" font-family="Orbitron" font-weight="700" data-w="1" font-size="40" letter-spacing="1.5" fill="${ink}">HHE <tspan fill="${blue}">ENERGY</tspan></text>
+    <rect data-rl="1" x="22" y="353" width="58" height="1.5" fill="${rule}"/>
+    <rect data-rr="1" x="340" y="353" width="58" height="1.5" fill="${rule}"/>
+    <text data-t="1" x="98" y="359" font-family="Montserrat" font-weight="500" font-size="15" textLength="224" lengthAdjust="spacing" fill="${tag}">ENERGY SOLUTIONS</text>
+  </svg>`;
+}
+
+const tile = (cls, lbl, html, x='') => `<div class="tile ${cls} ${x}"><span class="lbl">${lbl}</span>${html}</div>`;
+const icons = (o) => `<div class="icons">${mark({...o, size:120})}${mark({...o, size:64})}${mark({...o, size:32})}</div>`;
+
+// Option 2: Signature, the original ring and layout with a polished finish
+const SIG = {
+  light:{ink:['#3b424d','#0b0d11'], blue:['#0b5a9a','#1f9fd8','#4cc6ef'], ring:['#6fd6f5','#1f9fd8','#0b5a9a'], tag:'#4f5a68', rule:'#1f9fd8', hair:'#14171c'},
+  dark:{ink:['#ffffff','#b9c4d1'], blue:['#2aa6e3','#5fd0f2','#a6ecff'], ring:['#b8efff','#3fbfe6','#1279be'], tag:'#a9b8c9', rule:'#5fd0f2', hair:'#ffffff'}
+};
+function sigDefs(id, P) {
+  return `<linearGradient id="${id}ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.ink[0]}"/><stop offset="1" stop-color="${P.ink[1]}"/></linearGradient>
+    <linearGradient id="${id}blue" x1="0" y1="0" x2="1" y2="0"><stop offset=".3" stop-color="${P.blue[0]}"/><stop offset=".7" stop-color="${P.blue[1]}"/><stop offset="1" stop-color="${P.blue[2]}"/></linearGradient>
+    <linearGradient id="${id}rule" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${P.rule}" stop-opacity="0"/><stop offset=".25" stop-color="${P.rule}"/><stop offset=".75" stop-color="${P.rule}"/><stop offset="1" stop-color="${P.rule}" stop-opacity="0"/></linearGradient>`;
+}
+function sigRing(id, P, ink=true) {
+  return `<defs>
+      <linearGradient id="${id}rA" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="${P.ring[0]}"/><stop offset=".45" stop-color="${P.ring[1]}"/><stop offset="1" stop-color="${P.ring[2]}"/></linearGradient>
+      <linearGradient id="${id}rB" x1="1" y1="1" x2=".2" y2="0"><stop offset="0" stop-color="${P.ring[2]}"/><stop offset=".55" stop-color="${P.ring[1]}"/><stop offset="1" stop-color="${P.ring[0]}"/></linearGradient>
+      <linearGradient id="${id}sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="${id}a"><circle r="100" fill="#fff"/><circle cx="9" cy="-4" r="95" fill="#000"/></mask>
+      <mask id="${id}b"><circle cx="9" cy="7" r="85" fill="#fff"/><circle cx="-3" cy="3" r="82" fill="#000"/></mask>
+      <filter id="${id}ds" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#06223a" flood-opacity=".28"/></filter>
+    </defs>
+    <circle r="73" fill="none" stroke="${P.hair}" stroke-opacity=".14" stroke-width=".9"/>
+    <g filter="url(#${id}ds)">
+      <circle r="100" fill="url(#${id}rA)" mask="url(#${id}a)"/>
+      <circle cx="9" cy="7" r="85" fill="url(#${id}rB)" mask="url(#${id}b)"/>
+    </g>
+    <circle r="100" fill="url(#${id}sh)" mask="url(#${id}a)"/>
+    <circle cx="9" cy="7" r="85" fill="url(#${id}sh)" mask="url(#${id}b)"/>
+    ${ink ? `<text x="1" y="15" text-anchor="middle" font-family="Orbitron" font-weight="600" font-size="40" letter-spacing="3.5" fill="url(#${id}ink)">HHE</text>` : ''}`;
+}
+function sigWide(mode='light', w=600) {
+  const P = SIG[mode], id = 's' + (++uid);
+  return `<svg viewBox="0 0 900 230" width="${w}" xmlns="http://www.w3.org/2000/svg">
+    <defs>${sigDefs(id, P)}</defs>
+    <g transform="translate(115 115) scale(.92)">${sigRing(id, P)}</g>
+    <text data-w="1" x="252" y="114" font-family="Orbitron" font-weight="700" font-size="62" letter-spacing="5" fill="url(#${id}ink)">HHE <tspan fill="url(#${id}blue)">ENERGY</tspan></text>
+    <rect data-r="1" x="254" y="138" width="586" height="1.4" fill="url(#${id}rule)"/>
+    <text data-t="1" x="254" y="172" font-family="Montserrat" font-weight="500" font-size="19" textLength="586" lengthAdjust="spacing" fill="${P.tag}">ENERGY SOLUTIONS</text>
+  </svg>`;
+}
+function sigStacked(mode='light', w=300) {
+  const P = SIG[mode], id = 's' + (++uid);
+  return `<svg viewBox="0 0 420 400" width="${w}" xmlns="http://www.w3.org/2000/svg">
+    <defs>${sigDefs(id, P)}</defs>
+    <g transform="translate(210 130)">${sigRing(id, P)}</g>
+    <text data-w="1" x="210" y="308" text-anchor="middle" font-family="Orbitron" font-weight="700" font-size="38" letter-spacing="3" fill="url(#${id}ink)">HHE <tspan fill="url(#${id}blue)">ENERGY</tspan></text>
+    <rect data-r="1" x="60" y="326" width="300" height="1.2" fill="url(#${id}rule)"/>
+    <text data-t="1" x="60" y="352" font-family="Montserrat" font-weight="500" font-size="13" textLength="300" lengthAdjust="spacing" fill="${P.tag}">ENERGY SOLUTIONS</text>
+  </svg>`;
+}
+function sigMark(mode='light', size=200) {
+  const P = SIG[mode], id = 's' + (++uid);
+  return `<svg viewBox="-112 -112 224 224" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg"><defs>${sigDefs(id, P)}</defs>${sigRing(id, P)}</svg>`;
+}
+const card = (inner, bg) => `<div style="width:330px;max-width:100%;aspect-ratio:85/55;border-radius:10px;background:${bg};display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px -12px rgba(8,25,45,.35),0 2px 6px rgba(8,25,45,.12)">${inner}</div>`;
+const siteBar = (logo = sigWide('light',250)) => `<div style="width:100%;background:#fff;border-radius:10px;box-shadow:0 6px 24px -8px rgba(8,25,45,.2);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:900px"><div style="flex:0 0 auto;display:flex">${logo}</div><div style="display:flex;gap:16px;font-size:13px;color:#3b424d;font-weight:500;white-space:nowrap;align-items:center"><span>Heat pumps</span><span>Solar</span><span>Batteries</span><span style="background:#0b5a9a;color:#fff;padding:7px 12px;border-radius:6px">Get a quote</span></div></div>`;
+
+// Option 2: premium badge
+const FONTS = [
+  {f:'Oxanium', w:700, note:'squared, soft corners'},
+  {f:'Saira', w:600, s:'125%', note:'wide, smooth'},
+  {f:'Russo One', w:400, note:'bold, rounded'},
+  {f:'Quantico', w:700, note:'squared, sturdy'},
+  {f:'Tektur', w:600, note:'squared, modern'},
+  {f:'Michroma', w:400, note:'very wide, light'},
+  {f:'Zen Dots', w:400, note:'wide, very round'},
+  {f:'Exo 2', w:700, note:'techy, compact'},
+  {f:'Orbitron', w:700, note:'same as Signature'}
+];
+let BF = FONTS[2];
+function badgeDisc(id, P) {
+  return `<defs>
+      <radialGradient id="${id}dg" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="${P.disc[0]}"/><stop offset=".55" stop-color="${P.disc[1]}"/><stop offset="1" stop-color="${P.disc[2]}"/></radialGradient>
+      <linearGradient id="${id}rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.rim[0]}"/><stop offset="1" stop-color="${P.rim[1]}"/></linearGradient>
+      <linearGradient id="${id}cw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d4eefb"/></linearGradient>
+      <linearGradient id="${id}gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <filter id="${id}sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#06223a" flood-opacity=".3"/></filter>
+      <filter id="${id}em" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.4" flood-color="#04304f" flood-opacity=".45"/></filter>
+      <clipPath id="${id}cl"><circle r="99"/></clipPath>
+      <mask id="${id}a"><circle r="100" fill="#fff"/><circle cx="9" cy="-4" r="95" fill="#000"/></mask>
+      <mask id="${id}b"><circle cx="9" cy="7" r="85" fill="#fff"/><circle cx="-3" cy="3" r="82" fill="#000"/></mask>
+    </defs>
+    <circle r="108" fill="url(#${id}rim)" filter="url(#${id}sh)"/>
+    <circle r="101" fill="url(#${id}dg)"/>
+    <circle r="101" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1"/>
+    <ellipse cx="0" cy="-52" rx="82" ry="50" fill="url(#${id}gl)" clip-path="url(#${id}cl)"/>
+    <g transform="scale(.8)" filter="url(#${id}em)" fill="url(#${id}cw)">
+      <circle r="100" mask="url(#${id}a)"/>
+      <circle cx="9" cy="7" r="85" mask="url(#${id}b)"/>
+    </g>
+    <text x="1" y="14" text-anchor="middle" font-family="${BF.f}" font-weight="${BF.w}" style="font-stretch:${BF.s||'normal'}" font-size="40" letter-spacing="2" fill="#fff" filter="url(#${id}em)">HHE</text>`;
+}
+const BP = {
+  light:{...SIG.light, disc:['#62d3f4','#1f93d2','#0a4a82'], rim:['#d9f3ff','#0b5a9a']},
+  dark:{...SIG.dark, disc:['#62d3f4','#1f93d2','#0a4a82'], rim:['#d9f3ff','#1279be']}
+};
+function badgeMark(mode='light', size=200) {
+  const id = 'b' + (++uid);
+  return `<svg viewBox="-118 -118 236 236" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">${badgeDisc(id, BP[mode])}</svg>`;
+}
+function badgeWide(mode='light', w=600) {
+  const P = BP[mode], id = 'b' + (++uid);
+  return `<svg viewBox="0 0 900 230" width="${w}" xmlns="http://www.w3.org/2000/svg">
+    <defs>${sigDefs(id, P)}</defs>
+    <g transform="translate(115 115) scale(.86)">${badgeDisc(id, P)}</g>
+    <text data-w="1" data-max="586" x="250" y="114" font-family="${BF.f}" font-weight="${BF.w}" style="font-stretch:${BF.s||'normal'}" font-size="64" letter-spacing="3" fill="url(#${id}ink)">HHE <tspan fill="url(#${id}blue)">ENERGY</tspan></text>
+    <rect data-r="1" x="252" y="138" width="586" height="1.4" fill="url(#${id}rule)"/>
+    <text data-t="1" x="252" y="172" font-family="Montserrat" font-weight="500" font-size="19" textLength="586" lengthAdjust="spacing" fill="${P.tag}">ENERGY SOLUTIONS</text>
+  </svg>`;
+}
+function badgeStacked(mode='light', w=300) {
+  const P = BP[mode], id = 'b' + (++uid);
+  return `<svg viewBox="0 0 420 400" width="${w}" xmlns="http://www.w3.org/2000/svg">
+    <defs>${sigDefs(id, P)}</defs>
+    <g transform="translate(210 128)">${badgeDisc(id, P)}</g>
+    <text data-w="1" data-max="340" x="210" y="310" text-anchor="middle" font-family="${BF.f}" font-weight="${BF.w}" style="font-stretch:${BF.s||'normal'}" font-size="40" letter-spacing="2" fill="url(#${id}ink)">HHE <tspan fill="url(#${id}blue)">ENERGY</tspan></text>
+    <rect data-r="1" x="60" y="328" width="300" height="1.2" fill="url(#${id}rule)"/>
+    <text data-t="1" x="60" y="354" font-family="Montserrat" font-weight="500" font-size="13" textLength="300" lengthAdjust="spacing" fill="${P.tag}">ENERGY SOLUTIONS</text>
+  </svg>`;
+}
+
+const R = {ink:'#14171c', blue:'#1f9fd8', c1:'#1689c4', c2:'#5fd0f2', tag:'#5d6876', rule:'#3fbfe6'};
+
+document.getElementById('v2').innerHTML =
+  tile('light','Main logo', sigWide('light')) +
+  tile('dark','On navy', sigWide('dark')) +
+  tile('slate','Business cards', `<div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center">${card(sigStacked('dark',150),'linear-gradient(145deg,#10233a,#081422)')}${card(sigWide('light',260),'#fff')}</div>`, 'wide') +
+  tile('slate','Website header', siteBar(), 'wide') +
+  tile('light','Stacked', sigStacked('light',260)) +
+  tile('light','Icon sizes', `<div class="icons">${sigMark('light',130)}${sigMark('light',64)}${sigMark('light',32)}<div style="background:#0b1726;border-radius:22px;padding:6px">${sigMark('dark',110)}</div></div>`);
+
+function renderBadge() {
+document.getElementById('v3').innerHTML =
+  tile('light','Main logo', badgeWide('light')) +
+  tile('dark','On navy', badgeWide('dark')) +
+  tile('slate','Business cards', `<div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center">${card(badgeStacked('dark',150),'linear-gradient(145deg,#10233a,#081422)')}${card(badgeWide('light',260),'#fff')}</div>`, 'wide') +
+  tile('slate','Website header', siteBar(badgeWide('light',250)), 'wide') +
+  tile('light','Stacked', badgeStacked('light',260)) +
+  tile('light','Icon sizes', `<div class="icons">${badgeMark('light',130)}${badgeMark('light',64)}${badgeMark('light',32)}<div style="background:#0b1726;border-radius:22px;padding:8px">${badgeMark('dark',100)}</div></div>`);
+  document.getElementById('all').innerHTML = allHtml();
+  document.fonts.load(`${BF.w} 40px "${BF.f}"`).then(() => { fit(); });
+}
+function allHtml() { return (
+  tile('light','Current', '<img src="logo.png" style="max-width:100%">') +
+  tile('light','1. Signature', sigWide('light',520)) +
+  tile('light','2. Badge', badgeWide('light',520)) +
+  tile('dark','Both on navy', `<div style="display:grid;gap:18px">${sigWide('dark',420)}${badgeWide('dark',420)}</div>`)); }
+
+const fp = document.getElementById('fontpick');
+FONTS.forEach((F, i) => {
+  const b = document.createElement('button');
+  b.innerHTML = `<span style="font-family:'${F.f}';font-weight:${F.w};font-stretch:${F.s||'normal'};font-size:15px">HHE ENERGY</span> <span style="font-size:11px;color:#5d6876;margin-left:6px">${F.f}: ${F.note}</span>`;
+  b.style.cssText = 'font:inherit;padding:8px 12px;border-radius:10px;border:1px solid #c9d1da;background:#fff;cursor:pointer';
+  b.onclick = () => { BF = F; [...fp.children].forEach(x => { x.style.borderColor = '#c9d1da'; x.style.boxShadow = 'none'; }); b.style.borderColor = '#14171c'; b.style.boxShadow = '0 0 0 1px #14171c'; renderBadge(); };
+  fp.appendChild(b);
+});
+renderBadge(); fp.children[2].click();
+
+// Make ENERGY SOLUTIONS (and the rule) exactly as wide as HHE ENERGY
+function fit(root=document) {
+  root.querySelectorAll('svg').forEach(svg => {
+    const w = svg.querySelector('[data-w]'), t = svg.querySelector('[data-t]');
+    if (!w || !t) return;
+    let bb = w.getBBox(); if (!bb.width) return;
+    const max = parseFloat(w.dataset.max || 0);
+    if (max && bb.width > max) { const fs = parseFloat(w.getAttribute('font-size')); w.setAttribute('font-size', (fs * max / bb.width).toFixed(1)); bb = w.getBBox(); }
+    const ls = parseFloat(w.getAttribute('letter-spacing') || 0);
+    const x0 = bb.x, x1 = bb.x + bb.width - ls;
+    const bar = svg.querySelector('[data-b]');
+    let tx = x0;
+    if (bar) { bar.setAttribute('x', x0); tx = x0 + 48; }
+    t.removeAttribute('text-anchor');
+    t.setAttribute('x', tx); t.setAttribute('textLength', x1 - tx); t.setAttribute('lengthAdjust', 'spacing');
+    const r = svg.querySelector('[data-r]'); if (r) { r.setAttribute('x', x0); r.setAttribute('width', x1 - x0); }
+    const rl = svg.querySelector('[data-rl]'), rr = svg.querySelector('[data-rr]');
+    if (rl && rr) { // stacked: rules either side, tagline inset between them, overall = name width
+      const gap = 14, rw = 44;
+      rl.setAttribute('x', x0); rl.setAttribute('width', rw);
+      rr.setAttribute('x', x1 - rw); rr.setAttribute('width', rw);
+      t.setAttribute('x', x0 + rw + gap); t.setAttribute('textLength', (x1 - x0) - 2*(rw + gap));
+    }
+  });
+}
+document.fonts.ready.then(() => fit());
+// tabs
+const secs = [...document.querySelectorAll('section')];
+const nav = document.getElementById('nav');
+secs.forEach((s,i) => {
+  const b = document.createElement('button');
+  b.textContent = s.dataset.name;
+  b.onclick = () => { secs.forEach(x=>x.classList.remove('on')); [...nav.children].forEach(x=>x.classList.remove('on')); s.classList.add('on'); b.classList.add('on'); document.fonts.ready.then(() => fit(s)); };
+  nav.appendChild(b);
+  if (i===(parseInt(location.hash.slice(1))||0)) b.click();
+});
+</script>
+</body>
+</html>

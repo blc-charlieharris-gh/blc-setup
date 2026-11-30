@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hydra test round 2</title>
+<style>
+body{margin:0;background:#f5f7f6;color:#14201a;font:15px/1.45 system-ui,-apple-system,sans-serif}
+header{padding:18px 20px 6px}h1{margin:0 0 4px;font-size:21px}p{margin:0;color:#5f6c65}
+h2{font-size:14px;margin:22px 20px 10px;color:#5f6c65;text-transform:uppercase;letter-spacing:.05em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:0 20px 10px}
+.card{background:#fff;border:2px solid #dde3df;border-radius:10px;overflow:hidden;cursor:pointer;position:relative}.card.on{border-color:#2f8f4e;background:#e9f6ee}.tick{position:absolute;top:8px;right:8px;background:#2f8f4e;color:#fff;font-weight:700;width:28px;height:28px;border-radius:50%;display:none;align-items:center;justify-content:center;z-index:2}.card.on .tick{display:flex}header{position:sticky;top:0;background:#f5f7f6;z-index:5;border-bottom:1px solid #dde3df;padding-bottom:12px}
+.card img,.card video{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;background:#e8ece9}
+.card video{aspect-ratio:9/16}
+.b{padding:8px 10px 10px}.sug{background:#fdf3d0;color:#8a5a00;font-size:12px;font-weight:600;padding:1px 7px;border-radius:99px;margin-left:4px}.why{font-size:13px;color:#14201a;margin-top:4px}.n{font-weight:600}.s{color:#5f6c65;font-size:13px}
+</style></head><body>
+<header><h1>Pick 5 ads to switch on in the new test ad set</h1>
+<p>New ad set "Hydra 5 Lookalike 1% Thunderdome", same audience and form as the rest of Hydra. Paused until you say go. Click an ad to pick it; the other 12 stay in the ad set switched off, ready for the next round. Statics show the feed size; videos show the 9:16 size and play with sound.</p><p style="margin-top:8px"><b style="color:#14201a">At go-live:</b> 49, 73 and 47 are switched off in the current test ad set, so it keeps only its winners 72 and 51. The main ad set keeps 79 and 58. Nothing else changes.</p><p style="margin-top:8px"><b style="color:#14201a">What wins so far:</b> two angles. The Warm Homes Loan taking away the price objection (79, 62, and PW1 on the webinar) and the offer side by side with lead brokers (58, 72). The 5 marked Suggested follow those, plus one client video to test proof. The 3 older ones already spent with no leads, so I'd leave them off.</p><div id="picked" style="margin-top:10px;font-weight:600">Picked 0 of 5</div></header>
+<div id="root"></div>
+<script>
+const L='https://ozmyjrzleejbqxqphbut.supabase.co/storage/v1/object/public/creative-library/';
+const groups=[
+ ['New statics (never run)',[['112','4675e087-2e81-48b4-9920-a25e26c401ea'],['113','0a00a7ae-6b93-49c2-be39-304ce4eeeed7'],['114','d106f0cd-3542-4da1-88fe-3639e7bdf472'],['115','c4b8ceaa-d863-43fe-bead-c25d00850193'],['116','fbad673b-1a81-4abd-b7e1-49ca25317e98'],['117','9a24cbc4-82f7-44ed-b325-afe7736f914b'],['118','8952dd24-5fab-442f-ab94-29bf252700cd'],['119','6c2267f3-1c4d-4811-92ac-dc9d80484281'],['120','a0daf807-5d8f-4c1b-b195-8043d59a7fed']],'image'],
+ ['New videos (never run)',[['133','68a54809-61f5-45f7-9179-11f07baea113','Unreliable pipeline'],['134','9a8ed007-46be-4970-a5a6-ab0e8c09a906','Stuart from Gas Worx, client story'],['135','c7094d0a-8ca9-412d-beea-be27232d902b','Breaking news, Brad: Warm Homes Loan now live'],['136','6728eda3-145b-42b7-b533-2a6a58e87ff7','Typical results, 150 installers'],['137','f2064de9-df32-4c53-826f-2aeade0647b4',"Your agency won't want you watching this"]],'video'],
+ ['Carried over from test round 1 (little spend so far)',[['49','e0373061-885c-49a5-8f7f-77f1e0be497f','£39 spent, no leads yet','image'],['73','84b52206-1d8c-46fb-8838-518d08f6ebd1','£17 spent, no leads yet','image'],['47','b16b54e6-63cc-41a2-ba6c-fd1bad9244f4','£11 spent, no leads yet','video']],null]];
+const root=document.getElementById('root');const P=new Set();
+const SUG={'113':'Same angle as our best ad (79, Biggest objection: gone): the Warm Homes Loan removes the price objection.',
+ '135':'Warm Homes Loan news as a video, like 79. Brad on camera.',
+ '114':'Same comparison table and yellow look as 58 (Who loses money?), which booked a call. Lead broker vs us.',
+ '116':'Warm Homes Loan with urgency (they won\'t still be looking in March). Same theme as 62\'s surge chart, which booked a call.',
+ '134':'A real client (Gas Worx) on camera: a proof angle none of our winners use yet, so worth testing.'};
+for(const [title,items,fmt] of groups){
+ const h=document.createElement('h2');h.textContent=title+' ('+items.length+')';root.appendChild(h);
+ const g=document.createElement('div');g.className='grid';root.appendChild(g);
+ for(const [n,id,note,f2] of items){const f=fmt||f2;const c=document.createElement('div');c.className='card';
+  c.innerHTML='<span class="tick">✓</span>'+(f==='video'?`<video src="${L}${id}/portrait.mp4" poster="${L}${id}/poster.jpg" controls preload="none" playsinline></video>`:`<img src="${L}${id}/square.png" alt="InstallrHub ${n}" loading="lazy">`)+`<div class="b"><div class="n">InstallrHub ${n}${SUG[n]?' <span class="sug">Suggested</span>':''}</div>${note?`<div class="s">${note}</div>`:''}${SUG[n]?`<div class="why">${SUG[n]}</div>`:''}</div>`;c.onclick=(e)=>{if(e.target.tagName==='VIDEO')return;const k='InstallrHub '+n;if(P.has(k))P.delete(k);else if(P.size<5)P.add(k);else return;c.classList.toggle('on',P.has(k));document.getElementById('picked').textContent='Picked '+P.size+' of 5'+(P.size?': '+[...P].map(x=>x.split(' ')[1]).join(', '):'');};g.appendChild(c);}
+}
+</script></body></html>

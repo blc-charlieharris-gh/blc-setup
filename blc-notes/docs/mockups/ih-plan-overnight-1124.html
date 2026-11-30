@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overnight Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fbfbfc; --card: #fff; --ink: #0f172a; --text: #334155; --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc;
+  --green: #357539; --green-soft: #dcfce7; --green-ink: #166534; --amber-soft: #fef3c7; --amber-ink: #92400e;
+  --red-soft: #fee2e2; --red-ink: #991b1b; --blue-soft: #e0f2fe; --blue-ink: #075985; --violet-soft: #ede9fe; --violet-ink: #5b21b6;
+  --sans: 'Inter', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.55 var(--sans); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; display: grid; gap: 18px; }
+h1 { font-size: 22px; font-weight: 600; color: var(--ink); margin: 0; }
+h2 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 0; }
+h3 { font-size: 14px; font-weight: 600; color: var(--ink); margin: 0; }
+p { margin: 0; }
+.muted { color: var(--muted); font-size: 12.5px; }
+.note { background: var(--amber-soft); color: var(--amber-ink); border-radius: 12px; padding: 10px 14px; font-size: 13px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.btn { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 10px; padding: 7px 12px; font: 500 13px var(--sans); }
+.btn.primary { background: var(--green); color: #fff; border-color: var(--green); }
+.small { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 8px; padding: 4px 9px; font: 500 12px var(--sans); }
+.chip { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 2px 9px; }
+.new { background: var(--blue-soft); color: var(--blue-ink); }
+.doing { background: var(--amber-soft); color: var(--amber-ink); }
+.done { background: var(--green-soft); color: var(--green-ink); }
+.dropped { background: #e2e8f0; color: #475569; }
+.updated { background: var(--violet-soft); color: var(--violet-ink); }
+.stage { background: var(--soft); border: 1px solid var(--line); color: var(--text); font-weight: 500; }
+.ex { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--amber-ink); background: var(--amber-soft); border-radius: 4px; padding: 1px 5px; }
+.real { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--green-ink); background: var(--green-soft); border-radius: 4px; padding: 1px 5px; }
+.since { display: grid; gap: 6px; }
+.since li { font-size: 13px; }
+ul.plain { margin: 0; padding: 0 0 0 18px; display: grid; gap: 4px; }
+.scroll { overflow-x: auto; margin: 0 -18px; padding: 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 620px; }
+th { text-align: right; font-weight: 500; font-size: 12px; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+td { text-align: right; padding: 7px 8px; border-bottom: 1px solid #f1f5f9; }
+td.n { font-family: var(--mono); color: var(--ink); }
+tr.goal td { background: #f0fdf4; }
+.red { color: var(--red-ink); } .grn { color: var(--green-ink); }
+.action { border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 14px 52px; position: relative; display: grid; gap: 6px; }
+.action .num { position: absolute; left: 14px; top: 14px; width: 26px; height: 26px; border-radius: 999px; background: var(--green); color: #fff; font: 600 12px/26px var(--sans); text-align: center; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.gain { font-family: var(--mono); font-size: 12.5px; color: var(--green-ink); }
+.then-now { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.box { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.box b { display: block; font: 500 18px var(--mono); color: var(--ink); }
+.box span { font-size: 12px; color: var(--muted); }
+details { border-top: 1px dashed var(--line); padding-top: 6px; }
+summary { cursor: pointer; font-size: 12.5px; color: var(--muted); }
+.history { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: 12.5px; }
+.history li::before { content: '· '; color: var(--muted); }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.idea { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 4px; }
+.closed .action { opacity: .85; }
+.rules { font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <h1>InstallrHub Marketing · Overview</h1>
+    <p class="muted">Mock-up. Figures marked <span class="real">real</span> come from the plan written today (1 Sept to 30 Nov). Statuses, dates and "since" figures marked <span class="ex">example</span> show how the plan looks after a few nights.</p>
+  </div>
+
+  <div class="card">
+    <div class="head">
+      <div>
+        <h2>The plan</h2>
+        <p class="muted">Written overnight, last at 03:00 on Thu 27 Nov <span class="ex">example</span>. Judged on the last 3 whole months (Sep to Nov), watching this month and this week for what's moving. It carries its actions over night to night: each one stays until it is done or dropped.</p>
+      </div>
+      <button class="btn">Analyse again now</button>
+    </div>
+
+    <div class="box" style="background:#fff">
+      <h3>Since yesterday <span class="ex">example</span></h3>
+      <ul class="plain since" style="margin-top:6px">
+        <li><span class="chip updated">Updated</span> Move spend to "hp1 - Copy 2": booked calls this week 9, up from 6 the week before the move.</li>
+        <li><span class="chip new">New</span> Remake "webinar4" for the next webinar (replaces the LinkedIn action, which had the smallest gain).</li>
+        <li><span class="chip dropped">Dropped</span> Direct "book a demo" LinkedIn post: dropped by the plan, the smallest gain, about +2 calls a month. It stays in Closed below.</li>
+        <li>Nothing else changed: 3 actions kept as they were.</li>
+      </ul>
+    </div>
+
+    <h3>Where we are: what happened, against our targets</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Ads</th><th>Last 3 months</th><th>This month so far</th><th>This week so far</th><th>Target</th><th>Gap (3 months)</th></tr></thead>
+        <tbody>
+          <tr><td>Leads and sign-ups</td><td class="n">603 <span class="real">real</span></td><td class="n">212</td><td class="n">41</td><td>–</td><td>–</td></tr>
+          <tr class="goal"><td>Booked a call (the number to grow)</td><td class="n">29.4%</td><td class="n">31.1%</td><td class="n">26.8%</td><td>50% of leads</td><td class="red">125 calls short</td></tr>
+          <tr><td>Turned up</td><td class="n">43%</td><td class="n">45%</td><td class="n">too early</td><td>40% of calls</td><td class="grn">on target</td></tr>
+          <tr><td>Won</td><td class="n">13%</td><td class="n">too early</td><td class="n">too early</td><td>–</td><td>too few to steer by</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">This month and this week are <span class="ex">example</span> figures. "Too early" shows wherever people haven't had time to book or turn up yet, so a short period never reads as a drop.</p>
+  </div>
+
+  <div class="card">
+    <div class="head">
+      <h2>What to do next · 5 open</h2>
+      <p class="muted">Biggest gain first. At most 5 open: a new action only comes in if it beats one already open.</p>
+    </div>
+
+    <div class="action">
+      <span class="num">1</span>
+      <div class="row"><span class="chip doing">Doing</span><span class="chip stage">Leads</span><span class="chip stage">Fairly sure · 126 people</span><span class="gain">about +13 booked calls a month</span></div>
+      <h3>Move spend towards the ad already producing cheaper bookings</h3>
+      <p><b>What happened:</b> "hp1 - Copy 2" in DTO Warm Harvest spent £3,245 for 110 people, 64 booked calls and 32 turned up. Hydra Lead Forms, COLD Conversion, DTO Warm Harvest v2 and DTO Lookalike together spent £2,234 for 16 people and 6 booked calls. <span class="real">real</span></p>
+      <p><b>Do this:</b> pause new spend on the smaller campaigns and move it to "hp1 - Copy 2". Check Hydra Lead Forms' call outcomes before restarting it. <span class="real">real</span></p>
+      <div class="then-now">
+        <div class="box"><span>Booked calls a week, before (from 24 Nov)</span><b>6</b></div>
+        <div class="box"><span>Booked calls a week, since</span><b class="grn">9</b></div>
+        <div class="box"><span>Cost per booked call, since</span><b>£48</b></div>
+      </div>
+      <div class="row"><span class="muted">Task: "Move spend to hp1 - Copy 2" · with Brad · in progress <span class="ex">example</span></span><button class="small">Open task</button><button class="small">See the numbers (Ads)</button><button class="small">Drop it</button></div>
+      <details>
+        <summary>History</summary>
+        <ul class="history">
+          <li>24 Nov: suggested, about +13 calls a month <span class="ex">example</span></li>
+          <li>25 Nov: task made by Charlie</li>
+          <li>27 Nov: updated, 9 booked calls this week against 6 before</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="action">
+      <span class="num">2</span>
+      <div class="row"><span class="chip new">New</span><span class="chip stage">Lead quality</span><span class="chip stage">Sure · 455 people</span><span class="gain">about +11 booked calls a month</span></div>
+      <h3>Give established installers a booking message about filling their existing team's diary</h3>
+      <p><b>What happened:</b> 10+ installs a month brought 252 people and 52 booked calls (20.6%). 5 to 9 installs brought 203 and 68 (33.5%). <span class="real">real</span></p>
+      <p><b>Do this:</b> test a separate invitation for 10+ installs: "See how booked home surveys would fit the capacity you already have." Compare within each first source. <span class="real">real</span></p>
+      <div class="row"><button class="small">Make a task</button><button class="small">See the numbers (Demographics)</button><button class="small">Drop it</button></div>
+    </div>
+
+    <div class="action">
+      <span class="num">3</span>
+      <div class="row"><span class="chip updated">Updated</span><span class="chip stage">Booked calls</span><span class="chip stage">Not sure yet · 376 people</span><span class="gain">about +8 booked calls a month</span></div>
+      <h3>Test a clearer demo offer before the final pitch and in the webinar follow-up</h3>
+      <p><b>What happened:</b> 6 Oct produced 60 booked calls from 216 sign-ups; 4 Nov produced 19 from 160. The week after supplied 38 and 12. <span class="real">real</span> 25 Nov so far: 14 booked calls from 89 sign-ups in 2 days. <span class="ex">example</span></p>
+      <p><b>Do this:</b> for the next webinar, put a "30-minute demo" invitation before the final pitch, and use the same words as the main button in the follow-up emails.</p>
+      <div class="row"><button class="small">Make a task</button><button class="small">See the numbers (Email &amp; SMS)</button><button class="small">Drop it</button></div>
+      <details>
+        <summary>History</summary>
+        <ul class="history">
+          <li>24 Nov: suggested for 25 Nov</li>
+          <li>27 Nov: updated with 25 Nov's first two days; moved to the next webinar <span class="ex">example</span></li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="action">
+      <span class="num">4</span>
+      <div class="row"><span class="chip new">New</span><span class="chip stage">Leads</span><span class="chip stage">Fairly sure · 139 people</span><span class="gain">about +5 booked calls a month</span></div>
+      <h3>Remake "webinar4" for the next webinar</h3>
+      <p><b>What happened:</b> "webinar4" brought 139 people and 39 booked calls for £555. <span class="real">real</span></p>
+      <p><b>Do this:</b> a fresh cut of webinar4 for the next date, with its opening kept, before judging the 25 Nov ads on wins.</p>
+      <div class="row"><button class="small">Make a task</button><button class="small">See the numbers (Ads)</button><button class="small">Drop it</button></div>
+    </div>
+
+    <div class="action">
+      <span class="num">5</span>
+      <div class="row"><span class="chip doing">Doing</span><span class="chip stage">Show rate</span><span class="chip stage">Fairly sure · 93 people</span><span class="gain">about +4 turned-up calls a month</span></div>
+      <h3>Test a reply-based confirmation for online bookings with no tracked earlier touch</h3>
+      <p><b>What happened:</b> booked online with nothing tracked before: 26 turned up from 66. Clicked one of our emails or texts that day: 16 from 27. <span class="real">real</span></p>
+      <p><b>Do this:</b> a confirmation that asks them to reply with the gaps they want to fill in their survey diary, with the join link and change-time link beside it.</p>
+      <div class="row"><span class="muted">Task: "Reply-based confirmation" · with Charlie · to do <span class="ex">example</span></span><button class="small">Open task</button><button class="small">Drop it</button></div>
+    </div>
+  </div>
+
+  <div class="card closed">
+    <details>
+      <summary style="font-size:14px;color:var(--ink);font-weight:600">Closed · 3 (done and dropped, kept so nothing is suggested twice)</summary>
+      <div style="display:grid;gap:10px;margin-top:10px">
+        <div class="action">
+          <span class="num" style="background:#94a3b8">✓</span>
+          <div class="row"><span class="chip done">Done 20 Nov</span><span class="chip stage">Booked calls</span></div>
+          <h3>Point Direct to offer ads at /book-demo instead of the triage page <span class="ex">example</span></h3>
+          <div class="then-now">
+            <div class="box"><span>Booking rate, 4 weeks before</span><b>48%</b></div>
+            <div class="box"><span>Booking rate, since</span><b class="grn">58%</b></div>
+            <div class="box"><span>Turned up, since</span><b>44%</b></div>
+          </div>
+          <p class="muted">The plan checks done actions for 4 weeks, then stops measuring. Before and after can't prove the change caused it; it says so when other things moved too.</p>
+        </div>
+        <div class="action">
+          <span class="num" style="background:#94a3b8">–</span>
+          <div class="row"><span class="chip dropped">Dropped 27 Nov by the plan</span><span class="chip stage">Booked calls</span></div>
+          <h3>Give LinkedIn readers a direct choice to book a demo</h3>
+          <p class="muted">Why: the smallest gain (about +2 calls a month), replaced by "Remake webinar4". It can come back only if its numbers change, and then it shows as "Back" with this history.</p>
+        </div>
+        <div class="action">
+          <span class="num" style="background:#94a3b8">–</span>
+          <div class="row"><span class="chip dropped">Dropped 26 Nov by Charlie</span></div>
+          <h3>Stop the Instagram retargeting ad set <span class="ex">example</span></h3>
+          <p class="muted">Why: "Brad wants it running till the webinar". Never suggested again while that reason stands.</p>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="grid3">
+    <div class="card"><h2>1 · Leads: volume and quality</h2>
+      <p class="muted">Short lines, rewritten each night. Anything worth acting on becomes an action above.</p>
+      <p><b class="grn">Do more</b> "hp1 - Copy 2": 110 people, 64 booked calls for £3,245.</p>
+      <p><b>Test</b> Solar (227 people, 53 calls) and MCS accredited (398, 97) versions of the same ad.</p>
+    </div>
+    <div class="card"><h2>2 · Booked calls: the goal</h2>
+      <p><b>Test</b> Webinar is 149 sign-ups and 29 calls a month against the 50% target; Direct to offer is already at 58%.</p>
+      <p><b class="grn">Do more</b> The week after a webinar brings most of its calls (38 of 60 for 6 Oct).</p>
+    </div>
+    <div class="card"><h2>3 · Show rate: the next lever</h2>
+      <p><b>Test</b> Calls booked by our sales team: 57 booked, 24 turned up, 16 not logged or still to come.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="head"><h2>Ads to make next</h2><p class="muted">Kept like actions: an idea stays until it's made or dropped.</p></div>
+    <div class="idea">
+      <div class="row"><span class="chip doing">Being made</span><span class="muted">Library: "Fill the gaps · v1" <span class="ex">example</span></span></div>
+      <h3>"Fill the gaps in your survey diary."</h3>
+      <p class="muted">Booked home surveys, not more enquiries · video · for firms doing 10+ installs a month</p>
+      <p><b>Builds on:</b> "hp1 - Copy 2" 64 booked calls from 110 people; 10+ installs book least (52 from 252).</p>
+    </div>
+    <div class="idea">
+      <div class="row"><span class="chip new">Idea</span><button class="small">Make a task</button><button class="small">Drop it</button></div>
+      <h3>"Same team. Same vans. Stop leaving gaps in the diary."</h3>
+      <p class="muted">Use the capacity already in the business · static · established installers</p>
+      <p><b>Builds on:</b> "Test - Vid2 - Copy" opens this way: 7 booked calls and 4 turned up from 9 people for £412 (few, so a test).</p>
+    </div>
+    <div class="idea">
+      <div class="row"><span class="chip new">Idea</span><button class="small">Make a task</button><button class="small">Drop it</button></div>
+      <h3>"Solar installers: put more home surveys in the diary."</h3>
+      <p class="muted">Name the installer and the service plainly · carousel · solar, with an MCS accredited version</p>
+    </div>
+  </div>
+
+  <p class="rules"><b>How the nightly run works:</b> at 03:00 it reads the same figures as this page for the last 3 whole months, this month so far and this week so far, plus every open and closed action with its history and task. For each open action it must keep it, update its numbers, or close it with a reason. A new action only comes in if it beats one that's open. A dropped action never comes back unless its numbers change, and then it shows as "Back". About 11p a night (about £3.50 a month). "Analyse again now" runs the same thing on demand.</p>
+</div>
+</body>
+</html>

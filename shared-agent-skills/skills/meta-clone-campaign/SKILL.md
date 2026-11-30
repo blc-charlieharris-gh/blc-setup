@@ -47,6 +47,21 @@ Steps are resumable: a failure stops the run, fix it and re-run the same command
 The auto-mode check blocked, in turn: fetching the page token (needed for the form and Instagram identity), creating the page-backed Instagram identity, and creating ads. Suggested allow rule in `~/Code/BLC/.claude/settings.json`:
 `Bash(python3 clone_campaign.py:*)` (run from meta-access). Never print tokens: the tool only prints Meta's error message, never the URL.
 
+## 4b. Launch checks before switching on (Everflow, 27-28 Nov)
+
+Run these on every ad set the copy makes, before it goes live, and say each result:
+1. **Area:** every targeted area is one of the new client's areas in the Hub (part of them is fine), and their base
+   postcode area is in their own areas. Everflow (LN5) ran 3 days on Newcastle sectors because its form saved "NE".
+   Stop if either doesn't match. With no areas in the Hub, the base area must be targeted.
+2. **Advantage audience OFF:** targeting_automation.advantage_audience = 0. Never carry it over from the source ad
+   set or a Parameters reference without checking (the Hub references had it on until 28 Nov). Match SWH
+   120248616697960576, J&B 120251928748010551, GT Yorkshire 120251756483100201.
+3. **Form:** "higher intent" on.
+4. **Age:** with AA off, no age_range; keep age_min/age_max.
+Gotchas: city-radius exclusions refused (3858788); ad set writes one per 30s (613/4841018), space 60s; targeting
+read-back reorders zips, compare as sets. Yardstick: 4-12 leads per 100 link clicks on solar forms; under 2 per 100
+after ~70 clicks = set-up problem.
+
 ## 5. Before saying done
 
 - Report: campaign/ad set/form/ad ids, £/day, sector count, exclusions changed, copy lines changed.

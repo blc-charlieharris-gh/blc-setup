@@ -10,3 +10,7 @@ node_modules/
 # Per-machine skill links made by bin/blc-link-skills
 .claude/skills/
 .agents/skills/
+
+# Test video renders on the mockup pages (too big for git; finals live in videos-for-charlotte)
+blc-notes/docs/mockups/**/*.mp4
+blc-notes/docs/mockups/**/*.mp3

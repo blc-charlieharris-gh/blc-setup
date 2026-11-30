@@ -13,3 +13,5 @@ act_7095438517245067 (InstallrHub) is on `ads_api_access_tier: development_acces
 Working pattern: read `x-business-use-case-usage` on every response; pause when call_count passes ~70 or on code 17; space writes 3s+; make scripts idempotent (skip ad sets already changed, save progress to a file) so a rerun is safe. 33 targeting edits took about an hour paced this way. For bulk on/off or budget edits, Charlotte doing it in Ads Manager (filter by name, select all, toggle/Edit) is faster; then re-check by API, as her MOF toggles didn't save the first time.
 
 Related: [[project_ih_ads_tof_mof_1109]].
+
+17 Nov: building 29 creatives + 29 ads paced at ~2 min per call once usage passed 75% (about 1.5h). API ad set deep copy is capped below 3 objects and async_batch_requests rejected the /copies relative_url, so for "same ads in every ad set" build one ad set by API, then have Charlotte Duplicate it in Ads Manager (seconds) and set targeting/names by API.

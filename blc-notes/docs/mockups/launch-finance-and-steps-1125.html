@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch finance rules: mock-up</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body{font-family:Inter,system-ui,sans-serif}</style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<div class="max-w-5xl mx-auto p-4 sm:p-8 space-y-5">
+  <h1 class="text-2xl font-semibold text-slate-900">Launching an ad: what goes where</h1>
+  <p class="text-sm text-slate-600">One row per kind of ad. The design's finance tag (set in the Library) decides the row. What you pick shows on the preview, with the logo and branding. Logo and branding stay exactly as now: you choose them and see them on the picture.</p>
+
+  <div class="rounded-2xl bg-white border border-slate-200 overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="bg-slate-50 text-left text-xs uppercase text-slate-500">
+        <tr><th class="p-3 w-[22%]">The ad</th><th class="p-3 w-[28%]">Primary text (the words above the ad)</th><th class="p-3 w-[28%]">The creative (the picture)</th><th class="p-3">Your choice</th></tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100 align-top">
+        <tr>
+          <td class="p-3"><b>No finance</b><div class="text-xs text-slate-500 mt-1">e.g. "Cut your bills with solar"</div></td>
+          <td class="p-3">Nothing, unless you choose.</td>
+          <td class="p-3">Nothing, unless you choose.</td>
+          <td class="p-3"><span class="rounded bg-sky-100 text-sky-800 px-1.5 text-xs font-semibold">You choose</span> Same choice as the row below, if you want any.</td>
+        </tr>
+        <tr>
+          <td class="p-3"><b>Mentions finance, no figure</b><div class="text-xs text-slate-500 mt-1">e.g. "Pay monthly", "Spread the cost", "No deposit"</div></td>
+          <td class="p-3" colspan="2">
+            <div class="font-semibold mb-1">You choose what:</div>
+            <div class="flex flex-wrap gap-2 mb-2"><span class="rounded-lg border px-2 py-1">○ Nothing</span><span class="rounded-lg border px-2 py-1">○ Their broker's legal wording <span class="text-xs text-slate-500">(once approved)</span></span><span class="rounded-lg border-2 border-green-600 px-2 py-1">● The general line <span class="text-xs text-slate-500">"Finance available, subject to status and affordability. Terms and conditions apply."</span></span></div>
+            <div class="font-semibold mb-1">And where:</div>
+            <div class="flex flex-wrap gap-2"><span class="rounded-lg border-2 border-green-600 px-2 py-1">☑ Primary text</span><span class="rounded-lg border px-2 py-1">☐ The image (a band under the design)</span></div>
+            <div class="text-xs text-slate-500 mt-2">Starts on: their broker wording if approved, else the general line, on the text. Change it to anything. Never stops the launch.</div>
+          </td>
+          <td class="p-3"><span class="rounded bg-sky-100 text-sky-800 px-1.5 text-xs font-semibold">You choose</span> All of it.</td>
+        </tr>
+        <tr>
+          <td class="p-3"><b>Shows a figure</b><div class="text-xs text-slate-500 mt-1">an amount, an interest rate or 0% APR, e.g. "From £87 a month", "4.6% APR"</div></td>
+          <td class="p-3"><span class="rounded bg-green-100 text-green-800 px-1.5 text-xs font-semibold">Always</span><br>Their broker's legal wording.</td>
+          <td class="p-3">The representative example (worked out from their approved rate and the figure on the ad).</td>
+          <td class="p-3"><span class="rounded bg-sky-100 text-sky-800 px-1.5 text-xs font-semibold">You choose</span> where the representative example goes:<div class="flex flex-wrap gap-2 mt-1"><span class="rounded-lg border-2 border-green-600 px-2 py-1">☑ The image</span><span class="rounded-lg border px-2 py-1">☐ Primary text</span></div><div class="text-xs text-slate-500 mt-1">One or both. Starts on the image.</div></td>
+        </tr>
+        <tr class="bg-red-50">
+          <td class="p-3"><b>Shows a figure, broker wording NOT approved</b></td>
+          <td class="p-3" colspan="3"><span class="rounded bg-red-100 text-red-800 px-1.5 text-xs font-semibold">Can't go live</span> The launch window stops this ad and shows <b>Send the finance ask</b>. Also stops if the picture shows a rate they didn't approve (e.g. 0% when they only offer 12.9%).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="text-lg font-semibold text-slate-900 pt-2">What the finished ads look like</h2>
+  <div class="grid md:grid-cols-3 gap-4">
+    <div class="rounded-2xl bg-white border border-slate-300 overflow-hidden text-sm">
+      <div class="px-3 pt-3 text-xs font-bold uppercase text-slate-500">No finance</div>
+      <div class="p-3 text-slate-800">Cut your bills with solar panels fitted by local experts.</div>
+      <div class="h-32 bg-gradient-to-br from-amber-300 to-orange-500 flex items-center justify-center text-white font-bold">Picture</div>
+    </div>
+    <div class="rounded-2xl bg-white border border-slate-300 overflow-hidden text-sm">
+      <div class="px-3 pt-3 text-xs font-bold uppercase text-slate-500">Mentions finance (HHE, Solar 97)</div>
+      <div class="p-3 text-slate-800">Spread the cost and start saving from day one.<br><br><span class="bg-yellow-100">Finance available, subject to status and affordability. Terms and conditions apply.</span></div>
+      <div class="h-32 bg-gradient-to-br from-sky-300 to-sky-600 flex items-center justify-center text-white font-bold">Picture</div>
+    </div>
+    <div class="rounded-2xl bg-white border border-slate-300 overflow-hidden text-sm">
+      <div class="px-3 pt-3 text-xs font-bold uppercase text-slate-500">Shows a figure (Gas Worx)</div>
+      <div class="p-3 text-slate-800">A new heat pump from £87 a month.<br><br><span class="bg-yellow-100">Gas Worx (Southampton) Ltd is an Introducer Appointed Representative of Ideal Sales Solutions Ltd...</span></div>
+      <div class="h-24 bg-gradient-to-br from-emerald-300 to-emerald-600 flex items-center justify-center text-white font-bold">Picture</div>
+      <div class="bg-[#0c1a2b] text-slate-200 text-[10px] leading-tight text-center px-2 py-1.5"><span class="bg-yellow-500/30">Representative example: cash price £6,000, deposit £0, 120 monthly payments of £86.76. Total payable £10,411.20. 12.19% fixed. Representative 12.9% APR.</span></div>
+    </div>
+  </div>
+  <p class="text-xs text-slate-500">Yellow = what the Hub adds.</p>
+</div>
+</body></html>

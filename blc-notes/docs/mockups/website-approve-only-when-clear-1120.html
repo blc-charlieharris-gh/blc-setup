@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website approval: only when nothing is outstanding</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>body{font-family:Inter,sans-serif}</style>
+</head>
+<body class="bg-[#f6f7f5] text-slate-800">
+<div class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+  <header class="space-y-1">
+    <h1 class="text-2xl font-semibold text-slate-900">Website approval: only when nothing is outstanding</h1>
+    <p class="text-sm text-slate-600">The client's website preview page ("What do you think?" box). Mock-up for approval, 20 Nov.</p>
+  </header>
+
+  <section class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2">
+    <h2 class="text-base font-semibold">The rule</h2>
+    <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
+      <li><b>I approve</b> only shows when every question is answered, every answer is already in the site, and there's no feedback waiting.</li>
+      <li>Answering the last question sends the site back to us, the same as "I'd like some changes": the job goes back to build and our build task comes back with their answers.</li>
+      <li>Once we've put their answers or changes in and published again, they can approve.</li>
+      <li>The approve box loses "Any notes for us": anything to change goes through "I'd like some changes".</li>
+      <li>The same rule is checked when they press Confirm, so an old open page can't get round it.</li>
+    </ul>
+  </section>
+
+  <div class="grid gap-6 md:grid-cols-2">
+    <!-- A -->
+    <section class="space-y-2">
+      <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">A. Questions still to answer (as now)</div>
+      <div class="rounded-[18px] bg-white border border-slate-200 p-5 space-y-3">
+        <div class="text-lg font-extrabold text-slate-800">What do <span class="text-[#3d8b41]">you think?</span></div>
+        <div class="grid grid-cols-2 gap-2">
+          <button class="rounded-full bg-[#3d8b41]/40 text-white text-sm font-semibold py-2.5 cursor-not-allowed">I approve</button>
+          <button class="rounded-full border border-slate-300 text-sm font-semibold py-2.5">I'd like some changes</button>
+        </div>
+        <div class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-sm text-amber-900">Please answer the 2 questions at the top of this page. We'll put your answers in and send you the updated site to approve.</div>
+      </div>
+    </section>
+
+    <!-- B -->
+    <section class="space-y-2">
+      <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">B. Answered, not in the site yet (new)</div>
+      <div class="rounded-[18px] bg-white border border-slate-200 p-5 space-y-3">
+        <div class="text-lg font-extrabold text-slate-800">What do <span class="text-[#3d8b41]">you think?</span></div>
+        <div class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-sm text-amber-900">Thanks for your answers. We're putting them into your site now and will email you when the updated version is ready to approve.</div>
+        <button class="w-full rounded-full border border-slate-300 text-sm font-semibold py-2.5">Something else to change? Tell us</button>
+      </div>
+      <p class="text-xs text-slate-500">Hub: the job goes back to build, the build task comes back: "Back from the client: their answers to put in".</p>
+    </section>
+
+    <!-- C -->
+    <section class="space-y-2">
+      <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">C. Feedback sent (wording fixed)</div>
+      <div class="rounded-[18px] bg-white border border-slate-200 p-5 space-y-3">
+        <div class="text-lg font-extrabold text-slate-800">What do <span class="text-[#3d8b41]">you think?</span></div>
+        <div class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-sm text-amber-900">Thanks for your feedback, we're working on your changes. We'll email you when the updated version is ready to approve.</div>
+        <button class="w-full rounded-full border border-slate-300 text-sm font-semibold py-2.5">Something else to change? Tell us</button>
+      </div>
+      <p class="text-xs text-slate-500">Today this says "or approve when you're happy". The approval is already refused at that point, so the words go.</p>
+    </section>
+
+    <!-- D -->
+    <section class="space-y-2">
+      <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">D. Nothing outstanding: Approve</div>
+      <div class="rounded-[18px] bg-white border border-slate-200 p-5 space-y-3">
+        <div class="text-lg font-extrabold text-slate-800">What do <span class="text-[#3d8b41]">you think?</span></div>
+        <p class="text-sm">Happy with everything? Approving lets us move to the final step.</p>
+        <label class="flex items-start gap-3 rounded-[14px] border border-slate-200 bg-slate-50 px-4 py-3 text-sm"><input type="checkbox" class="mt-0.5 h-5 w-5" checked> <span>I've checked my website and I'm happy for it to go live as it is.</span></label>
+        <p class="text-xs text-slate-500">Something to change? Go back and choose "I'd like some changes".</p>
+        <div class="flex gap-2">
+          <button class="rounded-full bg-[#3d8b41] text-white text-sm font-semibold px-5 py-2.5">Confirm approval</button>
+          <button class="rounded-full border border-slate-300 text-sm font-semibold px-5 py-2.5">Back</button>
+        </div>
+      </div>
+      <p class="text-xs text-slate-500">The "Any notes for us (optional)" box is gone.</p>
+    </section>
+  </div>
+
+  <section class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2">
+    <h2 class="text-base font-semibold">Question for you</h2>
+    <p class="text-sm text-slate-700">Websites only, or the same rule for logo, Google profile and social approvals on the portal too?</p>
+  </section>
+</div>
+</body></html>

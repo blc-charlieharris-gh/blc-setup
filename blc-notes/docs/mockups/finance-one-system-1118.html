@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance: one system</title>
+<script src="https://cdn.tailwindcss.com/3.4.1"></script>
+<style>body{font-family:Inter,system-ui,sans-serif}</style>
+</head>
+<body class="bg-[#fbfbfc] text-slate-800">
+<div class="max-w-5xl mx-auto px-4 py-8 space-y-10">
+
+<header class="space-y-2">
+  <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Mock-up, 18 Nov</div>
+  <h1 class="text-2xl font-semibold text-slate-900">Finance: one system</h1>
+  <p class="text-sm text-slate-600 max-w-3xl">One finance record per client. It can be filled from four places, and whatever fills it updates the same things every time. Numbered sections below are each screen that changes.</p>
+</header>
+
+<!-- 0. Flow -->
+<section class="space-y-3">
+  <h2 class="text-base font-semibold text-slate-900">How it links</h2>
+  <div class="grid gap-3 lg:grid-cols-[1fr_auto_1fr_auto_1.3fr] items-center">
+    <div class="space-y-2">
+      <div class="text-xs font-semibold uppercase text-slate-500">Comes in from</div>
+      <div class="rounded-lg border bg-white p-2.5 text-sm"><b>1. Onboarding form</b><br><span class="text-slate-500 text-xs">Yes/no, optional legal statement</span></div>
+      <div class="rounded-lg border bg-white p-2.5 text-sm"><b>2. Their portal, Settings &gt; Finance</b><br><span class="text-slate-500 text-xs">Always there, approve or change</span></div>
+      <div class="rounded-lg border bg-white p-2.5 text-sm"><b>4. Client card, Finance box</b><br><span class="text-slate-500 text-xs">Staff fill it, send it for approval</span></div>
+      <div class="rounded-lg border bg-white p-2.5 text-sm"><b>Pasted email</b> (client update)<br><span class="text-slate-500 text-xs">Staff copy it into the Finance box</span></div>
+    </div>
+    <div class="hidden lg:block text-2xl text-slate-300">→</div>
+    <div class="rounded-xl border-2 border-green-600 bg-green-50 p-4 text-sm space-y-1">
+      <div class="font-semibold text-green-900">The finance record</div>
+      <div class="text-green-900/80 text-xs">On the client's company</div>
+      <ul class="text-xs text-green-900 list-disc pl-4 space-y-0.5 mt-2">
+        <li>Offers finance: yes / no / not known</li>
+        <li>Kinds, provider</li>
+        <li>Legal statement</li>
+        <li>Representative example (APR, years, deposit)</li>
+        <li>Status: <b>approved</b> / <b>waiting on them</b> / <b>none</b></li>
+      </ul>
+    </div>
+    <div class="hidden lg:block text-2xl text-slate-300">→</div>
+    <div class="space-y-2">
+      <div class="text-xs font-semibold uppercase text-slate-500">Updates</div>
+      <div class="rounded-lg border bg-white p-2.5 text-sm"><b>Ads</b>: finance wording on downloads, launch and the picker, automatically</div>
+      <div class="rounded-lg border bg-white p-2.5 text-sm"><b>3. Client update</b> when they change it: website footer, social, any build, same steps as any other update</div>
+      <div class="rounded-lg border bg-white p-2.5 text-sm"><b>5. Email builder</b>: "Finance details to approve" while it's waiting</div>
+      <div class="rounded-lg border bg-white p-2.5 text-sm"><b>6. Client clean-up card</b>: Erin's chase list</div>
+    </div>
+  </div>
+  <div class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+    <b>The one rule for ads:</b> until their statement is approved, finance ads use the general wording only ("Finance available, subject to status"), with no monthly prices. Once approved, monthly prices and their legal statement unlock. If anyone changes the statement afterwards, ads keep the last approved one until they approve the new one.
+  </div>
+</section>
+
+<!-- 1. Onboarding -->
+<section class="space-y-3">
+  <h2 class="text-base font-semibold text-slate-900">1. Onboarding form</h2>
+  <p class="text-sm text-slate-600">Today the form asks yes/no only. New: if yes, an optional box for their legal statement with the note you asked for. If they fill it in, it counts as approved (they gave it to us). If they skip it, the client card shows "Not on file" and the chase starts (section 6).</p>
+  <div class="max-w-xl rounded-2xl border bg-white p-5 space-y-4 shadow-sm">
+    <div class="text-sm font-semibold text-slate-900">Do you offer finance?</div>
+    <div class="flex gap-4 text-sm"><label class="flex items-center gap-1.5"><input type="radio" checked class="accent-green-700"> Yes</label><label class="flex items-center gap-1.5"><input type="radio" class="accent-green-700"> No</label></div>
+    <div class="space-y-1">
+      <div class="text-sm font-semibold text-slate-900">Your finance legal statement <span class="font-normal text-slate-500">(optional)</span></div>
+      <div class="text-xs text-slate-500">The wording your finance broker gave you, usually starting "We are an appointed representative of…". It goes in your website footer and on your finance ads.</div>
+      <textarea rows="3" class="w-full rounded-lg border border-slate-300 p-2 text-sm" placeholder="Paste it here if you have it to hand"></textarea>
+      <div class="rounded-lg bg-slate-50 border border-slate-200 p-2.5 text-xs text-slate-700">Don't have it to hand? Skip this. Until we have your approved wording, your finance ads can only say "finance available", with no monthly prices. We'll follow up to get it.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Portal -->
+<section class="space-y-3">
+  <h2 class="text-base font-semibold text-slate-900">2. Their portal, Settings &gt; Finance (always there)</h2>
+  <p class="text-sm text-slate-600">Today the Finance tab only shows once we've sent an ask. New: every client has it. Three states:</p>
+  <div class="grid gap-4 lg:grid-cols-3">
+    <div class="rounded-xl border bg-white p-4 space-y-2 text-sm">
+      <div class="text-xs font-semibold text-slate-500">Never asked / not known</div>
+      <div class="font-bold text-slate-900">Your finance details</div>
+      <p class="text-slate-700">Do you offer finance to your customers? Add your details and we'll use them on your website and finance ads.</p>
+      <button class="rounded-lg bg-[#357539] text-white px-3 py-1.5 text-sm">Add finance details</button>
+      <div class="text-xs text-slate-500">Opens the same form as an ask, starting empty.</div>
+    </div>
+    <div class="rounded-xl border border-amber-300 bg-white p-4 space-y-2 text-sm">
+      <div class="text-xs font-semibold text-amber-700">Sent by us, waiting (badge 1)</div>
+      <div class="font-bold text-slate-900">Your finance details</div>
+      <p class="text-slate-700">We'll use these on your website and your finance ads. Please check them, change anything that's wrong, then approve.</p>
+      <div class="text-xs text-slate-500">The two-part form you saw this afternoon (legal statement + representative example). No change.</div>
+    </div>
+    <div class="rounded-xl border bg-white p-4 space-y-2 text-sm">
+      <div class="flex justify-between items-center"><span class="text-xs font-semibold text-green-700">Approved</span><button class="rounded-lg border px-2 py-0.5 text-xs">Change</button></div>
+      <div class="font-bold text-slate-900">Your finance details</div>
+      <div class="text-slate-700">Warm Homes Loan, Loan · 4.6% APR · 10 years · 0% upfront · Phoenix…</div>
+      <div class="text-xs text-slate-500">Also shows "You told us you don't offer finance" with Change, so a No can become a Yes.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Client update -->
+<section class="space-y-3">
+  <h2 class="text-base font-semibold text-slate-900">3. A change on their portal = a client update</h2>
+  <p class="text-sm text-slate-600">Today a portal approval adds the generic piece "They answered a client card question". New: its own line, saying what changed, on the same client update as everything else. It goes through the usual steps (reply, sales, details, builds), so it reaches open builds and offers Add a task / Not needed on finished ones (website footer, social bios).</p>
+  <div class="max-w-2xl rounded-xl border bg-white p-4 space-y-3 text-sm shadow-sm">
+    <div class="flex items-center justify-between"><div class="font-semibold text-slate-900">Client update: Elect Building and Maintenance</div><span class="text-xs rounded-full bg-amber-100 text-amber-800 px-2 py-0.5">New</span></div>
+    <div class="rounded-lg border border-slate-200 p-3 space-y-1.5">
+      <div class="font-medium text-slate-900">They changed their finance details (18 Nov)</div>
+      <div class="text-xs text-slate-600 grid grid-cols-[110px_1fr] gap-x-2 gap-y-1">
+        <span class="text-slate-500">Legal statement</span><span><s class="text-slate-400">Phoenix Personal Finance…</s> → Phoenix Financial Consultants Limited…</span>
+        <span class="text-slate-500">APR</span><span>4.6% (same)</span>
+        <span class="text-slate-500">Loan length</span><span><s class="text-slate-400">10 years</s> → 7 years</span>
+      </div>
+      <div class="text-xs text-green-800">Ads already use the new wording. Website footer and social: pick below.</div>
+    </div>
+    <div class="space-y-1.5">
+      <div class="text-xs font-semibold text-slate-500 uppercase">Builds</div>
+      <div class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2"><span>Website (Done)</span><span class="flex gap-2"><button class="rounded-lg bg-[#357539] text-white px-2.5 py-1 text-xs">Add a task</button><button class="rounded-lg border bg-white px-2.5 py-1 text-xs">Not needed</button></span></div>
+      <div class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2"><span>Social set-up (Done)</span><span class="flex gap-2"><button class="rounded-lg border bg-white px-2.5 py-1 text-xs">Add a task</button><button class="rounded-lg border bg-white px-2.5 py-1 text-xs">Not needed</button></span></div>
+    </div>
+  </div>
+  <p class="text-xs text-slate-500">A first approval of what we sent them (nothing changed) adds the line "They approved their finance details" so the website footer still gets checked. If they changed nothing at all on a re-approve, no piece.</p>
+</section>
+
+<!-- 4. Client card -->
+<section class="space-y-3">
+  <h2 class="text-base font-semibold text-slate-900">4. Client card, Finance box</h2>
+  <p class="text-sm text-slate-600">The box you have now, plus a status line at the top (so Erin knows where it stands) and the ad blocks that today sit under Elements &gt; Legal &gt; Client specific.</p>
+  <div class="max-w-2xl rounded-xl border bg-white p-4 space-y-3 text-sm shadow-sm">
+    <div class="flex items-center justify-between"><div class="font-semibold text-slate-900">Finance</div>
+      <div class="flex gap-1 text-xs"><span class="rounded-full bg-green-100 text-green-800 px-2 py-0.5">Offers finance</span><span class="rounded-full bg-amber-100 text-amber-800 px-2 py-0.5">Sent 18 Nov, waiting 3 days</span></div></div>
+    <div class="text-xs text-slate-500">Other states: "Approved 18 Nov (their portal)" · "Approved on their form" · "Changed since approval, not sent" · "Not on file"</div>
+    <div class="rounded-lg bg-slate-50 border p-3 text-xs text-slate-500">Do they offer finance? (Yes / No / Not asked) · 1. Legal statement · 2. Representative example · Save · Send to their portal <i>(as built today)</i></div>
+    <details open class="rounded-lg border p-3">
+      <summary class="font-medium text-slate-900 cursor-pointer">Ad blocks (moved from Elements)</summary>
+      <div class="mt-2 grid gap-2 sm:grid-cols-2 text-xs">
+        <div class="rounded-lg bg-slate-50 p-2"><div class="font-semibold text-slate-500">Heat pumps: showing a price</div>Heat pumps from £4,500 after the grant.</div>
+        <div class="rounded-lg bg-slate-50 p-2"><div class="font-semibold text-slate-500">Heat pumps: monthly from £47</div>From £46.65 a month… + their legal statement. <span class="text-amber-700">Only once approved.</span></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- 5. Email builder -->
+<section class="space-y-3">
+  <h2 class="text-base font-semibold text-slate-900">5. Email builder</h2>
+  <p class="text-sm text-slate-600">A new section that ticks itself while a finance ask is waiting on them, next to the other "waiting on you" sections. It goes in whatever email Erin is already sending. No separate weekly chase email.</p>
+  <div class="max-w-2xl rounded-xl border bg-white p-4 space-y-2 text-sm shadow-sm">
+    <label class="flex items-start gap-2"><input type="checkbox" checked class="mt-1 accent-green-700"><span><b>Finance details to approve</b><span class="block text-xs text-slate-500">Waiting since 18 Nov. Ticked because it's open.</span></span></label>
+    <div class="rounded-lg border-l-4 border-green-700 bg-slate-50 p-3 text-slate-700">
+      <div class="font-semibold text-slate-900">Your finance details</div>
+      Please check and approve your finance details on your page. Until then your finance ads can only say "finance available", without monthly prices.
+      <div class="mt-2"><span class="rounded-lg bg-[#357539] text-white px-3 py-1 text-xs">Check my finance details</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Chase -->
+<section class="space-y-3">
+  <h2 class="text-base font-semibold text-slate-900">6. When to chase: Client clean-up card</h2>
+  <p class="text-sm text-slate-600">The card already has "Finance wording missing" and "Finance not answered", but they go quiet for 14 days after any ask and never say how long it's been. New: one finance line per client with the reason and days waiting.</p>
+  <div class="max-w-2xl rounded-xl border bg-white p-4 space-y-2 text-sm shadow-sm">
+    <div class="font-semibold text-slate-900">Client clean-up</div>
+    <div class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2"><span><b>Elect</b>: finance details sent 18 Nov, not approved <span class="text-amber-700">(5 days)</span></span><button class="rounded-lg border bg-white px-2.5 py-1 text-xs">Email them</button></div>
+    <div class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2"><span><b>Energe</b>: offers finance, no legal statement on file</span><button class="rounded-lg border bg-white px-2.5 py-1 text-xs">Open Finance</button></div>
+    <div class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2"><span><b>Madola</b>: finance not answered</span><button class="rounded-lg border bg-white px-2.5 py-1 text-xs">Open Finance</button></div>
+    <div class="text-xs text-slate-500">"Sent, not approved" shows after 3 working days and stays until they approve. "Email them" opens the email builder with section 5 ticked.</div>
+  </div>
+</section>
+
+<!-- 7. Elements -->
+<section class="space-y-3">
+  <h2 class="text-base font-semibold text-slate-900">7. Library &gt; Elements &gt; Legal</h2>
+  <p class="text-sm text-slate-600">General only. The "Client specific" list goes; each client's blocks live on their client card (section 4). The launch checklist window still shows the client's blocks, read from the same place.</p>
+  <div class="max-w-2xl rounded-xl border bg-white p-4 space-y-2 text-sm shadow-sm">
+    <div class="font-semibold text-slate-900">General: for any client's ad</div>
+    <div class="text-xs text-slate-500">For clients who offer finance but haven't approved their own details yet. No figures, no provider.</div>
+    <div class="rounded-lg bg-slate-50 p-2 text-xs">Finance available, subject to status. Ask us about spreading the cost.</div>
+    <div class="rounded-lg border border-dashed p-2 text-xs text-slate-500">Client finance wording now lives on each client card, Finance.</div>
+  </div>
+</section>
+
+<section class="rounded-xl border bg-white p-4 text-sm space-y-1">
+  <div class="font-semibold text-slate-900">Not changing</div>
+  <ul class="list-disc pl-5 text-slate-700 space-y-0.5">
+    <li>Wording a client typed on their own form counts as approved (same as now).</li>
+    <li>Website sign-off still waits for finance approval when they offer finance.</li>
+    <li>Green Tide stays yes/no only.</li>
+  </ul>
+</section>
+
+</div>
+</body>
+</html>

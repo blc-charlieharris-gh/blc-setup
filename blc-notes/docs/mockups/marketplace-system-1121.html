@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketplace system plan</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:Inter,sans-serif}
+.tab[aria-selected="true"]{background:#357539;color:#fff;border-color:#357539}
+.view[aria-selected="true"]{background:#0f172a;color:#fff;border-color:#0f172a}
+.pill{display:inline-flex;align-items:center;gap:.25rem;border-radius:9999px;padding:.1rem .5rem;font-size:.75rem;font-weight:500}
+table td,table th{padding:.4rem .6rem;text-align:left;vertical-align:top}
+</style>
+</head>
+<body class="bg-[#fbfbfc] text-slate-800">
+<div class="max-w-5xl mx-auto px-4 py-8 space-y-6">
+  <header class="space-y-1">
+    <h1 class="text-2xl font-semibold text-slate-900">New marketplace clients: the full system</h1>
+    <p class="text-sm text-slate-600">Plan, gaps and mock-ups for sign-off, 21 Nov. Figures marked "live" come from the Hub's data today; mock-up figures are examples close to real ones.</p>
+  </header>
+
+  <nav class="flex flex-wrap gap-2" role="tablist">
+    <button class="tab rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium" data-tab="goal" aria-selected="true">1. What we're trying to do</button>
+    <button class="tab rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium" data-tab="journey">2. Step by step</button>
+    <button class="tab rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium" data-tab="gaps">3. Every gap</button>
+    <button class="tab rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium" data-tab="mock">4. Mock-ups</button>
+    <button class="tab rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium" data-tab="decide">5. Your decisions and build order</button>
+  </nav>
+
+  <!-- ============ 1. GOAL ============ -->
+  <section data-panel="goal" class="space-y-6">
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+      <h2 class="text-base font-semibold">The aim, in one sentence</h2>
+      <p class="text-[15px] leading-relaxed">Every new marketplace client gets the surveys they bought <b>within 2 weeks of their ads going live</b>, at <b>no more than £120 of our ad spend per survey</b>, with <b>no money spent on areas nobody can take</b>, <b>no two ad sets paying for the same homes</b>, and <b>no ad set ever running with nobody live on it</b>.</p>
+      <p class="text-sm text-slate-600">Fast matters because a client filled quickly is far more likely to renew. Cheap matters because we front the ad spend: every pound over £120 a survey comes out of our margin.</p>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-xl bg-white border border-slate-200 p-4"><div class="text-xs text-slate-500">They pay</div><div class="text-2xl font-semibold">£200</div><div class="text-xs text-slate-500">a survey (£2,000 for 10). RSSS and My Energy Care pay £180.</div></div>
+      <div class="rounded-xl bg-white border border-slate-200 p-4"><div class="text-xs text-slate-500">Our limit</div><div class="text-2xl font-semibold">£120</div><div class="text-xs text-slate-500">ad cost per survey, so we keep at least £80.</div></div>
+      <div class="rounded-xl bg-white border border-slate-200 p-4"><div class="text-xs text-slate-500">Target</div><div class="text-2xl font-semibold">2 weeks</div><div class="text-xs text-slate-500">from their ads going live to all surveys booked.</div></div>
+      <div class="rounded-xl bg-white border border-slate-200 p-4"><div class="text-xs text-slate-500">Rule of thumb</div><div class="text-2xl font-semibold">~34 leads</div><div class="text-xs text-slate-500">in their area for 10 surveys at a 30% booking rate, arriving by day 10 so they have time to book.</div></div>
+    </div>
+
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+      <h2 class="text-base font-semibold">Where we are today (live)</h2>
+      <ul class="list-disc pl-5 text-sm space-y-2 text-slate-700">
+        <li><b>2 of 6 filled within 2 weeks of going live.</b> Counted from the day their first ad set was linked to their 10th survey: Castle Eco 10 days, Links Energy 13, Cozy Home 20, RSSS 22, Southernsolar 37. Plumb Guys has 9 of 10 after 5 weeks. Still running: Infused Solar 8 in 2 weeks (on pace), My Energy Care 7 of 20 in 11 days (behind).</li>
+        <li><b>Time before going live is not counted.</b> Infused Solar waited because other work came first, which was our choice. Harvard Heating, L W Heating and Core Electrics show as paid in the Hub but have not finished paying, so their orders say "paid" too early.</li>
+        <li><b>Clients put on ad sets that hardly reach them.</b> RSSS on AS01: 2 of its 52 leads were in their area. My Energy Care on AS01: it passed on areas (9 of AS01's 14 areas are theirs) but cost roughly £58 per lead in their area, against roughly £19 on AS05.</li>
+        <li><b>Possibly more surveys given than bought.</b> Not cancelled, placed since their order started: Links Energy 15, RSSS 13, Cozy Home 13, Infused Solar 11, against 10 bought. Some may be the allowance for cancellations. Every extra one is ad spend we aren't paid for. To check in the audit.</li>
+        <li><b>6 orders have no price saved</b> (Smart Energie, L W Heating, Castle Eco, Infused Solar, Cozy Home, Core Electrics), so the Hub can't work out profit for them.</li>
+      </ul>
+      <p class="text-xs text-slate-500">Fixed today and merged: unlinking someone no longer moves their past spend to "on no client", and each client now shows their booking rate when live.</p>
+    </div>
+
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+      <h2 class="text-base font-semibold">The two area questions (the heart of setup)</h2>
+      <div class="grid gap-4 sm:grid-cols-2 text-sm">
+        <div class="rounded-xl bg-slate-50 p-4 space-y-1"><div class="font-semibold">Question 1: does it cover enough of THEIR areas?</div><p>Looks from the client's side. RSSS works in 13 areas; AS01 reaches 2 of them (Bradford, Halifax), about 15%.</p></div>
+        <div class="rounded-xl bg-slate-50 p-4 space-y-1"><div class="font-semibold">Question 2: are enough of ITS areas theirs?</div><p>Looks from the ad set's side, where our money goes. AS01 targets 14 areas; 2 are RSSS's, about 14%. So about 86p of every £1 reaches places they don't work.</p></div>
+      </div>
+      <p class="text-sm text-slate-600">Setup today only asks question 1. Both are needed before launch. After launch, the real lead share and cost per lead take over, because areas can pass and the cost can still be poor (My Energy Care on AS01).</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. JOURNEY ============ -->
+  <section data-panel="journey" class="space-y-4 hidden">
+    <p class="text-sm text-slate-600">Each step: what the Hub does, what you see, and what's missing today. Gap numbers match tab 3.</p>
+
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2">
+      <h2 class="text-base font-semibold">Step 1. Before the sale: can we reach them under £120?</h2>
+      <p class="text-sm"><b>The Hub:</b> sales paste the client's postcode areas into an area check. It shows which ad sets already reach them (both questions), any areas we can only reach expensively, whether a new ad set would be needed, and a rough cost per survey.</p>
+      <p class="text-sm"><b>You see:</b> "Good to sell", "Sell, but leave out Bradford and Halifax", or "These 6 areas would cost about £190 a survey".</p>
+      <p class="text-sm text-amber-800"><b>Today:</b> nothing. We can sell areas we can't serve at a profit (gap 5).</p>
+    </div>
+
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2">
+      <h2 class="text-base font-semibold">Step 2. Paid: the clock starts</h2>
+      <p class="text-sm"><b>The Hub:</b> the order needs its price (or uses £200 if you choose a default). From the day paid, the Hub counts days until their ads are live. After 5 working days with no ads live, an Actions card says what's holding it up (form, call, access, ad set).</p>
+      <p class="text-sm text-amber-800"><b>Today:</b> price is optional (gap 6) and nothing flags a paid client whose ads haven't started (gap 7).</p>
+    </div>
+
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+      <h2 class="text-base font-semibold">Step 3. Choosing their ad sets</h2>
+      <ol class="list-decimal pl-5 text-sm space-y-2">
+        <li><b>Rule A, both questions.</b> An existing ad set is only suggested if it covers a useful part of their areas (question 1) <i>and</i> at least half of its areas are theirs (question 2, threshold for you to set).</li>
+        <li><b>Rule B, never the same homes twice.</b> A new ad set is never built over areas another ad set already targets, even to get someone to 100%. Two ad sets on the same homes pay Meta twice and bid against each other.</li>
+        <li><b>Rule C, leftover areas.</b> If an area they want is inside another ad set that fails rule A, leave it out, as long as they're still at 70% coverage or more.</li>
+        <li><b>Rule D, their own ad set at 80% or more needs no others.</b> Once a custom ad set covers 80% of their areas, the Hub offers to unlink anything linked before it existed (RSSS would have come off AS01 on 20 Oct).</li>
+        <li><b>Rule E, areas with no good answer.</b> If some areas fail everything and can't be left out, setup shows a warning with the expected cost per survey, and you choose: go on anyway knowing the cost (for example while the other client on it also needs leads), take those areas off them with sales agreeing it, or build an ad set only for areas nobody targets yet.</li>
+      </ol>
+      <p class="text-sm text-amber-800"><b>Today:</b> setup only asks question 1 (gap 1), links any ad set that adds even one area and labels it "Good fit: covers the rest" (gap 2: that's exactly what it said for AS01 and RSSS), never re-checks once a new ad set is built (gap 3), and gives no warning for expensive areas (gap 4).</p>
+    </div>
+
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2">
+      <h2 class="text-base font-semibold">Step 4. Launch: the budget the order needs</h2>
+      <p class="text-sm"><b>The Hub works it out:</b> leads needed = surveys left ÷ booking rate. They need to arrive by day 10. Daily budget = leads needed × cost per lead in their area ÷ days to day 10.</p>
+      <p class="text-sm"><b>Example (Smart Energie, new):</b> 10 surveys ÷ 30% = 34 leads; at about £25 a lead (our recent average) over 10 days = about <b>£85 a day</b>. Expected ad cost per survey about £85, under the £120 limit.</p>
+      <p class="text-sm"><b>Shared ad set:</b> its leads land where the demand is, not where the client who needs them is. So the Hub works out how many total leads the ad set must bring for each Live client who still needs leads (their leads needed ÷ their share of its leads), takes the biggest, and shows how many of those leads would be useful. If one small-share client drives the budget while the other is full, it says so and suggests their own ad set instead of more budget.</p>
+      <p class="text-sm text-amber-800"><b>Today:</b> budgets are set by hand with no advice (gap 8), and nothing spots spend going on a full client's areas (gap 17).</p>
+    </div>
+
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2">
+      <h2 class="text-base font-semibold">Step 5. Day 3 to 4: is it working?</h2>
+      <p class="text-sm"><b>The Hub checks each client on each ad set:</b> cost per lead in their area, and how many of their leads booked within 5 days. Then one Taskboard task:</p>
+      <ul class="list-disc pl-5 text-sm space-y-1">
+        <li><span class="pill bg-green-100 text-green-800">On track</span> expected cost per survey under £120 and enough leads coming: keep the budget, or raise it if they're behind.</li>
+        <li><span class="pill bg-amber-100 text-amber-900">Behind</span> cost fine but too few leads: raise the budget 20 to 30%, again in 2 to 3 days if needed.</li>
+        <li><span class="pill bg-red-100 text-red-700">Too dear</span> expected cost per survey over £120: cut back and fix the ad set (creative, form), no extra budget.</li>
+      </ul>
+      <p class="text-sm text-amber-800"><b>Today:</b> the Hub assumes 30% for about 3 weeks, until 20 leads are 14 days old (gap 9).</p>
+    </div>
+
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2">
+      <h2 class="text-base font-semibold">Step 6. Ramp and coast</h2>
+      <p class="text-sm"><b>The Hub:</b> budget tasks in steps, then the existing pacing: pause once their open leads will fill the order, turn back on if they fall short. New: the turn-back-on task checks the cost first, and the Hub stops placing leads once the order and an agreed cancellation allowance are met.</p>
+      <p class="text-sm text-amber-800"><b>Today:</b> "Turn AS01 back on: My Energy Care has 20 left" (10 Nov) never looked at cost (gap 10), and some clients may have been given more than they bought (gap 15).</p>
+    </div>
+
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2">
+      <h2 class="text-base font-semibold">Step 7. One client on two ad sets</h2>
+      <p class="text-sm"><b>The Hub:</b> a scorecard per ad set in their Details: share of its leads in their area, cost per lead in their area, early bookings, cost per survey against £120. A Taskboard task "Unlink My Energy Care from AS01?" when, after 15 leads in their area on each, one costs 1.5 times or more per survey than the other, or goes over £120, and the other can still bring enough.</p>
+      <p class="text-sm"><b>The task says plainly what happens:</b> past days stay as they were; from today the ad set's cost goes to whoever is left; leads in this client's areas go to nobody unless the other client covers them; so lower its budget or switch it off if nobody else needs it.</p>
+      <p class="text-sm text-amber-800"><b>Today:</b> no comparison and no task (gap 11), and unlinking drops their open leads from the forecast, which can ask for more spend too soon (gap 12).</p>
+    </div>
+
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2">
+      <h2 class="text-base font-semibold">Step 8. Pausing or unlinking: never leave an ad set running with nobody</h2>
+      <p class="text-sm"><b>The Hub:</b> at the moment you press Pause or Unlink, if that leaves the ad set with nobody live, the confirm says so with a "Switch it off in Meta now" button. Safety net: a red Actions card for any ad set on in Meta with nobody linked, or only paused clients.</p>
+      <p class="text-sm text-amber-800"><b>Today:</b> no prompt at pause or unlink, and the red card misses ad sets with nobody linked at all (gap 13).</p>
+    </div>
+
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2">
+      <h2 class="text-base font-semibold">Step 9. After an unlink: was it the right call?</h2>
+      <p class="text-sm"><b>The Hub:</b> keeps counting their open leads from that ad set until they go cold. If surveys keep coming from it and its cost per survey for them turns out under £120, a task: "AS01 has booked 3 surveys for My Energy Care since you unlinked it: think about linking it back."</p>
+    </div>
+
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2">
+      <h2 class="text-base font-semibold">Step 10. Renewal</h2>
+      <p class="text-sm"><b>The Hub:</b> the 80% card's Email sales opens with "They've sat 80% now: reach out for a renewal" ticked. If they renew before running out, the pacing carries straight on with no gap in their ads.</p>
+      <p class="text-sm text-amber-800"><b>Today:</b> the tick goes grey when the card fired on bookings but the tick counts surveys sat, so you type it by hand (gap 16).</p>
+    </div>
+
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2">
+      <h2 class="text-base font-semibold">Step 11. Reporting: what each client really cost us</h2>
+      <p class="text-sm"><b>Shared ad set cost:</b> a lead that was booked costs whoever it was booked with; a lead nobody booked is split half each where both cover it. Past days are never rewritten. Each client shows profit per survey (price minus our ad cost per survey) and turns red over £120.</p>
+      <p class="text-sm text-amber-800"><b>Today:</b> every lead in a shared area is split half each, even when only one client got the survey, so Castle pays half for Cozy's surveys (gap 14).</p>
+    </div>
+  </section>
+
+  <!-- ============ 3. GAPS ============ -->
+  <section data-panel="gaps" class="space-y-3 hidden">
+    <p class="text-sm text-slate-600">Every gap found, in plain words, with the fix and what it means.</p>
+    <div id="gapList" class="space-y-3"></div>
+  </section>
+
+  <!-- ============ 4. MOCK-UPS ============ -->
+  <section data-panel="mock" class="space-y-4 hidden">
+    <div class="flex flex-wrap gap-2">
+      <button class="view rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium" data-view="m-setup" aria-selected="true">Setup: choose ad sets</button>
+      <button class="view rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium" data-view="m-recheck">Setup: re-check after a new ad set</button>
+      <button class="view rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium" data-view="m-warn">Setup: areas with no good answer</button>
+      <button class="view rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium" data-view="m-budget">Launch budget task</button>
+      <button class="view rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium" data-view="m-check">Day 4 check</button>
+      <button class="view rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium" data-view="m-score">Client scorecard</button>
+      <button class="view rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium" data-view="m-unlink">Unlink task</button>
+      <button class="view rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium" data-view="m-pause">Pause confirm</button>
+      <button class="view rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium" data-view="m-red">Red card: nobody on it</button>
+      <button class="view rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium" data-view="m-back">Link back task</button>
+      <button class="view rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium" data-view="m-sales">Email sales: renewal</button>
+      <button class="view rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium" data-view="m-area">Sales area check</button>
+      <button class="view rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium" data-view="m-paid">Paid, ads not live</button>
+    </div>
+
+    <!-- Setup -->
+    <div data-vpanel="m-setup" class="space-y-2">
+      <p class="text-xs text-slate-500">Client card &gt; Connect their area ad set. RSSS as it should have looked on 20 Oct.</p>
+      <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-4">
+        <div class="text-lg font-semibold">Connect their area ad set: Renewable Sales and Service Solutions</div>
+        <p class="text-sm text-slate-600">They cover 13 areas. Aim: 70% or more, without paying for the same homes twice.</p>
+        <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="text-xs text-slate-500 border-b"><tr><th>Ad set</th><th>Covers of their areas</th><th>Their share of the ad set</th><th>Verdict</th></tr></thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr><td class="font-medium">New ad set</td><td>11 of 13 (85%)</td><td>11 of 11 (100%)</td><td><span class="pill bg-green-100 text-green-800">Build it</span><div class="text-xs text-slate-500 mt-1">DE, DN, HD, HG, HU, LN, LS, NG, S, WF, YO. Nobody targets these yet.</div></td></tr>
+            <tr><td class="font-medium">AS01</td><td>2 of 13 (15%)</td><td>2 of 14 (14%)</td><td><span class="pill bg-red-100 text-red-700">Don't link</span><div class="text-xs text-slate-500 mt-1">They'd be 14% of it: about 86p of every £1 reaches places they don't work. Leave Bradford and Halifax out: they're still 85% covered.</div></td></tr>
+            <tr><td class="font-medium">AS04</td><td>11 of 13 (85%)</td><td>11 of 26 (42%)</td><td><span class="pill bg-amber-100 text-amber-900">Only if Cozy needs leads too</span><div class="text-xs text-slate-500 mt-1">Under half of it is theirs. Good while Cozy Home also needs leads; poor once Cozy is full.</div></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="rounded-lg bg-slate-50 p-3 text-sm"><b>Result:</b> build a new ad set for 11 areas (85% covered). Bradford and Halifax left out: no good ad set reaches them and the rest passes 70%.</div>
+        <div class="flex gap-2"><button class="rounded-lg bg-[#357539] px-3 py-1.5 text-sm font-medium text-white">Build the new ad set</button><button class="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium">Change areas</button></div>
+      </div>
+    </div>
+
+    <!-- Recheck -->
+    <div data-vpanel="m-recheck" class="space-y-2 hidden">
+      <p class="text-xs text-slate-500">Shows on the client card once a new ad set of theirs goes live, when an older link adds little.</p>
+      <div class="rounded-2xl bg-white border border-amber-200 bg-amber-50 p-5 space-y-3">
+        <div class="font-semibold text-amber-900">AS05 now covers 11 of their 13 areas (85%). AS01 isn't needed.</div>
+        <p class="text-sm text-amber-900">AS01 only adds Bradford and Halifax, and they're 14% of it. Since 20 Oct it brought them 2 leads out of 52. Unlinking keeps every past day as it was.</p>
+        <p class="text-sm text-amber-900"><b>After unlinking:</b> Links Energy is still on AS01, so it keeps running for them. Nothing else to do.</p>
+        <div class="flex gap-2"><button class="rounded-lg bg-[#357539] px-3 py-1.5 text-sm font-medium text-white">Unlink AS01</button><button class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium">Keep it</button></div>
+      </div>
+    </div>
+
+    <!-- Warn -->
+    <div data-vpanel="m-warn" class="space-y-2 hidden">
+      <p class="text-xs text-slate-500">Setup, when some areas fail both questions and can't be left out (made-up client).</p>
+      <div class="rounded-2xl bg-white border border-red-200 p-5 space-y-3">
+        <div class="font-semibold text-red-700">6 of their 15 areas have no good ad set</div>
+        <p class="text-sm">Without them they're at 60%, under the 70% target. The only ad set reaching them is AS01, where they'd be 3 of its 14 areas (21%). Expected ad cost per survey for them: <b>about £190</b>, over the £120 limit.</p>
+        <div class="grid gap-2 sm:grid-cols-3 text-sm">
+          <div class="rounded-lg border border-slate-200 p-3"><div class="font-medium">Link AS01 anyway</div><div class="text-xs text-slate-500">Worth it only while the other client on AS01 also needs leads. The Hub watches the cost and says if it goes over £120.</div></div>
+          <div class="rounded-lg border border-slate-200 p-3"><div class="font-medium">Take those areas off them</div><div class="text-xs text-slate-500">Sales agree it with the client first. Their order is then judged on the areas we can reach.</div></div>
+          <div class="rounded-lg border border-slate-200 p-3"><div class="font-medium">New ad set for untargeted areas only</div><div class="text-xs text-slate-500">Only areas nobody targets yet (here: 2 of the 6). Never over AS01's.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Budget -->
+    <div data-vpanel="m-budget" class="space-y-2 hidden">
+      <p class="text-xs text-slate-500">Taskboard task the day their ad set is linked.</p>
+      <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+        <div class="text-lg font-semibold">Set AS08 to £85 a day: Smart Energie</div>
+        <div class="text-sm space-y-1">
+          <div>10 surveys to fill by <b>5 Dec</b> (2 weeks from today).</div>
+          <div>Leads needed: 10 ÷ 30% booking rate = <b>34 leads</b> in their area, by 1 Dec.</div>
+          <div>Cost per lead: about <b>£25</b> (our ad sets' average over the last 60 days; this ad set has no history yet).</div>
+          <div>34 × £25 ÷ 10 days = <b>£85 a day</b>. Expected ad cost per survey: about <b>£85</b> (limit £120).</div>
+        </div>
+        <div class="flex gap-2"><button class="rounded-lg bg-[#357539] px-3 py-1.5 text-sm font-medium text-white">Set £85 a day in Meta</button><button class="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium">Choose another amount</button></div>
+        <p class="text-xs text-slate-500">The Hub checks again on day 4.</p>
+      </div>
+    </div>
+
+    <!-- Check -->
+    <div data-vpanel="m-check" class="space-y-2 hidden">
+      <p class="text-xs text-slate-500">Day 4 task, three possible versions.</p>
+      <div class="grid gap-3 lg:grid-cols-3">
+        <div class="rounded-2xl bg-white border border-green-200 p-4 space-y-2"><span class="pill bg-green-100 text-green-800">On track</span><div class="font-semibold text-sm">Smart Energie on AS08: keep £85 a day</div><div class="text-xs text-slate-600">14 leads in their area at £24 each. 3 booked within 5 days. Expected about £80 a survey. Heading for 10 by 3 Dec.</div><button class="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium">Done</button></div>
+        <div class="rounded-2xl bg-white border border-amber-200 p-4 space-y-2"><span class="pill bg-amber-100 text-amber-900">Behind</span><div class="font-semibold text-sm">Raise AS08 to £105 a day</div><div class="text-xs text-slate-600">8 leads in their area at £26 each: cost is fine but too few. Heading for 7 by 5 Dec. A 25% step keeps Meta's learning steady.</div><button class="rounded-lg bg-[#357539] px-2.5 py-1 text-xs font-medium text-white">Set £105 a day in Meta</button></div>
+        <div class="rounded-2xl bg-white border border-red-200 p-4 space-y-2"><span class="pill bg-red-100 text-red-700">Too dear</span><div class="font-semibold text-sm">AS08 is costing £170 a survey</div><div class="text-xs text-slate-600">9 leads at £51 each, 1 booked. Over the £120 limit: don't add budget. Lower it to £50 a day and check the creative and form.</div><button class="rounded-lg bg-[#357539] px-2.5 py-1 text-xs font-medium text-white">Set £50 a day in Meta</button></div>
+      </div>
+    </div>
+
+    <!-- Score -->
+    <div data-vpanel="m-score" class="space-y-2 hidden">
+      <p class="text-xs text-slate-500">Dashboard &gt; New marketplace clients &gt; Details. My Energy Care, 10 to 20 Nov (rough live figures).</p>
+      <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+        <div class="font-semibold">My Energy Care: which ad set is working</div>
+        <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="text-xs text-slate-500 border-b"><tr><th>Ad set</th><th>Our cost for them</th><th>Leads in their area</th><th>Share of its leads</th><th>Per lead</th><th>Booked within 5 days</th><th>Per survey</th></tr></thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr><td class="font-medium">AS05</td><td>£510</td><td>27</td><td>42%</td><td>£19</td><td>31%</td><td class="text-green-700 font-medium">£61</td></tr>
+            <tr><td class="font-medium">AS01</td><td>£580</td><td>10</td><td>38%</td><td class="text-red-700 font-medium">£58</td><td>30%</td><td class="text-red-700 font-medium">£193</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="text-sm text-red-700">AS01 is over the £120 limit for them and costs 3 times AS05 per survey. <a class="underline" href="#">See the unlink task</a></p>
+        <p class="text-xs text-slate-500">Per survey uses their real bookings once there are enough, else per lead ÷ booking rate.</p>
+      </div>
+    </div>
+
+    <!-- Unlink -->
+    <div data-vpanel="m-unlink" class="space-y-2 hidden">
+      <p class="text-xs text-slate-500">Taskboard task.</p>
+      <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+        <div class="text-lg font-semibold">Unlink My Energy Care from AS01?</div>
+        <p class="text-sm">AS01 costs about £193 a survey for them, over the £120 limit and 3 times AS05 (£61). AS05 can bring what they need: 12 left, about 9 expected from open leads.</p>
+        <div class="rounded-lg bg-slate-50 p-3 text-sm space-y-1">
+          <div class="font-medium">What happens if you unlink</div>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Every past day stays as it was: AS01's spend while they were on it stays theirs.</li>
+            <li>Their open leads from AS01 still count until they go cold.</li>
+            <li>From today, nobody Live is left on AS01 (Links Energy and RSSS are paused). <b>Switch AS01 off at the same time</b>, or its spend goes on no client.</li>
+          </ul>
+        </div>
+        <div class="flex flex-wrap gap-2"><button class="rounded-lg bg-[#357539] px-3 py-1.5 text-sm font-medium text-white">Unlink and switch AS01 off</button><button class="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium">Unlink only</button><button class="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium">Keep them on</button></div>
+      </div>
+    </div>
+
+    <!-- Pause -->
+    <div data-vpanel="m-pause" class="space-y-2 hidden">
+      <p class="text-xs text-slate-500">The confirm when you set a client to Paused.</p>
+      <div class="max-w-lg rounded-2xl bg-white border border-slate-200 p-5 space-y-3 shadow-lg">
+        <div class="text-lg font-semibold">Pause Castle Eco Solutions?</div>
+        <p class="text-sm">InstallrHub stops offering them leads. Telesales see them as Paused.</p>
+        <div class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800 space-y-2">
+          <div class="font-semibold">AS04 will have nobody live</div>
+          <div>Cozy Home is the only other client on it, and they're paused. Left on, AS04 spends about £60 a day on nobody.</div>
+          <label class="flex items-center gap-2"><input type="checkbox" checked> Switch AS04 off in Meta as well</label>
+        </div>
+        <div class="flex gap-2"><button class="rounded-lg bg-[#357539] px-3 py-1.5 text-sm font-medium text-white">Pause</button><button class="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium">Cancel</button></div>
+      </div>
+    </div>
+
+    <!-- Red -->
+    <div data-vpanel="m-red" class="space-y-2 hidden">
+      <p class="text-xs text-slate-500">Actions, red, can't be dismissed. Goes once the ad set is off or someone live is on it.</p>
+      <div class="space-y-3">
+        <div class="rounded-xl bg-white border-l-4 border-red-500 border border-slate-200 p-4 space-y-1"><div class="font-semibold text-sm">AS01 is on in Meta, but nobody is linked to it</div><div class="text-xs text-slate-600">GT | Solar | North West | Finance | AS01. Its leads have nobody to go to and its spend goes on no client. Switch it off, or link a live client.</div><button class="mt-1 rounded-lg bg-[#357539] px-2.5 py-1 text-xs font-medium text-white">Switch AS01 off in Meta</button></div>
+        <div class="rounded-xl bg-white border-l-4 border-red-500 border border-slate-200 p-4 space-y-1"><div class="font-semibold text-sm">AS04 is on in Meta, but nobody on it is live</div><div class="text-xs text-slate-600">Linked: Cozy Home, Castle Eco, both paused. (Already in the Hub; the first card is new.)</div></div>
+      </div>
+    </div>
+
+    <!-- Back -->
+    <div data-vpanel="m-back" class="space-y-2 hidden">
+      <p class="text-xs text-slate-500">Taskboard task, made-up figures.</p>
+      <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+        <div class="text-lg font-semibold">AS01 did better for My Energy Care than it looked</div>
+        <p class="text-sm">Since you unlinked it on 21 Nov, 3 more surveys came from its earlier leads. Its cost per survey for them is now about £110, under the £120 limit. They have 6 left and AS05 is slowing.</p>
+        <div class="flex gap-2"><button class="rounded-lg bg-[#357539] px-3 py-1.5 text-sm font-medium text-white">Link AS01 back and switch it on</button><button class="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium">Leave it</button></div>
+      </div>
+    </div>
+
+    <!-- Sales -->
+    <div data-vpanel="m-sales" class="space-y-2 hidden">
+      <p class="text-xs text-slate-500">Email sales, opened from the 80% card.</p>
+      <div class="max-w-xl rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+        <div class="font-semibold">Email sales: Southernsolar</div>
+        <label class="flex items-start gap-2 text-sm"><input type="checkbox" checked class="mt-1"><span><b>They've sat 80% now: reach out for a renewal.</b> 8 of 10 sat, 2 left, about 1 more expected from open leads.</span></label>
+        <label class="flex items-start gap-2 text-sm text-slate-500"><input type="checkbox" class="mt-1"><span>Talk to them about us hosting their website</span></label>
+        <p class="text-xs text-slate-500">Ticked whenever the 80% card is showing, by the same rule as the card.</p>
+      </div>
+    </div>
+
+    <!-- Area check -->
+    <div data-vpanel="m-area" class="space-y-2 hidden">
+      <p class="text-xs text-slate-500">A page sales can open before a deal is signed.</p>
+      <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+        <div class="font-semibold">Can we reach these areas under £120 a survey?</div>
+        <input class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" value="BD, HD, HX, LS, WF, HG, YO" readonly>
+        <div class="rounded-lg bg-green-50 border border-green-200 p-3 text-sm text-green-900"><b>Good to sell.</b> AS05 reaches 5 of these 7 areas (71%) and they'd be a fair share of it. Expected about £70 a survey. Bradford and Halifax: no good ad set, leave them out or expect about £190 a survey there.</div>
+        <p class="text-xs text-slate-500">Checks the same two questions as setup, against the live ad sets.</p>
+      </div>
+    </div>
+
+    <!-- Paid -->
+    <div data-vpanel="m-paid" class="space-y-2 hidden">
+      <p class="text-xs text-slate-500">Actions card, 5 working days after payment with no ads live.</p>
+      <div class="rounded-xl bg-white border-l-4 border-amber-500 border border-slate-200 p-4 space-y-1"><div class="font-semibold text-sm">Smart Energie paid 5 working days ago: no ads running yet</div><div class="text-xs text-slate-600">Waiting on: their onboarding call, and an area ad set. The 2-week target starts once their ads go live.</div><button class="mt-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium">Open their card</button></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. DECISIONS ============ -->
+  <section data-panel="decide" class="space-y-4 hidden">
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+      <h2 class="text-base font-semibold">Decisions I need from you</h2>
+      <ol class="list-decimal pl-5 text-sm space-y-2">
+        <li><b>Question 2 threshold.</b> How much of an existing ad set must be theirs before we link them? I suggest <b>half</b>.</li>
+        <li><b>Coverage.</b> Keep 70% as the target, and 80% as "their own ad set is enough, unlink the rest"? I suggest yes.</li>
+        <li><b>Shared lead cost.</b> Booked lead costs whoever booked it, unbooked lead half each? I suggest yes.</li>
+        <li><b>When the 2 weeks starts.</b> I suggest from ads live, with a card if ads aren't live 5 working days after payment.</li>
+        <li><b>Cost per lead for a brand-new ad set.</b> I suggest our ad sets' average over the last 60 days until it has its own.</li>
+        <li><b>Budget steps.</b> 20 to 30% every 2 to 3 days, with a top daily limit per ad set? Which limit?</li>
+        <li><b>Cancellation allowance.</b> How many surveys over their order before the Hub stops placing (for example 1)?</li>
+        <li><b>Missing prices.</b> Make the price required on new orders, and use £200 for the 6 without one? I suggest yes.</li>
+        <li><b>Sales area check.</b> Build it (step 1), or later?</li>
+      </ol>
+    </div>
+
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+      <h2 class="text-base font-semibold">Build order</h2>
+      <div class="space-y-3 text-sm">
+        <div class="rounded-xl bg-slate-50 p-4"><div class="font-semibold">Phase 1: stop the waste</div><div class="text-slate-600">Gaps 1, 2, 3, 4 (setup rules), 13 (never an ad set with nobody on it), 10 (turn-back-on checks cost), 12 (open leads after unlink), 16 (renewal tick), 6 (price required).</div></div>
+        <div class="rounded-xl bg-slate-50 p-4"><div class="font-semibold">Phase 2: fill faster</div><div class="text-slate-600">Gaps 7 (paid, ads not live), 8 (launch budget), 9 (day 4 check), 17 (shared ad set budget), and the ramp steps.</div></div>
+        <div class="rounded-xl bg-slate-50 p-4"><div class="font-semibold">Phase 3: know the profit</div><div class="text-slate-600">Gaps 11 (scorecard, unlink and link-back tasks), 14 (shared cost split), 15 (over-delivery), 5 (sales area check), profit per client.</div></div>
+      </div>
+      <p class="text-xs text-slate-500">Each phase on its own branch with a merge link, tested on real clients before it's called done.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+const GAPS = [
+  ['Setup only asks question 1', 'It checks how much of the client\'s areas an ad set covers, never how much of the ad set is theirs. RSSS was put on AS01 where they were 14% of it.', 'Setup checks both questions; an existing ad set needs at least half of it to be theirs.', 'Stops paying mostly for other people\'s areas.', 'Some clients get less coverage on day one.', 'Saves the kind of spend AS01 wasted for RSSS (2 of 52 leads).'],
+  ['Setup links any ad set that adds one area', 'It keeps adding ad sets until 70%, even one adding a single area, and labels it "Good fit: covers the rest". That\'s what it said for AS01 and RSSS.', 'Only link ad sets that pass both questions; leave small leftovers out if coverage is still 70%.', 'No ad sets linked for one or two areas.', 'Those few areas go without.', 'Fewer, better links.'],
+  ['Setup never re-checks', 'Once a new ad set is built, older links stay even if no longer needed (AS01 for RSSS after AS05).', 'When a new ad set of theirs covers 80% or more, offer to unlink the older ones.', 'Old links stop costing us.', 'One more prompt to answer.', 'RSSS would have come off AS01 on 20 Oct.'],
+  ['No warning for areas with no good answer', 'If some areas only sit inside someone else\'s ad set, nothing tells you the cost.', 'A setup warning with the expected cost per survey and three choices.', 'You decide with the numbers.', 'Needs a cost per lead estimate before launch.', 'No surprise losses weeks later.'],
+  ['No area check before the sale', 'Sales can sell areas we can only reach above £120 a survey.', 'A simple page: paste postcode areas, see the verdict.', 'We stop selling unprofitable areas.', 'Another page for sales to use.', 'Protects margin from the start.'],
+  ['Order price is optional', '6 orders have no price, so profit can\'t be worked out.', 'Make it required; use £200 where it\'s missing.', 'Profit shows for every client.', 'One more field at order time.', 'Needed for the £120 checks to mean anything.'],
+  ['Nothing flags paid clients with no ads running, and orders show paid before payment is finished', 'Harvard, L W Heating and Core Electrics show as paid but have not finished paying. A paid date should mean fully paid, or the card fires wrongly.', 'Actions card 5 working days after payment with no ads live, saying what\'s holding it up.', 'Nobody waits weeks unseen.', 'Some will be waiting on the client.', 'The biggest single delay to filling clients today.'],
+  ['No launch budget advice', 'Budgets are set by hand.', 'A launch task with the daily budget the order needs, and a Meta button.', 'Starts fast enough to hit 2 weeks.', 'A rough estimate until the ad set has history.', 'Faster fills, more renewals.'],
+  ['Booking rate is a 30% guess for about 3 weeks', 'An ad set needs 20 leads that are 14 days old before it has its own rate.', 'Use early bookings (within 5 days) for the day 4 check.', 'Decisions in days, not weeks.', 'Early numbers are noisier.', 'Lets us ramp or cut on day 4.'],
+  ['Turn-back-on ignores cost', '"Turn AS01 back on: My Energy Care has 20 left" (10 Nov) didn\'t check what AS01 would cost for them.', 'Only ask to turn on when the expected cost per survey for that client is under £120.', 'No more switching on dear ad sets.', 'A client may fill slower.', 'AS01 for My Energy Care cost about £193 a survey.'],
+  ['No comparison for a client on two ad sets', 'You can\'t see which one is working for them, and nothing suggests unlinking.', 'Scorecard plus an "Unlink?" task that says what happens after.', 'Shows the answer, with the consequences.', 'Needs 15 leads in their area on each before it judges.', 'Catches My Energy Care on AS01 in days.'],
+  ['Unlinking drops their open leads from the forecast', 'Leads already in from the unlinked ad set stop counting, so the Hub thinks they need more and may ask to turn spend up too soon.', 'Keep counting leads that arrived while linked, until they go cold.', 'Forecast stays honest.', 'None.', 'Avoids extra spend after an unlink.'],
+  ['An ad set can run with nobody on it', 'No warning when you pause or unlink the last live client. The red card only fires when someone is linked, so an ad set with nobody linked is silent.', 'Ask at pause and unlink, with a switch-off button; red card also for nobody linked.', 'Never pay for leads nobody can take.', 'None.', 'This is how spend ends up "on no client".'],
+  ['Shared cost split ignores who got the survey', 'A lead both cover is half each, even when only one booked it. Castle pays half for Cozy\'s survey.', 'Booked lead costs whoever booked it; unbooked lead half each.', 'Each client\'s cost per survey is close to the truth.', 'Figures change slightly for shared clients.', 'Fairer unlink and renewal decisions.'],
+  ['Possibly more surveys given than bought', 'Several paused clients show more surveys than their order (Links Energy 15, Cozy Home 13, RSSS 13, against 10).', 'Check what counts, then stop placing at the order plus an agreed allowance.', 'No free surveys at our cost.', 'Needs an agreed allowance for cancellations.', 'Each extra survey is £80 to £120 of ad spend unpaid.'],
+  ['Renewal tick goes grey', 'The 80% card can fire on bookings, but the Email sales tick only counts surveys sat, so it shows "not 80% sat yet".', 'Same rule for both, reworded to "They\'ve sat 80% now: reach out for a renewal".', 'One click to ask sales.', 'None.', 'Renewals asked on time.'],
+  ['Shared ad set budget can\'t see a full client', 'If one client is full and the other needs leads, the ad set keeps spending in the full client\'s areas.', 'Budget worked out from Live clients still needing leads, with "their own ad set" suggested when one small share drives it.', 'Spend follows the client who needs it.', 'Sometimes means building another ad set.', 'Stops the Castle-on-AS04-after-Cozy-is-full case.'],
+]
+document.getElementById('gapList').innerHTML = GAPS.map((g, i) => `
+  <div class="rounded-2xl bg-white border border-slate-200 p-4 space-y-2">
+    <div class="font-semibold text-sm">${i + 1}. ${g[0]}</div>
+    <p class="text-sm text-slate-700">${g[1]}</p>
+    <div class="grid gap-2 sm:grid-cols-4 text-xs">
+      <div class="rounded-lg bg-green-50 p-2"><div class="font-semibold text-green-900">Fix</div>${g[2]}</div>
+      <div class="rounded-lg bg-slate-50 p-2"><div class="font-semibold">Pros</div>${g[3]}</div>
+      <div class="rounded-lg bg-slate-50 p-2"><div class="font-semibold">Cons</div>${g[4]}</div>
+      <div class="rounded-lg bg-slate-50 p-2"><div class="font-semibold">Impact</div>${g[5]}</div>
+    </div>
+  </div>`).join('')
+
+document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', x === b))
+  document.querySelectorAll('[data-panel]').forEach((p) => p.classList.toggle('hidden', p.dataset.panel !== b.dataset.tab))
+  window.scrollTo(0, 0)
+}))
+document.querySelectorAll('.view').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.view').forEach((x) => x.setAttribute('aria-selected', x === b))
+  document.querySelectorAll('[data-vpanel]').forEach((p) => p.classList.toggle('hidden', p.dataset.vpanel !== b.dataset.view))
+}))
+</script>
+</body></html>

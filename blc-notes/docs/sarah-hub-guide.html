@@ -1,0 +1,781 @@
+<title>Sarah's Hub Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Knowledge base for Sarah, the BLC / InstallrHub AI assistant: the Hub, Crew, clients, sales, people and process. Written 27 Nov 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<style>
+/* Layout: a reference handbook. Sticky contents rail on the left (desktop), one readable column of sections on the right. */
+:root{
+  --bg:#f6f8f6; --paper:#ffffff; --fg:#17201b; --muted:#56635b; --line:#d9e1db;
+  --accent:#1f6b4a; --accent-soft:#e3efe8; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111614; --paper:#171e1a; --fg:#e4ebe6; --muted:#9aa89f; --line:#2b3530;
+  --accent:#6cc79a; --accent-soft:#1c2c24; --warn:#e5b45a; --warn-soft:#2c2416; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111614; --paper:#171e1a; --fg:#e4ebe6; --muted:#9aa89f; --line:#2b3530;
+  --accent:#6cc79a; --accent-soft:#1c2c24; --warn:#e5b45a; --warn-soft:#2c2416; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15.5px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 20px);align-self:start;max-height:calc(100vh - 40px);overflow:auto;font-size:13.5px}
+nav.toc p{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+nav.toc a{display:block;padding:4px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--accent-soft);color:var(--accent);outline:none}
+main{min-width:0}
+header.top{border-bottom:2px solid var(--fg);padding-bottom:20px;margin-bottom:28px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-display);font-size:clamp(30px,5vw,44px);line-height:1.05;margin:6px 0 12px;text-wrap:balance}
+h2{font-family:var(--f-display);font-size:26px;line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h3{font-size:17px;margin:26px 0 6px}
+h4{font-size:15px;margin:18px 0 4px;color:var(--muted)}
+section{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:24px clamp(16px,3vw,32px);margin-bottom:22px;scroll-margin-top:16px}
+p,li{max-width:72ch}
+ul,ol{padding-left:1.25em}
+li{margin:3px 0}
+a{color:var(--accent)}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--accent-soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.lede{font-size:17px;color:var(--muted);max-width:68ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-top:14px}
+.tablebox{overflow-x:auto;margin:10px 0 4px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td:first-child{font-weight:600;white-space:nowrap}
+.note{background:var(--warn-soft);border-left:3px solid var(--warn);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+.note b{color:var(--warn)}
+.key{background:var(--accent-soft);border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+.unsure{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:var(--warn);border:1px solid var(--warn);border-radius:4px;padding:0 4px;white-space:nowrap}
+.copybar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+button{font:inherit;font-weight:600;font-size:14px;background:var(--accent);color:var(--paper);border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+#copyMsg{font-size:13px;color:var(--muted)}
+dl.gloss{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:6px 18px;margin:8px 0}
+dl.gloss dt{font-weight:600}
+dl.gloss dd{margin:0;color:var(--fg)}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}nav.toc{position:static;max-height:none}nav.toc ol{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dd{margin-bottom:8px}td:first-child{white-space:normal}}
+.clients{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px;margin:10px 0 6px}
+.client{border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.client h4{margin:0 0 6px;font-size:16px;color:var(--fg)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tags span{font-family:var(--f-mono);font-size:11.5px;background:var(--accent-soft);color:var(--accent);border-radius:4px;padding:1px 6px}
+.client dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px}
+.client dt{font-weight:600;color:var(--muted)}
+.client dd{margin:0}
+@media (max-width:520px){.client dl{grid-template-columns:minmax(0,1fr)}.client dd{margin-bottom:6px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <ol>
+    <li><a href="#for-sarah">How Sarah should use this</a></li>
+    <li><a href="#brands">Our brands</a></li>
+    <li><a href="#clients">Live clients</a></li>
+    <li><a href="#systems">Systems and who owns them</a></li>
+    <li><a href="#sitemap">Hub site map</a></li>
+    <li><a href="#lifecycle">Client lifecycle</a></li>
+    <li><a href="#manage">Manage Clients page</a></li>
+    <li><a href="#portal">Client portal</a></li>
+    <li><a href="#crew">Crew products and workflow</a></li>
+    <li><a href="#guides">Crew guides</a></li>
+    <li><a href="#links">Portfolio, results and client links</a></li>
+    <li><a href="#sales">Sales tools</a></li>
+    <li><a href="#marketing">Marketing and ads</a></li>
+    <li><a href="#leads">Leads, bookings and counting</a></li>
+    <li><a href="#rules">Business rules</a></li>
+    <li><a href="#process">How work gets done</a></li>
+    <li><a href="#routing">Who to ask for what</a></li>
+    <li><a href="#gotchas">Common mix-ups</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+  </ol>
+</nav>
+
+<main id="handbook">
+<header class="top">
+  <div class="eyebrow">BLC Promotions · InstallrHub · internal</div>
+  <h1>Sarah's Hub Handbook</h1>
+  <p class="lede">Everything Sarah needs to know about the InstallrHub Hub so she can answer questions from sales, Erin, Brad, Serafim and the rest of the team quickly and the same way every time.</p>
+  <div class="meta"><span>Written 27 Nov 2026</span><span>Source: Hub code (latest main), team notes and docs</span><span>Prepared by Charlotte (Charlie)</span></div>
+  <div class="copybar">
+    <button type="button" id="copyBtn">Copy the whole handbook as text</button>
+    <span id="copyMsg">Paste it into Sarah's knowledge or instructions.</span>
+  </div>
+</header>
+
+<section id="for-sarah">
+<h2>How Sarah should use this</h2>
+<p>This handbook describes the Hub at <code>internal.installrhub.com</code> as it stood on 27 November 2026. The Hub changes often. When something here clashes with what a person sees on screen, trust the screen and say the handbook may be out of date.</p>
+<ul>
+  <li><b>Answer in plain words.</b> Give the page name, the menu path and the button label, for example "Clients > Manage > open the client > Take live".</li>
+  <li><b>Say who owns it.</b> If the question is about the InstallrHub app, the dialer or the CRM, that is Serafim. If it is about the Hub, ads, Crew or client emails, that is Charlotte. Section <a href="#routing">Who to ask for what</a> has the full list.</li>
+  <li><b>Never guess numbers, claims or prices.</b> Point to the Hub page that holds the real figure. Items marked <span class="unsure">UNSURE</span> were not confirmed when this was written.</li>
+  <li><b>Never share secrets.</b> No passwords, keys or tokens. Client portal links carry private tokens: share them only with that client or staff.</li>
+  <li><b>Hub building is paused (26 Nov 2026).</b> Charlotte said no new Hub features or mock-ups for now. For a Hub problem, suggest the manual workaround first, then ask Charlotte whether a fix is worth it.</li>
+</ul>
+</section>
+
+<section id="brands">
+<h2>Our brands</h2>
+<ul>
+  <li><b>BLC Promotions</b>: the parent company. Runs Green Tide and InstallrHub, and runs ads for retainer clients.</li>
+  <li><b>InstallrHub (IH)</b>: a UK heat pump and solar survey marketplace for installers. Installers prepay for pre-booked homeowner surveys, with no monthly fee. It also sells retainers (ads plus calling) and the Crew Brand Package.</li>
+  <li><b>Green Tide Energy</b>: our own homeowner lead brand. Its Meta ads collect survey enquiries that go to installers through InstallrHub. Green Tide never does surveys itself, so copy must never say "our surveyor" or "free survey". Marketplace clients' area ad sets run on the Green Tide account.</li>
+  <li><b>Crew (Crew by InstallrHub)</b>: the team that delivers the Brand Package (website or site audit, logo, Google profile, Facebook page) and the free InstallrScore audit.</li>
+</ul>
+</section>
+
+<section id="clients">
+<h2>Live clients</h2>
+<p>A snapshot from the Hub on 27 Nov 2026: 17 live clients and 4 paused. Hours, areas, owners and status change, so for anything that matters check the client's account in Clients > Manage. "Booking rules" are what each client told us for telesales: notice, appointment length, most per day and the days they take surveys.</p>
+<div class="key"><b>Two kinds of client.</b> <b>Retainers</b>: we run ads on their own Meta account, call the leads and book surveys into their diary (Lead + Calling). They get weekly reports. <b>Marketplace</b>: they prepay for surveys (usually 10 for £2,000), have no campaign of their own, and get surveys from the Green Tide area ad set their code (NM…) is linked to. A paused marketplace client is not offered surveys.</div>
+
+<h3>Retainers</h3>
+<div class="clients">
+
+<article class="client"><h4>Elect</h4>
+<p class="tags"><span>Retainer, 3 months</span><span>Heat pump + solar (ads on heat pump)</span><span>Live 9 Oct</span><span>Owner: Charlie</span></p>
+<dl><dt>Areas</dt><dd>North West: BB, BL, CH, CW, L, M, OL, PR, SK, ST, WA, WN</dd>
+<dt>Bought</dt><dd>Brand Package (website, Facebook page set-up, sales process), £120 per lead guarantee</dd>
+<dt>Booking rules</dt><dd>Book within 7 days where possible. Ask if they have had other quotes and the price range. Max 2 a day, 3-hour appointments, Mon to Fri 8:00 to 17:00 (to 19:00 Wed and Thu).</dd>
+<dt>Prices</dt><dd>2 to 4 bed from £5,500 to £6,000 with the £7,500 grant, or £4,000 to £4,500 with the £9,000 grant. 5+ bed from £7,500 (or £6,000 with the higher grant).</dd>
+<dt>Context</dt><dd>Started on £60 a day. Finance through broker Phoenix. Wanted to see ads before go-live and have call recordings. Very careful about grant and finance wording: once paused all ads over Boiler Upgrade Scheme wording. In the database the company name shows a contact's name. Website and Facebook page are waiting on the client's approval.</dd></dl></article>
+
+<article class="client"><h4>Everflow Renewables</h4>
+<p class="tags"><span>Retainer, 7 months</span><span>Solar + heat pump (ads on solar)</span><span>Live 25 Nov</span><span>Owner: Erin</span></p>
+<dl><dt>Areas</dt><dd>North East: NE</dd>
+<dt>Bought</dt><dd>Full website rebuild (no audit), Google profile audit, Facebook clean-up, Google reviews, reactivation, sales process, social posting add-on. £140 guarantee.</dd>
+<dt>Booking rules</dt><dd>24 hours' notice, max 4 a day, 1-hour appointments, Mon to Fri 9:00 to 17:00.</dd>
+<dt>Context</dt><dd>Contacts are Dave and Helen, in a WhatsApp group. Helen handles admin and anything we need from them. Their current site is WordPress on GoDaddy and they have already paid for hosting, so we build only. Website, Google and Facebook are all being built.</dd></dl></article>
+
+<article class="client"><h4>Gas Worx</h4>
+<p class="tags"><span>Retainer</span><span>Heat pump</span><span>Live since 1 May</span></p>
+<dl><dt>Areas</dt><dd>South: GL, SN, SP, BA, BS, OX, RG, SO, BH, DT, GU, PO. Ads target exactly the map the client drew.</dd>
+<dt>Booking rules</dt><dd>No Mondays. Tuesday all day but finished by 18:00. Wednesday from 12:00. Thursday and Friday all day. Max 3 a day, 48 hours' notice, 2-hour appointments with a 1-hour gap.</dd>
+<dt>Qualifying</dt><dd>Homeowner or decision-maker in the area, actively considering a heat pump, understands they will normally pay a contribution, suitable property.</dd>
+<dt>Prices</dt><dd>After the £7,500 grant: small flat or terrace £5,000 to £6,000; 3-bed £5,500 to £6,500; 4-bed detached £6,000 to £7,000; large homes £7,500 to £9,500. Free heat-loss survey. Also sell batteries, air con and possibly boilers.</dd>
+<dt>Context</dt><dd>Case study: 74 surveys, £58.8k won, 4.3x. Their website was built and handed over. Their Meta account is not on our system token.</dd></dl></article>
+
+<article class="client"><h4>Jones and Baker</h4>
+<p class="tags"><span>Retainer, 3 months</span><span>Solar</span><span>Live 27 Oct</span><span>Owner: Charlie</span></p>
+<dl><dt>Areas</dt><dd>Midlands and Welsh borders: B, CV, CW, DE, DY, GL, HR, LD, LE, NN, NP, OX, ST, SY, TF, WR, WS, WV</dd>
+<dt>Bought</dt><dd>Brand Package (website, Google profile audit, reviews, reactivation, sales process). £120 guarantee.</dd>
+<dt>Booking rules</dt><dd>Any weekday, all day, 1-hour appointments.</dd>
+<dt>Context</dt><dd>About £2,000 a month ad spend. Asked for an intro to FinMatch. Their website is one of the rule book's benchmark sites and has been handed over. Google profile is waiting on the client.</dd></dl></article>
+
+<article class="client"><h4>LJP Plumbing &amp; Heating</h4>
+<p class="tags"><span>Retainer</span><span>Heat pump only</span><span>Live since 16 Mar</span></p>
+<dl><dt>Areas</dt><dd>Suffolk and Essex: IP, CO</dd>
+<dt>Booking rules</dt><dd>2 weeks' notice. Max 2 to 3 a day, 2 to 3-hour appointments with a 1-hour gap, Mon to Fri 9:00 to 17:00.</dd>
+<dt>Prices</dt><dd>After the £7,500 grant (£1,500 less with the higher grant): 3-bed £3,000 to £5,000; 4-bed £5,000 to £7,000.</dd>
+<dt>Context</dt><dd>Our headline case study (about 53 surveys, £67.2k won, 5.5x) and the only client whose close rate may be quoted in ads. Ad budget £1,500 a month. Their goal is "more leads", with no number agreed. MCS registered.</dd></dl></article>
+
+<article class="client"><h4>LMG Home Improvements</h4>
+<p class="tags"><span>Retainer, 6 months</span><span>Solar</span><span>Live 27 Oct</span><span>Owner: Charlie</span></p>
+<dl><dt>Areas</dt><dd>South Wales: CF, NP, SA</dd>
+<dt>Bought</dt><dd>Site audit, Google reviews, reactivation, sales process. £140 guarantee.</dd>
+<dt>Booking rules</dt><dd>Homeowners under 65. 12 hours' notice, max 4 a day, Mon to Fri 8:30 to 17:30.</dd></dl></article>
+
+<article class="client"><h4>Madola Energy</h4>
+<p class="tags"><span>Retainer, 3 months</span><span>Solar</span><span>Live 26 Oct</span><span>Owner: Charlie</span></p>
+<dl><dt>Areas</dt><dd>South Wales and the West: BS, CF, GL, NP, OX, SA, SN</dd>
+<dt>Bought</dt><dd>Google reviews, reactivation, sales process. £130 guarantee.</dd>
+<dt>Booking rules</dt><dd>Both homeowners must be there or the survey can't go ahead. Ideally under 65. Ask their rough monthly electric spend. 24 hours' notice, 2-hour appointments, weekdays all day and Saturday 10:00 to 14:00.</dd>
+<dt>Context</dt><dd>Battery-only leads are quoted remotely: Gareth from their technical team calls the customer before the booked time (his number is in their booking notes, so tell the customer to save it). If the home is over 60 minutes' drive away, Madola call on the day to confirm.</dd></dl></article>
+
+<article class="client"><h4>NIBE (as Green Heat Pumps)</h4>
+<p class="tags"><span>Retainer</span><span>Heat pump</span><span>Live since 7 Jul</span><span>Busiest: about 63 surveys in 30 days</span></p>
+<dl><dt>Areas</dt><dd>55 postcode areas across London, the South, the East and the Midlands</dd>
+<dt>Booking rules</dt><dd>At least 5 days' notice (they use an outside survey company). Start times only 9:00 or 13:00. Allow 2 hours. Agree a backup time with the customer. Mon to Fri.</dd>
+<dt>Prices</dt><dd>Up to 7 kW from £6,500 with the £7,500 grant, or £5,000 with the £9,000 grant. 7 to 12 kW: £9,500 contribution on gas, £8,000 off gas.</dd>
+<dt>Context</dt><dd>Said "Neeba", spelt Nibe. Customers see the brand Green Heat Pumps, not NIBE. Never name NIBE in our own ads. Contact Rachel was moving their payment card to the Green Heat Pumps ad account.</dd></dl></article>
+
+<article class="client"><h4>Solmove Renewables</h4>
+<p class="tags"><span>Retainer, 3 months</span><span>Solar</span><span>Live 4 Nov</span><span>Owner: Erin</span></p>
+<dl><dt>Areas</dt><dd>Nationwide (120 postcode areas)</dd>
+<dt>Bought</dt><dd>Lead + Calling only, £120 guarantee</dd>
+<dt>Booking rules</dt><dd>Start times 9:00, 12:00 or 15:00. Max 3 a day, 24 hours' notice, 2-hour appointments. Tue to Fri 9:00 to 16:00 and Saturday morning. No Mondays.</dd></dl></article>
+
+<article class="client"><h4>SWH Electrical Solutions</h4>
+<p class="tags"><span>Retainer</span><span>Solar</span><span>Live since 19 Aug</span></p>
+<dl><dt>Areas</dt><dd>North East: NE, SR, DH, DL, TS</dd>
+<dt>Booking rules</dt><dd>Push for all homeowners to be there. Evenings and weekends are fine for that. Note on the booking whether it is a dual sit (both there) or single sit. 48 hours' notice, max 3 a day, 1-hour gap.</dd>
+<dt>Context</dt><dd>Their website is one of the rule book's benchmark sites. It is currently waiting on the client's approval (a change round).</dd></dl></article>
+</div>
+
+<h3>Marketplace</h3>
+<div class="clients">
+
+<article class="client"><h4>Core Electrics</h4>
+<p class="tags"><span>Marketplace + Brand Package</span><span>Solar + heat pump</span><span>Live 20 Nov</span><span>Owner: Erin</span><span>Code NM03</span></p>
+<dl><dt>Areas</dt><dd>The North (32 areas, from CA and NE down to S, SK and CH)</dd>
+<dt>Order</dt><dd>10 surveys, £2,000 (the Brand Package's 10 surveys). About 10 placed in the last 30 days, so check Surveys used on the card.</dd>
+<dt>Booking rules</dt><dd>Max 2 a day. Unusual hours: Mon 9:30 to 14:30, Tue 16:00 to 19:30, Fri 9:00 to 19:30, Sat 14:00 to 17:00. Prices quoted with the grant applied.</dd>
+<dt>Context</dt><dd>Rebranding to Core Electrics &amp; Renewables. Logo is done. Website is a full rebuild on a new domain and is waiting on the client. Google profile is being set up, Facebook not started. Has lots of new photos and footage for the site. Also bought reactivation, reviews and sales process.</dd></dl></article>
+
+<article class="client"><h4>Cozy Home Yorkshire</h4>
+<p class="tags"><span>Marketplace</span><span>Heat pump only</span><span>Live (surveys from 20 Oct)</span><span>Owner: Charlie</span><span>Code NM09</span></p>
+<dl><dt>Areas</dt><dd>Yorkshire, the Midlands and the North West (26 areas)</dd>
+<dt>Order</dt><dd>10 surveys, £2,000</dd>
+<dt>Booking rules</dt><dd>48 hours' notice, max 3 a day, weekdays all day.</dd>
+<dt>Context</dt><dd>Heat pumps only, even though one form answer said solar and battery. They take the grant off the final price, ask a low deposit and offer finance for the contribution.</dd></dl></article>
+
+<article class="client"><h4>EcoHeat Renewables</h4>
+<p class="tags"><span>Marketplace + Brand (Growth package)</span><span>Heat pump</span><span>Live 24 Nov</span><span>Owner: Erin</span><span>Code NM102</span></p>
+<dl><dt>Areas</dt><dd>West Midlands and the South West: B, BA, BS, CV, DY, GL, HR, NP, OX, RG, SN, WR</dd>
+<dt>Order</dt><dd>10 surveys included in the Growth package (from the CRM win)</dd>
+<dt>Booking rules</dt><dd>EPC needed. 48 hours' notice, max 2 a day, 90-minute appointments, Mon to Fri 8:00 to 17:00. Their prices start from £3,000 to £8,000.</dd>
+<dt>Context</dt><dd>Telesales couldn't see them on 24 Nov until the survey order was recorded. Logo, Google and Facebook are waiting on internal approval. Website is waiting on the client.</dd></dl></article>
+
+<article class="client"><h4>My Energy Care</h4>
+<p class="tags"><span>Marketplace</span><span>Solar</span><span>Live 10 Nov</span><span>Owner: Charlie</span><span>Code NM99</span></p>
+<dl><dt>Areas</dt><dd>The North and the Midlands (23 areas)</dd>
+<dt>Order</dt><dd>20 surveys, £3,600 (£180 each)</dd>
+<dt>Booking rules</dt><dd>Minimum electricity bill of £75 a month. Any day, Monday to Saturday.</dd></dl></article>
+
+<article class="client"><h4>Plumb Guys</h4>
+<p class="tags"><span>Marketplace</span><span>Heat pump</span><span>Live since 9 Mar</span><span>Owner: Charlie</span><span>Code NM05</span></p>
+<dl><dt>Areas</dt><dd>Sussex, Surrey, Hampshire and Kent: BN, GU, PO, RH, TN</dd>
+<dt>Order</dt><dd>10 surveys, £2,000</dd>
+<dt>Booking rules</dt><dd>Tue, Thu and Fri only, max 2 a day, 90-minute appointments.</dd>
+<dt>Context</dt><dd>They want customers to have a clear idea of price up front (around £6,000) to put off time wasters. The first survey is free. A second survey costs £200, covers the grid and grant applications and comes off the final quote.</dd></dl></article>
+
+<article class="client"><h4>Southern Solar</h4>
+<p class="tags"><span>Marketplace (trial)</span><span>Solar</span><span>Live 14 Oct</span><span>Owner: Charlie</span><span>Code NM08</span></p>
+<dl><dt>Areas</dt><dd>South coast: BN, GU, PO, RH, SO, SP</dd>
+<dt>Order</dt><dd>10 surveys, £2,000 (trial)</dd>
+<dt>Booking rules</dt><dd>48 hours' notice, max 2 a day, weekdays 10:30 to 15:00. On the Isle of Wight (PO30 to PO41) put both surveys on the same day.</dd></dl></article>
+</div>
+
+<h3>Paused (not getting surveys)</h3>
+<div class="clients">
+<article class="client"><h4>Infused Solar Energy</h4>
+<p class="tags"><span>Marketplace + Brand</span><span>Solar</span><span>Paused 27 Nov</span><span>Owner: Charlie</span><span>Code NM10</span></p>
+<dl><dt>Context</dt><dd>London and the South East (49 areas). 10 surveys for £2,000; about 11 placed in the last 30 days. Contact Dawn. No finance yet: applying to the FCA, finance expected from about December 2026. Became an Ideal4Finance appointed representative on 27 Nov. New site on infusedsolarenergy.co.uk; the old infusedsolar.co.uk redirects and keeps the info@ mailbox. Google verification is stuck because they have no shop front to photograph. Website, Google and Facebook are being built.</dd></dl></article>
+<article class="client"><h4>Castle Eco Solutions</h4>
+<p class="tags"><span>Marketplace + Brand</span><span>Solar</span><span>Paused 13 Nov</span><span>Owner: Erin</span><span>Code NM11</span></p>
+<dl><dt>Context</dt><dd>North West (15 areas). 10 surveys paid and used (one 6-property booking counted as 3). Contact Dean. Had trouble giving us Google access. Interested in SEO and blog posting once the website is done. Website is waiting on the client, Facebook done, Google waiting on review.</dd></dl></article>
+<article class="client"><h4>Renewable Sales and Service Solutions</h4>
+<p class="tags"><span>Marketplace</span><span>Solar</span><span>Paused 17 Nov</span><span>Code NM07</span></p>
+<dl><dt>Context</dt><dd>Yorkshire and the East Midlands (13 areas). 10 surveys for £1,800. Took surveys weekdays 9:00 to 21:00.</dd></dl></article>
+<article class="client"><h4>Links Energy</h4>
+<p class="tags"><span>Marketplace</span><span>Solar</span><span>Paused 27 Oct</span><span>Code NM06</span></p>
+<dl><dt>Context</dt><dd>North West and North Wales (14 areas). 10 surveys for £2,000. Zero deposit for G98 systems, £500 deposit for G99.</dd></dl></article>
+</div>
+<p>Not shown: test companies (names starting "ZZ TEST" and "placementtestingignore") and clients still onboarding.</p>
+</section>
+
+
+<section id="systems">
+<h2>Systems and who owns them</h2>
+<div class="tablebox"><table>
+<thead><tr><th>System</th><th>What it is</th><th>Owner</th></tr></thead>
+<tbody>
+<tr><td>The Hub</td><td><code>internal.installrhub.com</code>. Internal tool: ads, creatives, clients, onboarding, Taskboard, client emails, broadcasts, webinars, Crew, blog, users.</td><td>Charlotte</td></tr>
+<tr><td>Client portal</td><td><code>crew.installrhub.com</code>. Same app as the Hub. Clients sign in with a magic link and see their surveys, leads, builds and reports.</td><td>Charlotte</td></tr>
+<tr><td>InstallrHub app</td><td><code>app.installrhub.com</code>. Installer app (survey availability, claiming), telesales and the Twilio dialer.</td><td>Serafim</td></tr>
+<tr><td>Sales CRM</td><td><code>crm.installrhub.com</code>. Since 2 Nov the record for InstallrHub prospects, bookings and deals. A won deal creates the client's survey order and lifts Not paid. Sends events to the Hub.</td><td>Serafim</td></tr>
+<tr><td>Public website and blog</td><td><code>www.installrhub.com</code>. Blog posts are written in the Hub (InsightsHub) and go live from the database.</td><td>Charlotte</td></tr>
+<tr><td>GoHighLevel (GHL)</td><td>Old CRM, mailing list and calendars. Being removed in phases, calendars last. The Hub copies the mailing list every hour at 17 past.</td><td>Charlotte (Hub side), Serafim (app side)</td></tr>
+<tr><td>Meta</td><td>Ad accounts for Green Tide, InstallrHub and clients. Turning ads on spends real money.</td><td>Charlotte, Erin with approval</td></tr>
+<tr><td>Supabase</td><td>One shared database behind the Hub, the app and the blog. Heavy queries can slow telesales.</td><td>Hub tables: Charlotte. App tables: Serafim</td></tr>
+<tr><td>Vercel</td><td>Hosting for the Hub and client websites. Team "blc-promotions".</td><td>Charlotte. Brad adds people</td></tr>
+<tr><td>Resend</td><td>Marketing email from <code>mail.installrhub.com</code>, sent as "Brad at InstallrHub".</td><td>Charlotte</td></tr>
+<tr><td>Twilio</td><td>Marketing texts and dialer calls.</td><td>Texts: Charlotte. Dialer: Serafim</td></tr>
+<tr><td>Google Calendar sync</td><td>Pushes survey bookings into each client's Google Calendar through <code>access@installrhub.com</code>.</td><td>Charlotte</td></tr>
+<tr><td>access@installrhub.com</td><td>Shared Google Workspace login that clients invite for Meta and Google access. Forwards to Charlotte, copied to Erin, Brad and Serafim. Never use support@ for access: it is an inbox, not a login.</td><td>Charlotte. Workspace admin changes need Brad</td></tr>
+<tr><td>Cross-agent notes</td><td>A shared notepad in the database between the Hub's Claude and the app's Claude, for heads-ups and reasons.</td><td>Both</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="sitemap">
+<h2>Hub site map</h2>
+<p>The menu shows only what your permission ticks allow. Ticks are set by an ultra admin on Admin > Users.</p>
+<h3>Permission ticks</h3>
+<ul>
+  <li><b>Areas</b>: Marketing, Crew, Clients, InstallrHub. Crew or Clients also gives client sites. InstallrHub also gives Blog, Email, Branding and Applicants.</li>
+  <li><b>Telesales (event invites)</b>: Events, Sales kit (Send info only) and Client list.</li>
+  <li><b>Client portal</b>: manage a client's portal users and "View as client".</li>
+  <li><b>Make changes on Meta</b>: the only way to publish, switch on or change budgets on Meta from the Hub.</li>
+  <li><b>Media make</b>: AI voices, videos and pictures through Settings > Connect Claude.</li>
+  <li><b>Ultra admin</b>: passes every check. Only ultra admins see Users.</li>
+</ul>
+
+<h3>Menu</h3>
+<div class="tablebox"><table>
+<thead><tr><th>Page</th><th>Address</th><th>What it is for</th></tr></thead>
+<tbody>
+<tr><td colspan="3"><b>TODAY</b> (Marketing tick)</td></tr>
+<tr><td>Dashboard</td><td><code>/</code></td><td>Today's picture: problem tags, figures for one tech, InstallrHub, Green Tide or a client, "Running hot today", campaigns table, new marketplace clients.</td></tr>
+<tr><td>Actions</td><td><code>/actions</code></td><td>Everything needing attention as cards (ad red flags, lead loss, payment issues, onboarding chases, logo approvals, reports to send, recent wins). Dismiss or snooze each. History tab is the change log for every client.</td></tr>
+<tr><td>Taskboard</td><td><code>/taskboard</code></td><td>Shared board: To do, Priority, Outstanding, Review, Done, plus personal columns. Mine view, repeating jobs, checklists.</td></tr>
+<tr><td colspan="3"><b>MARKETING</b> (Marketing tick)</td></tr>
+<tr><td>Performance</td><td><code>/performance</code></td><td>Spend, leads and bookings by campaign and creative. Tabs: Campaigns, Destinations, Tech, Breakdowns, Cost of supply.</td></tr>
+<tr><td>Creative Testing</td><td><code>/creative-testing</code></td><td>Library of creatives, B-roll, Voices, Client footage, Currently testing, Analysis, Elements, Inspo and Edu. Launch a Library creative into an ad set from here.</td></tr>
+<tr><td>Status</td><td><code>/status</code></td><td>Health checks every 2 hours: ad accounts, lead flow (Meta's count against ours), website pages and links, Crew's AI tools.</td></tr>
+<tr><td>Lead Intake</td><td><code>/lead-intake</code></td><td>What leads came in, where each form sends its leads, whether each Facebook page is connected. Re-send failed leads.</td></tr>
+<tr><td>Targeting</td><td><code>/targeting</code></td><td>Map of where campaigns target against where leads land. Planning only: it never changes Meta.</td></tr>
+<tr><td>Landing pages</td><td><code>/landing-pages</code></td><td>Clients' funnel pages, split tests and conversion steps.</td></tr>
+<tr><td colspan="3"><b>CLIENTS</b> (Clients tick)</td></tr>
+<tr><td>Manage</td><td><code>/clients</code></td><td>The client board and every client's account. See <a href="#manage">Manage Clients</a>.</td></tr>
+<tr><td>Reports</td><td><code>/clients/reports</code></td><td>Weekly client reports: check numbers, write the summary, send by Email client.</td></tr>
+<tr><td>Sales area check</td><td><code>/clients/area-check</code></td><td>Before a marketplace sale: do our ad sets reach these areas and what has a survey cost there.</td></tr>
+<tr><td colspan="3"><b>CREW</b> (Crew tick)</td></tr>
+<tr><td>Crew work</td><td><code>/crew</code></td><td>Every Crew job on one board.</td></tr>
+<tr><td>Website builds</td><td><code>/sites</code></td><td>Website jobs, plus Templates (<code>/sites/templates</code>) and Rule book (<code>/sites/rule-book</code>).</td></tr>
+<tr><td>Logo, Google, Social</td><td><code>/crew/logo</code>, <code>/crew/google</code>, <code>/crew/social</code></td><td>The same board filtered to one product.</td></tr>
+<tr><td>Audits</td><td><code>/crew/audits</code></td><td>InstallrScore audits for prospects.</td></tr>
+<tr><td colspan="3"><b>INSTALLRHUB</b></td></tr>
+<tr><td>Marketing</td><td><code>/ih-kpis</code></td><td>What InstallrHub's own marketing brings back: ads, email and SMS, social, website, demographics, KPIs and the Sales diary.</td></tr>
+<tr><td>Sales Model</td><td><code>/model</code></td><td>What we sell, package prices, Q4 goal calculator, funnels, with real figures beside the plan.</td></tr>
+<tr><td>Sales kit</td><td><code>/sales-kit</code></td><td>Send info, Portfolio, Results page, Reviews, Crew guide.</td></tr>
+<tr><td>Blog</td><td><code>/blog</code></td><td>InsightsHub posts for installrhub.com: Drafts, Pending, Scheduled, Published.</td></tr>
+<tr><td>Email</td><td><code>/emails</code></td><td>Overview, Onboarding emails, Nurture sequences, Broadcasts, Mailing list.</td></tr>
+<tr><td>Branding</td><td><code>/branding</code></td><td>Logos, colours, fonts and email boilerplate for InstallrHub and Green Tide.</td></tr>
+<tr><td>Events</td><td><code>/events</code></td><td>Webinars. Admins manage events; telesales get invite cards.</td></tr>
+<tr><td>Client list</td><td><code>/clients?view=telesales</code></td><td>Telesales' view of which clients they can place surveys with.</td></tr>
+<tr><td colspan="3"><b>ADMIN</b></td></tr>
+<tr><td>SOPs</td><td><code>/sops</code></td><td>Written procedures (edited live), Skills, standard Checklists.</td></tr>
+<tr><td>Parameters</td><td><code>/parameters</code></td><td>Every threshold and target: red flag levels, turnaround days, who approves Crew work, SMS caps, budgets per live ad.</td></tr>
+<tr><td>Access guides</td><td><code>/access-guides</code></td><td>Practice Meta and Google screens to click through with a client or record a Loom.</td></tr>
+<tr><td>Applicants</td><td><code>/applicants</code></td><td>Job applications from installrhub.com/careers.</td></tr>
+<tr><td>Users</td><td><code>/users</code></td><td>Users and permissions (ultra admins only).</td></tr>
+<tr><td>Settings</td><td><code>/settings</code></td><td>Sign out, email alerts, Connect Claude, Google Calendar, costs.</td></tr>
+</tbody></table></div>
+<p>Pages not in the menu: Sales add-ons (<code>/sales-addons</code>, from the Sales kit), Onboarding picker (<code>/onboarding-picker</code>, from a client card or the CRM), Onboarding preview (<code>/onboarding-preview</code>). Old pages that now redirect: <code>/clients/results</code> to Sales kit > Results, <code>/live-clients</code> to the Telesales view, <code>/changelog</code> to Actions > History. AI Operations, Coverage and the chat were retired on 29 Sep 2026.</p>
+<p>The top bar has <b>What's new</b>: a plain-words list of every change people will notice, filterable by area.</p>
+</section>
+
+<section id="lifecycle">
+<h2>Client lifecycle, sale to churn</h2>
+<h3>1. Sale in the CRM</h3>
+<ul>
+  <li>Sales press <b>Close won</b> in the CRM, which moves the deal to Happy to join. The Hub creates the client by itself and checks for an existing record first, so returning clients are linked instead of duplicated.</li>
+  <li><b>Every new client starts as Not paid.</b> When the CRM marks the deal won and paid (its stage is called "closed"), the hold lifts by itself.</li>
+  <li>Actions cards that follow: "New client from the CRM: pick what [name] bought", "From the CRM: add [name]" (could not match, add by hand from Clients > + New client), "Sale lost in the CRM before paying", "New sale to an existing client" (use What they bought > Change package, never a new company).</li>
+  <li>The CRM does not send payment amounts, what was bought, or name and contact changes. A placeholder such as "(business name to confirm)" has to be renamed by hand in the Hub.</li>
+</ul>
+<h3>2. Onboarding picker: what did sales sell</h3>
+<ul>
+  <li>Offers: <b>Brand Package</b>, <b>Retainer</b> (Lead + Calling, or Lead only; months; guarantee default £120 per lead), <b>Marketplace</b> (Pay per survey by default, or Pay per lead). Retainer and Marketplace together is refused.</li>
+  <li>Brand services: New website or Site audit, Basic or Premium hosting, Google profile set-up or audit, Social set-up + 10 posts or clean-up + 10 posts, Logo, Google reviews, Sales training, Reactivation. Upsells: weekly blog posting, social media management.</li>
+  <li>It needs an email before it can make a link. <b>No form needed</b> saves the package without a link. <b>New services only</b> asks only about added services. It never blanks an existing package and shows "What changes" before Generate.</li>
+  <li>The picker does not record survey orders. The order comes only from the won CRM deal. A Brand Package with no retainer is the Growth package, which includes 10 surveys.</li>
+</ul>
+<h3>3. Onboarding form</h3>
+<ul>
+  <li>Client link: <code>internal.installrhub.com/o/&lt;slug&gt;</code> (or <code>/client-onboarding?token=…</code>). One live link per client: a new link replaces older ones. Links never expire. Answers save as they type.</li>
+  <li>Emails: welcome, one automatic chaser 2 days later, then a confirmation on submit. The go-live email is sent by hand.</li>
+  <li>The last page books the onboarding (kickoff) call on Brad's calendar, with 2 working days' notice.</li>
+  <li>To see what a client will be asked for any package, use <b>Onboarding preview</b>. Nothing is sent.</li>
+</ul>
+<h3>4. Kickoff</h3>
+<p>On the client account, Account tab, Kickoff section: what the form left unanswered, Meta and Google access cards ("Needs more help: arrange an access call"), the Going live setting, and <b>Onboarding call done</b> (ticks itself once the booked time passes, with Undo). Sales sometimes fill the form in on the call.</p>
+<h3>5. Account set-up</h3>
+<ul>
+  <li>Every new client starts in the <b>Assign</b> column until an owner is set. Jobs and tasks follow the client owner.</li>
+  <li><b>Retainers (own campaign)</b>: we need Meta access (access call if needed), then link the ad account with Meta set-up > Find on Meta. A pasted ad account ID needs the <code>act_</code> prefix or nothing syncs.</li>
+  <li><b>Marketplace</b>: no campaign of their own. They are linked to an area ad set code (AS code) on the Green Tide account under Meta set-up > Ad set codes. An AS code only links once direct booking is on, and direct booking only turns on once a survey order exists.</li>
+  <li>Ad set rules: join an existing ad set first; never two ad sets over the same homes; judge coverage both ways.</li>
+  <li>Crew jobs are created automatically and stay locked until the form and the call are both in. <b>Begin now</b> starts one early.</li>
+</ul>
+<h3>6. Go live</h3>
+<ul>
+  <li>Statuses everywhere: <b>Onboarding</b>, <b>Ready to launch</b> (worked out, not stored), <b>Live</b>, <b>Paused</b>, <b>Churned</b>.</li>
+  <li><b>Take live</b> on the client header confirms what will happen, offers to switch their tracked campaigns on in Meta, and tells the app to start booking. It is refused while Not paid. A marketplace client needs a survey order first.</li>
+  <li>Going live setting per client: no permission needed; "Ready to launch?" in the portal (Yes, launch it / Not yet); or they approve their first ads (Approve and launch). Optional: they approve every new ad.</li>
+  <li><b>Open for telesales</b> tick: once the form is in, the call is done and they have paid, telesales can pass them leads before their own campaign is live. "Can telesales send them leads?" means this tick or Live.</li>
+  <li>Ads published from the Hub go out switched off. The Hub switches each one on after Meta approves it, never for a client who is not live or is Not paid.</li>
+</ul>
+<h3>7. Ongoing: client updates</h3>
+<p>Anything a client sends (answers, website feedback, change requests, photos, replies) joins one open <b>client update</b> per client (<code>/updates/:id</code>, or the Updates tab). The team gets one email after 30 minutes of quiet. The update has four steps, each can be marked Not needed:</p>
+<ol>
+  <li><b>Reply to them</b> (drafted in Email client)</li>
+  <li><b>Tell sales</b> (drafted email)</li>
+  <li><b>Update their details</b> (old to new, one press)</li>
+  <li><b>Send to builds</b></li>
+</ol>
+<p><b>Mark sorted</b> closes it. A client can return a survey up to 7 days after its date from the portal; Brad decides.</p>
+<h3>8. Reports</h3>
+<p>Clients > Reports offers a client only when Weekly reports is on, they are Live, and they have 7 full days since first spend (in practice, retainers). Write with GPT, one report per date range, numbers freeze when marked ready, sent through Email client. The client reads it in the portal and the newest one is locked until they give feedback.</p>
+<h3>9. Pause and churn</h3>
+<ul>
+  <li><b>Pause</b> changes status and offers to switch their campaigns off. For marketplace clients, Paused or Live on the Hub card is the switch that stops or starts telesales offering them leads. Unlinking an AS code does not stop leads.</li>
+  <li>After 30 days paused a "Still a client?" card appears (Mark churned / Still a client).</li>
+  <li><b>Churned</b> stops syncing and takes them off the board. Churning in the Hub does not switch them off in the InstallrHub app.</li>
+</ul>
+</section>
+
+<section id="manage">
+<h2>Manage Clients page</h2>
+<p>Address <code>/clients</code>. Buttons along the top: <b>Meta set-up</b> (Find on Meta, Ad set codes, Ad attribution), <b>Telesales view</b>, <b>Onboarding preview</b>, <b>Email sales</b> (ask Brad or Kornelius to chase a client who stopped replying), <b>+ New client</b>.</p>
+<p>Tabs: Onboarding, Ready to launch, Live, Paused, Churned, All. Filters: Client clean-up (red), Mine, client type chips. The Onboarding tab has Board, List and Snapshot views. The Snapshot can be shared as a page at <code>/snapshot</code>.</p>
+<h3>Onboarding board columns</h3>
+<ul>
+  <li><b>Pre-build</b>: Assign, Not paid, Form not in, Call not done, Access needed, With sales.</li>
+  <li><b>Build</b>: Logo, Website, Google, Social, Content (only if blog posting was bought), Campaign. Brand work first, campaign last.</li>
+  <li><b>Finishing</b>: Awaiting client review, Ready to go, Live: retainer (last 14 days), Live: marketplace (last 14 days).</li>
+</ul>
+<h3>Telesales view</h3>
+<p><code>/clients?view=telesales</code>. Read-only tables: New marketplace (with Surveys left and a Nearly full tag), Retainer, Old marketplace (claimed in last 30 days), Paused in last 14 days. Lead-only clients are left out.</p>
+<h3>Client account</h3>
+<p>Address <code>/clients/&lt;company id&gt;/&lt;section&gt;</code>. Clicking a client name anywhere in the Hub opens the same account as a pop-up. Tabs:</p>
+<ul>
+  <li><b>Overview</b>: tasks, notes, checklist, owner.</li>
+  <li><b>Updates</b>: client updates and questions.</li>
+  <li><b>Campaign</b>: ads, previews, approved bank, hours, Google Calendar, calls, CRM.</li>
+  <li><b>Builds</b>: Crew jobs and audits.</li>
+  <li><b>Brand and media</b>: logos, photos, details.</li>
+  <li><b>Company details</b>: accreditations, prices, selling points, finance.</li>
+  <li><b>Account</b>: portal users, emails, sales, what they bought, kickoff, Installer MOT.</li>
+  <li><b>History</b>: every change.</li>
+</ul>
+<h3>Flags on a client card</h3>
+<ul>
+  <li>Red: "Meta access call to arrange", "No ad account linked".</li>
+  <li>Amber: "Onboarding form not in", "Onboarding call to do", "New services form not in", "No ads record yet", "Paused N days: still a client?", "No campaigns counted", "Every survey they bought is used: sell more or pause?", "Not linked to their app account".</li>
+  <li>Ready: "Everything ready: take them live", "Campaign ready: take it live, the other jobs carry on".</li>
+  <li>Badges: Not paid yet, money pill, tech pill, calendar badge, Reactivation only.</li>
+</ul>
+<h3>Client types</h3>
+<p>Retainer, Retainer + Brand, Marketplace, Marketplace (per lead), Marketplace + Brand, Brand package, Own (our own brands: Green Tide and InstallrHub). Core labels: Lead only, Lead + calling, Marketplace (pay per survey), Website only, Brand package.</p>
+<div class="note"><b>Misleading database flags.</b> In the shared database <code>companies.is_active</code> means "can be offered marketplace surveys", not "live client". <code>companies.is_retainer</code> means "buys the calling service", not "pays a retainer". National Eco is a lead-only retainer with is_retainer off.</div>
+<h3>Survey orders</h3>
+<p>Orders come from CRM wins. The card shows "Surveys used of ordered", counted live: confirmed surveys including today, cancellations removed. A used-up order raises an amber flag and pacing tasks but never blocks Live. <span class="unsure">UNSURE</span> The Hub has no "credits" concept; app balances are Serafim's side.</p>
+</section>
+
+<section id="portal">
+<h2>Client portal</h2>
+<p>Clients use <code>crew.installrhub.com</code>. Since mid October everything sits behind <b>magic-link sign-in</b> for emails on the client's team. The email button opens a confirm page where they press <b>Sign me in</b> (this stops email scanners using the link up). Older personal links (<code>crew.installrhub.com/&lt;slug&gt;?k=&lt;token&gt;</code>) still work. Staff can use Preview from the client card, which changes nothing.</p>
+<h3>Roles</h3>
+<ul>
+  <li><b>Main contact</b> and <b>Admin</b>: full control. Add and remove people, sign off designs, approve ads and launches, ask for area changes, send photos. The last main contact cannot be removed.</li>
+  <li><b>User</b>: manages surveys (stage, quote, notes, move, cancel, surveyor, dates) and availability. Everything else is read-only. Users see "Your main contact or an admin can make this change."</li>
+  <li>The <b>Get set up</b> form shows only to the owner, admins and the invited email. A User will not see it (the Smart Energie mix-up).</li>
+</ul>
+<h3>Sections</h3>
+<ul>
+  <li><b>Get set up / Your new services</b>: their open onboarding link until submitted.</li>
+  <li><b>Home</b>: New for you, next step, tiles (Waiting on you, Coming up, Quotes out, Won in last 90 days; or leads tiles for lead clients), catch-up booking, payment issue card if their own ad account has a billing problem.</li>
+  <li><b>Surveys</b>: List, Board and Calendar. Block or open days on the Calendar. Each survey has stage, quote, notes, AI call summary.</li>
+  <li><b>Leads</b>: for pay-per-lead and lead-only clients, last 120 days, read-only.</li>
+  <li><b>Calling list</b>: people they gave us to ring, with progress tiles. Never shows phone numbers or who rang.</li>
+  <li><b>Your questions</b>: every build's questions in one place.</li>
+  <li><b>Your services</b>: Website (or Site audit), Campaign, Logo, Google, Facebook page, Blog. Website includes Site care (monthly report for sites we host) and Request a change (a task due in 5 working days).</li>
+  <li><b>Photos and videos</b>: only where we make something with them.</li>
+  <li><b>Settings</b>: Hours and days off, Areas we cover (map plus "Ask for a change", which we approve), Finance wording approval, Your team.</li>
+  <li><b>Reports</b>: weekly reports, from Home and the Campaign tab.</li>
+  <li><b>Help</b>: FAQs, a message box (makes a task), Book a call, our email.</li>
+</ul>
+<h3>Calls clients can book</h3>
+<ul>
+  <li>"Your campaign, or anything else": Brad, 2 working days' notice.</li>
+  <li>"Your Crew branding package": Charlie, 2 working days' notice.</li>
+  <li>Access call: Charlie, 1 working day, offered only when we need access.</li>
+</ul>
+<h3>Google Calendar sync</h3>
+<p>Set on the client account, Campaign > calendar. Pick one calendar for all surveys or a surveyor's own. Saving checks that <code>access@installrhub.com</code> can edit it. New bookings, moves and cancellations arrive within a minute or two. Changes the client makes in Google are flagged to us nightly but never change the booking.</p>
+<p>What each type sees: pay-per-lead sees the leads we pass; pay-per-survey sees only surveys we book; a lead-only retainer sees its leads; a retainer we call for sees surveys. Homeowners never book themselves.</p>
+</section>
+
+<section id="crew">
+<h2>Crew products and workflow</h2>
+<div class="tablebox"><table>
+<thead><tr><th>Product</th><th>What it is</th><th>Working days from Build</th></tr></thead>
+<tbody>
+<tr><td>Website</td><td>Fast, phone-first site for heat pump and solar installers: quote form, SEO, town pages, tracking, proof. Hosted by us or handed over.</td><td>10</td></tr>
+<tr><td>Site audit (InstallrScore)</td><td>Scores site, social and search out of 100, a screenshot of each problem and fixes in order. Free for prospects or bought instead of a website.</td><td>1</td></tr>
+<tr><td>Google Business Profile</td><td>Set up, or audit and fix: categories, service area, description, photos, reviews.</td><td>5</td></tr>
+<tr><td>Facebook page</td><td>Set-up or clean-up, first 9 posts plus a pinned post, client approved.</td><td>5</td></tr>
+<tr><td>Logo</td><td>Logo plus full brand pack (SVG, EPS, PDF, PNG, light and dark, favicon, guidelines), applied to their other builds.</td><td>1</td></tr>
+<tr><td>Blog and social posting</td><td>Monthly add-ons.</td><td>Ongoing</td></tr>
+</tbody></table></div>
+<p>Turnaround days are set in Parameters. The clock starts when the job enters Build, so a job waiting on the client is never late.</p>
+<h3>How a job moves</h3>
+<p>Every product sold becomes a job straight away. It stays <b>Not started</b> until the form, the onboarding call and access are in (Google waits for Google access, social for Facebook access, logo needs none). Board columns: <b>Not started</b>, <b>Building</b>, <b>With the client</b>, <b>Ready to go</b>, <b>Done</b>. "Not paid" only tags a job: the work carries on and only going live waits.</p>
+<h3>Rules for every Crew product</h3>
+<ul>
+  <li><b>Publish</b> puts the work on the client's portal, opens Approve / Ask for changes, and moves the job to With the client.</li>
+  <li><b>Email client</b> only tells them. It never moves a job and needs Publish first.</li>
+  <li><b>Take it back</b> sends the job back to Build and closes the approval. The portal keeps the old version marked "We're updating this".</li>
+  <li><b>Internal approval first</b>: website, logo and design concepts need the approver's OK before the client sees them (Google and social do not). The approver is Charlie by default (set in Parameters) and answers with <b>Approve</b>, <b>Approve with feedback</b> or <b>Send back</b>. With "I see every round" on, every new version needs a fresh approval.</li>
+  <li>Clients approve only a clean version. While a question is open there is no Approve button. The client's last answer takes the job back.</li>
+  <li>After approval with nothing open, there are no leftover tasks.</li>
+</ul>
+<h3>Website: the 10 steps</h3>
+<ol>
+  <li><b>Set up</b>: hosting or handover, domain, form email, filled from onboarding. Check them.</li>
+  <li><b>Their brand kit</b>: logo, colours, fonts, badges (MCS, TrustMark, reviews).</li>
+  <li><b>Research</b>: Copy research brief, paste into your AI (Claude Opus 5.5 at least), paste the answer back, Save research.</li>
+  <li><b>Site map and old addresses</b>: every old page forwards to a new one. Tick Site map agreed.</li>
+  <li><b>Page words</b>: Write all the pages (GPT in the Hub), then Rewrite as needed. Your own AI never writes the words.</li>
+  <li><b>Design</b>: Browse Templates (up to 3), Download the design kit, Add the mock-up, Share. The approver presses Go with on one.</li>
+  <li><b>Build and check</b>: Download the kit, your AI builds, Upload zip. The Hub publishes the preview and runs the audit. Repeat until nothing is red.</li>
+  <li><b>Ask the client</b>: Add the standard questions, Publish preview, Email the client. Their answers send the job back to step 7.</li>
+  <li><b>Hand over</b>: Run the go-live check, then either the handover zip (transfer) or the go-live email with DNS steps (we host). Never ask for domain logins.</li>
+  <li><b>Their blog</b> (hosted sites): connect a feed, our team, or none.</li>
+</ol>
+<p>After go-live: monthly site care reports, change requests from the portal, a review ask, a daily live check, and an Actions card until the new site shows on their own domain.</p>
+<h3>Logo</h3>
+<p>Steps: Their brand, Make the logo and brand pack, Send to the client, Send their files. Upload their logo (traced to SVG, must match exactly), Build brand pack. Premium logo is for artwork that cannot be traced. Clients with no logo get 1, 2 or 3 options. Publish, Email the client, then after approval send "Logo files". Never change a client's existing logo. Colours the client typed on the form win.</p>
+<h3>Google profile</h3>
+<p>Steps: Their profile, Score and plan, Check the words and pictures, Send to the client, Make the changes on Google. After approval make each change on Google and tick it, then send the finished profile. The portal shows an It's live card with before and after scores.</p>
+<h3>Facebook page</h3>
+<p>Steps: Their page, Score and plan, Make the new page, Send to the client, Put it live on Facebook. Nine posts plus a pinned post are scheduled.</p>
+<h3>Site audit (InstallrScore)</h3>
+<p>Prospects: Crew > Audits. Clients: <code>/crew/site-audit/&lt;id&gt;</code>. Download the kit, AI builds, Upload zip, Publish to portal, Email client "Site audit ready to read". Prospects get a link plus a password; clients see it in the portal without one. Scoring bands: under 40, 40 to 59, 60 to 79, 80 and up. Audits never show prices.</p>
+</section>
+
+<section id="guides">
+<h2>Crew guides and where they live</h2>
+<div class="tablebox"><table>
+<thead><tr><th>Guide</th><th>Where</th><th>What it says</th></tr></thead>
+<tbody>
+<tr><td>Crew guide (for sales)</td><td>Sales kit > Crew guide, <code>/sales-kit?tab=guide</code></td><td>What each Brand Package product is and does for the installer, working days, client steps, add-ons, tech words. Includes the "If they ask for WordPress, Wix or Squarespace" box: slower, plugin bloat, SEO bolted on, less secure, locked in, not a service we offer. No prices.</td></tr>
+<tr><td>Website step guide</td><td>Top of every website job, plus the How to pop-up on each step</td><td>Who does each step, numbered how-to lines and "Stuck?" tips.</td></tr>
+<tr><td>Logo, Google, Social guides</td><td>Each job page</td><td>Same format per step: what the Hub does, what you do, how, if stuck.</td></tr>
+<tr><td>Website rule book</td><td>Website builds > Rule book, <code>/sites/rule-book</code></td><td>105 rules (responsive, positioning, copy, brand, blog and more), each with why, how, how it is checked and which step. Changed only by Charlotte. Benchmark sites: SWH Electrical, Arktek, Jones and Baker.</td></tr>
+<tr><td>Templates</td><td><code>/sites/templates</code></td><td>Approved mock-ups, live client sites, sites we like (Add a site you like), and built templates.</td></tr>
+<tr><td>Website kit</td><td>Download the kit on step 7</td><td>A zip with START-HERE, instructions, the rule book, design brief, this round's changes, the page words, research and old-address redirects.</td></tr>
+<tr><td>crew-website Claude skill</td><td>Shared Claude Code plugin "BLC Crew skills"</td><td>Builds from the kit, previews locally, runs the Hub's own audit until clean, zips for Upload zip. Never publishes, emails or deploys: the Hub stays the record. Logo, social and Google skills are planned.</td></tr>
+<tr><td>Access guides</td><td>Admin > Access guides, <code>/access-guides</code></td><td>Practice Meta and Google screens for every situation, each with Open and Copy link.</td></tr>
+<tr><td>Access walkthrough</td><td><code>/clients/access-walkthrough?platform=facebook|google&amp;path=…</code></td><td>Full-screen walkthrough that follows each click.</td></tr>
+<tr><td>Access videos</td><td><code>crew.installrhub.com/videos/facebook-access.mp4</code>, <code>facebook-portfolio.mp4</code>, <code>google-access.mp4</code></td><td>Show clients how to invite access@installrhub.com.</td></tr>
+</tbody></table></div>
+<p>Meta walkthrough paths: normal, no business portfolio, many portfolios, page on a personal profile, ad account missing, old agency, not admin, two-factor, wrong email, partial access, basic to full, Instagram. Google paths: normal, no profile, many profiles, not verified, someone else owns it, wrong email, owner.</p>
+<div class="key"><b>Access rule.</b> Clients add <code>access@installrhub.com</code>. For Google they add it under the profile's own People and access as Owner; a "manage apps" invite from Business Manager is not profile access. Google invites are opened while signed in as access@. Meta invites are accepted with your own Facebook.</div>
+</section>
+
+<section id="links">
+<h2>Portfolio, results and client links</h2>
+<h3>For sales</h3>
+<ul>
+  <li><b>Portfolio</b>: Sales kit > Portfolio. Finished work added by admins: websites, logos, social, Google, campaigns (always anonymous) and ads from the Creative Library. Website items show the live domain once live, otherwise the preview link.</li>
+  <li><b>Quick portfolio / personal deck</b>: Sales kit > Send info. Tick the work, press <b>Make the link</b>, copy it. Links look like <code>crew.installrhub.com/p/&lt;4-letter code&gt;</code>. Opens are tracked. The button can be Book a demo or none.</li>
+  <li><b>Booking link</b>: <code>https://www.installrhub.com/book-demo</code>. Every automation now books demos only. <code>/book-discovery</code> is manual only. After booking, people get <code>/before-your-call</code>.</li>
+  <li><b>Results page</b>: <code>crew.installrhub.com/results</code> (best, average, worst, no names). Settings in Sales kit > Results page. A client counts only when live or paused, past 30 days and under £160 per booked survey.</li>
+  <li><b>Example sites</b> (rule book benchmarks): <code>swh-electrical.vercel.app</code>, <code>arktek-installrhub.vercel.app</code>, <code>jones-and-baker.vercel.app</code>. Templates: <code>installrhub-templates.vercel.app</code>.</li>
+  <li><b>Old prospect audits</b>: <code>installrhub.com/sitescore/&lt;slug&gt;</code> (arktek, gasworx, hqgroup and others), also <code>crew.installrhub.com/sitescore/elect/</code>, <code>/glowgreen/</code>, <code>/helixpower/</code>.</li>
+</ul>
+<div class="note"><b>Location links.</b> The Hub has no sales "town page" links. Town and area pages exist only inside client websites (rule: real local detail, no copied town pages). To check whether we can reach a prospect's areas, use Clients > Sales area check. A client's own bases and areas are in their portal under Settings > Areas we cover, and on the client account. <span class="unsure">UNSURE</span> The old installrhub.com/portfolio pages are retired; ask Charlotte if a portfolio link is needed that is not in Sales kit.</div>
+<h3>Client-facing links</h3>
+<p>Everything now lands in the portal. Older per-product links still work and redirect to the right tab:</p>
+<div class="tablebox"><table>
+<thead><tr><th>Link</th><th>Goes to</th><th>When the client gets it</th></tr></thead>
+<tbody>
+<tr><td><code>/preview/&lt;token&gt;</code></td><td>Website tab</td><td>Website published for review</td></tr>
+<tr><td><code>/transfer/&lt;token&gt;</code></td><td>Website > Your website files</td><td>Approved site being handed over</td></tr>
+<tr><td><code>/go-live/&lt;token&gt;</code></td><td>Website > Connect your domain</td><td>Approved hosted site: DNS records, then "I've added them"; the Hub checks every 15 minutes for a day</td></tr>
+<tr><td><code>/logo-delivery/&lt;token&gt;</code></td><td>Logo tab</td><td>Logo or options published; downloads after approval</td></tr>
+<tr><td><code>/google-delivery/&lt;token&gt;</code></td><td>Google tab</td><td>Plan published; finished profile at the end</td></tr>
+<tr><td><code>/social-delivery/&lt;token&gt;</code></td><td>Facebook tab</td><td>New page and posts published (Happy / Change per post)</td></tr>
+<tr><td><code>/first-ads/&lt;token&gt;</code></td><td>Campaign, ads</td><td>First ads to approve</td></tr>
+<tr><td><code>/launch/&lt;token&gt;</code></td><td>Campaign, launch</td><td>"Ready to launch?"</td></tr>
+<tr><td><code>/o/&lt;slug&gt;</code></td><td>Onboarding form (internal.installrhub.com)</td><td>After the sale</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="sales">
+<h2>Sales tools</h2>
+<ul>
+  <li><b>Sales kit</b> (<code>/sales-kit</code>): Send info (personal deck links, the only tab telesales see), Portfolio, Results page, Reviews, Crew guide.</li>
+  <li><b>Sales add-ons</b> (<code>/sales-addons</code>, temporary): sales note what they need from a client for Review generation, Lead reactivation or Sales coaching, so onboarding and the portal ask for it.</li>
+  <li><b>Sales Model</b> (<code>/model</code>): the plan with real figures beside it. Package prices agreed 21 Oct: Brand £5,000, 3-month retainer £6,000, 6-month retainer £10,000, Marketplace £2,000. <span class="unsure">UNSURE</span> check they are still current on the page.</li>
+  <li><b>IH Marketing</b> (<code>/ih-kpis</code>): everyone counted once under their first entry. Rates: booking = booked ÷ came in; turned up, no-show, cancelled, not logged are shares of demos booked; close = won ÷ turned up; sales length = days from coming in to won. Sales diary target since 17 Nov: 20 demos a week, no discovery target.</li>
+  <li><b>Events</b> (<code>/events</code>): telesales cards to invite someone, log a question for Brad, resend joining details, share their own sign-up link (sign-ups count as theirs), add to calendar. After a webinar: best is to book the demo on the call and paste the event source onto their card; otherwise send their book-a-demo link, the replay or the Installer MOT.</li>
+  <li><b>Email</b> (<code>/emails</code>): Onboarding emails, Nurture sequences (email and SMS, timed from enrolment or back from a date), Broadcasts (seed address gets each 30 minutes early; bounces can auto-pause), Mailing list. Run "Sync now" before a broadcast if GHL was just cleaned.</li>
+  <li><b>Sales area check</b> (<code>/clients/area-check</code>): before selling marketplace areas.</li>
+  <li><b>Client list</b>: telesales' Telesales view of who they can place surveys with.</li>
+</ul>
+</section>
+
+<section id="marketing">
+<h2>Marketing and ads</h2>
+<ul>
+  <li><b>Meta changes from the Hub</b> go through one gated path that needs the Make changes on Meta tick. It checks with Meta first, reads the result back and logs it to History. Most edits are still made in Ads Manager.</li>
+  <li><b>Creative Testing</b>: the Library is the shared pool of creatives. "Ads not linked" lists live ads not yet linked to their Library creative. Launch window publishes a creative as a paused ad, then Switch on. Analysis calls results Solid or Early read.</li>
+  <li><b>Approved bank</b>: clients who approve every ad. Only approved designs can be switched on for them.</li>
+  <li><b>Campaign lead roles</b> (set on the client card): Leads, Sign-ups (webinar or guide), Awareness (spend counts, no leads expected), Client's own (not tracked).</li>
+  <li><b>InstallrHub funnel</b>: TOF (awareness videos), MOF (retargeting warm viewers), DTO (Direct to Offer lead forms). All TOF and MOF spend counts in DTO's cost. Hydra is the main InstallrHub instant-form campaign.</li>
+  <li><b>Thunderdome</b>: our Meta test method. The test ad set is an exact copy of the original; ads off in the original stay off, current winners are switched off in the test, new creatives go in switched on. The original is never touched except its budget, which drops only when the test goes live.</li>
+  <li><b>Lead-only clients</b> (such as National Eco): leads go straight to them, so Booked and cost per booked show N/A.</li>
+  <li><b>Live ads per budget</b>: at least £15 a day per live ad on lead campaigns.</li>
+</ul>
+<h3>Ad claims rules</h3>
+<ul>
+  <li>Say "hyper-targeted" or "buyer-intent", never "premium" or "targeted local ads".</li>
+  <li>Only LJP's close rate may be quoted. One client's real figures beat combined figures.</li>
+  <li>Never put a survey count next to £ won. Never say "off-oil". NIBE stays unnamed.</li>
+  <li>Never guess a fact or number for an ad. Ask Charlotte.</li>
+</ul>
+</section>
+
+<section id="leads">
+<h2>Leads, bookings and counting</h2>
+<h3>Homeowner leads (Green Tide and retainers)</h3>
+<ol>
+  <li>Meta instant form, or a landing page form on the client's site.</li>
+  <li>The lead lands in Lead Intake (every enquiry is a raw lead).</li>
+  <li>Only leads published or booked in the InstallrHub app become surveys (Available, Claimed, Cancelled).</li>
+</ol>
+<p>If a landing page's routing fails, the site emails the lead to the team so it is never lost.</p>
+<h3>Installer leads (InstallrHub selling to installers)</h3>
+<p>Sources: site forms (webinar, forecast, Installer MOT, contact), the DTO instant form and the CRM. They go into the CRM. Discovery and demo calls are booked through the CRM's booking pages. The CRM tells the Hub about bookings, cancellations, no-shows, turned up, wins and stage changes. GHL is never a fallback.</p>
+<h3>What words mean</h3>
+<dl class="gloss">
+  <dt>Lead (Green Tide, retainers)</dt><dd>Every lead that landed ("our leads"), shown beside Meta's own count.</dd>
+  <dt>Lead (InstallrHub)</dt><dd>A person's first Direct to Offer or homepage form, once per person.</dd>
+  <dt>Sign-up</dt><dd>A webinar or lead magnet fill. Never counts as a lead.</dd>
+  <dt>New lead rule</dt><dd>Someone already on the system (same email or phone, or a colleague at the same company) is never a new lead. They count as a booking under their original source.</dd>
+  <dt>Booking (homeowner)</dt><dd>A survey booked for an installer.</dd>
+  <dt>Booking (InstallrHub)</dt><dd>A discovery or demo call.</dd>
+  <dt>Demo</dt><dd>The 30-minute sales demo (calendar blocks 45). The only call automations book.</dd>
+  <dt>Discovery</dt><dd>Triage call, booked by hand only.</dd>
+  <dt>Turned up / no-show</dt><dd>Logged by the sales team in the CRM. Not marketing's job.</dd>
+  <dt>Won</dt><dd>A CRM deal won. Leaving Won or cancelling removes it.</dd>
+  <dt>Not paid</dt><dd>Won on a verbal yes, payment not in. Take live waits.</dd>
+</dl>
+<h3>Counting surveys</h3>
+<p>A survey counts for the client it was placed with, dated by when it was transferred or booked. Out-of-area retainer leads that go to the open marketplace never count for the client. Weekly report "Surveys booked" still includes surveys cancelled later.</p>
+</section>
+
+<section id="rules">
+<h2>Business rules</h2>
+<h3>Marketplace economics</h3>
+<ul>
+  <li>A typical new marketplace client pays about £2,000 for 10 surveys (£200 each). We aim to deliver all 10 within 2 weeks of the ads going live, not from payment.</li>
+  <li>Ad cost target £100 to £120 per survey. Above £120 the Hub should say cut back.</li>
+  <li>One survey can be offered to several live marketplace clients that fit it; telesales decide.</li>
+</ul>
+<h3>Not paid</h3>
+<ul>
+  <li>Blocks going live, the portal's Ready to launch, the campaign-live email and recording the order.</li>
+  <li>Blocks all contact from us: emails, texts, chasers. Sales handle all contact with a Not paid client.</li>
+  <li>Builds, the portal and Crew jobs carry on.</li>
+  <li>A full payment hold before final handover was approved on 19 Nov but is parked until the CRM sends payment amounts.</li>
+</ul>
+<h3>Reporting</h3>
+<ul>
+  <li>Period figures end yesterday (the latest complete UK day). "Since the start" totals include today. Survey order counts are live.</li>
+  <li>Never state ad spend in report wording. Stat cards may show a retainer's own spend.</li>
+  <li>What money a client sees depends on the billing model: own campaign (may see their own spend), top-up (we fund extra surveys; never told), per-lead or per-survey (no money shown at all).</li>
+  <li>Never tell a client one week is the wrong thing to look at; use the since-launch run rate. Booking rates are hidden under 4 leads. Lead-only clients get no booking words.</li>
+</ul>
+<h3>Consistency</h3>
+<p>Any client answer or option must be the same in the onboarding form, the client account and the portal.</p>
+</section>
+
+<section id="process">
+<h2>How work gets done</h2>
+<ol>
+  <li><b>Who asks</b>: Charlotte raises most Hub issues. Erin proposes ad decisions and uploads designs for approval. Brad sets wording, numbers and direction. Sales and telesales issues usually come through Charlotte.</li>
+  <li><b>Hub building is paused</b> since 26 Nov 2026. Workaround or data fix first; ask Charlotte before any Hub code. Moving Crew building into Claude skills is being considered.</li>
+  <li><b>Hub or Serafim</b>: Hub-only work (Hub pages, Crew, emails, nurture, Taskboard, marketing tables) Charlotte merges and deploys herself. Anything touching tables the app or blog read (leads, slots, companies, profiles) needs Serafim's review first, with a short, complete note. His sign-off is never skipped. Hub-only database clean-up is the Hub side's job, not Serafim's.</li>
+  <li><b>Changes</b>: each change goes on its own branch. Charlotte opens and merges the pull request; the site deploys automatically. Merging does not run database changes or deploy edge functions: Charlotte does those by hand at the end of a session.</li>
+  <li><b>Daily issues file</b>: a running list per day of each issue, its cause, the fix and the order of steps to finish it.</li>
+  <li><b>What's new</b>: every change people will notice gets a plain-words entry in the Hub's top bar.</li>
+  <li><b>Whole impact first</b>: every change lists and fixes every place that shows the same thing.</li>
+  <li><b>Client emails</b> are written in the Hub's Email client, never as Gmail drafts.</li>
+  <li><b>Approvals</b>: "I see every round" means Charlotte sees each version before the client. Once something is approved, no new tasks are added.</li>
+  <li><b>Anything people will see</b> is mocked up and approved first, then built exactly as approved.</li>
+</ol>
+</section>
+
+<section id="routing">
+<h2>Who to ask for what</h2>
+<div class="tablebox"><table>
+<thead><tr><th>Question about</th><th>Ask</th></tr></thead>
+<tbody>
+<tr><td>A Hub page, button, report or number</td><td>Charlotte</td></tr>
+<tr><td>App bug, dialer, survey claiming, installer app login</td><td>Serafim</td></tr>
+<tr><td>CRM stages, bookings, deal won, missing CRM data</td><td>Serafim</td></tr>
+<tr><td>Demo held or no-show</td><td>Sales team (in the CRM)</td></tr>
+<tr><td>Ad accounts, campaigns, creatives, Meta access</td><td>Charlotte (Erin for creatives in progress)</td></tr>
+<tr><td>Website, logo, Google or Facebook build progress</td><td>The job owner on the Crew board (often Erin), approvals Charlotte</td></tr>
+<tr><td>Client campaign catch-up, kickoff, survey returns</td><td>Brad</td></tr>
+<tr><td>Wording, prices, claims, webinar content</td><td>Brad, with Charlotte for ad claims</td></tr>
+<tr><td>Adding someone to Vercel or Google Workspace admin</td><td>Brad</td></tr>
+<tr><td>A client who stopped replying, or a Not paid client</td><td>Sales (Brad or Kornelius), through Email sales on Manage Clients</td></tr>
+<tr><td>Which clients telesales can book</td><td>Clients > Telesales view; owner Charlotte</td></tr>
+<tr><td>Mailing list, broadcasts, nurture</td><td>Charlotte</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="gotchas">
+<h2>Common mix-ups</h2>
+<ol>
+  <li><b>Three different "live" switches.</b> Hub status, the app's own flags, and the went-live and paused dates (which decide who telesales can book). A client can be live in the app and churned in the Hub.</li>
+  <li><b>Take live is not the telesales switch.</b> Use Open for telesales or Live. Never switch direct booking off to hide a client: it also cuts their portal bookings.</li>
+  <li><b>No survey order means</b> no direct booking, no AS code link, no Live, invisible to telesales. Orders only come from a CRM win.</li>
+  <li><b>The CRM does not send</b> amounts, names or purchases. If a paid client disappears from Manage Clients, check whether the CRM deal moved back.</li>
+  <li><b>Names drift.</b> The company name is sometimes a contact's name (Elect shows "Andrew Blaine").</li>
+  <li><b>Clients with no ads record</b> cannot be counted or taken live properly. The card says "No ads record yet".</li>
+  <li><b>Portal tiles can show 0 or £0</b> when data failed to load or quotes are blank. "Won" means surveys dated in the last 90 days, not jobs signed.</li>
+  <li><b>Demo outcomes are sales' job</b>, never Charlotte's to-do.</li>
+  <li><b>Hub work is not Serafim's.</b> Only items that affect the app go to him. Say exactly which system and give exact steps.</li>
+  <li><b>Google profile access</b>: a Business Manager "manage apps" invite is not profile access. See <a href="#guides">the access rule</a>.</li>
+  <li><b>Done on the Crew board</b> marks a job transferred; sending the finished page marks it delivered. Both mean finished.</li>
+  <li><b>Re-publishing a website</b> means uploading the zip again. If the portal picture shows the wrong site, run the audit again.</li>
+  <li><b>Test companies</b> (placementtestingignore, WhatsApp Test Installer, ZZ TEST No Deals, ZZ Test Webonly 31-07) are hidden. Testing on a real client sends real homeowner messages.</li>
+  <li><b>Erin is in Japan.</b> Instructions for Erin go at the top, one next step, never two ways to do the same thing.</li>
+  <li><b>Heavy database queries</b> can stop telesales working. Never run big reports straight on the database.</li>
+</ol>
+</section>
+
+<section id="glossary">
+<h2>Glossary</h2>
+<dl class="gloss">
+  <dt>AS code</dt><dd>Area ad set code (for example AS03-Solar) on the Green Tide account, used for marketplace areas.</dd>
+  <dt>B2B</dt><dd>InstallrHub selling to installers.</dd>
+  <dt>Brand Package</dt><dd>Crew's bundle: website or audit, logo, Google profile, Facebook page. Without a retainer it is the Growth package with 10 surveys.</dd>
+  <dt>CAPI / Schedule</dt><dd>Meta Conversions API. The CRM sends Meta a Schedule event for demos.</dd>
+  <dt>CPL</dt><dd>Cost per lead: spend ÷ leads.</dd>
+  <dt>CPBL</dt><dd>Cost per booked: spend ÷ booked surveys (or booked calls for InstallrHub).</dd>
+  <dt>CPS</dt><dd>Cost per survey. Clients are judged on 14-day CPS against target.</dd>
+  <dt>Client update</dt><dd>The one open card per client collecting everything they send, with four steps.</dd>
+  <dt>Direct booking</dt><dd>App setting that lets surveys be booked straight into a client. Turns on once a survey order exists.</dd>
+  <dt>DTO / TOF / MOF</dt><dd>Direct to Offer, top of funnel, middle of funnel.</dd>
+  <dt>GHL</dt><dd>GoHighLevel, being removed.</dd>
+  <dt>Growth Session</dt><dd>An InstallrHub sales offer.</dd>
+  <dt>Hook</dt><dd>In the Hub, a creative's angle label (not a metric).</dd>
+  <dt>Hydra</dt><dd>The main InstallrHub instant-form campaign.</dd>
+  <dt>InstallrScore / SiteScore</dt><dd>Crew's site, social and search audit scored out of 100.</dd>
+  <dt>Installer MOT / Client MOT</dt><dd>Quiz-style lead magnets for installers and for clients.</dd>
+  <dt>InsightsHub</dt><dd>The installrhub.com blog, managed in the Hub.</dd>
+  <dt>Lead only</dt><dd>Leads go straight to the client; no booking figures.</dd>
+  <dt>Library</dt><dd>The shared pool of creatives, and also the sales Portfolio of finished work.</dd>
+  <dt>Marketplace</dt><dd>Installers buying pre-booked surveys (or leads) through InstallrHub.</dd>
+  <dt>Not paid</dt><dd>Won but unpaid. Blocks going live and contact from us.</dd>
+  <dt>Open for telesales</dt><dd>Card tick letting telesales pass leads before the client's campaign is live.</dd>
+  <dt>Parameters</dt><dd>The Hub page holding every threshold and target.</dd>
+  <dt>PPS / PPL</dt><dd>Pay per survey / pay per lead.</dd>
+  <dt>Publish / Take it back</dt><dd>Put Crew work in front of the client for approval / pull it back to Build.</dd>
+  <dt>Retainer</dt><dd>A client whose ads we run on their own account, with or without calling.</dd>
+  <dt>Take live</dt><dd>Moves a client from onboarding to live, can switch ads on, tells the app to start booking.</dd>
+  <dt>Thunderdome</dt><dd>Our Meta creative test method (see Marketing).</dd>
+  <dt>Top-up</dt><dd>We fund extra surveys on a client's campaign; the client is not told.</dd>
+</dl>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'),msg=document.getElementById('copyMsg'),main=document.getElementById('handbook');
+  btn.addEventListener('click',function(){
+    var text=main.innerText;
+    var done=function(){msg.textContent='Copied. Paste it into Sarah.';};
+    var fallback=function(){
+      var r=document.createRange();r.selectNodeContents(main);
+      var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      msg.textContent='Copy was blocked here. The handbook is selected: press Cmd+C or Ctrl+C.';
+    };
+    try{navigator.clipboard.writeText(text).then(done,fallback);}catch(e){fallback();}
+  });
+})();
+</script>

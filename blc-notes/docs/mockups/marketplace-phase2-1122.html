@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketplace Phase 2 Plan</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<style>
+  body { background: #f8fafc; }
+  .tab[aria-selected="true"] { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1rem; }
+  .pill { display: inline-block; border-radius: 9999px; padding: 0.1rem 0.55rem; font-size: 0.72rem; font-weight: 600; }
+</style>
+</head>
+<body class="text-slate-800">
+<div class="max-w-5xl mx-auto px-4 py-6 space-y-4">
+  <header class="space-y-1">
+    <h1 class="text-xl font-semibold">Marketplace Phase 2: keeping every ad set cost efficient</h1>
+    <p class="text-sm text-slate-600">22 Nov. Live figures from the Hub (Dashboard, New marketplace clients) and Meta spend. Phase 1 is live. This plan covers how ad sets are chosen, checked every day and changed as clients go live, pause and renew, a review of every current client, and the gaps that could catch us later.</p>
+  </header>
+
+  <nav class="flex flex-wrap gap-2" role="tablist">
+    <button class="tab rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium" data-tab="aim" aria-selected="true">1. The aim and your rules</button>
+    <button class="tab rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium" data-tab="system">2. How ad sets are run</button>
+    <button class="tab rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium" data-tab="clients">3. Current clients</button>
+    <button class="tab rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium" data-tab="new">4. New clients coming</button>
+    <button class="tab rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium" data-tab="gaps">5. Gaps that could catch us</button>
+    <button class="tab rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium" data-tab="decide">6. Decisions and build order</button>
+  </nav>
+
+  <!-- 1 -->
+  <section data-panel="aim" class="space-y-4">
+    <div class="card space-y-2">
+      <h2 class="font-semibold">What we're trying to achieve</h2>
+      <p class="text-sm">A marketplace that makes us money on every order. We front the ad spend, so every pound must turn into a survey for a client who has paid for it. Clients get their 10 surveys within 2 weeks of going live, so they renew. We use our best performing ad sets, and never pay twice for the same homes or for areas nobody takes.</p>
+      <div class="grid gap-2 sm:grid-cols-4 text-sm">
+        <div class="rounded-xl bg-slate-50 p-3"><div class="text-xs text-slate-500">Price</div><div class="font-semibold">£200 a survey</div><div class="text-xs text-slate-500">My Energy Care and RSSS £180</div></div>
+        <div class="rounded-xl bg-slate-50 p-3"><div class="text-xs text-slate-500">Most we pay in ads</div><div class="font-semibold">£120 a survey</div><div class="text-xs text-slate-500">leaves £80</div></div>
+        <div class="rounded-xl bg-slate-50 p-3"><div class="text-xs text-slate-500">Delivery</div><div class="font-semibold">10 in 2 weeks</div><div class="text-xs text-slate-500">from ads going live</div></div>
+        <div class="rounded-xl bg-slate-50 p-3"><div class="text-xs text-slate-500">Counts as delivered</div><div class="font-semibold">Not cancelled</div><div class="text-xs text-slate-500">cancelled ones still cost us</div></div>
+      </div>
+    </div>
+    <div class="card space-y-2">
+      <h2 class="font-semibold">Where we are today</h2>
+      <ul class="list-disc pl-5 text-sm space-y-1">
+        <li><b>Across all 8 clients so far:</b> 70 surveys for £7,040 of ads, £135 a survey. Over the £120 limit.</li>
+        <li><b>All 3 live clients are over £120 right now:</b> My Energy Care £189, Plumb Guys £170, Southernsolar £253 a survey. The paused clients came in at £60 to £109. Costs rise as ad sets get older and as budgets go up.</li>
+        <li><b>Ad sets are cheapest in their first week:</b> AS03 cost £21 a lead in week 1, then £39 to £98. AS05 cost £16 a lead at a low budget and £32 at £120 a day.</li>
+        <li><b>18 of the 70 surveys came from other ads</b> (Green Tide and others), not the client's own ad set. They aren't free either.</li>
+      </ul>
+    </div>
+    <div class="card space-y-2">
+      <h2 class="font-semibold">Your rules for ad sets (as agreed)</h2>
+      <ol class="list-decimal pl-5 text-sm space-y-1">
+        <li><b>Join first.</b> A new client goes on an existing ad set when it covers their areas and either they're a fair share of it, or the other clients on it are live and still need leads (their leads aren't wasted).</li>
+        <li><b>Their own ad set</b> only when the ad set is mostly other people's areas and those people aren't taking leads (paused, full or off).</li>
+        <li><b>Keep existing ad sets as they are.</b> Don't narrow them: the original client may come back. Build a new one instead.</li>
+        <li><b>When an original client returns,</b> recommend the best performing ad set for their areas: usually their original, but not always. A newer client whose areas it covers can move onto it too, and their smaller ad set goes off. One ad set per area.</li>
+        <li><b>Never two ad sets on over the same homes.</b> When it happens, keep the one that gets surveys cheapest, never just the newer or smaller one.</li>
+        <li><b>Never an ad set on with nobody live on it,</b> or mostly spending on areas no live client takes.</li>
+        <li><b>A daily check</b> catches anything missed, with the fix one click away.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section data-panel="system" class="space-y-4 hidden">
+    <div class="card space-y-3">
+      <h2 class="font-semibold">A. Setting up a new client (changes to Phase 1)</h2>
+      <ol class="list-decimal pl-5 text-sm space-y-2">
+        <li><b>Ad sets that are off don't block anything.</b> Phase 1 refuses a new ad set over any ad set's areas, even one that's off with everyone on it paused. Now only ad sets that are on, or have a live client, count as taken.</li>
+        <li><b>Join when the others need leads.</b> An ad set they'd be a small part of is still recommended while the other clients on it are live and short of surveys. The card says until when (e.g. "while My Energy Care still needs 13"), and the daily check takes over after that.</li>
+        <li><b>Enough to fill the order, not a fixed 70%.</b> A client covering 95 areas doesn't need ad sets reaching 70% of them for 10 surveys. Setup picks the fewest, cheapest ad sets that can bring about 34 leads in their areas in 2 weeks, using each ad set's recent cost per lead.</li>
+        <li><b>Pick by performance.</b> When two ad sets could serve them, it recommends the one with the lower cost per survey over the last 30 days (cost per lead when there are too few surveys), and says why.</li>
+        <li><b>A new ad set copies our best ads.</b> Their own ad set starts with the ads and form of our best performing ad set for that tech, so it doesn't start from nothing.</li>
+        <li><b>One ad set per tech.</b> A heat pump and solar client gets a plan for each tech.</li>
+      </ol>
+    </div>
+    <div class="card space-y-3">
+      <h2 class="font-semibold">B. The daily ad set check (Actions cards, every morning)</h2>
+      <p class="text-sm text-slate-600">Reads the Hub's own copy of Meta, so it costs no Meta calls. Each card says what's wrong, what it costs a day, and the recommended fix with its button.</p>
+      <div id="checks" class="space-y-2"></div>
+    </div>
+    <div class="card space-y-3">
+      <h2 class="font-semibold">C. Filling fast, without throwing money at it</h2>
+      <ol class="list-decimal pl-5 text-sm space-y-2">
+        <li><b>Launch budget.</b> The day their ad set goes live, a task sets the daily budget the order needs (34 leads × cost per lead ÷ 10 days), capped at the top limit. On a shared ad set it adds up what every live client still needs.</li>
+        <li><b>Spend most in week 1.</b> Ad sets are cheapest when fresh, so the plan front-loads week 1 rather than spreading evenly.</li>
+        <li><b>Day 4 check:</b> on track (keep), behind but cheap (raise 25%), or too dear (don't raise, fix the ads).</li>
+        <li><b>Stop raising when the cost per lead climbs.</b> Each raise is checked 2 days later. If the cost per lead rose more than 25%, the next task says lower it back (AS05 went from £16 to £32 a lead as its budget rose).</li>
+        <li><b>Going stale.</b> When an ad set's cost per lead is double its first week for 7 days, a task says refresh its ads (AS03 from £21 to £98).</li>
+        <li><b>Paid, ads not live.</b> A card 5 working days after they've paid in full with no ads running.</li>
+      </ol>
+    </div>
+    <div class="card space-y-3">
+      <h2 class="font-semibold">D. Where the buttons take you</h2>
+      <ul class="list-disc pl-5 text-sm space-y-1">
+        <li><b>Build their own ad set:</b> opens their client card at "Their area ad sets" with the new code form filled in (areas, tech, finance, and which ad set's ads to copy). After the code, the Meta set-up step duplicates the best ad set in Ads Manager with their areas (duplicating in Ads Manager is safer than the API on our Meta limits).</li>
+        <li><b>Switch off / on, change budget:</b> the Hub's Meta button, one ad set at a time, checked before it sends.</li>
+        <li><b>Link / unlink / move to another ad set:</b> on their client card, with the "nobody left live" check from Phase 1.</li>
+        <li><b>Refresh ads:</b> opens Launch ads for that ad set.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section data-panel="clients" class="space-y-4 hidden">
+    <p class="text-sm text-slate-600">Each client under the new rules. Cost per survey is since their ads started, from the Dashboard card. "Other" means surveys placed with them from other ads.</p>
+    <div id="clientList" class="space-y-3"></div>
+  </section>
+
+  <!-- 4 -->
+  <section data-panel="new" class="space-y-4 hidden">
+    <p class="text-sm text-slate-600">The clients waiting to start, run through today's Hub and the new rules. Tech is taken from their onboarding where known.</p>
+    <div id="newList" class="space-y-3"></div>
+  </section>
+
+  <!-- 5 -->
+  <section data-panel="gaps" class="space-y-3 hidden">
+    <p class="text-sm text-slate-600">Gaps found while planning this, including two in Phase 1. Each with the fix, pros, cons and what it's worth.</p>
+    <div id="gapList" class="space-y-3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section data-panel="decide" class="space-y-4 hidden">
+    <div class="card space-y-2">
+      <h2 class="font-semibold">Decisions (answered 22 Nov)</h2>
+      <ol class="list-decimal pl-5 text-sm space-y-2">
+        <li><b>Target:</b> £100 to £120 a survey for every client. Win values often include the website, so the limit doesn't depend on the price.</li>
+        <li><b>Location check:</b> part of this build (daily check 1).</li>
+        <li><b>Top daily budget:</b> £150 per ad set, higher when it's getting surveys at £100 or less.</li>
+        <li><b>Shared postcodes:</b> one survey can be sold to two clients, so both are offered it. No priority rule; shared ad sets are good while both are live.</li>
+        <li><b>Southernsolar:</b> their open leads are cold (about 10% likely to book), so drop AS03 to about £30 a day with AS07's ads instead of off, and switch off at 10.</li>
+        <li><b>My Energy Care:</b> AS05 is right for their location (9 of its 11 areas are theirs); the issue is cost at £120 a day and 14 areas with no ad set. Bring AS05 to about £90 and build their own west ad set copying AS05's ads.</li>
+      </ol>
+    </div>
+    <div class="card space-y-2">
+      <h2 class="font-semibold">Build order</h2>
+      <ol class="list-decimal pl-5 text-sm space-y-2">
+        <li><b>2a, fix Phase 1 (first, small):</b> gaps 1 (off ad sets block areas), 2 (join when others need leads) and 6 (turn-on check can refuse surveys we owe).</li>
+        <li><b>2b, the daily ad set check:</b> checks 1 to 7 with their buttons, including performance when two ad sets overlap and the best ad set for a returning client.</li>
+        <li><b>2c, filling fast:</b> launch budget, week 1 weighting, day 4 check, raise-then-check, going stale, shared budget, paid and not live.</li>
+        <li><b>Phase 3, profit:</b> limit by price, cost of "other" surveys, lead priority on shared postcodes, profit per client, extra surveys over the order.</li>
+      </ol>
+      <p class="text-sm text-slate-600">Each part on its own branch with a merge link, checked on real clients in the Hub before it's called done.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+const CHECKS = [
+  ['1. Paying for areas no live client takes', 'An ad set is on and its live clients cover under half of its areas.', 'AS05 is on at £120 a day. Its only live client, My Energy Care, covers 9 of its 11 areas: DE and NG are RSSS only, and RSSS is paused.', 'Build the live client their own ad set and switch this one off (keeps it as it is for when the others come back). Second choice: narrow it. Fine to leave while it\'s only a small share.'],
+  ['2. Two ad sets on over the same homes', 'Two ad sets that are on share more than a fifth of their areas for the same tech.', 'None today. Would happen if AS07 came back on while AS03 runs: AS07 covers all of AS03\'s South Coast areas.', 'Keep the one with the lower cost per survey over 30 days, move the clients onto it, switch the other off. It shows both figures so you can overrule it.'],
+  ['3. A live client\'s areas with no ad set on', 'Over a third of a live client\'s areas aren\'t reached by any ad set that\'s on.', 'My Energy Care: 14 of their 23 areas (Merseyside, Manchester, Lancashire, West Midlands, Stoke) aren\'t reached by anything that\'s on.', 'Link an ad set that\'s on, switch on one that\'s off (if nobody else would overlap), or build their own for those areas. Says which is cheapest by past cost per lead.'],
+  ['4. On with nobody live', 'An ad set is on and nobody linked is live (or nobody is linked).', 'Already built in Phase 1. None spending today.', 'Switch off in Meta, one click.'],
+  ['5. Returning client', 'A paused client gets a new order.', 'If Links renews: AS01 was theirs. Check first whether another ad set now covers their areas for less.', 'Recommends the best performing ad set for their areas. If it overlaps a newer client\'s own ad set, offers to move that client onto it and switch their small one off.'],
+  ['6. Ad sets that have drifted together', 'Two ad sets (on or off) of the same tech share most of their areas.', 'AS07 (49 areas, South and East) contains all of Southernsolar\'s areas that AS03 targets. AS07 got leads at £14 to £18, AS03 at £39 to £98 after week 1.', 'Suggests one ad set for those areas from now on: the cheaper one. Since AS07\'s low cost may be its ads rather than its areas, it first suggests trying AS07\'s ads in AS03.'],
+  ['7. Over the limit', 'A live client\'s cost per survey over the limit for 7 days, with 3 or more surveys.', 'Southernsolar £253, My Energy Care £189, Plumb Guys £170.', 'Names the cheapest way to deliver what\'s left: switch off and let open leads fill it, a cheaper ad set, fresh ads, or a lower budget. Never "stop delivering": we owe the surveys.'],
+]
+document.getElementById('checks').innerHTML = CHECKS.map((c) => `
+  <div class="rounded-xl border border-slate-200 p-3 space-y-1 text-sm">
+    <div class="font-semibold">${c[0]}</div>
+    <div><span class="text-slate-500">When:</span> ${c[1]}</div>
+    <div><span class="text-slate-500">Today:</span> ${c[2]}</div>
+    <div><span class="text-slate-500">Fix:</span> ${c[3]}</div>
+  </div>`).join('')
+
+const CLIENTS = [
+  { name: 'My Energy Care', state: 'Live', tone: 'bg-red-100 text-red-800', on: 'AS05 on, £120 a day', nums: '7 of 20 surveys, 13 left, about 5 expected from 25 open leads. £1,320 spent, £189 a survey. Last 7 days £184 a survey, £42.90 a lead, 27.7% book. They pay £180 a survey, so each one loses us money on ads alone.',
+    why: ['AS05 reaches only 9 of their 23 areas. The 14 west areas (CH, CW, DY, FY, L, M, PR, ST, WA, WN, WS, WV, plus BD and HX) have no ad set that\'s on.', 'AS05 still spends in DE and NG, which only RSSS covers, and RSSS is paused.', 'AS05\'s cost per lead went from £16 to £32 as its budget went up to £120 a day.', 'AS01 cost them about £193 a survey when they were on it: it mostly reached Links\' areas.'],
+    act: ['Lower AS05 to about £90 a day and watch the cost per lead for 3 days.', 'Build them their own ad set for the 14 west areas, copying AS05\'s ads. AS01 is off and Links is paused, so nothing overlaps.', 'If Links renews later: Links back on AS01; the daily check then compares AS01 with My Energy Care\'s west ad set and keeps the cheaper one for both.'] },
+  { name: 'Southernsolar', state: 'Live', tone: 'bg-red-100 text-red-800', on: 'AS03 on, £60 a day', nums: '8 of 10 (7 own, 1 other), 2 left, about 2 expected from 16 open leads. £1,768 spent, £253 a survey. They pay £200.',
+    why: ['AS03 cost £21 a lead in its first week, then £39 to £98.', 'Each extra survey from AS03 now costs about £300.'],
+    act: ['Switch AS03 off now and let open leads bring the last 2. If they stall for 5 days, the Hub says switch it back on.', 'For the next South Coast solar client: try AS07\'s ads, which got £14 to £18 a lead over the same areas.'] },
+  { name: 'Plumb Guys', state: 'Live', tone: 'bg-amber-100 text-amber-800', on: 'AS02 off', nums: '6 of 10, 4 left, about 4 expected from 22 open leads. £1,022 spent, £170 a survey.',
+    why: ['Over the limit, but their order isn\'t filled yet.', 'Phase 1\'s turn-back-on check would now say "don\'t turn AS02 on" because £170 is over £120. If open leads fall short, that leaves a paid order short (gap 6).'],
+    act: ['Leave AS02 off and watch open leads.', 'If they stall: the Hub names the cheapest way to finish (AS02 for a few days with fresh ads, budget at £40), never refuses.'] },
+  { name: 'Infused Solar', state: 'Paused 20 Nov', tone: 'bg-green-100 text-green-800', on: 'AS07 off', nums: '10 of 10 (5 own, 5 other). £398 spent, £80 a survey.',
+    why: ['Our best performer, but only 6 days of spend, so partly first-week cheapness.'],
+    act: ['Keep AS07 as it is. Use its ads as the template for new solar ad sets in the South and East.'] },
+  { name: 'Renewable Sales and Service Solutions', state: 'Paused 17 Nov', tone: 'bg-green-100 text-green-800', on: 'AS05 on for My Energy Care', nums: '11 of 10. £922 spent, £84 a survey.',
+    why: ['AS01 is now unlinked. AS05\'s DE and NG are only theirs, so while they\'re paused that part of AS05 is wasted (check 1).'],
+    act: ['If they renew: back on AS05, which suits them well.'] },
+  { name: 'Castle Eco', state: 'Paused 13 Nov', tone: 'bg-green-100 text-green-800', on: 'AS04 off', nums: '10 of 10 (2 own, 6 other). £120 spent, £60 a survey.',
+    why: ['Most of their surveys came from other ads, so their own ad set cost is small.'],
+    act: ['If they renew: AS04, or a newer ad set if one covers them cheaper.'] },
+  { name: 'Cozy Home Yorkshire', state: 'Paused 11 Nov', tone: 'bg-green-100 text-green-800', on: 'AS04 off', nums: '10 of 10 (7 own, 3 other). £762 spent, £109 a survey.',
+    why: ['AS04 was built for their 26 areas, cost £16 a lead.'],
+    act: ['If they renew: back on AS04.'] },
+  { name: 'Links Energy', state: 'Paused 27 Oct', tone: 'bg-green-100 text-green-800', on: 'AS01 off', nums: '10 of 10 (7 own, 3 other). £727 spent, £104 a survey.',
+    why: ['AS01 cost £17 to £21 a lead while it was theirs.'],
+    act: ['If they renew: back on AS01, then compare with any newer ad set in the same areas.'] },
+]
+document.getElementById('clientList').innerHTML = CLIENTS.map((c) => `
+  <div class="card space-y-2">
+    <div class="flex flex-wrap items-center gap-2"><span class="font-semibold">${c.name}</span><span class="pill ${c.tone}">${c.state}</span><span class="text-xs text-slate-500">${c.on}</span></div>
+    <p class="text-sm">${c.nums}</p>
+    <div class="grid gap-3 sm:grid-cols-2 text-sm">
+      <div><div class="text-xs font-semibold text-slate-500 mb-1">Why</div><ul class="list-disc pl-4 space-y-0.5">${c.why.map((x) => `<li>${x}</li>`).join('')}</ul></div>
+      <div><div class="text-xs font-semibold text-slate-500 mb-1">What I'd do</div><ul class="list-disc pl-4 space-y-0.5">${c.act.map((x) => `<li>${x}</li>`).join('')}</ul></div>
+    </div>
+  </div>`).join('')
+
+const NEW = [
+  { name: 'Harvard Heating', areas: 'TN (Tunbridge Wells). Heat pumps assumed. Not finished paying.',
+    today: 'AS02 (heat pumps, Sussex) targets some of TN for Plumb Guys. Phase 1 says they\'re a small part of AS02, won\'t build over its TN districts, so most of TN shows as "no good answer", even though AS02 is off.',
+    should: 'AS02 is off and Plumb Guys are filling from open leads, so TN is free: build Harvard their own TN ad set, copying AS02\'s ads.',
+    later: 'Plumb Guys renew: AS02 back on overlaps Harvard\'s TN. The daily check compares the two and either moves Harvard onto AS02 (switching theirs off) or takes TN out of AS02, whichever is cheaper per survey.' },
+  { name: 'Core Electrics', areas: '32 areas across the North West, Yorkshire and the North East. Heat pumps and solar.',
+    today: 'Solar: AS05 (on) covers 8 of their areas and they\'d be 8 of its 11, so it suggests AS05. AS01 (off) covers 13 of their areas and they\'d be 13 of its 14. The North East (NE, DH, DL, SR, TS, TD, CA, LA) has nothing. Heat pumps: AS04 and AS06 (both off) overlap a lot.',
+    should: 'Solar: join AS05 (shared with My Energy Care, both live) and switch AS01 back on for them (they\'re nearly all of it). New solar ad set for the North East only. Heat pumps: join AS06 if it covers them well, else their own.',
+    later: 'Order matters. If Core goes on AS01 first, My Energy Care\'s west areas should join AS01 instead of getting their own ad set, because Core now takes the leads in the areas My Energy Care doesn\'t cover. The daily check (3 and 6) spots this either way.' },
+  { name: 'Smart Energie', areas: '95 areas, almost all of England. Paid 18 Nov.',
+    today: 'They cover every area of every ad set, so they\'re 100% of each. Phase 1 would link ad set after ad set until 70% of 95 areas is reached, switching most of them back on, for a 10-survey order.',
+    should: 'Pick the cheapest one or two ad sets that can bring about 34 leads in 2 weeks: AS05 (on, shared with My Energy Care) and AS07\'s ads in the South. No new national ad set.',
+    later: 'As other clients come and go, they can move to whichever ad set is on and cheapest. They never justify switching on an ad set alone unless it\'s the cheapest way to fill them.' },
+  { name: 'Renewable Energy Service', areas: '20 areas, North West and Midlands. Onboarding.',
+    today: 'Overlaps AS01 (off), the west areas My Energy Care needs, and the heat pump ad sets AS04 and AS06 (off).',
+    should: 'If My Energy Care\'s west ad set exists by then and covers them: join it (both live). Otherwise one ad set for the North West shared by both, not two.',
+    later: 'Same as Core: whoever arrives first sets the ad set, the next one joins it.' },
+  { name: 'EcoHeat Renewables', areas: '12 areas, Midlands and South West, many districts crossed out. Heat pumps.',
+    today: 'No ad set reaches them: a new ad set for their districts. Works today.',
+    should: 'Same, copying our best heat pump ads. Launch budget from day 1.',
+    later: 'Nothing to manage until someone else covers the same areas.' },
+  { name: 'Heat Wise, L W Heating, Novex Thermal, Tomorrow Energy', areas: 'No areas in their onboarding yet.',
+    today: 'Setup can\'t say anything.',
+    should: 'Nothing to plan until their areas are in. L W Heating hasn\'t finished paying.',
+    later: '' },
+]
+document.getElementById('newList').innerHTML = NEW.map((c) => `
+  <div class="card space-y-1.5 text-sm">
+    <div class="font-semibold">${c.name}</div>
+    <div class="text-slate-600">${c.areas}</div>
+    <div><span class="text-slate-500">Hub today:</span> ${c.today}</div>
+    <div><span class="text-slate-500">Should do:</span> ${c.should}</div>
+    ${c.later ? `<div><span class="text-slate-500">When things change:</span> ${c.later}</div>` : ''}
+  </div>`).join('')
+
+const GAPS = [
+  ['Ad sets that are off block new ones (Phase 1)', 'Setup counts every ad set\'s areas as taken, even when it\'s off with everyone paused. Harvard\'s TN shows "no good answer" because of AS02.', 'Only ad sets that are on, or have a live client, count as taken.', 'Clients get the ad set they need.', 'Needs check 5 for when the old client returns.', 'Every new client in an old client\'s area.'],
+  ['Joining is treated as a last resort (Phase 1)', '"Link anyway" sits under a warning even when the other clients on that ad set are live and need leads.', 'Recommend joining while the others need leads; the daily check takes over after.', 'No duplicate ad sets, Meta keeps its learning.', 'Depends on the daily check to catch the end.', 'Core and Smart Energie on AS05.'],
+  ['Paying for areas no live client takes', 'When the other clients fill, a shared ad set keeps spending everywhere.', 'Daily check 1.', 'Spend follows paying clients.', 'More ad sets to manage.', 'AS05 in DE and NG today.'],
+  ['Old ad set back on over a newer one', 'A renewing client\'s ad set can come back on over a newer client\'s own ad set.', 'Daily check 5 at renewal, and 2 if it slips through.', 'Never pay twice for the same homes.', 'One more decision at renewal.', 'Plumb Guys and Harvard; Links and My Energy Care.'],
+  ['Areas lost when an ad set goes off', 'A client steered away from an ad set\'s areas loses them when that ad set goes off.', 'Daily check 3.', 'No gaps in coverage.', 'None.', 'Southernsolar\'s areas once AS03 goes off.'],
+  ['Turn-on check can refuse surveys we owe (Phase 1)', 'Phase 1 says "don\'t turn on" when a client\'s cost is over £120. A client who has paid still needs their surveys.', 'Never refuse: name the cheapest way to finish (open leads, a cheaper ad set, fresh ads, a lower budget).', 'Orders always get filled.', 'Sometimes we finish at a loss, knowingly.', 'Plumb Guys today.'],
+  ['70% coverage regardless of order size', 'A 95-area client would switch on most ad sets for 10 surveys.', 'Pick the fewest, cheapest ad sets that can bring 34 leads in 2 weeks.', 'No overspending and no extra surveys we can\'t charge for.', 'Some areas get no ads for that client.', 'Smart Energie now; any big-area client.'],
+  ['Raising budgets raises cost per lead', 'AS05 went from £16 to £32 a lead as its budget rose.', 'Check each raise after 2 days and lower it again if the cost per lead rose over 25%.', 'Fills fast without paying a premium.', 'Slower than raising blindly.', 'My Energy Care now.'],
+  ['Ad sets go stale', 'AS03 went from £21 to £98 a lead after week 1. Nothing flags it.', 'A "refresh its ads" task when cost per lead is double week 1 for 7 days.', 'Keeps costs near week 1.', 'Needs new ads ready.', 'Southernsolar\'s £253 a survey.'],
+  ['Comparing ad sets mixes ads with areas', 'AS07 may be cheaper because of its ads, not its areas.', 'Before switching areas, try the cheaper ad set\'s ads in the dearer one.', 'Right decisions about areas.', 'Takes a few days to know.', 'AS03 versus AS07.'],
+  ['Two live clients on the same postcodes', 'Both are offered the survey (one survey can be sold twice), but the ad set budget isn\'t raised for both.', 'The budget task adds up both clients\' needs.', 'Both fill on time, and a shared lead can earn twice.', 'None.', 'Core with My Energy Care on AS05.'],
+  ['Bundled win values', 'A win often includes the website, so the survey price isn\'t known.', 'Flat target of £100 to £120 a survey for every client (decided).', 'Simple, same for everyone.', 'Discounted clients make a little less.', 'Every order.'],
+  ['Surveys from other ads look free', '18 of 70 surveys came from other ads. Their cost sits in Green Tide\'s numbers.', 'Profit view counts the cost per survey of the ads they came from.', 'True profit per client.', 'Phase 3 work.', 'Castle Eco: 6 of their 8 surveys.'],
+  ['All live clients over the limit', 'Live clients £170 to £253 a survey while paused clients came in at £60 to £109. Costs rise as ad sets age.', 'Check 7 plus the stale and raise checks; act on Southernsolar and My Energy Care now.', 'Stops the drift.', 'None.', 'About £60 to £130 a survey back.'],
+  ['Heat pump and solar clients', 'One plan covers one tech.', 'A plan and a check per tech.', 'Both techs covered.', 'More cards for those clients.', 'Core Electrics.'],
+  ['Paid before fully paid', 'Harvard, L W Heating and Core show a paid date but haven\'t finished paying.', 'A "paid in full" tick on the order (or the CRM\'s payment status). The paid-not-live card waits for it.', 'No false alarms, no ads before payment.', 'One more tick.', 'Three clients now.'],
+  ['Meta call limits', 'The InstallrHub Meta app locks for an hour after about 40 calls.', 'The daily check reads the Hub\'s copy, never Meta. Buttons act on one ad set at a time.', 'No lockouts.', 'None.', 'Protects every button.'],
+  ['Restarting an ad set costs more at first', 'AS01 cost £52 a lead the week it came back on.', 'The turn-on choice allows for a dearer first week.', 'Fair comparisons.', 'None.', 'Every renewal.'],
+  ['Pausing just before a renewal', 'Pausing when full then restarting at renewal pays the restart cost.', 'If the 80% renewal ask is out and the client is likely to renew, the pause task says wait 3 days.', 'Keeps a warm ad set.', 'A few days of spend at risk.', 'Every renewal.'],
+  ['Clients with no areas yet', 'Four onboarding clients have no areas, so nothing can be planned.', 'Setup asks for areas before Live (check it already blocks).', 'No surprises at launch.', 'None.', 'Four clients now.'],
+]
+document.getElementById('gapList').innerHTML = GAPS.map((g, i) => `
+  <div class="card space-y-2">
+    <div class="font-semibold text-sm">${i + 1}. ${g[0]}</div>
+    <p class="text-sm text-slate-700">${g[1]}</p>
+    <div class="grid gap-2 sm:grid-cols-4 text-xs">
+      <div class="rounded-lg bg-slate-50 p-2"><div class="font-semibold text-slate-500">Fix</div>${g[2]}</div>
+      <div class="rounded-lg bg-green-50 p-2"><div class="font-semibold text-green-700">Pros</div>${g[3]}</div>
+      <div class="rounded-lg bg-amber-50 p-2"><div class="font-semibold text-amber-700">Cons</div>${g[4]}</div>
+      <div class="rounded-lg bg-sky-50 p-2"><div class="font-semibold text-sky-700">Impact</div>${g[5]}</div>
+    </div>
+  </div>`).join('')
+
+const tabs = document.querySelectorAll('.tab')
+tabs.forEach((t) => t.addEventListener('click', () => {
+  tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)))
+  document.querySelectorAll('[data-panel]').forEach((p) => p.classList.toggle('hidden', p.dataset.panel !== t.dataset.tab))
+}))
+</script>
+</body>
+</html>

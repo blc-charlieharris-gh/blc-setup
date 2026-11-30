@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kickoff call mock-up</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{font-family:Inter,system-ui,sans-serif}</style>
+</head>
+<body class="bg-[#0b1220] text-slate-900">
+<div class="max-w-[1100px] mx-auto px-4 py-6 space-y-4">
+
+  <div class="text-white">
+    <div class="text-xs uppercase tracking-wide text-[#7dd87f] font-semibold">Mock-up, 17 Nov</div>
+    <h1 class="text-2xl font-semibold">Kickoff call: one obvious place while onboarding</h1>
+    <p class="text-sm text-slate-300 mt-1 max-w-3xl">Three screens: <b>A</b> the client card before the call, <b>B</b> the call sheet with the notes box, <b>C</b> after the call (folded away) and where the notes reach the team. The same client throughout (Energe Limited).</p>
+    <div class="mt-3 flex flex-wrap gap-2 text-sm" id="tabs">
+      <button data-t="a" class="tab rounded-lg px-3 py-1.5 font-medium">A · Client card before the call</button>
+      <button data-t="b" class="tab rounded-lg px-3 py-1.5 font-medium">B · Call sheet</button>
+      <button data-t="c" class="tab rounded-lg px-3 py-1.5 font-medium">C · After the call</button>
+    </div>
+  </div>
+
+  <!-- ========== A ========== -->
+  <section data-s="a" class="screen rounded-2xl bg-[#fbfbfc] p-4 sm:p-6 space-y-4">
+    <!-- banner -->
+    <div class="rounded-2xl px-4 py-4 flex flex-wrap items-center gap-4 text-white" style="background:linear-gradient(120deg,#1f2a44,#1f2a44e6)">
+      <div class="h-14 w-14 rounded-2xl bg-white grid place-items-center text-slate-700 font-bold">EL</div>
+      <div class="flex-1 min-w-0"><div class="text-xl font-semibold">Energe limited</div><div class="text-xs mt-1 flex gap-1.5"><span class="rounded-full bg-white/90 text-slate-700 px-2 py-0.5">Solar</span><span class="rounded-full bg-white/90 text-slate-700 px-2 py-0.5">Retainer + Brand</span></div></div>
+      <span class="rounded-lg bg-white/90 text-slate-800 text-sm px-3 py-1.5">Copy link for client</span>
+      <span class="rounded-lg bg-white/90 text-slate-800 text-sm px-3 py-1.5">Open portal (staff)</span>
+    </div>
+
+    <!-- NEW: the kickoff card, top of the card, until the call is done -->
+    <div class="rounded-2xl border-2 border-[#357539] bg-white shadow-sm overflow-hidden">
+      <div class="bg-[#eef7ee] px-4 sm:px-5 py-3 flex flex-wrap items-center gap-3">
+        <div class="h-9 w-9 rounded-full bg-[#357539] text-white grid place-items-center">📞</div>
+        <div class="flex-1 min-w-0">
+          <div class="text-xs font-semibold uppercase tracking-wide text-[#357539]">Onboarding call</div>
+          <div class="text-lg font-semibold">Fri 20 Nov, 11:30 · with Kornelius</div>
+        </div>
+        <a class="rounded-lg bg-[#357539] text-white px-4 py-2 text-sm font-semibold">Open the call sheet</a>
+      </div>
+      <div class="px-4 sm:px-5 py-4 grid gap-4 sm:grid-cols-3">
+        <div>
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">To cover on the call</div>
+          <ul class="text-sm space-y-1">
+            <li class="flex gap-2"><span class="text-amber-600">●</span>Meta access: not given yet</li>
+            <li class="flex gap-2"><span class="text-amber-600">●</span>Google access: not given yet</li>
+            <li class="flex gap-2"><span class="text-amber-600">●</span>3 questions the form left blank</li>
+            <li class="flex gap-2"><span class="text-amber-600">●</span>Do they want to see the ads first?</li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">What they bought</div>
+          <p class="text-sm text-slate-700">Retainer campaign, website, Google profile audit, social clean-up. Sales add-ons: Google reviews, Sales training, Reactivation.</p>
+          <p class="text-xs text-slate-500 mt-1.5">Form in 14 Nov.</p>
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Notes for the team <span class="normal-case font-normal text-slate-400">(1)</span></div>
+          <div class="rounded-lg bg-amber-50 border border-amber-200 p-2 text-sm text-slate-800">"Wants the website to lead with batteries, not panels." <span class="block text-xs text-slate-500 mt-0.5">Brad, at the sale, 12 Nov</span></div>
+          <button class="mt-2 text-sm font-semibold text-[#357539] underline">+ Add a note for the team</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- the rest of the card as today, a little faded to show it's unchanged -->
+    <div class="opacity-60 space-y-3">
+      <div class="flex gap-4 border-b border-slate-200 text-sm"><span class="border-b-2 border-green-500 pb-2 font-medium">Overview</span><span class="pb-2 text-slate-500">Updates</span><span class="pb-2 text-slate-500">Campaign</span><span class="pb-2 text-slate-500">Builds</span><span class="pb-2 text-slate-500">Brand and media</span><span class="pb-2 text-slate-500">Account</span></div>
+      <div class="rounded-xl bg-white border border-slate-200 p-4 text-sm text-slate-600">Who does what · Set-up checklist · Tasks and notes … (as today)</div>
+    </div>
+    <p class="text-xs text-slate-500">The small "Kick-off call prep" button and the separate "Next: book and hold the onboarding call" line go: this card replaces them. It shows from the moment they've bought until the call is ticked done.</p>
+  </section>
+
+  <!-- ========== B ========== -->
+  <section data-s="b" class="screen rounded-2xl bg-[#fbfbfc] p-4 sm:p-6 space-y-4 hidden">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div><div class="text-xs text-slate-500">← Back to Energe limited</div><h2 class="text-2xl font-semibold">Onboarding call: Energe limited</h2><div class="text-sm text-slate-500">Fri 20 Nov, 11:30 · Kornelius · Ashley Smith · 07700 900123</div></div>
+      <button class="rounded-lg bg-[#357539] text-white px-4 py-2 text-sm font-semibold">✓ Call done</button>
+    </div>
+
+    <!-- notes first: the one place -->
+    <div class="rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 sm:p-5 space-y-3">
+      <div>
+        <div class="text-base font-semibold">Notes for the team</div>
+        <p class="text-sm text-slate-700">Anything we need to know to set them up: what they want, what to avoid, what you promised. Add as many as you like, before, during or after the call. Every build and the campaign set-up see them.</p>
+      </div>
+      <ul class="space-y-2">
+        <li class="rounded-lg bg-white border border-amber-200 p-3 text-sm">"Wants the website to lead with batteries, not panels." <span class="block text-xs text-slate-500 mt-1">Brad, at the sale, 12 Nov</span></li>
+        <li class="rounded-lg bg-white border border-amber-200 p-3 text-sm">"Doesn't cover Wales. Sister company does commercial: never mention it on ads." <span class="block text-xs text-slate-500 mt-1">Kornelius, on the call, 20 Nov 11:52</span></li>
+      </ul>
+      <div class="rounded-lg bg-white border border-slate-300 p-3">
+        <textarea rows="3" class="w-full text-sm outline-none resize-none" placeholder="Type a note for the team…"></textarea>
+        <div class="flex justify-end"><button class="rounded-lg bg-[#357539] text-white px-3 py-1.5 text-sm font-semibold">Add note</button></div>
+      </div>
+    </div>
+
+    <div class="grid gap-4 lg:grid-cols-2">
+      <div class="rounded-xl bg-white border border-slate-200 p-4 space-y-2">
+        <div class="text-sm font-semibold">1. Access</div>
+        <div class="text-sm">Meta: <span class="text-amber-700 font-medium">not given</span> · <span class="underline text-[#357539]">Show them how</span></div>
+        <div class="text-sm">Google: <span class="text-amber-700 font-medium">not given</span> · <span class="underline text-[#357539]">Show them how</span></div>
+        <div class="text-xs text-slate-500">(as today: invite steps, videos, access call ticks)</div>
+      </div>
+      <div class="rounded-xl bg-white border border-slate-200 p-4 space-y-2">
+        <div class="text-sm font-semibold">2. What the form left blank (3)</div>
+        <div class="text-sm text-slate-700">Areas they don't cover · Finance offered? · Best time to call leads</div>
+        <div class="text-xs text-slate-500">(as today: fill in on the call)</div>
+      </div>
+      <div class="rounded-xl bg-white border border-slate-200 p-4 space-y-1">
+        <div class="text-sm font-semibold">3. Ads before going live</div>
+        <div class="text-xs text-slate-500">(as today)</div>
+      </div>
+      <div class="rounded-xl bg-white border border-slate-200 p-4 space-y-1">
+        <div class="text-sm font-semibold">4. What they told us on the form</div>
+        <div class="text-xs text-slate-500">(as today, folded: open to read)</div>
+      </div>
+    </div>
+    <p class="text-xs text-slate-500">Changes from today's page: the notes box moves to the top and becomes a list (who and when on each, nobody's note overwritten); the sale note joins it instead of its own card; "Call done" sits at the top. The rest stays as it is.</p>
+  </section>
+
+  <!-- ========== C ========== -->
+  <section data-s="c" class="screen rounded-2xl bg-[#fbfbfc] p-4 sm:p-6 space-y-4 hidden">
+    <div class="text-sm font-semibold text-slate-700">On the client card, once the call is done</div>
+    <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 flex flex-wrap items-center gap-3">
+      <span class="text-green-700">✓</span>
+      <div class="flex-1 text-sm"><b>Onboarding call done</b> 20 Nov with Kornelius · 2 notes for the team</div>
+      <button class="text-sm font-medium text-[#357539] underline">Open</button>
+    </div>
+    <p class="text-xs text-slate-500">One folded line. Open shows the call sheet and the notes, read only except Add a note. Once they're live it goes too (the catch-up helper replaces it later).</p>
+
+    <div class="text-sm font-semibold text-slate-700 pt-2">Read once, by the client owner</div>
+    <p class="text-sm text-slate-700 max-w-3xl">One "Read" tick per client, not one per job. The same box shows at the top of the client card and every build (campaign, website, Google, social) until it's ticked; once ticked it goes from all of them. Only the client owner can tick it. Anyone can open and read it.</p>
+    <div class="grid gap-4 lg:grid-cols-2">
+      <div class="rounded-xl bg-white border border-slate-200 p-4 space-y-2">
+        <div class="text-xs uppercase tracking-wide text-slate-500 font-semibold">What Erin (client owner) sees, on any of them</div>
+        <div class="rounded-lg border-2 border-amber-300 bg-amber-50 p-3 text-sm space-y-2">
+          <div class="font-semibold">Get to know Energe: their form and the call notes</div>
+          <div>"Wants the website to lead with batteries, not panels." <span class="text-xs text-slate-500">Brad, 12 Nov</span></div>
+          <div>"Doesn't cover Wales. Sister company does commercial: never mention it." <span class="text-xs text-slate-500">Kornelius, 20 Nov</span></div>
+          <div class="text-[#357539] underline">Read what they told us on the form</div>
+          <button class="rounded-lg bg-[#357539] text-white px-3 py-1.5 text-sm font-semibold">✓ I've read it</button>
+        </div>
+      </div>
+      <div class="rounded-xl bg-white border border-slate-200 p-4 space-y-2">
+        <div class="text-xs uppercase tracking-wide text-slate-500 font-semibold">What anyone else sees (you, Brad…)</div>
+        <div class="rounded-lg border-2 border-amber-300 bg-amber-50 p-3 text-sm space-y-2">
+          <div class="font-semibold">Get to know Energe: their form and the call notes</div>
+          <div class="text-slate-600">(the same notes and form link)</div>
+          <div class="text-sm text-slate-600">Waiting for <b>Erin</b> (client owner) to read it.</div>
+        </div>
+        <div class="text-xs uppercase tracking-wide text-slate-500 font-semibold pt-2">Once Erin ticks it, everywhere</div>
+        <div class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-600">✓ Read by Erin, 21 Nov · <span class="underline">Open the notes</span></div>
+      </div>
+    </div>
+    <div class="grid gap-4 lg:grid-cols-2">
+      <div class="rounded-xl bg-white border border-slate-200 p-4 space-y-1">
+        <div class="text-xs uppercase tracking-wide text-slate-500 font-semibold">A note added after it's been read</div>
+        <p class="text-sm text-slate-700">The box comes back, showing only the new note, for the client owner to read and tick again.</p>
+      </div>
+      <div class="rounded-xl bg-white border border-slate-200 p-4 space-y-1">
+        <div class="text-xs uppercase tracking-wide text-slate-500 font-semibold">The research step</div>
+        <p class="text-sm text-slate-700">No extra tick there: the notes are in front of whoever does the research and go into the kit for the AI.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script>
+const tabs=[...document.querySelectorAll('.tab')],screens=[...document.querySelectorAll('.screen')]
+function show(t){tabs.forEach(b=>{const on=b.dataset.t===t;b.className='tab rounded-lg px-3 py-1.5 font-medium '+(on?'bg-[#7dd87f] text-[#0b1220]':'bg-white/10 text-white hover:bg-white/20')});screens.forEach(s=>s.classList.toggle('hidden',s.dataset.s!==t))}
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));show('a')
+</script>
+</body>
+</html>

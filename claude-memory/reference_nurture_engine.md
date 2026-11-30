@@ -31,3 +31,5 @@ Verified against the DEPLOYED functions 2026-07-28.
 **Sends:** `nurture-run` cron ~every 20 min, reconcile then tick; only 08:00-20:00 Europe/London; via Resend with own sender + List-Unsubscribe; checks global `email_suppressions` before enrol and send; claim-before-send so overlapping runs never double-send.
 
 **Unsubscribe:** `api/nurture-unsubscribe.js` (per-enrolment token). One click adds the email to global `email_suppressions` AND stops every active enrolment for it, so they leave ALL nurture mail. RFC 8058 one-click compliant. See [[project_greentide_inhouse_forms]], [[reference_resend_installer_sends]].
+
+**Late sign-ups (checked 19 Nov 2026, nurture-run + _shared/eventLate.js):** a before_date step whose time passed more than 1 hour before someone joined is skipped for them; if several dated steps are due at once only the newest goes; nothing goes once the event has started. So a webinar sequence never floods late sign-ups. To make emails start later (e.g. a launch on the afternoon of day 1), shift delay_minutes so no two steps share a time, and switch spare steps off (active=false). Example: docs/webinar-25nov-nurture-reschedule.sql.

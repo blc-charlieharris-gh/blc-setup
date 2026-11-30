@@ -1,0 +1,489 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InstallrHub Marketing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: a short brief, then the Hub in its dark frame with ONE page (InstallrHub › Marketing) whose tabs are the
+   Scorecard and one tab per channel. Every channel tab opens with the same six-stage strip. Single light theme: the Hub
+   has no dark mode. */
+:root {
+  --ink: #070b12; --ink-2: #111a26; --ink-3: #1d2a3a; --ink-text: #c9d3df;
+  --sheet: #fbfbfc; --card: #ffffff; --line: #e2e8f0; --line-2: #eef2f6;
+  --text: #0f172a; --text-2: #475569; --text-3: #64748b;
+  --green: #4a9e4f; --green-dark: #357539; --green-light: #7dd87f; --green-bg: #ecf7ec;
+  --amber: #b45309; --amber-bg: #fef3c7; --red: #b91c1c; --red-bg: #fee2e2; --blue: #1d4ed8; --blue-bg: #e0e7ff;
+  --page: #eef1f5;
+  --f-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-num: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--page); color: var(--text); font-family: var(--f-body); font-size: 14px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); font-weight: 600; }
+.brief { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+.brief h1 { font-size: 22px; }
+.brief p { max-width: 82ch; color: var(--text-2); }
+.changed { background: var(--green-bg); border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+.changed ul { margin: 0; padding-left: 18px; color: var(--text-2); display: flex; flex-direction: column; gap: 3px; }
+.changed b { color: var(--text); }
+.legend { font-size: 12px; color: var(--text-3); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; font-family: var(--f-body); }
+.tag.ex { background: var(--blue-bg); color: var(--blue); }
+.gr { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; font-family: var(--f-body); font-size: 11px; font-weight: 700; vertical-align: 1px; margin-left: 4px; flex: none; }
+.gr.A { background: var(--green-bg); color: var(--green-dark); } .gr.B { background: var(--blue-bg); color: var(--blue); }
+.gr.C { background: var(--amber-bg); color: var(--amber); } .gr.D { background: var(--red-bg); color: var(--red); }
+.up { color: var(--green-dark); } .down { color: var(--red); } .flat { color: var(--text-3); }
+.good { color: var(--green-dark); } .warn { color: var(--amber); } .bad { color: var(--red); }
+
+.board-label { font-size: 13px; color: var(--text-2); }
+.board-label b { color: var(--text); }
+.hub { background: var(--ink); background-image: radial-gradient(60% 55% at 22% 0%, rgba(52,74,104,.55) 0%, rgba(13,18,27,0) 70%), radial-gradient(40% 40% at 8% 6%, rgba(74,158,79,.12) 0%, rgba(7,11,18,0) 70%);
+  border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: 196px 1fr; grid-template-rows: 52px 1fr; min-height: 760px; }
+.top { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 0 18px; color: #fff; font-weight: 700; letter-spacing: -.01em; }
+.top i { font-style: normal; color: var(--green-light); }
+.side { padding: 10px 10px 20px; display: flex; flex-direction: column; gap: 2px; }
+.side .sec { font-size: 11px; letter-spacing: .08em; color: #7d8ba0; padding: 12px 10px 4px; font-weight: 600; }
+.side .item { color: var(--ink-text); padding: 7px 10px; border-radius: 8px; font-size: 13px; }
+.side .item.on { background: var(--ink-2); color: #fff; box-shadow: inset 2px 0 0 var(--green-light); }
+.side .dim { color: #5d6b7f; padding: 7px 10px; font-size: 13px; }
+.sheet { background: var(--sheet); border-top-left-radius: 18px; padding: 24px 28px 32px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+@media (max-width: 760px) { .hub { grid-template-columns: 1fr; } .side { display: none; } .sheet { border-radius: 18px 18px 0 0; padding: 18px 14px 24px; } }
+.ph { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.ph h2 { font-size: 22px; font-weight: 600; }
+.ph p { margin-top: 2px; color: var(--text-3); font-size: 13px; }
+.controls { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 2px; }
+.seg span { padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; color: var(--text-2); }
+.seg .on { background: var(--green-dark); color: #fff; }
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.tabs button { all: unset; cursor: pointer; padding: 9px 12px; font-size: 13px; font-weight: 500; color: var(--text-3); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.tabs button.on { color: var(--text); border-color: var(--green); }
+.tabs button.first { font-weight: 600; }
+.tabs button:focus-visible, .row-link:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.tab { display: flex; flex-direction: column; gap: 16px; }
+@media (prefers-reduced-motion: no-preference) { .tab { animation: fade .18s ease-out; } @keyframes fade { from { opacity: .4 } to { opacity: 1 } } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.card h3 { font-size: 15px; font-weight: 600; }
+.card .sub { font-size: 12px; color: var(--text-3); margin-top: -8px; }
+.note { font-size: 12px; color: var(--text-3); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 960px) { .cols { grid-template-columns: 1fr; } }
+
+/* KPI tiles */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 1060px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; grid-template-columns: 1fr 84px; gap: 2px 8px; align-items: end; }
+.kpi .k { grid-column: 1 / -1; font-size: 12px; color: var(--text-3); display: flex; align-items: center; gap: 6px; }
+.kpi .v { font-family: var(--f-num); font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.kpi .v small { font-size: 12px; color: var(--text-3); font-weight: 500; }
+.kpi .s { grid-column: 1 / -1; font-size: 12px; }
+.kpi svg { width: 84px; height: 30px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 999px; flex: none; }
+.dot.g { background: var(--green); } .dot.a { background: #d97706; } .dot.r { background: #dc2626; } .dot.n { background: #cbd5e1; }
+
+/* The grid on the Scorecard */
+.tw { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: right; font-weight: 500; color: var(--text-3); font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { text-align: right; padding: 8px; border-bottom: 1px solid var(--line-2); font-family: var(--f-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; font-family: var(--f-body); }
+td.l { text-align: left; font-family: var(--f-body); white-space: normal; }
+tr.total td { font-weight: 600; border-bottom: 0; border-top: 1px solid var(--line); }
+tr.muted td { color: var(--text-3); }
+tr:hover td { background: #f8fafc; }
+table.grid { min-width: 900px; }
+table.grid td.c { text-align: center; }
+table.grid td.c .cell { display: inline-flex; align-items: center; gap: 4px; }
+table.grid td.c.D { color: var(--text-3); font-family: var(--f-body); font-size: 12px; }
+table.grid td.c.n { color: #cbd5e1; }
+table.grid tr.place td { color: var(--text-2); font-style: normal; background: #fafbfc; }
+.row-link { cursor: pointer; color: var(--text); font-weight: 500; border-bottom: 1px dashed var(--text-3); }
+.pill { display: inline-block; font-family: var(--f-body); font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+.pill.amber { background: var(--amber-bg); color: var(--amber); } .pill.grey { background: var(--line-2); color: var(--text-2); }
+
+/* Stage strip: the same six stages opening every channel tab */
+.stages { display: grid; grid-template-columns: repeat(7, 1fr); background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+@media (max-width: 1060px) { .stages { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 560px) { .stages { grid-template-columns: repeat(2, 1fr); } }
+.st { padding: 12px 14px; border-left: 1px solid var(--line-2); display: flex; flex-direction: column; gap: 2px; position: relative; }
+.st:first-child { border-left: 0; }
+.st .k { font-size: 12px; color: var(--text-3); display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.st .n { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+.st .v { font-family: var(--f-num); font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.st .s { font-size: 12px; color: var(--text-2); }
+.st.D { background: repeating-linear-gradient(135deg, #fff, #fff 6px, #fdf2f2 6px, #fdf2f2 12px); }
+.st.D .v { font-family: var(--f-body); font-size: 13px; font-weight: 500; color: var(--red); }
+.st.cost { background: #fafbfc; }
+.gap { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line-2); }
+.gap:first-of-type { border-top: 0; padding-top: 0; }
+.gap .n { width: 24px; height: 24px; border-radius: 999px; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+.gap .n.red { background: var(--red-bg); color: var(--red); } .gap .n.amber { background: var(--amber-bg); color: var(--amber); }
+.gap b { display: block; }
+.gap p { margin-top: 2px; color: var(--text-2); font-size: 13px; }
+.empty { border: 1px dashed #f3b4b4; background: #fffafa; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.empty b { color: var(--text); }
+.empty p { color: var(--text-2); font-size: 13px; }
+.btn { align-self: flex-start; background: var(--green-dark); color: #fff; border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 500; }
+.ghost { opacity: .55; }
+.fun2 { display: flex; flex-direction: column; gap: 8px; }
+.fun2 .r { display: grid; grid-template-columns: 190px 1fr 60px 90px; gap: 10px; align-items: center; font-size: 13px; }
+@media (max-width: 640px) { .fun2 .r { grid-template-columns: 120px 1fr 46px; } .fun2 .r .pc { display: none; } }
+.fun2 .track { height: 22px; background: var(--line-2); border-radius: 6px; overflow: hidden; }
+.fun2 .track i { display: block; height: 100%; background: var(--green); border-radius: 6px; }
+.fun2 .num { text-align: right; font-family: var(--f-num); }
+.fun2 .pc { text-align: right; font-size: 12px; color: var(--text-3); }
+svg text { font-family: var(--f-body); fill: var(--text-3); font-size: 11px; }
+td small { display: block; font-size: 11px; color: var(--text-3); font-weight: 500; }
+tr.sub td { background: #fafbfc; color: var(--text-2); }
+tr.sub td:first-child { padding-left: 22px; }
+.roas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 760px) { .roas { grid-template-columns: 1fr; } }
+.roas .kpi { grid-template-columns: 1fr; }
+.roas .v { font-size: 28px; }
+.says { display: flex; flex-direction: column; gap: 8px; }
+.says p { color: var(--text-2); }
+.says b { color: var(--text); }
+.tab[hidden], .subtab[hidden] { display: none; }
+.subtabs { display: inline-flex; gap: 4px; }
+.subtabs button { all: unset; cursor: pointer; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--text-2); background: var(--line-2); }
+.subtabs button.on { background: var(--green-dark); color: #fff; }
+.subtab { display: flex; flex-direction: column; gap: 16px; }
+details summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+td.hi { background: var(--red-bg); }
+</style>
+
+<div class="wrap">
+  <section class="brief">
+    <div class="eyebrow">Mock-up · round 8 · 23 Nov 2026</div>
+    <h1>InstallrHub › Marketing</h1>
+    <p><b>Overview</b> shows what every channel brings back: ads, email &amp; SMS, social, organic. <b>Ads</b> has three views: all ads, webinars and Direct to offer. Then a tab each for <b>Email &amp; SMS</b>, <b>Social</b> and <b>Organic</b>. All awareness spend (TOF and MOF) counts in Direct to offer. New in round 8: cancelled and not-logged alongside turned up and no-show for every channel, the unknown share against a 5% target, Email &amp; SMS costs, and top ads, copy, messages and posts.</p>
+    <p class="note">Real figures from our records, the sales CRM and Meta, for people who came in 20 Sep to 22 Nov, unless marked <span class="tag ex">example</span>. Ad spend matches Meta to the penny: £17,238.47.</p>
+  </section>
+
+  <div class="hub">
+    <div class="top">Installr<i>Hub</i> <span style="font-weight:400;color:#7d8ba0;font-size:13px">Marketing Hub</span></div>
+    <nav class="side" aria-label="Hub menu">
+      <div class="sec">INSTALLRHUB</div>
+      <div class="item on">Marketing</div>
+      <div class="dim">Sales Model</div>
+      <div class="dim">Sales kit</div>
+      <div class="dim">Email</div>
+      <div class="dim">Events</div>
+    </nav>
+
+    <main class="sheet">
+      <div class="ph">
+        <div><h2>InstallrHub Marketing</h2><p>People who came in during these dates, followed to what they won.</p></div>
+        <div class="controls"><div class="seg"><span>7 days</span><span>14 days</span><span>30 days</span><span>90 days</span><span class="on">20 Sep to 22 Nov</span></div></div>
+      </div>
+      <div class="tabs" role="tablist" id="tabs">
+        <button data-go="overview" class="first">Overview</button>
+        <button data-go="ads">Ads</button>
+        <button data-go="messages">Email &amp; SMS</button>
+        <button data-go="social">Social</button>
+        <button data-go="organic">Organic</button>
+      </div>
+
+      <!-- OVERVIEW -->
+      <div class="tab" data-tab="overview">
+        <div class="roas">
+          <div class="kpi"><span class="k">Everything · return on marketing</span><span class="v good">3.9x</span><span class="s note">£68,900 won from £17,535 (ads + texts) · 13 clients</span></div>
+          <div class="kpi"><span class="k">Ads · return on ad spend</span><span class="v">3.2x</span><span class="s note">£55,900 from £17,239 · 10 clients</span></div>
+          <div class="kpi"><span class="k">Social and organic · no spend</span><span class="v good">£13,000</span><span class="s note">3 clients, all profit</span></div>
+        </div>
+
+        <div class="card">
+          <h3>Every channel</h3>
+          <p class="sub">Booking rate = booked a demo ÷ came in. Turned up, no-show, cancelled and not logged = shares of demos booked (they add to 100%). Close rate = won ÷ turned up. Sales length = average days from coming in to winning.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Where they came from</th><th>Cost</th><th>Came in</th><th>Booked a demo</th><th>Turned up</th><th>No-show</th><th>Cancelled</th><th>Not logged</th><th>Won</th><th>Won £</th><th>Return</th><th>Sales length</th></tr></thead>
+            <tbody>
+              <tr><td><span class="row-link" data-go="ads" tabindex="0">Ads</span></td><td>£17,239</td><td>556<small>68% of all</small></td><td>67<small>12.1%</small></td><td>35<small>52%</small></td><td>10<small>15%</small></td><td>9<small>13%</small></td><td>13<small>19%</small></td><td>10<small>29% close</small></td><td>£55,900</td><td>3.2x</td><td>22 days</td></tr>
+              <tr><td><span class="row-link" data-go="social" tabindex="0">Social posts</span></td><td>free</td><td>91<small>11%</small></td><td>13<small>14.3%</small></td><td>7<small>54%</small></td><td>1<small>8%</small></td><td>1<small>8%</small></td><td>4<small>31%</small></td><td>2<small>29% close</small></td><td>£11,000</td><td class="good">all profit</td><td>16 days</td></tr>
+              <tr><td><span class="row-link" data-go="organic" tabindex="0">Organic</span> <small>Google, typed in, other sites</small></td><td>free</td><td>64<small>8%</small></td><td>10<small>15.6%</small></td><td>3<small>30%</small></td><td class="hi">4<small>40%</small></td><td>1<small>10%</small></td><td>2<small>20%</small></td><td>1<small>33% close</small></td><td>£2,000</td><td class="good">all profit</td><td>6 days</td></tr>
+              <tr><td><span class="row-link" data-go="messages" tabindex="0">Email &amp; SMS</span> <small>first came from our list</small></td><td>£296<small>Twilio, + Resend</small></td><td>56<small>7%</small></td><td>5<small>8.9%</small></td><td>0<small>0%</small></td><td>1<small>20%</small></td><td class="hi">2<small>40%</small></td><td>2<small>40%</small></td><td>0</td><td>£0</td><td>–</td><td>–</td></tr>
+              <tr><td>Unknown</td><td>–</td><td class="hi">46<small class="bad">5.7% · target under 5%</small></td><td>9<small>19.6%</small></td><td>2<small>22%</small></td><td class="hi">4<small>44%</small></td><td>1<small>11%</small></td><td>2<small>22%</small></td><td>0</td><td>£0</td><td>–</td><td>–</td></tr>
+              <tr class="total"><td>Everything</td><td>£17,535</td><td>813</td><td>104<small>12.8%</small></td><td>47<small>45%</small></td><td>20<small>19%</small></td><td>14<small>13%</small></td><td>23<small>22%</small></td><td>13<small>28% close</small></td><td>£68,900</td><td>3.9x</td><td>20 days</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Each person counts once, under where they first came from. "Not logged" includes demos still to happen (5 of the 13 from ads are 25 Nov sign-ups). Email &amp; SMS cost is Twilio texts (about 6,645 segments at 4.4p, plus the number); the Resend plan and the 1,291 texts sent through GoHighLevel before the switch are not in it yet.</p>
+        </div>
+
+        <div class="card says">
+          <h3>Analysis</h3>
+          <p><b>About £4 back for every £1.</b> Ads return 3.2x on their own; social posts and organic added £13,000 on top for nothing, about a fifth of everything won.</p>
+          <p><b>Webinars are the ad funnel that wins:</b> 6.7x against 1.4x for Direct to offer, and they close in 20 days against 33.</p>
+          <p><b>LinkedIn posts are our best free channel:</b> 2 clients and £11,000 from 49 people.</p>
+          <p><b>No-shows are worst from organic and unknown</b> (40% and 44% of their demos, against 15% from ads). Cancels are highest from our own list (2 of 5). The numbers are small, so watch them rather than act yet.</p>
+          <p><b>Unknown is 5.7% of everyone, just over the 5% line.</b> 29 came through forms that send no tracking (old GoHighLevel forms and calendars) and 17 had tracking blocked; 11 have no form at all.</p>
+          <p><b>The "one hour to go" webinar email books the most demos</b> (21 bookings within a week of clicking across two webinars).</p>
+          <p><b>Watch the 25 Nov webinar:</b> about £42 a sign-up so far, against £4.87 for 6 Oct.</p>
+        </div>
+
+        <div class="card">
+          <details>
+            <summary>Won clients · 13 traced + 1 untraced</summary>
+            <div class="tw" style="margin-top:12px"><table>
+              <thead><tr><th>Client</th><th>Won</th><th>Value</th><th>Came in</th><th>From</th><th>Days</th></tr></thead>
+              <tbody>
+                <tr><td>Everflow Renewables</td><td>13 Nov</td><td>£10,200</td><td>31 Oct</td><td class="l">Ad · Webinar 4 Nov</td><td>13</td></tr>
+                <tr><td>HHE Energy</td><td>8 Nov</td><td>£10,000</td><td>3 Oct</td><td class="l">Ad · Direct to offer</td><td>36</td></tr>
+                <tr><td>Broads Electrical</td><td>6 Nov</td><td>£6,200</td><td>4 Nov</td><td class="l">Ad · Webinar 4 Nov</td><td>2</td></tr>
+                <tr><td>Energe</td><td>5 Nov</td><td>£6,000</td><td>30 Sep</td><td class="l">Ad · Webinar 6 Oct</td><td>36</td></tr>
+                <tr><td>Britvolt renewables</td><td>9 Oct</td><td>£6,000</td><td>4 Oct</td><td class="l">Ad · Webinar 6 Oct</td><td>5</td></tr>
+                <tr><td>Madola Energy</td><td>10 Oct</td><td>£6,000</td><td>25 Sep</td><td class="l">LinkedIn post · Webinar 6 Oct</td><td>15</td></tr>
+                <tr><td>EcoHeat Renewables</td><td>8 Nov</td><td>£5,000</td><td>11 Oct</td><td class="l">Ad · Direct to offer</td><td>28</td></tr>
+                <tr><td>Renewable energy service</td><td>18 Nov</td><td>£5,000</td><td>30 Sep</td><td class="l">Ad · Webinar 6 Oct</td><td>49</td></tr>
+                <tr><td>Infused Solar Energy</td><td>15 Oct</td><td>£5,000</td><td>4 Oct</td><td class="l">Ad · Webinar 6 Oct</td><td>11</td></tr>
+                <tr><td>Castle Eco Solutions</td><td>16 Oct</td><td>£5,000</td><td>29 Sep</td><td class="l">LinkedIn post · Webinar 6 Oct</td><td>17</td></tr>
+                <tr><td>PlumbGuy's</td><td>1 Oct</td><td>£2,000</td><td>25 Sep</td><td class="l">Typed in · Webinar 6 Oct</td><td>6</td></tr>
+                <tr><td>Cozy Home Yorkshire</td><td>14 Oct</td><td>£2,000</td><td>4 Oct</td><td class="l">Ad · Webinar 6 Oct</td><td>10</td></tr>
+                <tr><td>Solmove Renewables</td><td>5 Nov</td><td>£500</td><td>2 Oct</td><td class="l">Ad · Webinar 6 Oct</td><td>34</td></tr>
+                <tr class="muted"><td>My Energy Care</td><td>10 Nov</td><td>£3,600</td><td class="bad">not found</td><td class="l">No record</td><td>–</td></tr>
+              </tbody>
+            </table></div>
+          </details>
+        </div>
+
+        <div class="card">
+          <h3>Data checks</h3>
+          <p class="note">Unknown 5.7% of everyone (target under 5%) · 18 past demos with nothing logged · 1 win with no record · no social post links carry a tag · Resend plan cost not entered.</p>
+        </div>
+      </div>
+
+      <!-- ADS -->
+      <div class="tab" data-tab="ads" hidden>
+        <div class="subtabs" id="subtabs"><button data-sub="all" class="on">All ads</button><button data-sub="web">Webinars</button><button data-sub="dto">Direct to offer</button></div>
+
+        <div class="subtab" data-subtab="all">
+          <div class="roas">
+            <div class="kpi"><span class="k">All ads</span><span class="v">3.2x</span><span class="s note">£55,900 from £17,239 · 22 days to close</span></div>
+            <div class="kpi"><span class="k">Webinars</span><span class="v good">6.7x</span><span class="s note">£40,900 from £6,128 · 20 days to close</span></div>
+            <div class="kpi"><span class="k">Direct to offer</span><span class="v">1.4x</span><span class="s note">£15,000 from £11,052 · 33 days to close</span></div>
+          </div>
+          <div class="card">
+            <h3>Which ad funnel wins</h3>
+            <div class="tw"><table>
+              <thead><tr><th>Funnel</th><th>Spend</th><th>Came in</th><th>Booked a demo</th><th>Turned up</th><th>No-show</th><th>Cancelled</th><th>Not logged</th><th>Won</th><th>Won £</th><th>Return</th><th>Sales length</th></tr></thead>
+              <tbody>
+                <tr><td><span class="row-link" data-sub="web" tabindex="0">Webinars</span></td><td>£6,128</td><td>447<small>£13.71 each</small></td><td>44<small>9.8% · £139 each</small></td><td>24<small>55% · £255 each</small></td><td>7<small>16%</small></td><td>6<small>14%</small></td><td>7<small>16%</small></td><td>8<small>33% · £766 each</small></td><td>£40,900</td><td class="good">6.7x</td><td>20 days</td></tr>
+                <tr><td><span class="row-link" data-sub="dto" tabindex="0">Direct to offer</span> <small>incl. awareness £5,103</small></td><td>£11,052</td><td>108<small>£102 each</small></td><td>22<small>20.4% · £502 each</small></td><td>11<small>50% · £1,005 each</small></td><td>3<small>14%</small></td><td>3<small>14%</small></td><td>5<small>23%</small></td><td>2<small>18% · £5,526 each</small></td><td>£15,000</td><td>1.4x</td><td>33 days</td></tr>
+                <tr><td>Installer MOT <small>lead magnet, ran 27 to 30 Oct</small></td><td>£58</td><td>4</td><td>0</td><td>–</td><td>–</td><td>–</td><td>–</td><td>0</td><td>£0</td><td>–</td><td>–</td></tr>
+                <tr class="total"><td>All ads</td><td>£17,239</td><td>556<small>£31 each</small></td><td>67<small>12.1% · £257 each</small></td><td>35<small>52% · £493 each</small></td><td>10<small>15%</small></td><td>9<small>13%</small></td><td>13<small>19%</small></td><td>10<small>29% · £1,724 each</small></td><td>£55,900</td><td>3.2x</td><td>22 days</td></tr>
+              </tbody>
+            </table></div>
+            <p class="note">Only people who first came from an ad. A webinar sign-up who books a demo stays a sign-up. Awareness (TOF and MOF) is off at the moment, so it drops out of new periods on its own.</p>
+          </div>
+          <div class="card">
+            <h3>Top ads</h3>
+            <p class="sub">The ad each person first came in on, ranked by demos booked.</p>
+            <div class="tw"><table>
+              <thead><tr><th>Ad</th><th>Funnel</th><th>Spend</th><th>Came in</th><th>Booked a demo</th><th>Turned up</th><th>Won</th><th>Won £</th><th>Return</th></tr></thead>
+              <tbody>
+                <tr><td>webinar4</td><td class="l">Webinar 6 Oct</td><td>£555</td><td>140<small>£3.96 each</small></td><td>17<small>12.1%</small></td><td>10</td><td>4</td><td>£13,500</td><td class="good">24.3x</td></tr>
+                <tr><td>hp1 - Copy 2</td><td class="l">Direct to offer</td><td>£2,446</td><td>64<small>£38 each</small></td><td>11<small>17.2%</small></td><td>5</td><td>2</td><td>£15,000</td><td>6.1x</td></tr>
+                <tr><td>webinar3</td><td class="l">Webinar 6 Oct</td><td>£376</td><td>77<small>£4.88 each</small></td><td>9<small>11.7%</small></td><td>5</td><td>1</td><td>£6,000</td><td class="good">16.0x</td></tr>
+                <tr><td>Test - Vid2 - Copy</td><td class="l">Direct to offer</td><td>£412</td><td>10<small>£41 each</small></td><td>4<small>40.0%</small></td><td>3</td><td>0</td><td>£0</td><td>–</td></tr>
+                <tr><td>InstallrHub 29</td><td class="l">Webinar 4 Nov · retargeting</td><td>£258</td><td>15<small>£17.20 each</small></td><td>3<small>20.0%</small></td><td>3</td><td>1</td><td>£10,200</td><td class="good">39.5x</td></tr>
+                <tr><td>InstallrHub 30</td><td class="l">Webinar 4 Nov</td><td>£838</td><td>58<small>£14.45 each</small></td><td>3<small class="bad">5.2%</small></td><td>1</td><td>0</td><td>£0</td><td>–</td></tr>
+                <tr><td>MC9 Video Who will win these jobs</td><td class="l">Webinar 25 Nov</td><td>£379</td><td>13<small>£29 each</small></td><td>2<small>15.4%</small></td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+                <tr><td>MC5 Breaking news</td><td class="l">Webinar 25 Nov</td><td>£683</td><td>18<small class="bad">£38 each</small></td><td>1<small>5.6%</small></td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+              </tbody>
+            </table></div>
+            <p class="note">Real. Each row opens the ad in Performance.</p>
+          </div>
+          <div class="card">
+            <h3>Top primary text and headlines</h3>
+            <div class="tw"><table>
+              <thead><tr><th>Primary text</th><th>Ads using it</th><th>Came in</th><th>Booked a demo</th><th>Turned up</th><th>Won</th></tr></thead>
+              <tbody>
+                <tr><td class="l">"£187,000 in September. £98,000 in October. Same team. Same vans. Same skill on the tools."</td><td>1</td><td>10</td><td>4<small>40.0%</small></td><td>3<small>75%</small></td><td>0</td></tr>
+                <tr><td class="l">"Last chance to register. Learn how to use the Warm Homes Loan to close 50%+ of your quotes"</td><td>2</td><td>31</td><td>3<small>9.7%</small></td><td>–</td><td>–</td></tr>
+              </tbody>
+            </table></div>
+            <p class="note">Real, but only for ads with one text. Most of our ads rotate several texts and headlines, and Meta only says which text won the lead, never who saw which, so a text can't be followed to a demo or a close. To rank copy by demos and closes, each text needs its own ad; until then this table also shows Meta's leads per text.</p>
+          </div>
+        </div>
+
+        <div class="subtab" data-subtab="web" hidden>
+          <div class="card">
+            <h3>Each webinar</h3>
+            <p class="sub">A win counts to the webinar they first signed up for; "came back" wins are shown, never added in.</p>
+            <div class="tw"><table>
+              <thead><tr><th>Webinar</th><th>Spend</th><th>Signed up</th><th>Booked a demo</th><th>Turned up</th><th>No-show</th><th>Won</th><th>Won £</th><th>Return</th><th>Sales length</th></tr></thead>
+              <tbody>
+                <tr><td>6 Oct</td><td>£1,067</td><td>219<small>£4.87 each</small></td><td>27<small>12.3% · £40 each</small></td><td>15<small>79%</small></td><td>4<small>21%</small></td><td>6<small>40% close</small></td><td>£24,500</td><td class="good">23.0x</td><td>24 days</td></tr>
+                <tr><td>4 Nov</td><td>£2,477</td><td>167<small>£14.83 each</small></td><td>12<small>7.2% · £206 each</small></td><td>9<small>75%</small></td><td>3<small>25%</small></td><td>2<small>22% close</small></td><td>£16,400<small>+ £5,500 came back</small></td><td class="good">6.6x</td><td>8 days</td></tr>
+                <tr><td>25 Nov <span class="pill grey">signing up</span></td><td>£2,584</td><td>61<small class="bad">£42 each</small></td><td>5<small>8.2% · £517 each</small></td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <div class="cols">
+            <div class="card">
+              <h3>Money won, by weeks after the webinar</h3>
+              <div class="tw"><table>
+                <thead><tr><th></th><th>Week 1</th><th>Weeks 2 to 4</th><th>Weeks 5 to 8</th></tr></thead>
+                <tbody>
+                  <tr><td>6 Oct</td><td>£6,000</td><td>£7,000</td><td>£11,500</td></tr>
+                  <tr><td>4 Nov</td><td>£16,400</td><td class="note">by 2 Dec</td><td class="note">by 30 Dec</td></tr>
+                </tbody>
+              </table></div>
+              <p class="note">Nearly half of 6 Oct's money came 5 to 8 weeks later: a webinar's full return takes about 2 months.</p>
+            </div>
+            <div class="card">
+              <h3>When sign-ups booked · 6 Oct</h3>
+              <div class="tw"><table>
+                <thead><tr><th></th><th>Booked</th><th>Turned up</th><th>Won</th></tr></thead>
+                <tbody>
+                  <tr><td>Straight away, from the ad</td><td>5</td><td>3</td><td>1</td></tr>
+                  <tr><td>Before the webinar, after our messages</td><td>5</td><td>3</td><td>1</td></tr>
+                  <tr><td>During (event link)</td><td>9</td><td>5</td><td>2</td></tr>
+                  <tr><td>Week after</td><td>5</td><td>3</td><td>1</td></tr>
+                  <tr><td>Weeks 2 to 8</td><td>3</td><td>1</td><td>1</td></tr>
+                </tbody>
+              </table></div>
+              <p class="note"><span class="tag ex">example</span> split; totals real.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subtab" data-subtab="dto" hidden>
+          <div class="card">
+            <h3>Direct to offer, by month</h3>
+            <p class="sub">Lead forms (DTO Warm Harvest, Hydra, COLD Conversion) and the homepage funnel, with all awareness spend (TOF and MOF).</p>
+            <div class="tw"><table>
+              <thead><tr><th>Came in</th><th>Spend</th><th>Leads</th><th>Booked a demo</th><th>Turned up</th><th>No-show</th><th>Won</th><th>Won £</th><th>Return</th><th>Sales length</th></tr></thead>
+              <tbody>
+                <tr><td>20 Sep to 31 Oct</td><td>£6,729<small>lead forms £3,053 · awareness £3,676</small></td><td>82<small>£82 each</small></td><td>17<small>20.7% · £396 each</small></td><td>9<small>82%</small></td><td>2<small>18%</small></td><td>2<small>22% close</small></td><td>£15,000</td><td>2.2x</td><td>33 days</td></tr>
+                <tr><td>1 to 22 Nov <span class="pill grey">too early</span></td><td>£4,323<small>lead forms £2,896 · awareness £1,427</small></td><td>26<small class="bad">£166 each</small></td><td>5<small>19.2% · £865 each</small></td><td>2<small>67%</small></td><td>1<small>33%</small></td><td>0</td><td>£0</td><td>–</td><td>–</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <div class="card">
+            <h3>By campaign · November</h3>
+            <div class="tw"><table>
+              <thead><tr><th>Campaign</th><th>Spend</th><th>Leads</th><th>Booked a demo</th><th>Turned up</th></tr></thead>
+              <tbody>
+                <tr><td>Hydra Lead Forms</td><td>£1,562</td><td>15<small>£104 each</small></td><td>3<small>20%</small></td><td>1</td></tr>
+                <tr><td>DTO Warm Harvest</td><td>£1,066</td><td>10<small>£107 each</small></td><td>2<small>20%</small></td><td>1</td></tr>
+                <tr><td>COLD Conversion</td><td>£250</td><td>1</td><td>0</td><td>0</td></tr>
+              </tbody>
+            </table></div>
+            <p class="note">Spend real; leads, demos and turned-up split <span class="tag ex">example</span>. Before awareness is shared in.</p>
+          </div>
+        </div>
+      </div>
+      <!-- EMAIL & SMS -->
+      <div class="tab" data-tab="messages" hidden>
+        <div class="roas">
+          <div class="kpi"><span class="k">Cost</span><span class="v">£296</span><span class="s note">Twilio texts (estimate) · + Resend plan, not entered yet</span></div>
+          <div class="kpi"><span class="k">Sent</span><span class="v">15,361</span><span class="s note">12,534 emails · 2,827 texts by Twilio</span></div>
+          <div class="kpi"><span class="k">People who booked a demo within 7 days of a click</span><span class="v">46</span><span class="s note">helped, never counted as the source</span></div>
+        </div>
+        <div class="card">
+          <h3>Top messages</h3>
+          <p class="sub">Ranked by demos booked within 7 days of clicking.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Message</th><th></th><th>Sent</th><th>Click rate</th><th>Booked a demo</th></tr></thead>
+            <tbody>
+              <tr><td class="l">Webinar 6 Oct sequence · "One hour"</td><td>Email</td><td>361</td><td class="good">23.8%</td><td>13<small>3.6%</small></td></tr>
+              <tr><td class="l">Webinar 4 Nov sequence · "We're live in 1 hour. Your join link inside."</td><td>Email</td><td>261</td><td class="good">24.9%</td><td>8<small>3.1%</small></td></tr>
+              <tr><td class="l">Webinar 6 Oct sequence · "You're in: 6th October at 6pm"</td><td>Email</td><td>404</td><td>13.4%</td><td>4<small>1.0%</small></td></tr>
+              <tr><td class="l">Webinar 4 Nov sequence · "You're in: 4th November at 6pm"</td><td>Email</td><td>271</td><td>13.7%</td><td>4<small>1.5%</small></td></tr>
+              <tr><td class="l">Webinar 4 Nov · invites to the mailing list</td><td>Text</td><td>1,018</td><td>20.6%</td><td>3<small>0.3%</small></td></tr>
+              <tr><td class="l">Webinar 6 Oct · SMS 1</td><td>Text</td><td>424</td><td class="good">28.8%</td><td>3<small>0.7%</small></td></tr>
+              <tr><td class="l">Webinar 6 Oct · SMS 2</td><td>Text</td><td>400</td><td>23.3%</td><td>3<small>0.8%</small></td></tr>
+              <tr><td class="l">Webinar 4 Nov sequence · "We're live at 6pm tonight. Here's your link."</td><td>Email</td><td>232</td><td>11.6%</td><td>3<small>1.3%</small></td></tr>
+              <tr><td class="l">Webinar 6 Oct · no-shows · "You missed a good one last night!"</td><td>Email</td><td>179</td><td>12.8%</td><td>3<small>1.7%</small></td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Real. Turned up, cancelled and won for each message come with the build.</p>
+        </div>
+        <div class="card">
+          <h3>Event-based and ongoing, email and text</h3>
+          <div class="tw"><table>
+            <thead><tr><th></th><th>Sent</th><th>Click rate</th><th>Booked rate</th><th>Turned up</th><th>No-show</th><th>Cancelled</th></tr></thead>
+            <tbody>
+              <tr class="muted"><td colspan="7" class="l"><b>Event-based (webinars)</b></td></tr>
+              <tr><td>Broadcasts · email</td><td>7,990</td><td>7.5%</td><td>0.4%</td><td>58%</td><td>18%</td><td>12%</td></tr>
+              <tr><td>Broadcasts · text</td><td>3,486</td><td class="good">20.8%</td><td>0.7%</td><td>61%</td><td>15%</td><td>11%</td></tr>
+              <tr><td>Sequences · email</td><td>4,203</td><td>11.7%</td><td>0.8%</td><td>56%</td><td>16%</td><td>14%</td></tr>
+              <tr><td>Sequences · text</td><td>885</td><td colspan="5" class="l note">no tracked links before 11 Nov; 25 Nov is the first webinar we can read</td></tr>
+              <tr class="muted"><td colspan="7" class="l"><b>Ongoing</b></td></tr>
+              <tr><td>No demo booked yet · 6 emails</td><td>694</td><td>4.5%</td><td>0.7%</td><td>50%</td><td>25%</td><td>0%</td></tr>
+              <tr><td>Demo booked reminders · 8 emails</td><td>91</td><td>6.6%</td><td>–</td><td>54%</td><td>18%</td><td>14%</td></tr>
+              <tr><td>Offer broadcast · text</td><td>53</td><td>0%</td><td>0%</td><td>–</td><td>–</td><td>–</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Sent and click rate real; the rest <span class="tag ex">example</span>. Ongoing nurture is email only today.</p>
+        </div>
+      </div>
+
+      <!-- SOCIAL -->
+      <div class="tab" data-tab="social" hidden>
+        <div class="card">
+          <h3>People who came from our social posts</h3>
+          <p class="sub">Free. Mostly webinar sign-ups from a post's link.</p>
+          <div class="tw"><table>
+            <thead><tr><th>Platform</th><th>Came in</th><th>Booked a demo</th><th>Won</th><th>Won £</th></tr></thead>
+            <tbody>
+              <tr><td>LinkedIn</td><td>49</td><td>7<small>14.3%</small></td><td>2</td><td>£11,000</td></tr>
+              <tr><td>Facebook</td><td>31</td><td>4<small>12.9%</small></td><td>0</td><td>£0</td></tr>
+              <tr><td>Instagram</td><td>7</td><td>2<small>28.6%</small></td><td>0</td><td>£0</td></tr>
+              <tr><td>Other</td><td>4</td><td>0</td><td>0</td><td>£0</td></tr>
+              <tr class="total"><td>All social</td><td>91</td><td>13<small>14.3%</small></td><td>2</td><td>£11,000</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Real. Of the 13 demos: 7 turned up (54%), 1 no-show (8%), 1 cancelled (8%), 4 not logged or still to happen. Won in 16 days on average.</p>
+        </div>
+        <div class="card">
+          <h3>Top posts</h3>
+          <div class="empty"><b>We can't tell which post brought them yet</b><p>None of the 91 came through a tagged link, so we only know the platform. Every post link needs its own tag (a Hub short link does it): then this table ranks posts by people, demos, turned up and wins. Reach and engagement per post come once the pages are connected to their APIs.</p></div>
+        </div>
+      </div>
+
+      <!-- ORGANIC -->
+      <div class="tab" data-tab="organic" hidden>
+        <div class="card">
+          <h3>People who found us themselves</h3>
+          <div class="tw"><table>
+            <thead><tr><th>How</th><th>Came in</th><th>Booked a demo</th><th>Won</th><th>Won £</th></tr></thead>
+            <tbody>
+              <tr><td>Typed our address / no link</td><td>50</td><td>5<small>10.0%</small></td><td>1</td><td>£2,000</td></tr>
+              <tr><td>Another website linked to us</td><td>10</td><td>3<small>30.0%</small></td><td>0</td><td>£0</td></tr>
+              <tr><td>Google search</td><td>4</td><td>2<small>50.0%</small></td><td>0</td><td>£0</td></tr>
+              <tr class="total"><td>All organic</td><td>64</td><td>10<small>15.6%</small></td><td>1</td><td>£2,000</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Real. Of the 10 demos: 3 turned up (30%), 4 no-shows (40%, the highest of any channel, from small numbers), 1 cancelled (10%), 2 not logged. Which searches brought them comes later with Google Search Console.</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  var ids = ['overview','ads','messages','social','organic'];
+  function go(id) {
+    document.querySelectorAll('.tab').forEach(function (t) { t.hidden = t.dataset.tab !== id; });
+    document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.go === id); });
+  }
+  function sub(id) {
+    document.querySelectorAll('.subtab').forEach(function (t) { t.hidden = t.dataset.subtab !== id; });
+    document.querySelectorAll('#subtabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.sub === id); });
+  }
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest('[data-sub]'); if (s) { sub(s.dataset.sub); return; }
+    var t = e.target.closest('[data-go]'); if (t) go(t.dataset.go);
+  });
+  var h = location.hash.slice(1);
+  go(ids.indexOf(h) > -1 ? h : 'overview');
+})();
+</script>

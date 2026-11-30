@@ -1,0 +1,156 @@
+<title>Webinar Headline Vote</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<style>
+/* Layout: one column of three angle bands; each band shows 3 real page heroes (desktop shot + phone shot) with a vote button. Dark to match the webinar page. */
+:root{--bg:#141b26;--panel:#1d2635;--line:#2d3a4f;--fg:#f2f5f8;--mut:#9aa8bb;--green:#4a9e4f;--green-mid:#7dd87f;--chip:#24314a;color-scheme:dark;
+--font:'Inter','Segoe UI',system-ui,sans-serif}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--font);margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.intro{color:var(--mut);max-width:70ch;margin:0}
+.intro b{color:var(--fg)}
+.who{margin-top:14px;font-size:13px;color:var(--mut)}
+section{margin-top:40px}
+.ah{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.ah h2{margin:0;font-size:21px;font-weight:800}
+.ah a{color:var(--green-mid);font-size:13px;text-decoration:none}
+.ah .doc{color:var(--mut);font-size:13px}
+.opts{display:grid;grid-template-columns:1fr;gap:18px;margin-top:16px}
+.opt{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;transition:border-color .2s ease}
+.opt.mine{border-color:var(--green)}
+.shots{display:contents}
+.shots img{width:100%;max-width:100%;border-radius:8px;display:block;border:1px solid var(--line)}
+.side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.side .m{width:100%}
+.meta{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.num{font-weight:800;color:var(--green-mid)}
+.name{font-weight:600}
+.src{font-size:12px;color:var(--mut)}
+.note{font-size:12.5px;color:var(--mut);flex-basis:100%}
+.vote{margin-left:auto;background:transparent;border:2px solid var(--green);color:var(--fg);font:700 14px var(--font);border-radius:8px;padding:8px 14px;cursor:pointer;transition:all .2s ease}
+.vote:hover{background:var(--green)}
+.vote[aria-pressed="true"]{background:var(--green)}
+.vote:disabled{opacity:.5;cursor:default}
+.vote:focus-visible{outline:2px solid var(--green-mid);outline-offset:2px}
+.tally{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.tally b{color:var(--fg);font-variant-numeric:tabular-nums;font-size:15px}
+.voters{font-size:12.5px;color:var(--mut)}
+.comment{margin-top:40px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.comment label{font-weight:600}
+textarea{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px;font:14px var(--font);min-height:70px;resize:vertical}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.save{background:var(--green);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:700 14px var(--font);cursor:pointer}
+.status{font-size:13px;color:var(--mut)}
+.notes{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.notes p{margin:0;font-size:13.5px}.notes span{color:var(--mut)}
+@media (max-width:640px){.opt{grid-template-columns:1fr}.side .m{max-width:220px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <h1>Which webinar headline would make you register?</h1>
+  <p class="intro">Three ad angles, one free live webinar on <b>Wednesday 25 November, 6pm</b>. Each angle gets its own landing page, so each needs a headline. Below are the top 3 for each angle, shown exactly as the page will look now the webinar is live (wide screen and phone). <b>Pick one favourite per angle.</b> You can change your pick any time.</p>
+  <p class="who" id="who">Loading votes…</p>
+
+  <div id="angles"></div>
+
+  <div class="comment">
+    <label for="note">Anything to add? (a mix of two, a word change)</label>
+    <textarea id="note" placeholder="e.g. Surveys: option 2's headline with option 3's subhead"></textarea>
+    <div class="row"><button class="save" id="saveNote" type="button">Save note</button><span class="status" id="noteStatus"></span></div>
+    <div class="notes" id="notes"></div>
+  </div>
+</div>
+
+<script>
+var ANGLES=[
+ {key:'surveys',title:'Behind the scenes: 2,000+ surveys',url:'installrhub.com/webinar/surveys',doc:'Ad angle: how we book 2,000+ surveys a year',opts:[
+  {n:1,name:'Steal our system',src:"Charlotte's wording"},
+  {n:2,name:'The diary that fills itself',src:"Charlotte's wording"},
+  {n:3,name:'Opened up live',src:"Charlotte's wording"}]},
+ {key:'nationals',title:'Beat the nationals',url:'installrhub.com/webinar/nationals',doc:'Ad angle: how regional installers beat the national firms',opts:[
+  {n:4,name:"Charlotte's question",src:'',note:'Some options may also get a handwritten line under the subhead: "P.S. You don’t need their budget. You need the right systems."'},
+  {n:5,name:'Statement',src:''},
+  {n:6,name:'Shortest',src:''}]},
+ {key:'masterclass',title:'Sales masterclass',url:'installrhub.com/webinar/masterclass',doc:'Ad angle: close more solar and heat pump deals',opts:[
+  {n:7,name:'Will you close it?',src:''},
+  {n:8,name:'10x your business',src:''},
+  {n:9,name:'Before your competitors',src:''}]}
+];
+var votes={}, me=null, db=null, user=null, names={};
+var host=document.getElementById('angles');
+ANGLES.forEach(function(a){
+  var s=document.createElement('section');
+  s.innerHTML='<div class="ah"><h2></h2><a target="_blank" rel="noopener"></a><span class="doc"></span></div><div class="opts"></div>';
+  s.querySelector('h2').textContent=a.title;
+  var link=s.querySelector('a');link.href='https://'+a.url;link.textContent=a.url;
+  s.querySelector('.doc').textContent=a.doc;
+  var box=s.querySelector('.opts');
+  a.opts.forEach(function(o,i){
+    var d=document.createElement('div');d.className='opt';d.id='opt-'+o.n;
+    d.innerHTML='<div class="shots"><img loading="lazy" alt=""></div><div class="side"><img class="m" loading="lazy" alt=""></div>'+
+      '<div class="meta"><span class="num">Option '+(i+1)+'</span><span class="name"></span><span class="src"></span>'+
+      '<span class="tally"><b>0</b> votes</span><span class="voters"></span>'+
+      '<button class="vote" type="button" aria-pressed="false" disabled>Pick this one</button></div>';
+    var imgs=d.querySelectorAll('img');
+    imgs[0].src='shots/'+o.n+'-d.jpg';imgs[0].alt=a.title+', option '+(i+1)+', wide screen';
+    imgs[1].src='shots/'+o.n+'-m.jpg';imgs[1].alt=a.title+', option '+(i+1)+', phone';
+    d.querySelector('.name').textContent=o.name;
+    d.querySelector('.src').textContent=o.src;
+    if(o.note){var nt=document.createElement('span');nt.className='note';nt.textContent=o.note;d.querySelector('.meta').appendChild(nt)}
+    d.querySelector('.vote').onclick=function(){pick(a.key,o.n)};
+    box.appendChild(d);
+  });
+  host.appendChild(s);
+});
+
+function render(){
+  var counts={}, who={};
+  Object.keys(votes).forEach(function(uid){var v=votes[uid]||{};ANGLES.forEach(function(a){var n=v[a.key];if(n){counts[n]=(counts[n]||0)+1;(who[n]=who[n]||[]).push(uid)}})});
+  var mine=me&&votes[me]||{};
+  ANGLES.forEach(function(a){a.opts.forEach(function(o){
+    var d=document.getElementById('opt-'+o.n);
+    d.querySelector('.tally b').textContent=counts[o.n]||0;
+    d.querySelector('.tally').lastChild.textContent=(counts[o.n]===1?' vote':' votes');
+    d.querySelector('.voters').textContent=(who[o.n]||[]).map(function(id){return id===me?'you':(names[id]||'Someone')}).join(', ');
+    var on=mine[a.key]===o.n;d.classList.toggle('mine',on);
+    var b=d.querySelector('.vote');b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'Your pick':'Pick this one';b.disabled=!db||!me;
+  })});
+  var nb=document.getElementById('notes');nb.innerHTML='';
+  Object.keys(votes).forEach(function(uid){var t=(votes[uid]||{}).note;if(!t)return;var p=document.createElement('p');var s=document.createElement('span');s.textContent=(uid===me?'You':(names[uid]||'Someone'))+': ';p.appendChild(s);p.appendChild(document.createTextNode(t));nb.appendChild(p)});
+  var n=Object.keys(votes).filter(function(k){var v=votes[k];return v&&ANGLES.some(function(a){return v[a.key]})}).length;
+  document.getElementById('who').textContent=db?(n+(n===1?' person has':' people have')+' voted so far.'):'Voting needs you signed in to claude.ai; you can still look at every option.';
+}
+async function pick(angle,n){
+  if(!db||!me)return;
+  var cur=votes[me]||{};var next=Object.assign({},cur);next[angle]=n;next.at=new Date().toISOString();
+  votes[me]=next;render();
+  try{await db.doc('votes/'+me).set(next)}catch(e){document.getElementById('who').textContent='That vote did not save ('+(e&&e.code||'error')+'). Try again in a moment.'}
+}
+document.getElementById('saveNote').onclick=async function(){
+  var st=document.getElementById('noteStatus');
+  if(!db||!me){st.textContent='Sign in to claude.ai to leave a note.';return}
+  var t=document.getElementById('note').value.trim().slice(0,600);
+  var next=Object.assign({},votes[me]||{});next.note=t;next.at=new Date().toISOString();votes[me]=next;render();
+  try{await db.doc('votes/'+me).set(next);st.textContent='Saved.'}catch(e){st.textContent='Not saved ('+(e&&e.code||'error')+').'}
+};
+render();
+(async function(){
+  if(!window.claude||!window.claude.use){render();return}
+  var to=setTimeout(function(){if(!db)render()},10000);
+  try{user=await window.claude.use('user');db=await window.claude.use('db')}catch(e){}
+  clearTimeout(to);
+  if(!db||!user){db=null;render();return}
+  try{me=await user.id()}catch(e){me=null}
+  db.collection('votes').onSnapshot(async function(snap){
+    votes={};snap.docs.forEach(function(d){votes[d.id]=d.data()||{}});
+    if(me&&votes[me]&&votes[me].note&&!document.getElementById('note').value)document.getElementById('note').value=votes[me].note;
+    var ids=Object.keys(votes).filter(function(i){return i!==me});
+    if(ids.length){try{var ps=await user.profiles(ids);ids.forEach(function(i){names[i]=ps[i]&&ps[i].name||''})}catch(e){}}
+    render();
+  },function(){db=null;render()});
+  render();
+})();
+</script>

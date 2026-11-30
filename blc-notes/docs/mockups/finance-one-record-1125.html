@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance in one place: mock-up</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body{font-family:Inter,system-ui,sans-serif}</style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<div class="max-w-4xl mx-auto p-4 sm:p-8 space-y-5">
+  <div>
+    <h1 class="text-2xl font-semibold text-slate-900">Finance in one place: what changes on screen</h1>
+    <p class="text-sm text-slate-600 mt-1">Three views. Everything else in the change (one saved answer, approved figures only, websites, AI writers, the live ad check, the clean-up) works behind the scenes. Example client: Gas Worx.</p>
+  </div>
+  <div class="flex flex-wrap gap-2" id="tabs">
+    <button data-v="a" class="tab rounded-lg px-3 py-1.5 text-sm font-medium">1. Onboarding form</button>
+        <button data-v="c" class="tab rounded-lg px-3 py-1.5 text-sm font-medium">2. Library &gt; Legal</button>
+    <button data-v="d" class="tab rounded-lg px-3 py-1.5 text-sm font-medium">3. Kinds of finance</button>
+  </div>
+
+  <!-- 1 Onboarding -->
+  <section data-view="a" class="view space-y-3">
+    <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-900"><b>What changes:</b> "Do you offer finance?" starts unanswered and must be answered (today it starts on No, so a client who skips it is saved as No). New optional question: no deposit (£0 upfront), the same as our Finance box and their portal. A website-only client gets this same block instead of its own separate question.</div>
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-5 max-w-xl">
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-2">Do you offer finance? <span class="text-red-600">*</span></label>
+        <div class="flex gap-2"><button class="flex-1 py-2.5 rounded-lg border-2 border-green-600 bg-green-50 text-green-800 text-sm font-semibold">Yes</button><button class="flex-1 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold">No</button></div>
+        <p class="text-xs text-slate-500 mt-1">Neither is picked until they choose. Next won't go on until they answer.</p>
+      </div>
+      <div class="pl-4 border-l-2 border-green-200 space-y-5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Your finance legal statement <span class="font-normal text-slate-500">(optional)</span></label>
+          <textarea rows="3" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" placeholder="Paste it here if you have it to hand"></textarea>
+          <p class="text-xs text-slate-500 mt-1">Don't have it to hand? Skip this. Until we have your approved wording, your finance ads can only say "finance available", with no monthly prices. We'll follow up to get it.</p>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">The finance offers you advertise <span class="font-normal text-slate-500">(optional)</span></label>
+          <p class="text-xs text-slate-500 mb-2">The interest rate (APR) and loan length for each, for example 9.9% over 10 years. Offer more than one, such as 0% over 1 year as well? Add it below. Each ad uses the offer it shows: an ad saying 0% APR uses your 0% offer. An ad showing only a monthly price, such as from £60 a month, uses the first one.</p>
+          <div class="space-y-2 text-sm">
+            <div class="flex flex-wrap items-center gap-2"><input class="w-24 px-3 py-2 border border-slate-300 rounded-lg" value="12.9"><span>% APR over</span><select class="px-3 py-2 border border-slate-300 rounded-lg"><option>10 years</option></select></div>
+            <div class="flex flex-wrap items-center gap-2"><input class="w-24 px-3 py-2 border border-slate-300 rounded-lg" value="0"><span>% APR over</span><select class="px-3 py-2 border border-slate-300 rounded-lg"><option>1 year</option></select><span class="text-xs text-slate-500">Remove</span></div>
+          </div>
+          <div class="mt-2 text-xs font-semibold text-green-700">+ Add another offer</div>
+        </div>
+        <div class="rounded-lg ring-2 ring-amber-300 p-2 -m-2">
+          <label class="block text-xs font-semibold text-slate-700 mb-2">Can customers pay £0 upfront (no deposit)? <span class="font-normal text-slate-500">(optional)</span> <span class="ml-1 rounded bg-amber-100 text-amber-800 px-1.5 py-0.5 text-[11px]">new here</span></label>
+          <div class="flex gap-2"><button class="flex-1 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold">Yes</button><button class="flex-1 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold">No</button></div>
+        </div>
+      </div>
+      <p class="text-xs text-slate-500 border-t border-slate-100 pt-3">If they pick No: the partner question shows (as today), and anything they had typed above (wording, offers, no deposit) is cleared, here, on our card and on their portal.</p>
+    </div>
+  </section>
+
+  <!-- 3 Legal -->
+  <section data-view="c" class="view space-y-3 hidden">
+    <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-900"><b>What changes:</b> a client's own page in Library &gt; Elements &gt; Legal no longer has its own APR and months boxes (a second home that could disagree with the card). It shows their approved offers, read-only, with a link to change them on the card. With no approved rate, the monthly blocks say "finance available" only, never the general 14.9%. The General page (our own brands, Green Tide) keeps its boxes.</div>
+    <div class="rounded-2xl bg-white border border-slate-200 p-4 space-y-3 max-w-2xl">
+      <div class="text-sm font-semibold text-slate-900">Gas Worx: finance</div>
+      <div class="rounded-lg bg-slate-50 border border-slate-200 p-3 text-sm space-y-1">
+        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Their approved offers</div>
+        <div>12.9% APR over 10 years <span class="text-slate-500">(main)</span> · 0% APR over 1 year · Always takes a deposit</div>
+        <div class="text-xs text-slate-500">Approved on their portal (example). <span class="text-green-700 font-medium underline">Change on their client card</span></div>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-sm">
+        <label class="block"><span class="text-xs font-semibold text-slate-500 uppercase">Solar price on finance ads</span><input class="mt-1 w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" value="£7,000"></label>
+        <label class="block"><span class="text-xs font-semibold text-slate-500 uppercase">Heat pump price on finance ads</span><input class="mt-1 w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" value="£6,000"></label>
+      </div>
+      <div class="rounded-lg border border-slate-200 p-3 text-sm">
+        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Heat pump monthly block</div>
+        From £87 a month. Representative example: cash price £6,000 ... Representative 12.9% APR.
+      </div>
+      <div class="rounded-lg border border-dashed border-slate-300 p-3 text-sm text-slate-600">
+        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">A client with no approved rate yet</div>
+        Finance available, subject to status. <span class="text-xs text-slate-500">(no monthly price until their rate is approved: send the finance ask from their card)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Client card -->
+  <section data-view="d" class="view space-y-3 hidden">
+    <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-900"><b>What changes:</b> the kinds of finance are one list everywhere (Finance box, their portal, the kick-off call and the survey booking copy): Warm Homes Loan, Standard loan, Lease, Buy now pay later, plus anything a client added themselves. (Correction: the client card never showed the general rate as theirs; that was in the Legal area's monthly blocks, view 2.)</div>
+    <div class="rounded-2xl bg-white border border-slate-200 p-4 space-y-3 max-w-2xl text-sm">
+      <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Kinds they offer</div>
+      <div class="flex flex-wrap gap-1.5"><span class="text-xs rounded-full px-2.5 py-1 bg-green-700 text-white">Warm Homes Loan</span><span class="text-xs rounded-full px-2.5 py-1 border border-slate-200">Standard loan</span><span class="text-xs rounded-full px-2.5 py-1 border border-slate-200">Lease</span><span class="text-xs rounded-full px-2.5 py-1 border border-slate-200">Buy now pay later</span></div>
+    </div>
+  </section>
+</div>
+<script>
+const show=(v)=>{document.querySelectorAll('.view').forEach(s=>s.classList.toggle('hidden',s.dataset.view!==v));document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.v===v;b.className='tab rounded-lg px-3 py-1.5 text-sm font-medium '+(on?'bg-slate-900 text-white':'bg-white border border-slate-200 text-slate-700')})};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.v));show('a');
+</script>
+</body></html>

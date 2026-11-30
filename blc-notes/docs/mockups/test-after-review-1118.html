@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rejected test ads on Actions</title>
+<script src="https://cdn.tailwindcss.com/3.4.1"></script>
+<style>body{font-family:Inter,system-ui,sans-serif}</style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<div class="max-w-3xl mx-auto px-4 py-6 space-y-6">
+
+  <div class="rounded-xl bg-slate-900 text-white px-4 py-3 text-sm space-y-1">
+    <p class="font-semibold">Where this is: the Actions page.</p>
+    <p class="text-slate-300">One card per test. The Hub checks Meta every hour and swaps the card when Meta answers, whether or not anyone snoozed it.</p>
+  </div>
+
+  <!-- Card 1 -->
+  <section class="space-y-2">
+    <h2 class="text-sm font-semibold text-slate-900">1. Meta rejects the test ads</h2>
+    <div class="bg-white rounded-2xl border-l-4 border-red-500 border border-slate-200 p-4 space-y-2">
+      <div class="flex items-start justify-between gap-3">
+        <p class="text-sm font-semibold text-slate-900">LMG Home Improvements: Meta rejected the test ads</p>
+        <div class="flex items-center gap-1 shrink-0">
+          <button class="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-xs text-slate-600" title="Snooze">&#9200; Snooze</button>
+          <button class="rounded-md px-1.5 py-0.5 text-xs text-slate-400">&#10005;</button>
+        </div>
+      </div>
+      <p class="text-sm text-slate-700">Solar 69, Solar 71 and Solar 106 (Discriminatory practices). The test can't run until they're approved.</p>
+      <p class="text-sm text-slate-700">Appeal them in Ads Manager: open one, press <b>Request review</b>, pick all the rejected ads in this campaign. Then snooze this card. It changes by itself when Meta answers.</p>
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <button class="rounded-lg bg-white border border-slate-200 px-3 py-1.5 text-sm">Open in Ads Manager</button>
+      </div>
+      <div class="rounded-lg border border-slate-200 bg-slate-50 p-2 text-xs text-slate-600 flex flex-wrap items-center gap-2">
+        <span>Snooze for</span>
+        <button class="rounded-md bg-white border border-slate-200 px-2 py-0.5">3 days</button>
+        <button class="rounded-md bg-white border border-slate-200 px-2 py-0.5">1 week</button>
+        <button class="rounded-md bg-white border border-slate-200 px-2 py-0.5">2 weeks</button>
+        <span class="text-slate-400">(the snooze every card has, opened)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Card 2 -->
+  <section class="space-y-2">
+    <h2 class="text-sm font-semibold text-slate-900">2. Meta approves them (the card above is replaced, snoozed or not)</h2>
+    <div class="bg-white rounded-2xl border-l-4 border-green-500 border border-slate-200 p-4 space-y-2">
+      <div class="flex items-start justify-between gap-3">
+        <p class="text-sm font-semibold text-slate-900">LMG Home Improvements: approved, the test is running</p>
+        <button class="rounded-md px-1.5 py-0.5 text-xs text-slate-400">&#10005;</button>
+      </div>
+      <p class="text-sm text-slate-700">Meta approved Solar 69, Solar 71 and Solar 106. The Hub switched them on and the test runs its full 6 days, to 24 Nov.</p>
+      <div class="flex gap-2 pt-1"><button class="rounded-lg bg-white border border-slate-200 px-3 py-1.5 text-sm">Got it</button></div>
+    </div>
+  </section>
+
+  <!-- Card 3a -->
+  <section class="space-y-2">
+    <h2 class="text-sm font-semibold text-slate-900">3. Meta approves some, keeps one rejected</h2>
+    <div class="bg-white rounded-2xl border-l-4 border-red-500 border border-slate-200 p-4 space-y-2">
+      <div class="flex items-start justify-between gap-3">
+        <p class="text-sm font-semibold text-slate-900">LMG Home Improvements: 2 approved, Solar 71 still rejected</p>
+        <button class="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-xs text-slate-600">&#9200; Snooze</button>
+      </div>
+      <p class="text-sm text-slate-700">Solar 69 and Solar 106 were approved. Meta kept Solar 71 rejected (Discriminatory practices).</p>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button class="rounded-lg bg-[#357539] text-white px-3 py-1.5 text-sm font-medium">Run the test with the 2 approved</button>
+        <button class="rounded-lg bg-white border border-slate-200 px-3 py-1.5 text-sm">Cancel the test</button>
+      </div>
+      <p class="text-xs text-slate-500">Run: the Hub switches the 2 on, takes Solar 71 out of the test, saves Meta's reason and deletes Solar 71. Solar 71 is marked "Rejected by Meta" for LMG in the Library.</p>
+    </div>
+  </section>
+
+  <!-- Card 3b -->
+  <section class="space-y-2">
+    <h2 class="text-sm font-semibold text-slate-900">4. Meta keeps all of them rejected</h2>
+    <div class="bg-white rounded-2xl border-l-4 border-red-500 border border-slate-200 p-4 space-y-2">
+      <div class="flex items-start justify-between gap-3">
+        <p class="text-sm font-semibold text-slate-900">LMG Home Improvements: appeal refused, the test isn't running</p>
+        <button class="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-xs text-slate-600">&#9200; Snooze</button>
+      </div>
+      <p class="text-sm text-slate-700">Meta kept Solar 69, Solar 71 and Solar 106 rejected (Discriminatory practices).</p>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button class="rounded-lg bg-[#357539] text-white px-3 py-1.5 text-sm font-medium">Delete them and cancel the test</button>
+        <button class="rounded-lg bg-white border border-slate-200 px-3 py-1.5 text-sm">Keep them off for now</button>
+      </div>
+      <p class="text-xs text-slate-500">Meta's reason is saved first. The 3 designs are marked "Rejected by Meta" for LMG in the Library, so they aren't picked for LMG again.</p>
+    </div>
+  </section>
+</div>
+</body>
+</html>

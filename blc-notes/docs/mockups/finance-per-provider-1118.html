@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance per provider</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{font-family:Inter,system-ui,sans-serif}</style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<div class="max-w-5xl mx-auto px-4 py-6 space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-xl font-semibold text-slate-900">Mock-up: finance wording, one provider</h1>
+      <p class="text-sm text-slate-600">Example data: Elect, as Al approved it today, plus the two figures we still need.</p>
+    </div>
+    <div class="inline-flex p-1 rounded-lg bg-white border border-slate-200" role="tablist">
+      <button data-view="card" class="tab px-3 py-1.5 text-sm rounded-md">Client card (us)</button>
+      <button data-view="portal" class="tab px-3 py-1.5 text-sm rounded-md">Their portal (installer)</button>
+      
+    </div>
+  </div>
+
+  <!-- ============ CLIENT CARD ============ -->
+  <section id="view-card" class="view">
+    <div class="text-xs text-slate-500 mb-2">Clients &gt; Elect &gt; Company details &gt; Finance</div>
+    <div class="bg-white rounded-2xl border border-slate-200">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-slate-100">
+        <h3 class="text-sm font-semibold text-slate-900">Finance</h3>
+        <span class="text-xs rounded-full px-2.5 py-1 font-medium bg-amber-100 text-amber-800">Legal statement approved · example to check</span>
+      </div>
+      <div class="p-4 space-y-5">
+        <div>
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Do they offer finance?</div>
+          <div class="inline-flex p-0.5 rounded-lg bg-slate-100"><span class="px-3 py-1 text-sm rounded-md bg-white shadow-sm font-semibold">Yes</span><span class="px-3 py-1 text-sm text-slate-600">No</span><span class="px-3 py-1 text-sm text-slate-600">Not asked</span></div>
+        </div>
+
+        <!-- where it goes -->
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm" open>
+          <summary class="cursor-pointer font-medium text-slate-800">Where each one goes</summary>
+          <table class="mt-2 w-full text-left text-sm">
+            <thead class="text-xs text-slate-500"><tr><th class="py-1 pr-3 font-medium">The ad or page shows</th><th class="py-1 font-medium">It needs</th></tr></thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="py-1.5 pr-3">Finance mentioned, no figures ("spread the cost")</td><td class="py-1.5">The legal statement</td></tr>
+              <tr><td class="py-1.5 pr-3">A monthly price, rate, deposit or "0%"</td><td class="py-1.5">The legal statement <b>and</b> the representative example for that finance</td></tr>
+              <tr><td class="py-1.5 pr-3">Their website</td><td class="py-1.5">Legal statement in the footer; an example next to any monthly price</td></tr>
+            </tbody>
+          </table>
+        </details>
+
+        <!-- provider block -->
+        <div class="rounded-xl border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 bg-slate-50 rounded-t-xl border-b border-slate-200">
+            <label class="flex items-center gap-2 text-sm"><span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Finance provider</span>
+              <input class="rounded-lg border border-slate-300 px-2.5 py-1 text-sm w-72" value="Phoenix Personal Finance"></label>
+            
+          </div>
+          <div class="p-3 space-y-4">
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <div class="text-sm font-semibold text-slate-900">1. Legal statement</div>
+                <div class="text-xs text-slate-500">From their broker. Same for every kind of finance through them.</div>
+              </div>
+              <textarea rows="4" class="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm">Elect Building and Maintenance Limited is an Introducer Appointed Representative (Financial Services Register No. 1065048) of Phoenix Financial Consultants Limited (Phoenix). Phoenix is a credit broker, not a lender. Phoenix is authorised and regulated by the Financial Conduct Authority (FRN: 539195), and offers finance from its panel of lenders. All finance subject to status and credit checks.</textarea>
+              <div class="mt-1 text-xs text-green-700">Approved by Albert Ryan, 18 Nov</div>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <div class="text-sm font-semibold text-slate-900">2. Representative example</div>
+                <div class="text-xs text-slate-500">For the finance their ads lead with. Only used next to a price, rate or deposit.</div>
+              </div>
+              <div class="mt-2 rounded-lg border border-slate-200 p-3 space-y-3">
+                <div class="text-xs text-slate-600">Kinds they offer: <span class="rounded-full bg-[#357539] text-white px-2 py-0.5">Warm Homes Loan</span> <span class="rounded-full bg-[#357539] text-white px-2 py-0.5">Standard loan</span> <span class="rounded-full border border-slate-200 px-2 py-0.5">Lease</span> · 0% upfront: Yes</div>
+                <div class="flex flex-wrap items-end gap-3">
+                  <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Ads lead with
+                    <select class="mt-1 block rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-normal normal-case text-slate-800"><option>Warm Homes Loan</option><option>Standard loan</option><option>Lease</option></select></label>
+                  <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">APR
+                    <span class="mt-1 flex items-center gap-1"><input class="w-16 rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-normal" value="4.6"><span class="text-sm normal-case font-normal text-slate-700">%</span></span></label>
+                  <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Loan length
+                    <span class="mt-1 flex items-center gap-1"><input class="w-14 rounded-lg border border-amber-400 bg-amber-50 px-2 py-1.5 text-sm font-normal" value="10"><span class="text-sm normal-case font-normal text-slate-700">years</span></span></label>
+                  <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Deposit
+                    <span class="mt-1 flex items-center gap-1"><span class="text-sm normal-case font-normal text-slate-700">£</span><input class="w-16 rounded-lg border border-amber-400 bg-amber-50 px-2 py-1.5 text-sm font-normal" value="0"></span></label>
+                  <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">For
+                    <span class="mt-1 flex gap-1.5 normal-case font-normal"><span class="text-xs rounded-full px-2.5 py-1 bg-hub-green-dark bg-[#357539] text-white">Heat pumps</span><span class="text-xs rounded-full px-2.5 py-1 border border-slate-200 text-slate-700">Solar</span></span></label>
+                  
+                </div>
+                <p class="text-xs text-amber-700">Best guess, please check: loan length and deposit (Al hasn't confirmed them yet).</p>
+                <div class="rounded-lg bg-slate-50 border border-slate-200 p-3">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Representative example, worked out for you</div>
+                    <div class="text-xs text-slate-500">At their heat pump price on finance ads: <b class="text-slate-700">£4,500</b> <a class="underline text-[#357539]">change</a></div>
+                  </div>
+                  <p class="mt-1 text-sm text-slate-800">Representative example: cash price £4,500, deposit £0, total amount of credit £4,500, repayable by 120 monthly payments of £46.65. Total amount payable £5,598.00. Interest rate 4.51% per annum fixed. Representative 4.6% APR.</p>
+                  <div class="mt-2 flex flex-wrap gap-2 text-xs">
+                    <span class="rounded-full bg-white border border-slate-200 px-2.5 py-1">Ads can say: <b>from £47 a month</b></span>
+                    <button class="text-[#357539] font-medium">Use their own example instead</button>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+        
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button class="rounded-lg bg-[#357539] px-3 py-1.5 text-sm font-medium text-white">Save</button>
+          <button class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700">Send to their portal to check</button>
+          <span class="text-xs text-slate-500">Anything we're not sure of, best guess: they fix it on their portal.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PORTAL ============ -->
+  <section id="view-portal" class="view hidden">
+    <div class="text-xs text-slate-500 mb-2">Their portal &gt; Waiting on you (and Settings &gt; Finance)</div>
+    <div class="max-w-2xl mx-auto bg-white rounded-xl border border-slate-200 p-5 space-y-5">
+      <div>
+        <div class="text-lg font-bold text-slate-900">Your finance details</div>
+        <p class="text-sm text-slate-700 mt-1">We'll use these on your website and your finance ads. We've filled in what you sent us: please check each part, change anything that's wrong, then approve.</p>
+      </div>
+      <div class="rounded-lg bg-slate-50 border border-slate-200 p-3 text-sm text-slate-700 space-y-1">
+        <div class="font-semibold text-slate-900">There are two parts</div>
+        <div><b>Legal statement:</b> who you are in finance terms. Your broker gives you this. It goes in your website footer and on every ad that mentions finance.</div>
+        <div><b>Representative example:</b> a worked loan for one kind of finance. It goes next to any monthly price, rate or deposit we show.</div>
+      </div>
+      <fieldset class="text-sm font-semibold text-slate-900">Do you offer finance?
+        <span class="ml-3 font-normal"><label class="mr-4"><input type="radio" checked class="accent-green-700"> Yes</label><label><input type="radio" class="accent-green-700"> No</label></span>
+      </fieldset>
+
+      <div class="rounded-xl border border-slate-200">
+        <div class="px-4 py-2.5 border-b border-slate-200 bg-slate-50 rounded-t-xl">
+          <label class="text-sm font-semibold text-slate-900">Your broker or provider
+            <input class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal" value="Phoenix Personal Finance"></label>
+        </div>
+        <div class="p-4 space-y-4">
+          <label class="block text-sm font-semibold text-slate-900">Legal statement
+            <span class="block text-xs font-normal text-slate-500">As your broker gave it to you.</span>
+            <textarea rows="5" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal">Elect Building and Maintenance Limited is an Introducer Appointed Representative (Financial Services Register No. 1065048) of Phoenix Financial Consultants Limited (Phoenix). Phoenix is a credit broker, not a lender. Phoenix is authorised and regulated by the Financial Conduct Authority (FRN: 539195), and offers finance from its panel of lenders. All finance subject to status and credit checks.</textarea></label>
+
+          <div>
+            <div class="text-sm font-semibold text-slate-900">Representative example</div>
+            <div class="text-xs text-slate-500">For the finance your ads lead with. Kinds you offer: Warm Homes Loan, Standard loan. 0% upfront: Yes.</div>
+            <div class="mt-2 rounded-lg border border-slate-200 p-3 space-y-3">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+                <label class="font-semibold">Ads lead with<select class="mt-1 block w-full rounded-lg border border-slate-300 px-2 py-1.5 font-normal"><option>Warm Homes Loan</option></select></label>
+                <label class="font-semibold">APR<span class="mt-1 flex items-center gap-1 font-normal"><input class="w-full rounded-lg border border-slate-300 px-2 py-1.5" value="4.6">%</span></label>
+                <label class="font-semibold">Loan length<span class="mt-1 flex items-center gap-1 font-normal"><input class="w-full rounded-lg border border-amber-400 bg-amber-50 px-2 py-1.5" value="10">years</span></label>
+                <label class="font-semibold">Deposit<span class="mt-1 flex items-center gap-1 font-normal">£<input class="w-full rounded-lg border border-amber-400 bg-amber-50 px-2 py-1.5" value="0"></span></label>
+              </div>
+              <p class="text-xs text-amber-700">Please check the loan length and deposit: we've guessed these.</p>
+              <div class="rounded-lg bg-slate-50 border border-slate-200 p-3 text-sm">
+                <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Representative example (we work this out from the above)</div>
+                <p class="mt-1 text-slate-800">Representative example: cash price £4,500, deposit £0, total amount of credit £4,500, repayable by 120 monthly payments of £46.65. Total amount payable £5,598.00. Interest rate 4.51% per annum fixed. Representative 4.6% APR.</p>
+                <p class="mt-1 text-xs text-slate-500">Based on a £4,500 heat pump. If your broker gave you an example to use, <a class="underline text-[#357539]">paste theirs instead</a>.</p>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      
+      <div class="flex gap-2"><button class="rounded-lg bg-[#357539] px-4 py-2 text-sm font-medium text-white">Approve</button></div>
+      <p class="text-xs text-slate-500">You can change these any time from here.</p>
+    </div>
+  </section>
+</div>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+function show(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('hidden',s.id!=='view-'+v));tabs.forEach(t=>{const on=t.dataset.view===v;t.classList.toggle('bg-slate-900',on);t.classList.toggle('text-white',on)})}
+tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.view)));show('card');
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webinar VSL v3</title>
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#14201a;--mut:#5b6b62;--line:#e1e6e2;--g:#1f9d55;--gs:#e6f5ec;--amb:#b26b00;--as:#fff4e0;--red:#b42318;--rs:#fdecea;--vo:#3b5bdb;--vos:#eaf0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1512;--card:#17201b;--ink:#e8efe9;--mut:#9aaba1;--line:#26332c;--gs:#123222;--as:#3a2a0f;--rs:#3a1714;--vos:#1b2443;--vo:#8ea6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:36px 0 10px}h3{font-size:16px;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
+.bad{border-left:4px solid var(--red)}.good{border-left:4px solid var(--g)}.warn{border-left:4px solid var(--amb);background:var(--as)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;margin-right:6px}
+.p-clip{background:var(--gs);color:var(--g)}.p-vo{background:var(--vos);color:var(--vo)}.p-new{background:var(--as);color:var(--amb)}
+.shot{display:grid;grid-template-columns:76px 150px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+@media(max-width:720px){.shot{grid-template-columns:1fr}.shot img{max-width:220px}}
+.t{font-weight:700;font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px}
+.shot img{width:150px;height:90px;object-fit:cover;border-radius:8px;background:#000;display:block}
+.thumbs{display:flex;gap:4px}.thumbs img{width:73px}
+.say{font-size:15px;margin:4px 0}.ost{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--g);text-transform:uppercase;margin-top:6px}
+.beat{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:22px 0 2px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600}
+.hooks .card{margin:6px 0}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>Webinar page VSL: idea for v3</h1>
+<p class="sub">One video for /webinar and all three angle pages (nationals, surveys, masterclass). About 2:15, 16:9 for the page. Built from clips we already have plus ElevenLabs voice-over. Mock-up only: nothing recorded or built yet. 19 Nov.</p>
+
+<h2>1. What the current VSL does (2:34, Brad to camera)</h2>
+<div class="grid2">
+<div class="card good"><h3>Works</h3><ul>
+<li>Brad on camera with captions: real person, trustworthy.</li>
+<li>The "£14,000 up front" customer story is a good, relatable pain.</li>
+<li>The four questions (can your surveyor explain it, does your quote show it, are you onboarded, does your marketing mention it) are sharp.</li>
+<li>Honest about the offer at the end.</li>
+</ul></div>
+<div class="card bad"><h3>Holding it back</h3><ul>
+<li><b>Sells a loan briefing.</b> Half of it explains the scheme (ECO4, social housing, "rules and how the schemes work"). That pulls the "just the loan rules" people we now filter out.</li>
+<li><b>No proof.</b> 2.5 minutes of one talking head. No clients, no results, no B-roll. Only proof is "400 sign-ups last time".</li>
+<li><b>Out of date.</b> "Just announced", "next Wednesday", "start of October". Mentions the £9,000 oil grant (we never mention off-oil) and ECO4 (ended scheme).</li>
+<li><b>Slow start.</b> First 20 seconds is news, not a reason to stay. Most page visitors watch muted and leave inside 15 seconds.</li>
+<li><b>None of the three angles.</b> No nationals, no booking system, no closing. The page headline promises one thing, the video another.</li>
+</ul></div>
+</div>
+
+<h2>2. The idea</h2>
+<div class="card">
+<p style="margin:0"><b>"The loan won't win you the job. This session shows you what will."</b> Brad's own line from the last webinar ("the government can provide the finance incentives, but they can't win the customers for you") becomes the spine. Then proof it works (Barry booked in 11 minutes, Sophie, GasWorx), then the session as three parts, one per angle. A 6-second opener changes per page so the video matches whichever headline the visitor saw. The rest is shared, because all three pages sell the same 4-step process.</p>
+</div>
+<div class="grid2">
+<div class="card"><span class="pill p-clip">Clip</span>Real recordings we have: Brad (webinar 2 recording), Sophie (LJP), GasWorx, Harvard Renewables, Barry story, B-roll.</div>
+<div class="card"><span class="pill p-vo">VO</span>ElevenLabs narrator for the joins and the date. Calm, regional, same voice as the surveys ads (South London Jack) so ads and page feel like one campaign. Music ducked under every line.</div>
+</div>
+
+<h2>3. Opening: swap per page (0:00 to 0:06)</h2>
+<div class="hooks">
+<div class="card"><span class="pill p-vo">VO</span><b>/nationals and plain /webinar:</b> "The big national installers are moving fast on the Warm Homes Loan, and they're taking local customers. Here's the 4-step process that helps local installers beat them."</div>
+<div class="card"><span class="pill p-vo">VO</span><b>/surveys:</b> "This year, our 4-step booking system booked over 2,000 price-qualified surveys for installers. Here's how it works."</div>
+<div class="card"><span class="pill p-vo">VO</span><b>/masterclass:</b> "'It's too expensive' is the biggest objection you hear. The Warm Homes Loan just solved it, but only if your sales process uses it."</div>
+<p class="sub" style="margin-top:6px">We never say the nationals use a 4-step process. It's our process, used to beat them.</p>
+<p class="sub" style="margin-top:6px">Over: drone and vans B-roll, big caption words. Every version then cuts straight into Brad at 0:06.</p>
+</div>
+
+<h2>4. Shared body, shot by shot (0:06 to 2:15)</h2>
+
+<div class="beat">The pain (full-frame Brad from the old VSL, 0:20 to 0:29)</div>
+<div class="shot"><div class="t">0:06<br>0:15</div><img src="vsl-1119/brad_studio.jpg" alt=""><div><span class="pill p-clip">Brad, old VSL</span>
+<p class="say">"Every installer has had the customer that genuinely wants solar or a heat pump. The quote makes sense, but they can't justify 14,000 pounds up front. That's exactly what this scheme is built to solve."</p>
+<div class="ost">£14,000 up front</div></div></div>
+
+<div class="beat">The turn (times below shift by about 9s)</div>
+<div class="shot"><div class="t">0:06<br>0:20</div><img src="vsl-1119/brad_1154.jpg" alt=""><div><span class="pill p-clip">Brad, C_long</span>
+<p class="say">"The government can provide the finance incentives, but ultimately they can't win the customers for you. If demand does double tomorrow and your competitors are more visible than you, they respond quicker, look more trustworthy, they're going to be the ones that end up doing..."</p>
+<div class="ost">The loan won't win you the job</div></div></div>
+
+<div class="beat">What homeowners actually decide on</div>
+<div class="shot"><div class="t">0:20<br>0:30</div><div class="thumbs"><img src="vsl-1119/brad_1338.jpg" alt=""><img src="vsl-1119/broll_laptop.jpg" alt=""></div><div><span class="pill p-clip">Brad, D</span>
+<p class="say">"Who do I trust more, who do I enquire with first, who got the quote to me the quickest, even who do I like the most. As stupid as it sounds, all of that becomes really important."</p>
+<div class="ost">Trust · Speed · Who quotes first</div></div></div>
+<div class="shot"><div class="t">0:30<br>0:40</div><div class="thumbs"><img src="vsl-1119/brad_1968.jpg" alt=""><img src="vsl-1119/broll_waiting.jpg" alt=""></div><div><span class="pill p-clip">Brad, S1 + S2</span>
+<p class="say">"You're way more likely to win the job if you call someone inside five minutes... If you wait hours or until the next day, you've missed the moment they're the most engaged."</p>
+<div class="ost">We call every enquiry within 5 minutes</div></div></div>
+
+<div class="beat">Proof: it works</div>
+<div class="shot"><div class="t">0:40<br>0:52</div><img src="vsl-1119/surveys_F1.jpg" alt=""><div><span class="pill p-clip">Brad, F1 to F3</span> <span class="pill p-new">Clock graphic</span>
+<p class="say">"On Tuesday morning at 8:34, Barry filled in the form. 61 seconds later our booking team was on the phone. By 8:45 that was a survey in LJP's diary."</p>
+<div class="ost">8:34 form · 8:35 call · 8:45 survey booked</div></div></div>
+<div class="shot"><div class="t">0:52<br>1:00</div><img src="vsl-1119/sophie_hire.jpg" alt=""><div><span class="pill p-clip">Sophie, LJP</span>
+<p class="say">"Business is good. But engineer-wise, we probably need to employ a few more now."</p><div class="ost">LJP Plumbing &amp; Heating</div></div></div>
+<div class="shot"><div class="t">1:00<br>1:06</div><img src="vsl-1119/gasworx_3or4_week.jpg" alt=""><div><span class="pill p-clip">GasWorx</span>
+<p class="say">"It's nice to look at my schedule now, and I've got three or four bookings for surveys each and every week."</p><div class="ost">GasWorx</div></div></div>
+<div class="shot"><div class="t">1:06<br>1:12</div><img src="vsl-1119/hq_700.jpg" alt=""><div><span class="pill p-clip">HQ Group</span> <span class="pill p-new">Check clip</span>
+<p class="say">HQ Group on 700 installs, doubled (exact words to be pulled from the clip).</p><div class="ost">HQ Group</div></div></div>
+<div class="shot"><div class="t">1:06<br>1:12</div><img src="vsl-1119/surveys_L.jpg" alt=""><div><span class="pill p-clip">Harvard Renewables</span> <span class="pill p-vo">VO over end</span>
+<p class="say">"They've been our best leads since we've started this business." VO: "That's over 2,000 price-qualified surveys booked this year. And our best installers close at over 56% of their quotes."</p>
+<div class="ost">2,000+ price-qualified surveys this year · Our best installers close at over 56%</div></div></div>
+
+<div class="beat">The session: our 4-step process (same for every angle)</div>
+<div class="shot"><div class="t">1:18<br>1:45</div><img src="vsl-1119/broll_vans.jpg" alt=""><div><span class="pill p-vo">VO</span> <span class="pill p-new">4 step cards</span>
+<p class="say">"On the 25th, Brad reveals our 4-step process live. How to never rely on referrals again. The one thing that will make or break whether you win the customer. The three things costing you sales, and I guarantee you're not doing them. And how to use the Warm Homes Loan to crush the biggest objection and cash in on 2027."</p>
+<div class="ost">Step names only, the method itself is never shown. Each angle page then reads it its own way: beat the nationals, fill your survey diary, close 50%+ of your quotes.</div></div></div>
+
+<div class="beat">Who it's for (the filter)</div>
+<div class="shot"><div class="t">1:40<br>1:52</div><img src="vsl-1119/brad_75.jpg" alt=""><div><span class="pill p-clip">Brad, V1 + VSL_long</span> <span class="pill p-vo">VO</span>
+<p class="say">Brad: "Even if you do know quite a lot about the scheme, tonight is more about actually turning it into installs rather than just reading government announcements." VO: "If you install heat pumps or solar and want more jobs in 2027, this is for you."</p>
+<div class="ost">Not a loan rules briefing. A session on winning installs.</div></div></div>
+
+<div class="beat">Why now</div>
+<div class="shot"><div class="t">1:57<br>2:07</div><img src="vsl-1119/broll_drone.jpg" alt=""><div><span class="pill p-vo">VO</span> <span class="pill p-clip">Brad, F tail</span>
+<p class="say">VO: "Within a week of launch, one lender paused new applications because so many homeowners applied. And 0% VAT on solar, batteries and heat pumps ends in April 2027." Brad: "It's a window that's not going to last forever."</p>
+<div class="ost">One lender paused within a week · 0% VAT ends 1 April 2027</div></div></div>
+
+<div class="beat">Ask (kept short: long end cards caused the 75% drop on the Brad re-cuts)</div>
+<div class="shot"><div class="t">2:04<br>2:15</div><img src="vsl-1119/brad_studio.jpg" alt=""><div><span class="pill p-vo">VO</span> <span class="pill p-new">End card 4s max</span>
+<p class="say">"Free and live with Brad on Google Meet, Wednesday 25 November at 6pm. Come live for the Q&amp;A, and stay to the end for an offer just for people on the call. Save your seat on this page."</p>
+<div class="ost">Wed 25 Nov · 6pm · Live · Save your seat ↓</div></div></div>
+
+<h2>5. What I need from you before building</h2>
+<div class="card warn"><ul>
+<li><b>NIBE:</b> the surveys session says NIBE can be named (19 Nov ad copy), my notes from 16 Nov say keep NIBE unnamed. I've left NIBE out. Which is current?</li>
+<li><b>Partners:</b> all three angle pages say "In partnership with FinMatch" only, but the live page still says FinMatch and EasyPV. I've gone with FinMatch only. Is that right?</li>
+<li><b>Signed-off claims used:</b> "our best installers close at over 56%" (never "our installers"), 2,000+ surveys, we call every enquiry within 5 minutes, one lender paused (never named), 0% VAT ends 1 April 2027.</li>
+<li><b>Brad's voice:</b> the VO is a separate narrator (Jack). If you'd rather Brad records the joins himself (about 60 seconds, 6 lines), it'll feel more natural on the page than an AI voice next to his real one.</li>
+<li><b>Brad's webinar clips are screen shares</b> (slides with Brad small in the corner). In the edit his voice plays over B-roll and proof cards, with his face only where the crop holds up. The old VSL's studio shots of Brad are the clean face shots we have.</li>
+<li><b>New footage:</b> anything you get slots straight in. Best gaps to fill: a homeowner at the door / survey happening (0:40), an installer looking at a full diary (1:00), and Brad saying the date to camera (2:04).</li>
+</ul></div>
+
+<h2>6. Old vs new at a glance</h2>
+<table>
+<tr><th></th><th>Current VSL</th><th>v3 idea</th></tr>
+<tr><td>Length</td><td>2:34</td><td>About 2:15</td></tr>
+<tr><td>First 6 seconds</td><td>"The government has just announced..."</td><td>Angle-matched hook to the page headline</td></tr>
+<tr><td>People on screen</td><td>Brad only</td><td>Brad, Sophie, GasWorx, Harvard, B-roll</td></tr>
+<tr><td>Proof</td><td>"400 sign-ups last time"</td><td>Barry in 11 minutes, 2,000+ surveys, 150+ installers, 3 clients</td></tr>
+<tr><td>Angles</td><td>None</td><td>Angle-matched opener, then the shared 4 steps</td></tr>
+<tr><td>Filter</td><td>Attracts loan-rules seekers</td><td>Says plainly it's about winning installs</td></tr>
+<tr><td>Dated lines</td><td>Many</td><td>Only the date card, easy to swap per webinar</td></tr>
+</table>
+
+</div></body></html>

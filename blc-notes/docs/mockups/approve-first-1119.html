@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve first, then go live</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{font-family:Inter,system-ui,sans-serif}</style>
+</head>
+<body class="bg-[#fbfbfc] text-slate-900">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+  <header>
+    <p class="text-xs uppercase tracking-wide text-slate-500">Mock-up, 19 Nov</p>
+    <h1 class="text-2xl font-semibold">Approve first, then go live</h1>
+    <p class="text-sm text-slate-600 mt-1 max-w-3xl">One way of handling Meta rejections for every launch, tests and normal ads alike. Every new ad goes to Meta for review first. Only approved ads go live, and a test only starts once all its ads are approved, so a test can never be broken by a rejection again.</p>
+  </header>
+
+  <!-- 1. The flow -->
+  <section class="space-y-3">
+    <h2 class="text-base font-semibold">1. What happens to every new ad</h2>
+    <div class="grid sm:grid-cols-4 gap-3 text-sm">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4"><p class="font-semibold">Published, off</p><p class="text-slate-600 mt-1">The ad goes to Meta switched off, so Meta reviews it before it can spend anything.</p></div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4"><p class="font-semibold">Waiting for Meta</p><p class="text-slate-600 mt-1">The Hub checks every hour. Usually minutes, sometimes a day. Nobody has to remember anything.</p></div>
+      <div class="bg-white border border-green-300 rounded-2xl p-4"><p class="font-semibold text-green-700">Approved</p><p class="text-slate-600 mt-1"><b>Normal ad:</b> the Hub switches it on by itself.<br><b>Test ad:</b> it waits until every ad in the test is approved, then the test starts.</p></div>
+      <div class="bg-white border border-red-300 rounded-2xl p-4"><p class="font-semibold text-red-700">Rejected</p><p class="text-slate-600 mt-1">One Actions card: ask Meta for a review, or give up on it. The rest go ahead.</p></div>
+    </div>
+  </section>
+
+  <!-- 2. Test waiting on the Testing tab -->
+  <section class="space-y-3">
+    <h2 class="text-base font-semibold">2. A new test on Creative Testing &gt; Testing, while Meta reviews</h2>
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <p class="font-semibold">LMG Home Improvements: Solar 140 vs Solar 141</p>
+          <p class="text-xs text-slate-500">Set up 19 Nov 14:05 by Erin, 7 days, £66/day</p>
+        </div>
+        <span class="text-xs font-medium bg-amber-100 text-amber-800 rounded-full px-3 py-1">Waiting for Meta to approve</span>
+      </div>
+      <table class="w-full text-sm">
+        <thead class="text-xs text-slate-500 text-left"><tr><th class="py-1">Ad</th><th>Meta review</th><th></th></tr></thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="py-2">Solar 140</td><td><span class="text-green-700 font-medium">Approved</span> <span class="text-slate-500 text-xs">14:22</span></td><td class="text-xs text-slate-500">Waiting for Solar 141</td></tr>
+          <tr><td class="py-2">Solar 141</td><td><span class="text-amber-700 font-medium">In review</span> <span class="text-slate-500 text-xs">since 14:05</span></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="bg-slate-50 rounded-xl p-3 text-sm text-slate-700">The test starts by itself once both are approved, and runs its full 7 days from then. Nothing spends on them until then.</div>
+      <div class="flex flex-wrap gap-2">
+        <button class="bg-white border border-slate-200 text-slate-700 rounded-lg px-4 py-2">Cancel test</button>
+      </div>
+      <p class="text-xs text-slate-500">No start button: the Hub switches the ads on and starts the test itself. It never starts a test while an ad is still in review (that's what broke LMG's last test).</p>
+    </div>
+  </section>
+
+  <!-- 3. Actions card for a rejection -->
+  <section class="space-y-3">
+    <h2 class="text-base font-semibold">3. Rejected: one Actions card, tests and normal launches alike</h2>
+    <div class="grid lg:grid-cols-2 gap-4">
+      <div class="bg-white border-l-4 border-red-500 border-y border-r border-slate-200 rounded-2xl p-5 space-y-3">
+        <p class="text-xs text-red-700 font-medium uppercase tracking-wide">Test, waiting</p>
+        <p class="font-semibold">LMG Home Improvements: Meta rejected Solar 141</p>
+        <p class="text-sm text-slate-700">Reason from Meta: "Discriminatory practices". Solar 140 is approved and waiting. The test hasn't started, so nothing is lost.</p>
+        <p class="text-sm text-slate-700"><b>To fix:</b> open it in Ads Manager and press Request review. Most of our wrong rejections get reversed within a day.</p>
+        <div class="flex flex-wrap gap-2">
+          <button class="bg-[#357539] text-white rounded-lg px-4 py-2 font-medium">Open in Ads Manager</button>
+          <button class="bg-white border border-slate-200 text-slate-700 rounded-lg px-4 py-2">I asked for a review</button>
+          <button class="bg-white border border-slate-200 text-slate-700 rounded-lg px-4 py-2">Give up on it</button>
+        </div>
+        <p class="text-xs text-slate-500">Give up here: Solar 141 is deleted on Meta and left out of the test. With 2 or more ads still approved, the test starts with those. With only 1 left, the Hub asks: swap in another design, run it as a normal ad, or cancel (see part 5).</p>
+      </div>
+      <div class="bg-white border-l-4 border-red-500 border-y border-r border-slate-200 rounded-2xl p-5 space-y-3">
+        <p class="text-xs text-red-700 font-medium uppercase tracking-wide">Normal launch</p>
+        <p class="font-semibold">Elect Building and Maintenance: Meta rejected 2 of 5 new ads</p>
+        <p class="text-sm text-slate-700">Finance 3 and Finance 5: "Unacceptable business practices". The other 3 are approved and live.</p>
+        <p class="text-sm text-slate-700"><b>To fix:</b> Request review in Ads Manager. Once approved, the Hub switches them on.</p>
+        <div class="flex flex-wrap gap-2">
+          <button class="bg-[#357539] text-white rounded-lg px-4 py-2 font-medium">Delete them</button>
+          <button class="bg-white border border-slate-200 text-slate-700 rounded-lg px-4 py-2">Open in Ads Manager to request review</button>
+          <button class="bg-white border border-slate-200 text-slate-700 rounded-lg px-4 py-2">I asked for a review</button>
+        </div>
+        <p class="text-xs text-slate-500">Delete: Finance 3 and 5 are deleted on Meta and Meta's reason is recorded. The 3 approved ones carry on.</p>
+      </div>
+    </div>
+    <p class="text-xs text-slate-500"><b>Give up</b> means we stop trying with that ad: the Hub deletes it on Meta, shuts the card and records Meta's reason against the creative, so we can see which hooks Meta keeps refusing. "I asked for a review" hides the card until Meta answers. Approved: the card turns green for a day and the ad goes live (or the test starts). Still rejected after 3 days: the card comes back.</p>
+  </section>
+
+  <!-- 4. Where ads are launched from -->
+  <section class="space-y-3">
+    <h2 class="text-base font-semibold">4. One process, wherever the ad is launched from</h2>
+    <p class="text-sm text-slate-600 max-w-3xl">Every way of launching in the Hub already ends in the same Launch window and the same publish step on Meta. So the change goes in that one place, and all of these follow it:</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4"><p class="font-semibold">Library: Launch (one design or several)</p></div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4"><p class="font-semibold">A creative task: Launch</p></div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4"><p class="font-semibold">Launched as a test</p></div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4"><p class="font-semibold">New client: Set up their ads</p><p class="text-slate-600 mt-1">Stays off until <b>Take live</b>, then only the approved ones go on.</p></div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4"><p class="font-semibold">Connect their area ad set</p></div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4"><p class="font-semibold">+ New campaign in Meta</p></div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 text-sm space-y-2 max-w-3xl">
+      <p class="font-semibold">In the Launch window, "Switch on" becomes a choice made at launch:</p>
+      <label class="flex gap-2 items-start"><input type="radio" name="on" checked class="mt-1"> <span><b>Go live as soon as Meta approves</b> (normal)</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="on" class="mt-1"> <span><b>Keep off for now</b>: a new client not live yet, or ads we're saving for later</span></label>
+      <p class="text-xs text-slate-500">The Hub only switches on what was meant to go live. A client on Not paid is still held, as now.</p>
+    </div>
+    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm max-w-3xl">
+      <p class="font-semibold">Ads made outside the Hub (in Ads Manager, or by Claude's scripts)</p>
+      <p class="text-slate-700 mt-1">The Hub sees every ad on the account, so they get the same rejected card. They show in Library &gt; Ads not linked to be tagged to their design, as now. Once tagged, they follow the same process: the Hub switches them on when Meta approves. Claude's scripts will publish through the Hub, so they're tagged from the start.</p>
+    </div>
+  </section>
+
+  <!-- 5. Test outcomes -->
+  <section class="space-y-3">
+    <h2 class="text-base font-semibold">5. Every test outcome (a test needs 2 or more ads)</h2>
+    <div class="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
+      <table class="w-full text-sm min-w-[560px]">
+        <thead class="bg-slate-50 text-xs text-slate-500 text-left"><tr><th class="p-3">What Meta did</th><th class="p-3">What happens</th></tr></thead>
+        <tbody class="divide-y divide-slate-100 align-top">
+          <tr><td class="p-3">All approved</td><td class="p-3">The Hub switches them on and starts the test. No card.</td></tr>
+          <tr><td class="p-3">Some still in review</td><td class="p-3">Nothing runs. It waits, all off, nothing spent.</td></tr>
+          <tr><td class="p-3"><b>2 of 2</b>: 1 approved, 1 rejected</td><td class="p-3">Red card. <b>Request review</b>: it waits. <b>Give up</b>: only 1 ad is left, so it can't be a test, and the card asks:<br>
+            <span class="inline-block mt-1">&bull; <b>Swap in another design</b>: pick one from the Library, it goes to Meta, and the test waits for it.</span><br>
+            <span class="inline-block">&bull; <b>Run it as a normal ad</b>: the test is cancelled in the Hub and the approved ad goes live.</span><br>
+            <span class="inline-block">&bull; <b>Cancel</b>: nothing runs.</span></td></tr>
+          <tr><td class="p-3"><b>3 of 3</b>: 2 approved, 1 rejected</td><td class="p-3">Red card. <b>Request review</b>: it waits. <b>Give up</b>: the rejected one is deleted and the test starts with the 2.</td></tr>
+          <tr><td class="p-3">All rejected</td><td class="p-3">Red card. <b>Request review</b>: it waits. <b>Give up</b>: they're deleted and the test is cancelled.</td></tr>
+          <tr><td class="p-3">Review asked, no answer in 3 days</td><td class="p-3">The card comes back with the same choices, so a test can't sit waiting for ever.</td></tr>
+          <tr><td class="p-3">Rejected <b>after</b> the test started (Meta reviews again when targeting changes)</td><td class="p-3">Red card: Request review, or end the test and keep the approved ones running as normal ads. The Hub also warns before a targeting change on an ad set with a test running.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6. Normal outcomes -->
+  <section class="space-y-3">
+    <h2 class="text-base font-semibold">6. Normal launch outcomes</h2>
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 text-sm space-y-2 max-w-3xl">
+      <p>Each ad goes live by itself as soon as it's approved. The others never wait for it.</p>
+      <p>A rejected one gets the red card. <b>Delete it</b> is the main button, since the rest are running anyway. <b>Request review</b> is there for one you want to keep, for example when Meta has got it wrong.</p>
+    </div>
+  </section>
+
+  <!-- 7. What changes -->
+  <section class="space-y-3">
+    <h2 class="text-base font-semibold">7. What changes from yesterday's build</h2>
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 text-sm space-y-2">
+      <p><b>Kept:</b> the Hub spotting rejections and approvals every hour, the red Actions card, and the record of what Meta said.</p>
+      <p><b>Removed:</b> "reopen the test after approval". Meta never lets an ad back into a cancelled test, so it can't work. The approve-first wait means it's never needed.</p>
+      <p><b>New:</b> every new ad is published switched off. The Hub switches each one on once Meta approves it, and starts a test once all its ads are approved.</p>
+      <p><b>Tidy:</b> Erin's old test Solar 128 vs 70 (both ads gone on Meta) gets cancelled in the Hub.</p>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

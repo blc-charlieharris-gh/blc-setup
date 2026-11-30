@@ -1,0 +1,263 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InstallrHub Marketing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: a short brief, then the Hub in its dark frame with ONE page (InstallrHub › Marketing) whose tabs are the
+   Scorecard and one tab per channel. Every channel tab opens with the same six-stage strip. Single light theme: the Hub
+   has no dark mode. */
+:root {
+  --ink: #070b12; --ink-2: #111a26; --ink-3: #1d2a3a; --ink-text: #c9d3df;
+  --sheet: #fbfbfc; --card: #ffffff; --line: #e2e8f0; --line-2: #eef2f6;
+  --text: #0f172a; --text-2: #475569; --text-3: #64748b;
+  --green: #4a9e4f; --green-dark: #357539; --green-light: #7dd87f; --green-bg: #ecf7ec;
+  --amber: #b45309; --amber-bg: #fef3c7; --red: #b91c1c; --red-bg: #fee2e2; --blue: #1d4ed8; --blue-bg: #e0e7ff;
+  --page: #eef1f5;
+  --f-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-num: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--page); color: var(--text); font-family: var(--f-body); font-size: 14px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); font-weight: 600; }
+.brief { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+.brief h1 { font-size: 22px; }
+.brief p { max-width: 82ch; color: var(--text-2); }
+.changed { background: var(--green-bg); border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+.changed ul { margin: 0; padding-left: 18px; color: var(--text-2); display: flex; flex-direction: column; gap: 3px; }
+.changed b { color: var(--text); }
+.legend { font-size: 12px; color: var(--text-3); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; font-family: var(--f-body); }
+.tag.ex { background: var(--blue-bg); color: var(--blue); }
+.gr { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; font-family: var(--f-body); font-size: 11px; font-weight: 700; vertical-align: 1px; margin-left: 4px; flex: none; }
+.gr.A { background: var(--green-bg); color: var(--green-dark); } .gr.B { background: var(--blue-bg); color: var(--blue); }
+.gr.C { background: var(--amber-bg); color: var(--amber); } .gr.D { background: var(--red-bg); color: var(--red); }
+.up { color: var(--green-dark); } .down { color: var(--red); } .flat { color: var(--text-3); }
+.good { color: var(--green-dark); } .warn { color: var(--amber); } .bad { color: var(--red); }
+
+.board-label { font-size: 13px; color: var(--text-2); }
+.board-label b { color: var(--text); }
+.hub { background: var(--ink); background-image: radial-gradient(60% 55% at 22% 0%, rgba(52,74,104,.55) 0%, rgba(13,18,27,0) 70%), radial-gradient(40% 40% at 8% 6%, rgba(74,158,79,.12) 0%, rgba(7,11,18,0) 70%);
+  border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: 196px 1fr; grid-template-rows: 52px 1fr; min-height: 760px; }
+.top { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 0 18px; color: #fff; font-weight: 700; letter-spacing: -.01em; }
+.top i { font-style: normal; color: var(--green-light); }
+.side { padding: 10px 10px 20px; display: flex; flex-direction: column; gap: 2px; }
+.side .sec { font-size: 11px; letter-spacing: .08em; color: #7d8ba0; padding: 12px 10px 4px; font-weight: 600; }
+.side .item { color: var(--ink-text); padding: 7px 10px; border-radius: 8px; font-size: 13px; }
+.side .item.on { background: var(--ink-2); color: #fff; box-shadow: inset 2px 0 0 var(--green-light); }
+.side .dim { color: #5d6b7f; padding: 7px 10px; font-size: 13px; }
+.sheet { background: var(--sheet); border-top-left-radius: 18px; padding: 24px 28px 32px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+@media (max-width: 760px) { .hub { grid-template-columns: 1fr; } .side { display: none; } .sheet { border-radius: 18px 18px 0 0; padding: 18px 14px 24px; } }
+.ph { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.ph h2 { font-size: 22px; font-weight: 600; }
+.ph p { margin-top: 2px; color: var(--text-3); font-size: 13px; }
+.controls { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 2px; }
+.seg span { padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; color: var(--text-2); }
+.seg .on { background: var(--green-dark); color: #fff; }
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.tabs button { all: unset; cursor: pointer; padding: 9px 12px; font-size: 13px; font-weight: 500; color: var(--text-3); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.tabs button.on { color: var(--text); border-color: var(--green); }
+.tabs button.first { font-weight: 600; }
+.tabs button:focus-visible, .row-link:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.tab { display: flex; flex-direction: column; gap: 16px; }
+@media (prefers-reduced-motion: no-preference) { .tab { animation: fade .18s ease-out; } @keyframes fade { from { opacity: .4 } to { opacity: 1 } } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.card h3 { font-size: 15px; font-weight: 600; }
+.card .sub { font-size: 12px; color: var(--text-3); margin-top: -8px; }
+.note { font-size: 12px; color: var(--text-3); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 960px) { .cols { grid-template-columns: 1fr; } }
+
+/* KPI tiles */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 1060px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; grid-template-columns: 1fr 84px; gap: 2px 8px; align-items: end; }
+.kpi .k { grid-column: 1 / -1; font-size: 12px; color: var(--text-3); display: flex; align-items: center; gap: 6px; }
+.kpi .v { font-family: var(--f-num); font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.kpi .v small { font-size: 12px; color: var(--text-3); font-weight: 500; }
+.kpi .s { grid-column: 1 / -1; font-size: 12px; }
+.kpi svg { width: 84px; height: 30px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 999px; flex: none; }
+.dot.g { background: var(--green); } .dot.a { background: #d97706; } .dot.r { background: #dc2626; } .dot.n { background: #cbd5e1; }
+
+/* The grid on the Scorecard */
+.tw { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: right; font-weight: 500; color: var(--text-3); font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { text-align: right; padding: 8px; border-bottom: 1px solid var(--line-2); font-family: var(--f-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; font-family: var(--f-body); }
+td.l { text-align: left; font-family: var(--f-body); white-space: normal; }
+tr.total td { font-weight: 600; border-bottom: 0; border-top: 1px solid var(--line); }
+tr.muted td { color: var(--text-3); }
+tr:hover td { background: #f8fafc; }
+table.grid { min-width: 900px; }
+table.grid td.c { text-align: center; }
+table.grid td.c .cell { display: inline-flex; align-items: center; gap: 4px; }
+table.grid td.c.D { color: var(--text-3); font-family: var(--f-body); font-size: 12px; }
+table.grid td.c.n { color: #cbd5e1; }
+table.grid tr.place td { color: var(--text-2); font-style: normal; background: #fafbfc; }
+.row-link { cursor: pointer; color: var(--text); font-weight: 500; border-bottom: 1px dashed var(--text-3); }
+.pill { display: inline-block; font-family: var(--f-body); font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+.pill.amber { background: var(--amber-bg); color: var(--amber); } .pill.grey { background: var(--line-2); color: var(--text-2); }
+
+/* Stage strip: the same six stages opening every channel tab */
+.stages { display: grid; grid-template-columns: repeat(7, 1fr); background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+@media (max-width: 1060px) { .stages { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 560px) { .stages { grid-template-columns: repeat(2, 1fr); } }
+.st { padding: 12px 14px; border-left: 1px solid var(--line-2); display: flex; flex-direction: column; gap: 2px; position: relative; }
+.st:first-child { border-left: 0; }
+.st .k { font-size: 12px; color: var(--text-3); display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.st .n { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+.st .v { font-family: var(--f-num); font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.st .s { font-size: 12px; color: var(--text-2); }
+.st.D { background: repeating-linear-gradient(135deg, #fff, #fff 6px, #fdf2f2 6px, #fdf2f2 12px); }
+.st.D .v { font-family: var(--f-body); font-size: 13px; font-weight: 500; color: var(--red); }
+.st.cost { background: #fafbfc; }
+.gap { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line-2); }
+.gap:first-of-type { border-top: 0; padding-top: 0; }
+.gap .n { width: 24px; height: 24px; border-radius: 999px; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+.gap .n.red { background: var(--red-bg); color: var(--red); } .gap .n.amber { background: var(--amber-bg); color: var(--amber); }
+.gap b { display: block; }
+.gap p { margin-top: 2px; color: var(--text-2); font-size: 13px; }
+.empty { border: 1px dashed #f3b4b4; background: #fffafa; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.empty b { color: var(--text); }
+.empty p { color: var(--text-2); font-size: 13px; }
+.btn { align-self: flex-start; background: var(--green-dark); color: #fff; border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 500; }
+.ghost { opacity: .55; }
+.fun2 { display: flex; flex-direction: column; gap: 8px; }
+.fun2 .r { display: grid; grid-template-columns: 190px 1fr 60px 90px; gap: 10px; align-items: center; font-size: 13px; }
+@media (max-width: 640px) { .fun2 .r { grid-template-columns: 120px 1fr 46px; } .fun2 .r .pc { display: none; } }
+.fun2 .track { height: 22px; background: var(--line-2); border-radius: 6px; overflow: hidden; }
+.fun2 .track i { display: block; height: 100%; background: var(--green); border-radius: 6px; }
+.fun2 .num { text-align: right; font-family: var(--f-num); }
+.fun2 .pc { text-align: right; font-size: 12px; color: var(--text-3); }
+svg text { font-family: var(--f-body); fill: var(--text-3); font-size: 11px; }
+td small { display: block; font-size: 11px; color: var(--text-3); font-weight: 500; }
+tr.sub td { background: #fafbfc; color: var(--text-2); }
+tr.sub td:first-child { padding-left: 22px; }
+.roas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 760px) { .roas { grid-template-columns: 1fr; } }
+.roas .kpi { grid-template-columns: 1fr; }
+.roas .v { font-size: 28px; }
+.says { display: flex; flex-direction: column; gap: 8px; }
+.says p { color: var(--text-2); }
+.says b { color: var(--text); }
+.tab[hidden], .subtab[hidden] { display: none; }
+.subtabs { display: inline-flex; gap: 4px; }
+.subtabs button { all: unset; cursor: pointer; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--text-2); background: var(--line-2); }
+.subtabs button.on { background: var(--green-dark); color: #fff; }
+.subtab { display: flex; flex-direction: column; gap: 16px; }
+details summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+td.hi { background: var(--red-bg); }
+.bar { display:flex; align-items:center; gap:8px; } .bar .track { flex:1; height:18px; background:var(--line-2); border-radius:6px; overflow:hidden; } .bar .track i { display:block; height:100%; background:var(--green); }
+.bar .lab { width:150px; font-size:13px; } .bar .num { width:90px; text-align:right; font-family:var(--f-num); font-size:13px; }
+@media (max-width:640px){ .bar .lab{width:110px} .bar .num{width:70px} }
+.path { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:13px; }
+.path span.step { background:var(--line-2); border-radius:999px; padding:2px 10px; }
+.path span.won { background:var(--green-bg); color:var(--green-dark); border-radius:999px; padding:2px 10px; font-weight:600; }
+.tl { border-left:2px solid var(--line); margin-left:6px; padding-left:14px; display:flex; flex-direction:column; gap:8px; }
+.tl div { font-size:13px; color:var(--text-2); } .tl b { color:var(--text); font-family:var(--f-num); font-weight:500; margin-right:6px; }
+.var { display:flex; flex-direction:column; gap:12px; }
+.var h2 { font-size:16px; } .var p.d { font-size:13px; color:var(--text-2); max-width:80ch; }
+.t4 { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; } @media (max-width:1000px){ .t4{grid-template-columns:repeat(2,1fr);} } @media (max-width:560px){ .t4{grid-template-columns:1fr;} }
+.tile { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:6px; }
+.tile .k { font-size:12px; color:var(--text-3); } .tile .big { font-family:var(--f-num); font-size:28px; font-weight:600; letter-spacing:-.02em; line-height:1.1; }
+.tile .big small { font-size:14px; color:var(--text-3); font-weight:500; } .tile .s { font-size:12px; color:var(--text-2); }
+.chips { display:flex; flex-wrap:wrap; gap:4px; } .chips span { background:var(--line-2); border-radius:999px; padding:1px 8px; font-size:11px; color:var(--text-2); font-family:var(--f-num); }
+.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; border-top:1px solid var(--line-2); padding-top:6px; }
+.steps div { font-size:11px; color:var(--text-3); } .steps b { display:block; font-family:var(--f-num); font-size:14px; color:var(--text); font-weight:600; }
+.meter { position:relative; height:10px; background:var(--line-2); border-radius:999px; overflow:hidden; } .meter i { position:absolute; left:0; top:0; bottom:0; background:var(--green); border-radius:999px; }
+.meter i.a { background:#a7d8a9; } .meter i.b { background:#6fbf73; } .meter i.c { background:var(--green-dark); }
+.mlab { display:flex; justify-content:space-between; font-size:11px; color:var(--text-3); font-family:var(--f-num); }
+.split { display:flex; height:12px; border-radius:999px; overflow:hidden; gap:2px; } .split i { display:block; height:100%; }
+.legend2 { display:flex; flex-direction:column; gap:3px; } .legend2 div { display:grid; grid-template-columns:10px 1fr auto; gap:6px; align-items:center; font-size:12px; color:var(--text-2); }
+.legend2 div b { font-family:var(--f-num); color:var(--text); font-weight:600; } .legend2 em { width:10px; height:10px; border-radius:3px; display:block; }
+</style>
+
+<div class="wrap">
+  <section class="brief">
+    <div class="eyebrow">Mock-up · Touch points tab · 23 Nov 2026</div>
+    <h1>InstallrHub › Marketing › Touch points</h1>
+    <p>A new tab beside Overview, Ads, Email &amp; SMS, Social and Organic. The other tabs give each person and each win to where they <b>first</b> came in, so the money adds up. This tab shows everything that happened <b>after</b> that: how long to a demo and a close, how many touches it took, what tipped them into booking, and the paths that end in a win. Nothing here is added to the money.</p>
+    <p class="note">Every figure is real: people who came in 20 Sep to 22 Nov, the 103 of them who booked a demo, and the 13 who became clients.</p>
+  </section>
+
+  <div class="hub">
+    <div class="top">Installr<i>Hub</i> <span style="font-weight:400;color:#7d8ba0;font-size:13px">Marketing Hub</span></div>
+    <nav class="side" aria-label="Hub menu"><div class="sec">INSTALLRHUB</div><div class="item on">Marketing</div><div class="dim">Sales Model</div><div class="dim">Sales kit</div><div class="dim">Email</div><div class="dim">Events</div></nav>
+    <main class="sheet">
+      <div class="ph"><div><h2>InstallrHub Marketing</h2><p>People who came in during these dates, followed to what they won.</p></div>
+        <div class="controls"><div class="seg"><span>7 days</span><span>14 days</span><span>30 days</span><span>90 days</span><span class="on">20 Sep to 22 Nov</span></div></div></div>
+      <div class="tabs"><button>Overview</button><button>Ads</button><button>Email &amp; SMS</button><button>Social</button><button>Organic</button><button class="on">Touch points</button></div>
+
+      <div class="tab">
+        <div class="t4"><div class="tile"><span class="k">Time to book a demo</span><span class="big">2 <small>weeks</small></span><span class="s">87% of the 103 (90 of 103) booked a demo within 2 weeks of first coming in.</span><span class="s"><b>43%</b> (44 of 103) booked within <b>3 days</b>.</span><div class="split"><i style="width:19.4%;background:#c8e6c9"></i><i style="width:23.3%;background:#8fd093"></i><i style="width:27.2%;background:#4a9e4f"></i><i style="width:17.5%;background:#2f6b33"></i><i style="width:12.6%;background:#e5e7eb"></i></div><div class="legend2"><div><em style="background:#c8e6c9"></em><span>Same day or next</span><span><b>20</b> · 19%</span></div><div><em style="background:#8fd093"></em><span>2 to 3 days</span><span><b>24</b> · 23%</span></div><div><em style="background:#4a9e4f"></em><span>4 to 7 days</span><span><b>28</b> · 27%</span></div><div><em style="background:#2f6b33"></em><span>1 to 2 weeks</span><span><b>18</b> · 17%</span></div><div><em style="background:#e5e7eb"></em><span>Over 2 weeks</span><span><b>13</b> · 13%</span></div></div></div><div class="tile"><span class="k">Time to win</span><span class="big">6 <small>weeks</small></span><span class="s">92% of the 13 wins (12 of 13) closed within 6 weeks of first coming in.</span><span class="s"><b>46%</b> (6 of 13) closed within <b>2 weeks</b>.</span><div class="split"><i style="width:23.1%;background:#c8e6c9"></i><i style="width:23.1%;background:#8fd093"></i><i style="width:23.1%;background:#4a9e4f"></i><i style="width:23.1%;background:#2f6b33"></i><i style="width:7.7%;background:#e5e7eb"></i></div><div class="legend2"><div><em style="background:#c8e6c9"></em><span>Within a week</span><span><b>3</b> · 23%</span></div><div><em style="background:#8fd093"></em><span>1 to 2 weeks</span><span><b>3</b> · 23%</span></div><div><em style="background:#4a9e4f"></em><span>2 weeks to a month</span><span><b>3</b> · 23%</span></div><div><em style="background:#2f6b33"></em><span>1 month to 6 weeks</span><span><b>3</b> · 23%</span></div><div><em style="background:#e5e7eb"></em><span>Over 6 weeks</span><span><b>1</b> · 8%</span></div></div></div><div class="tile"><span class="k">Messages before booking</span><span class="big">12 <small>messages</small></span><span class="s">83% of the 103 (86 of 103) booked after 12 or fewer of our emails and texts.</span><span class="s"><b>45%</b> (46 of 103) booked after <b>5 or fewer</b>.</span><div class="split"><i style="width:2.9%;background:#c8e6c9"></i><i style="width:41.7%;background:#8fd093"></i><i style="width:38.8%;background:#4a9e4f"></i><i style="width:16.5%;background:#e5e7eb"></i></div><div class="legend2"><div><em style="background:#c8e6c9"></em><span>None</span><span><b>3</b> · 3%</span></div><div><em style="background:#8fd093"></em><span>1 to 5</span><span><b>43</b> · 42%</span></div><div><em style="background:#4a9e4f"></em><span>6 to 12</span><span><b>40</b> · 39%</span></div><div><em style="background:#e5e7eb"></em><span>13 or more</span><span><b>17</b> · 17%</span></div></div></div><div class="tile"><span class="k">How our wins came to us</span><span class="big">11 <small>of 13</small></span><span class="s">85% of our wins went through a webinar before their demo. Each win sits on one path. 3 of the 13 demos weren't logged in our calendars, but every win had one.</span><div class="split"><i style="width:61.5%;background:#2f6b33"></i><i style="width:15.4%;background:#4a9e4f"></i><i style="width:15.4%;background:#8fd093"></i><i style="width:7.7%;background:#c8e6c9"></i></div><div class="legend2"><div><em style="background:#2f6b33"></em><span>Webinar ad → Webinar → Demo → Won</span><span><b>8</b> · 62%</span></div><div><em style="background:#4a9e4f"></em><span>LinkedIn post → Webinar → Demo → Won</span><span><b>2</b> · 15%</span></div><div><em style="background:#8fd093"></em><span>Direct to offer ad → Demo → Won</span><span><b>2</b> · 15%</span></div><div><em style="background:#c8e6c9"></em><span>Unknown (on our list) → Webinar → Demo → Won</span><span><b>1</b> · 8%</span></div></div></div></div>
+        <p class="note">Of the 103 people who booked a demo and the 13 who became clients. The big number covers at least 80% of people; the line under it shows the quicker group.</p>
+
+        <div class="card"><h3>Top touch points</h3>
+          <p class="sub">Everything people did with us before booking a demo. One person usually has several (clicking a webinar ad and signing up for the webinar is two), so a person can appear on more than one row and the rows don't add up.</p>
+          <div class="tw"><table><thead><tr><th>Touch point</th><th>People who had it</th><th>Then booked a demo</th><th>Then won</th><th>Win rate</th></tr></thead><tbody>
+<tr><td>Signed up for a webinar</td><td>649</td><td>72<small>11% booking rate</small></td><td>11<small>85% of all wins</small></td><td>1.7%</td></tr>
+<tr><td>Clicked one of our ads</td><td>547</td><td>67<small>12% booking rate</small></td><td>10<small>77% of all wins</small></td><td>1.8%</td></tr>
+<tr><td>Clicked one of our emails</td><td>284</td><td>42<small>15% booking rate</small></td><td>5<small>38% of all wins</small></td><td>1.8%</td></tr>
+<tr><td>Clicked one of our texts</td><td>183</td><td>15<small>8% booking rate</small></td><td>2<small>15% of all wins</small></td><td>1.1%</td></tr>
+<tr><td>Filled in a Direct to offer lead form</td><td>86</td><td>16<small>19% booking rate</small></td><td>2<small>15% of all wins</small></td><td>2.3%</td></tr>
+<tr><td>Came from one of our social posts</td><td>89</td><td>13<small>15% booking rate</small></td><td>2<small>15% of all wins</small></td><td>2.2%</td></tr>
+            <tr class="muted"><td>Demo booked by our sales team</td><td>–</td><td>67<small>65% of all demos</small></td><td>4<small>31% of all wins</small></td><td>–</td></tr>
+          </tbody></table></div>
+          <p class="note">Real, for people who came in 20 Sep to 22 Nov. Webinars are in almost every win; people who clicked one of our emails book more often (15%) than any other touch except a Direct to offer form (19%).</p></div>
+
+        <div class="card"><h3>Which paths win</h3>
+          <p class="sub">Where each lead first came in, and how many went on to book, turn up and win. Win rate = won ÷ leads (and ÷ demos booked).</p>
+          <div class="tw"><table><thead><tr><th>Came in from</th><th>Leads</th><th>Booked a demo</th><th>Turned up</th><th>No-show</th><th>Won</th><th>Win rate</th><th>Won £</th><th>Time to win</th></tr></thead><tbody>
+<tr><td>Webinar ad</td><td>443</td><td>42<small>9% booking rate</small></td><td>23<small>55% show rate</small></td><td>7<small>17% no-show rate</small></td><td>8</td><td class="">2%<small>19% of demos</small></td><td>£40,900</td><td>13 days</td></tr>
+<tr><td>LinkedIn post</td><td>53</td><td>7<small>13% booking rate</small></td><td>5<small>71% show rate</small></td><td>0<small>0% no-show rate</small></td><td>2</td><td class="good">4%<small>29% of demos</small></td><td>£11,000</td><td>16 days</td></tr>
+<tr><td>Direct to offer ad</td><td>104</td><td>24<small>23% booking rate</small></td><td>11<small>46% show rate</small></td><td>3<small>12% no-show rate</small></td><td>2</td><td class="">2%<small>8% of demos</small></td><td>£15,000</td><td>33 days</td></tr>
+<tr><td>Found us themselves (Google, typed in)</td><td>52</td><td>10<small>19% booking rate</small></td><td>3<small>30% show rate</small></td><td>3<small>30% no-show rate</small></td><td>1</td><td class="">2%<small>10% of demos</small></td><td>£2,000</td><td>6 days</td></tr>
+<tr><td>Other social posts (Facebook, Instagram)</td><td>44</td><td>7<small>16% booking rate</small></td><td>2<small>29% show rate</small></td><td>2<small>29% no-show rate</small></td><td>0</td><td class="">0%<small>0% of demos</small></td><td>£0</td><td>–</td></tr>
+<tr><td>Our email or text</td><td>85</td><td>9<small>11% booking rate</small></td><td>1<small>11% show rate</small></td><td>3<small>33% no-show rate</small></td><td>0</td><td class="">0%<small>0% of demos</small></td><td>£0</td><td>–</td></tr>
+          </tbody></table></div>
+          <p class="note">Real. Show and no-show rates are out of demos booked; the rest are cancelled, not logged yet or still to happen. LinkedIn posts win most often (2 of every 53 leads) with no no-shows; webinar ads bring the most money; Direct to offer takes more than twice as long to close.</p></div>
+
+        <div class="card"><h3>What made them book, and how it turned out</h3>
+          <p class="sub">The last thing that happened before each demo was booked.</p>
+          <div class="tw"><table><thead><tr><th>Just before booking</th><th>Booked</th><th>Turned up</th><th>No-show</th><th>Cancelled</th><th>Won</th><th>Won £</th></tr></thead><tbody>
+<tr><td>Our sales team booked it</td><td>37</td><td>12<small>32%</small></td><td>6<small>16%</small></td><td>5<small>14%</small></td><td class="">1<small>3% of demos</small></td><td>£6,000</td></tr>
+<tr><td>Booked online, nothing tracked before</td><td>24</td><td>14<small>58%</small></td><td>3<small>12%</small></td><td>2<small>8%</small></td><td class="">2<small>8% of demos</small></td><td>£11,000</td></tr>
+<tr><td>During the webinar</td><td>23</td><td>12<small>52%</small></td><td>6<small>26%</small></td><td>4<small>17%</small></td><td class="">3<small>13% of demos</small></td><td>£15,700</td></tr>
+<tr><td>Clicked one of our emails or texts that day</td><td>13</td><td>7<small>54%</small></td><td>3<small>23%</small></td><td>0<small>0%</small></td><td class="good">3<small>23% of demos</small></td><td>£21,000</td></tr>
+<tr><td>Straight from the form, within the hour</td><td>6</td><td>1<small>17%</small></td><td>2<small>33%</small></td><td>2<small>33%</small></td><td class="">0<small>0% of demos</small></td><td>£0</td></tr>
+          </tbody></table></div>
+          <p class="note">Real. People who booked after clicking our email or text won 3 of 13 times; demos the sales team booked won 1 of 37 and only 1 in 3 turned up.</p></div>
+
+        <div class="cols">
+          <div class="card"><h3>How long from coming in to a demo</h3><div class="bar"><span class="lab">Same day or next</span><span class="track"><i style="width:71%"></i></span><span class="num">20 · 19%</span></div>
+<div class="bar"><span class="lab">2 to 3 days</span><span class="track"><i style="width:86%"></i></span><span class="num">24 · 23%</span></div>
+<div class="bar"><span class="lab">4 to 7 days</span><span class="track"><i style="width:100%"></i></span><span class="num">28 · 27%</span></div>
+<div class="bar"><span class="lab">8 to 14 days</span><span class="track"><i style="width:64%"></i></span><span class="num">18 · 17%</span></div>
+<div class="bar"><span class="lab">Over 2 weeks</span><span class="track"><i style="width:46%"></i></span><span class="num">13 · 13%</span></div>
+            <p class="note">Real. Of the 103 people who booked a demo.</p></div>
+          <div class="card"><h3>Emails and texts before they booked</h3>
+            <div class="tw"><table><thead><tr><th>Messages sent before booking</th><th>Booked</th><th>Turned up</th><th>Won</th></tr></thead><tbody>
+<tr><td>None</td><td>3</td><td>1<small>33% turned up</small></td><td>0</td></tr>
+<tr><td>1 to 5</td><td>43</td><td>19<small>44% turned up</small></td><td>3</td></tr>
+<tr><td>6 to 10</td><td>31</td><td>17<small>55% turned up</small></td><td>4</td></tr>
+<tr><td>11 or more</td><td>26</td><td>9<small>35% turned up</small></td><td>5</td></tr>
+            </tbody></table></div>
+            <p class="note">Real. Those who got 6 to 10 turned up most; past 10, fewer turned up.</p></div>
+        </div>
+
+        <p class="note">Click any row to see the people in it. Nothing on this tab is added to the money: the other tabs give each win to where the person first came in.</p>
+
+        <div class="card"><h3>What this tab can't see yet</h3>
+          <p class="note">Ads people only saw (Meta never says who saw which ad, so an ad counts only when it led to a form) · email opens (unreliable) · who actually came to each webinar (GoHighLevel tags today, not a record per person) · sales calls that didn't end in a booking, until the CRM logs them · 4 of the 13 wins have no demo booking on record.</p></div>
+      </div>
+    </main>
+  </div>
+</div>

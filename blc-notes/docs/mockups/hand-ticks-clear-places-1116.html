@@ -4,97 +4,126 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hand ticks: clear places</title>
-<script src="https://cdn.tailwindcss.com/3.4.16"></script>
-<style>body{font-family:Inter,system-ui,sans-serif}</style>
+<style>
+  :root { --ink:#0f172a; --muted:#475569; --soft:#64748b; --line:#e2e8f0; --sheet:#f1f5f9; --green:#357539; --hl:#4ade80; --hlbg:#f0fdf4; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--sheet); color:var(--ink); font:14px/1.45 Inter, system-ui, -apple-system, sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:24px 16px; }
+  h1 { font-size:20px; margin:0; font-weight:600; }
+  .sub { color:var(--muted); margin:4px 0 0; }
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 20px; }
+  .tab { border:1px solid var(--line); background:#fff; color:#334155; border-radius:8px; padding:7px 12px; font:500 13px Inter, system-ui, sans-serif; cursor:pointer; }
+  .tab.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:20px; }
+  .hidden { display:none; }
+  .eyebrow { font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--soft); font-weight:600; margin:0 0 10px; }
+  .row { padding:12px 0; border-bottom:1px solid #f1f5f9; }
+  .row:last-of-type { border-bottom:0; }
+  .line { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .name { font-weight:500; }
+  .pill { font-size:12px; border-radius:6px; padding:2px 8px; white-space:nowrap; }
+  .done { background:#dcfce7; color:#15803d; }
+  .blue { background:#eff6ff; color:#1d4ed8; }
+  .amber { background:#fffbeb; color:#92400e; }
+  .new { margin-top:8px; display:flex; flex-wrap:wrap; align-items:center; gap:10px; border-radius:10px; background:var(--hlbg); box-shadow:0 0 0 2px var(--hl); padding:8px 10px; }
+  .btn { background:var(--green); color:#fff; border:0; border-radius:8px; padding:7px 12px; font:500 13px Inter, system-ui, sans-serif; cursor:pointer; }
+  .note { font-size:12px; color:var(--muted); }
+  .foot { font-size:12px; color:var(--soft); border-top:1px solid #f1f5f9; padding-top:10px; margin-top:6px; }
+  .grey { background:#f8fafc; border-radius:10px; padding:12px; font-size:12px; color:var(--muted); margin-top:10px; }
+  .strike { text-decoration:line-through; color:#94a3b8; }
+  .good { color:#166534; }
+  .box { border:1px solid var(--line); border-radius:12px; padding:12px; }
+  .warn { background:#fffbeb; border:1px solid #fde68a; color:#78350f; border-radius:16px; padding:16px; }
+  .warn b { display:block; margin-bottom:4px; }
+  a { color:inherit; }
+</style>
 </head>
-<body class="bg-slate-100 text-slate-900">
-<div class="max-w-3xl mx-auto px-4 py-6 space-y-5">
-  <div>
-    <h1 class="text-xl font-semibold">Hand ticks in clear places (mock-up)</h1>
-    <p class="text-sm text-slate-600 mt-1">Castle Eco Solutions as the example. Each view is a button: the change is marked in green.</p>
-    <div class="mt-3 flex flex-wrap gap-2" id="tabs">
-      <button data-v="builds" class="tab rounded-lg px-3 py-1.5 text-sm font-medium">1. Builds tab</button>
-      <button data-v="after" class="tab rounded-lg px-3 py-1.5 text-sm font-medium">2. After pressing it</button>
-      <button data-v="campaign" class="tab rounded-lg px-3 py-1.5 text-sm font-medium">3. Campaign job (own ad account)</button>
-      <button data-v="account" class="tab rounded-lg px-3 py-1.5 text-sm font-medium">4. Account tab rename</button>
-    </div>
+<body>
+<div class="wrap">
+  <h1>Hand ticks in clear places (mock-up)</h1>
+  <p class="sub">Castle Eco Solutions as the example. Each button is a view; the change is outlined in green.</p>
+  <div class="tabs">
+    <button class="tab" data-v="builds">1. Builds tab</button>
+    <button class="tab" data-v="after">2. After pressing it</button>
+    <button class="tab" data-v="campaign">3. Campaign job (own ad account)</button>
+    <button class="tab" data-v="account">4. Account tab rename</button>
+    <button class="tab" data-v="steps">5. New Meta steps on the task</button>
   </div>
 
-  <!-- 1. Builds -->
-  <section data-view="builds" class="view bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-    <p class="text-xs uppercase tracking-wide text-slate-500 font-semibold">Jobs</p>
-    <div class="flex items-center justify-between border-b border-slate-100 pb-3"><span class="text-sm font-medium">Campaign</span><span class="text-xs rounded px-2 py-0.5 bg-green-100 text-green-700">Done</span></div>
-    <div class="flex items-center justify-between border-b border-slate-100 pb-3"><span class="text-sm font-medium">Website</span><span class="text-xs rounded px-2 py-0.5 bg-blue-50 text-blue-700">With client</span></div>
-    <div class="border-b border-slate-100 pb-3">
-      <div class="flex items-center justify-between"><span class="text-sm font-medium">Google Business Profile audit</span><span class="text-xs rounded px-2 py-0.5 bg-amber-50 text-amber-800">Waiting on Google access</span></div>
-      <div class="mt-2 flex items-center gap-2 rounded-lg ring-2 ring-green-400 bg-green-50 p-2">
-        <button class="rounded-lg bg-[#357539] text-white text-xs font-medium px-3 py-1.5">They've given Google access</button>
-        <span class="text-xs text-slate-600">Moves the job into Being built and makes its task.</span>
-      </div>
+  <section class="card view" data-view="builds">
+    <p class="eyebrow">Jobs</p>
+    <div class="row"><div class="line"><span class="name">Campaign</span><span class="pill done">Done</span></div></div>
+    <div class="row"><div class="line"><span class="name">Website</span><span class="pill blue">With client</span></div></div>
+    <div class="row">
+      <div class="line"><span class="name">Google Business Profile audit</span><span class="pill amber">Waiting on Google access</span></div>
+      <div class="new"><button class="btn">They've given Google access</button><span class="note">Moves the job into Being built and makes its task.</span></div>
+      <div class="new" style="background:#fff"><span class="note"><b style="color:#334155">Having trouble?</b> &nbsp;<a href="#">Access call needed</a> · <a href="#">Access call booked</a> · <a href="#">Not needed</a></span><span class="note">Today these only show in kick-off prep while onboarding, then on a task that can't exist yet.</span></div>
     </div>
-    <div class="pb-1">
-      <div class="flex items-center justify-between"><span class="text-sm font-medium">Social</span><span class="text-xs rounded px-2 py-0.5 bg-amber-50 text-amber-800">Waiting on Meta access</span></div>
-      <div class="mt-2 flex items-center gap-2 rounded-lg ring-2 ring-green-400 bg-green-50 p-2">
-        <button class="rounded-lg bg-[#357539] text-white text-xs font-medium px-3 py-1.5">They've given Meta access</button>
-        <span class="text-xs text-slate-600">Moves the job into Being built and makes its task.</span>
-      </div>
+    <div class="row">
+      <div class="line"><span class="name">Social</span><span class="pill amber">Waiting on Meta access</span></div>
+      <div class="new"><button class="btn">They've given Meta access</button><span class="note">Moves the job into Being built and makes its task.</span></div>
     </div>
-    <p class="text-xs text-slate-500 pt-2 border-t border-slate-100">"Waiting on access" now says which access. The same button shows on the job's own page (the Awaiting access badge at the top) and on its Manage clients card.</p>
+    <p class="foot">"Waiting on access" now says which access. The same button shows on the job's own page (next to the Awaiting access badge at the top) and on its Manage clients card.</p>
   </section>
 
-  <!-- 2. After -->
-  <section data-view="after" class="view hidden bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-    <p class="text-xs uppercase tracking-wide text-slate-500 font-semibold">Jobs</p>
-    <div class="border-b border-slate-100 pb-3">
-      <div class="flex items-center justify-between"><span class="text-sm font-medium">Google Business Profile audit</span><span class="text-xs rounded px-2 py-0.5 bg-amber-50 text-amber-800">Waiting on Google access</span></div>
-      <div class="mt-2"><button class="rounded-lg bg-[#357539] text-white text-xs font-medium px-3 py-1.5">They've given Google access</button></div>
+  <section class="card view hidden" data-view="after">
+    <p class="eyebrow">Jobs</p>
+    <div class="row">
+      <div class="line"><span class="name">Google Business Profile audit</span><span class="pill amber">Waiting on Google access</span></div>
+      <div style="margin-top:8px"><button class="btn">They've given Google access</button></div>
     </div>
-    <div>
-      <div class="flex items-center justify-between"><span class="text-sm font-medium">Social</span><span class="text-xs rounded px-2 py-0.5 bg-blue-50 text-blue-700">Being built</span></div>
-      <p class="mt-2 text-xs text-green-800 rounded-lg ring-2 ring-green-400 bg-green-50 p-2">Meta access given · Charlie, 16 Nov · <a class="underline">Undo</a></p>
+    <div class="row">
+      <div class="line"><span class="name">Social</span><span class="pill blue">Being built</span></div>
+      <div class="new"><span class="note good">Meta access given · Charlie, 16 Nov · <a href="#">Undo</a></span></div>
     </div>
-    <p class="text-xs text-slate-500 pt-2 border-t border-slate-100">One tick behind it, the same one as before: the Set-up checklist, the build task's "Meta access granted" step and the access email all read it. Undo puts the job back to Waiting on Meta access.</p>
+    <p class="foot">One tick behind it, the same one as now: the Set-up checklist, the build task's "Meta access granted" step and the access email all read it. Undo puts the job back to Waiting on Meta access.</p>
   </section>
 
-  <!-- 3. Campaign -->
-  <section data-view="campaign" class="view hidden bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-    <p class="text-xs uppercase tracking-wide text-slate-500 font-semibold">Jobs (a retainer client whose ads run in their own ad account)</p>
-    <div>
-      <div class="flex items-center justify-between"><span class="text-sm font-medium">Campaign</span><span class="text-xs rounded px-2 py-0.5 bg-amber-50 text-amber-800">Waiting on Meta access</span></div>
-      <div class="mt-2 flex items-center gap-2 rounded-lg ring-2 ring-green-400 bg-green-50 p-2">
-        <button class="rounded-lg bg-[#357539] text-white text-xs font-medium px-3 py-1.5">They've given Meta access</button>
-        <span class="text-xs text-slate-600">One press covers the campaign and Social.</span>
-      </div>
+  <section class="card view hidden" data-view="campaign">
+    <p class="eyebrow">Jobs (a retainer client whose ads run in their own ad account)</p>
+    <div class="row">
+      <div class="line"><span class="name">Campaign</span><span class="pill amber">Waiting on Meta access</span></div>
+      <div class="new"><button class="btn">They've given Meta access</button><span class="note">One press covers the campaign and Social.</span></div>
     </div>
-    <div class="rounded-lg bg-slate-50 p-3 text-xs text-slate-600">
-      <p class="font-medium text-slate-700">Dragging it to Being built without access, the message changes:</p>
-      <p class="mt-1 line-through text-slate-400">Meta access isn't ticked yet: tick it on the checklist once they've granted it</p>
-      <p class="mt-1 text-green-800">Meta access isn't given yet: press "They've given Meta access" on the job once they have</p>
+    <div class="grey">
+      <b style="color:#334155">Dragging it to Being built without access, the message changes:</b>
+      <p class="strike" style="margin:6px 0 0">Meta access isn't ticked yet: tick it on the checklist once they've granted it</p>
+      <p class="good" style="margin:4px 0 0">Meta access isn't given yet: press "They've given Meta access" on the job once they have</p>
     </div>
   </section>
 
-  <!-- 4. Account -->
-  <section data-view="account" class="view hidden bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-    <p class="text-xs uppercase tracking-wide text-slate-500 font-semibold">Account tab</p>
-    <div class="rounded-xl border border-slate-200 p-3">
-      <p class="text-sm line-through text-slate-400">How they were onboarded</p>
-      <div class="mt-1 rounded-lg ring-2 ring-green-400 bg-green-50 p-2">
-        <p class="text-sm font-semibold">Set-up checklist</p>
-        <p class="text-xs text-slate-600">21 of 29 ticked · access, form, call and every job's finished tick</p>
+  <section class="card view hidden" data-view="account">
+    <p class="eyebrow">Account tab</p>
+    <div class="box">
+      <p class="strike" style="margin:0">How they were onboarded</p>
+      <div class="new" style="display:block">
+        <p style="margin:0;font-weight:600">Set-up checklist</p>
+        <p class="note" style="margin:2px 0 0">21 of 29 ticked · access, form, call and every job's finished tick</p>
       </div>
     </div>
-    <p class="text-xs text-slate-500">Same list, same ticks, just the right name. While a client is still onboarding, Kick-off call prep stays where it is.</p>
+    <p class="note" style="margin-top:10px">Same list, same ticks, just the right name. While a client is still onboarding, Kick-off call prep stays where it is.</p>
   </section>
 
-  <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-    <p class="font-semibold">One more hand tick with no home</p>
-    <p class="mt-1">"Social media management live (regular posting)" can only be ticked on the Set-up checklist: there is no job for it on Builds. Not in this mock-up: tell me where you'd want it.</p>
-  </div>
+  <section class="card view hidden" data-view="steps">
+    <p class="eyebrow">Social set up: Castle Eco Solutions (the build task, once access is given)</p>
+    <div class="row"><div class="line"><span class="name">✓ Meta access granted</span><span class="note">ticked by the button</span></div></div>
+    <div class="new" style="display:block">
+      <div class="row"><span class="name">☐ People added on their Page (our team)</span></div>
+      <div class="row"><span class="name">☐ BLC added as a partner</span></div>
+      <div class="row" style="border:0"><span class="name">☐ AI agent added on Meta</span></div>
+    </div>
+    <div class="row"><span class="name">☐ Set up or clean-up (+ 10 posts)</span></div>
+    <p class="foot">The same three steps go on Campaign set up (Retainer) after "Meta access granted". Its "BLC added to Business Manager" step would become "BLC added as a partner", so there aren't two steps for the same thing. Marketplace campaigns run in our Green Tide account, so they don't get them.</p>
+  </section>
 </div>
 <script>
-const tabs=[...document.querySelectorAll('.tab')];
-function show(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('hidden',s.dataset.view!==v));tabs.forEach(t=>{const on=t.dataset.v===v;t.className='tab rounded-lg px-3 py-1.5 text-sm font-medium '+(on?'bg-slate-900 text-white':'bg-white border border-slate-200 text-slate-700')})}
-tabs.forEach(t=>t.onclick=()=>show(t.dataset.v));show('builds');
+  var tabs = document.querySelectorAll('.tab');
+  function show(v) {
+    document.querySelectorAll('.view').forEach(function (s) { s.classList.toggle('hidden', s.dataset.view !== v); });
+    tabs.forEach(function (t) { t.classList.toggle('on', t.dataset.v === v); });
+  }
+  tabs.forEach(function (t) { t.onclick = function () { show(t.dataset.v); }; });
+  show('builds');
 </script>
 </body>
 </html>

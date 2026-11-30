@@ -1,0 +1,3252 @@
+{
+ "body_asset": [
+  {
+   "ad_name": "webinar3",
+   "spend": "263.49",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "321"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "16"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "42"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "24"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "42"
+    },
+    {
+     "action_type": "onsite_conversion.post_unlike",
+     "value": "2"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "366"
+    },
+    {
+     "action_type": "like",
+     "value": "9"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "45"
+    },
+    {
+     "action_type": "comment",
+     "value": "4"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "375"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "43"
+    },
+    {
+     "action_type": "post",
+     "value": "16"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "9"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_comment",
+     "value": "4"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "9"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "14"
+    },
+    {
+     "action_type": "lead",
+     "value": "24"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "24"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "24"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "24"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "20"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "\u00a31.7bn is about to change the conversation between renewable installers and homeowners.\n\nAnd most installers still aren\u2019t talking about it.\n\nHere\u2019s what\u2019s happening.\n\nThe government has created the Warm Homes Fund as part of its wider plans to accelerate home upgrades.\n\nWithin that, \u00a31.7bn has been allocated to new low- and zero-interest consumer loans, supported by \u00a3300m of capital funding, with the aim of helping households overcome the upfront cost of improving their homes.\n\nSolar.\n\nBattery storage.\n\nHeat pumps.\n\nThese are exactly the types of technologies the plans are intended to help households access.\n\nThink about what that could mean commercially.\n\nToday, an installer can do everything right.\n\nGenerate the lead.\n\nBook the survey.\n\nDesign the system.\n\nBuild trust.\n\nProduce the quote.\n\nThen lose the job when the homeowner sees the upfront investment.\n\nThe Warm Homes opportunity introduces another route into that conversation.\n\nBut here\u2019s the bit installers can\u2019t afford to miss:\n\nFunding doesn\u2019t automatically turn into installs.\n\nSomeone still has to capture the demand.\n\nSomeone has to respond to it.\n\nSomeone has to explain the options.\n\nSomeone has to quote the job.\n\nSomeone has to follow up.\n\nAnd someone ultimately has to win the customer.\n\nThat\u2019s why we\u2019re bringing together three businesses that sit at different points in that journey for one free live webinar:\n\nFinMatch\nTo explain the finance and what installers need to understand.\n\nEasyPV\nTo look at quoting and turning interest into a clear customer proposition.\n\nInstallrHub\nTo look at generating demand and turning that opportunity into actual surveys and installs.\n\nThe goal is simple.\n\nBy the end of the session, you should have a much clearer understanding of what\u2019s coming and what you need to put in place before it arrives.\n\nBecause there are two ways to approach a market shift like this.\n\nWait until customers start asking questions.\n\nOr prepare while everyone else is waiting.\n\n\u00a31.7bn is already allocated to consumer loans.\n\nNow is the time to understand what that could mean for your business.\n\n\ud83d\udcc5 Tuesday 6 October\n\ud83d\udd55 6:00\u20137:00pm BST\n\ud83d\udccd Live online\n\ud83c\udf9f Free to attend\n\nSave your seat below.",
+    "id": "1449657537074174"
+   }
+  },
+  {
+   "ad_name": "webinar3",
+   "spend": "112.09",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "88"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "11"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "8"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "11"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "90"
+    },
+    {
+     "action_type": "like",
+     "value": "1"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "2"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "91"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "2"
+    },
+    {
+     "action_type": "post",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "1"
+    },
+    {
+     "action_type": "lead",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "6"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "Last chance to register.\n\nWhen the Warm Homes opportunity starts translating into homeowner demand, there will be two types of installer.\n\nInstaller one hears about it from a customer.\n\nThey\u2019ve seen something online.\n\nThey ask about funding.\n\nThey want to know whether they can finance solar, a battery or a heat pump.\n\nThe installer knows roughly what they\u2019re talking about\u2026\n\nbut hasn\u2019t properly looked into it yet.\n\nSo they say they\u2019ll come back to them.\n\nInstaller two already knows.\n\nTheir team understands the opportunity.\n\nThey\u2019ve thought about how finance fits into the sales conversation.\n\nTheir quoting process is ready.\n\nTheir marketing is already talking to the market.\n\nTheir follow-up is built.\n\nAnd when that homeowner arrives, they know exactly what happens next.\n\nWhich business do you want to be?\n\nThe government has allocated \u00a31.7bn to low- and zero-interest consumer loans as part of the Warm Homes Fund, specifically to help households deal with the upfront cost of home upgrades.\n\nThe wider government plan explicitly covers technologies including solar panels, batteries and heat pumps.\n\nThat\u2019s why we\u2019re running this webinar now.\n\nNot six months after everyone is talking about it.\n\nNow.\n\nOn Tuesday 6 October, InstallrHub, FinMatch and EasyPV are getting together live to break down the opportunity from three different angles.\n\nFinance.\n\nQuoting.\n\nDemand.\n\nWe\u2019ll look at what installers need to know, what the opportunity could mean for the customer journey and what you should be thinking about inside your business before demand starts arriving.\n\nBecause the winners won\u2019t necessarily be the installers with the best panels.\n\nOr the cheapest heat pump.\n\nOr even the biggest team.\n\nIt\u2019ll come down to whether you\u2019re in a position to turn the opportunity into customers when they arrive.\n\nThe funding is being put in place.\n\nThe question is whether your business is ready to capture the demand.\n\n\ud83d\udcc5 Tuesday 6 October\n\ud83d\udd55 6:00\u20137:00pm BST\n\ud83c\udfa5 Live online\n\ud83c\udf9f Free to attend\n\nSave your free seat below.",
+    "id": "1455243606515567"
+   }
+  },
+  {
+   "ad_name": "webinar4",
+   "spend": "419.722186",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "527"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "30"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "75"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "50"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "75"
+    },
+    {
+     "action_type": "onsite_conversion.post_unlike",
+     "value": "1"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "590"
+    },
+    {
+     "action_type": "like",
+     "value": "6"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "63"
+    },
+    {
+     "action_type": "comment",
+     "value": "4"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "596"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "62"
+    },
+    {
+     "action_type": "post",
+     "value": "18"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "11"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_comment",
+     "value": "4"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "11"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "29"
+    },
+    {
+     "action_type": "lead",
+     "value": "50"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "50"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "50"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "50"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "49"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "\u00a31.7bn is about to change the conversation between renewable installers and homeowners.\n\nAnd most installers still aren\u2019t talking about it.\n\nHere\u2019s what\u2019s happening.\n\nThe government has created the Warm Homes Fund as part of its wider plans to accelerate home upgrades.\n\nWithin that, \u00a31.7bn has been allocated to new low- and zero-interest consumer loans, supported by \u00a3300m of capital funding, with the aim of helping households overcome the upfront cost of improving their homes.\n\nSolar.\n\nBattery storage.\n\nHeat pumps.\n\nThese are exactly the types of technologies the plans are intended to help households access.\n\nThink about what that could mean commercially.\n\nToday, an installer can do everything right.\n\nGenerate the lead.\n\nBook the survey.\n\nDesign the system.\n\nBuild trust.\n\nProduce the quote.\n\nThen lose the job when the homeowner sees the upfront investment.\n\nThe Warm Homes opportunity introduces another route into that conversation.\n\nBut here\u2019s the bit installers can\u2019t afford to miss:\n\nFunding doesn\u2019t automatically turn into installs.\n\nSomeone still has to capture the demand.\n\nSomeone has to respond to it.\n\nSomeone has to explain the options.\n\nSomeone has to quote the job.\n\nSomeone has to follow up.\n\nAnd someone ultimately has to win the customer.\n\nThat\u2019s why we\u2019re bringing together three businesses that sit at different points in that journey for one free live webinar:\n\nFinMatch\nTo explain the finance and what installers need to understand.\n\nEasyPV\nTo look at quoting and turning interest into a clear customer proposition.\n\nInstallrHub\nTo look at generating demand and turning that opportunity into actual surveys and installs.\n\nThe goal is simple.\n\nBy the end of the session, you should have a much clearer understanding of what\u2019s coming and what you need to put in place before it arrives.\n\nBecause there are two ways to approach a market shift like this.\n\nWait until customers start asking questions.\n\nOr prepare while everyone else is waiting.\n\n\u00a31.7bn is already allocated to consumer loans.\n\nNow is the time to understand what that could mean for your business.\n\n\ud83d\udcc5 Tuesday 6 October\n\ud83d\udd55 6:00\u20137:00pm BST\n\ud83d\udccd Live online\n\ud83c\udf9f Free to attend\n\nSave your seat below.",
+    "id": "1449657537074174"
+   }
+  },
+  {
+   "ad_name": "webinar4",
+   "spend": "135.257814",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "94"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "4"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "11"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "8"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "11"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "102"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "8"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "102"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "8"
+    },
+    {
+     "action_type": "post",
+     "value": "4"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "4"
+    },
+    {
+     "action_type": "lead",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "10"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "Last chance to register.\n\nWhen the Warm Homes opportunity starts translating into homeowner demand, there will be two types of installer.\n\nInstaller one hears about it from a customer.\n\nThey\u2019ve seen something online.\n\nThey ask about funding.\n\nThey want to know whether they can finance solar, a battery or a heat pump.\n\nThe installer knows roughly what they\u2019re talking about\u2026\n\nbut hasn\u2019t properly looked into it yet.\n\nSo they say they\u2019ll come back to them.\n\nInstaller two already knows.\n\nTheir team understands the opportunity.\n\nThey\u2019ve thought about how finance fits into the sales conversation.\n\nTheir quoting process is ready.\n\nTheir marketing is already talking to the market.\n\nTheir follow-up is built.\n\nAnd when that homeowner arrives, they know exactly what happens next.\n\nWhich business do you want to be?\n\nThe government has allocated \u00a31.7bn to low- and zero-interest consumer loans as part of the Warm Homes Fund, specifically to help households deal with the upfront cost of home upgrades.\n\nThe wider government plan explicitly covers technologies including solar panels, batteries and heat pumps.\n\nThat\u2019s why we\u2019re running this webinar now.\n\nNot six months after everyone is talking about it.\n\nNow.\n\nOn Tuesday 6 October, InstallrHub, FinMatch and EasyPV are getting together live to break down the opportunity from three different angles.\n\nFinance.\n\nQuoting.\n\nDemand.\n\nWe\u2019ll look at what installers need to know, what the opportunity could mean for the customer journey and what you should be thinking about inside your business before demand starts arriving.\n\nBecause the winners won\u2019t necessarily be the installers with the best panels.\n\nOr the cheapest heat pump.\n\nOr even the biggest team.\n\nIt\u2019ll come down to whether you\u2019re in a position to turn the opportunity into customers when they arrive.\n\nThe funding is being put in place.\n\nThe question is whether your business is ready to capture the demand.\n\n\ud83d\udcc5 Tuesday 6 October\n\ud83d\udd55 6:00\u20137:00pm BST\n\ud83c\udfa5 Live online\n\ud83c\udf9f Free to attend\n\nSave your free seat below.",
+    "id": "1455243606515567"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 30",
+   "spend": "189.998272",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "101"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_custom",
+     "value": "1"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "10"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "25"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "13"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "25"
+    },
+    {
+     "action_type": "onsite_conversion.post_unlike",
+     "value": "2"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "117"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "16"
+    },
+    {
+     "action_type": "comment",
+     "value": "1"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "117"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "14"
+    },
+    {
+     "action_type": "post",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "3"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_comment",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "3"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "8"
+    },
+    {
+     "action_type": "lead",
+     "value": "13"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "13"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "13"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "12"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "13"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "Your competitors don\u2019t need to be better installers. They just need to be better prepared.\n\nThink about it.\n\nTwo installers. Same area. Similar prices. Both fitting solar panels, batteries and heat pumps.\n\nA homeowner wants to know about the new Warm Homes finance.\n\nOne installer explains the options confidently, shows them what\u2019s possible and gives them a clear next step.\n\nThe other says they\u2019ll look into it and get back to them.\n\nWho do you think wins the job?\n\nNow multiply that across every enquiry, every survey and every quote.\n\nThat\u2019s the opportunity installers need to be thinking about.\n\n\u00a31.7bn has been allocated to support more affordable finance for home energy upgrades.\n\nAnd our finance partner FinMatch expects lenders to start offering loans in November.\n\nBut the real advantage won\u2019t come from simply knowing the scheme exists.\n\nIt\u2019ll come from what your business does with it.\n\nCan you generate demand before your competitors?\n\nCan you turn conversations about upfront costs into genuine buying interest?\n\nCan you get more homeowners through to survey?\n\nAnd can you close more of the opportunities you\u2019re already paying to generate?\n\nBecause a new finance scheme won\u2019t fix a poor sales process.\n\nAnd more leads won\u2019t help if you\u2019re losing half of them before they reach a quote.\n\nThat\u2019s what we\u2019re getting into on Wednesday 4 November.\n\nFollowing our last webinar, which attracted over 250 live attendees, we\u2019re going deeper into the commercial opportunity.\n\nBrad from InstallrHub will cover what we\u2019ve learned since, the latest information from our finance partner FinMatch, and what installers should be doing to make the most of the opportunity.\n\nNot just understanding the funding.\n\nTurning it into more surveys, more customers and more installations.\n\n\ud83d\udcc5 Wednesday 4 November\n\ud83d\udd55 6pm GMT\n\ud83c\udfa5 Free live webinar\n\ud83e\udd1d In partnership with FinMatch\n\nYour competitors are looking at the same opportunity. What you do next is what matters.\n\n\ud83d\udc47 Save your free seat.",
+    "id": "1477118437661417"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 30",
+   "spend": "85.235766",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "35"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "3"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "11"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "10"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "11"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "40"
+    },
+    {
+     "action_type": "like",
+     "value": "1"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "5"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "41"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "5"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "3"
+    },
+    {
+     "action_type": "lead",
+     "value": "10"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "10"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "10"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "10"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "10"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "Your competitors don\u2019t need to be better installers. They just need to be better prepared.\n\nThink about it.\n\nTwo installers. Same area. Similar prices. Both fitting solar panels, batteries and heat pumps.\n\nA homeowner wants to know about the new Warm Homes finance.\n\nOne installer explains the options confidently, shows them what\u2019s possible and gives them a clear next step.\n\nThe other says they\u2019ll look into it and get back to them.\n\nWho do you think wins the job?\n\nNow multiply that across every enquiry, every survey and every quote.\n\nThat\u2019s the opportunity installers need to be thinking about.\n\n\u00a31.7bn has been allocated to support more affordable finance for home energy upgrades.\n\nAnd our finance partner FinMatch expects lenders to start offering loans in November.\n\nBut the real advantage won\u2019t come from simply knowing the scheme exists.\n\nIt\u2019ll come from what your business does with it.\n\nCan you generate demand before your competitors?\n\nCan you turn conversations about upfront costs into genuine buying interest?\n\nCan you get more homeowners through to survey?\n\nAnd can you close more of the opportunities you\u2019re already paying to generate?\n\nBecause a new finance scheme won\u2019t fix a poor sales process.\n\nAnd more leads won\u2019t help if you\u2019re losing half of them before they reach a quote.\n\nThat\u2019s what we\u2019re getting into on Wednesday 4 November.\n\nFollowing our last webinar, which attracted over 250 live attendees, we\u2019re going deeper into the commercial opportunity.\n\nBrad from InstallrHub will cover what we\u2019ve learned since, the latest information from our finance partner FinMatch, and what installers should be doing to make the most of the opportunity.\n\nNot just understanding the funding.\n\nTurning it into more surveys, more customers and more installations.\n\n\ud83d\udcc5 Wednesday 4 November\n\ud83d\udd55 6pm GMT\n\ud83c\udfa5 Free live webinar\n\ud83e\udd1d In partnership with FinMatch\n\nYour competitors are looking at the same opportunity. What you do next is what matters.\n\n\ud83d\udc47 Save your free seat.",
+    "id": "1477120484327879"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 30",
+   "spend": "176.460533",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "124"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_custom",
+     "value": "2"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "5"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "22"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "11"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "22"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "130"
+    },
+    {
+     "action_type": "like",
+     "value": "2"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "6"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "132"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "6"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "5"
+    },
+    {
+     "action_type": "lead",
+     "value": "11"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "11"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "11"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "11"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "12"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "\u00a31.7bn is about to change the conversation between renewable installers and homeowners.\n\nAnd most installers aren\u2019t ready for what comes next.\n\nOver 250 installers joined us live for our last Warm Homes Scheme webinar.\n\nThe chat was still full of questions when we ran out of time.\n\nNow we know more. And it changes a lot.\n\nThe government has allocated \u00a31.7bn to support more affordable finance for home energy upgrades, including solar, battery storage and heat pumps.\n\nOur finance partner FinMatch expects lenders to start offering loans in November.\n\nFor installers, this could change the way homeowners approach a major investment in their property.\n\nThink about what that means commercially.\n\nToday, you can do everything right.\n\nGenerate the lead.\n\nBook the survey.\n\nDesign the system.\n\nBuild trust.\n\nProduce the quote.\n\nThen lose the job when the homeowner sees the upfront cost.\n\nThe Warm Homes Scheme could change that conversation.\n\nBut here\u2019s what installers can\u2019t afford to miss.\n\nFunding doesn\u2019t automatically turn into installations.\n\nSomeone still has to capture the demand.\n\nSomeone has to respond to enquiries.\n\nSomeone has to overcome objections.\n\nSomeone has to follow up.\n\nAnd someone ultimately has to win the customer.\n\nThat\u2019s where the real opportunity is.\n\nHow do you generate more qualified demand?\n\nHow do you turn finance into a reason to buy rather than another objection?\n\nHow do you convert more surveys into paying customers?\n\nAnd how do you position your business to win more of the work?\n\nThese are the questions we\u2019re tackling in our next free live webinar.\n\nBrad from InstallrHub will be sharing what we\u2019ve learned, what we\u2019re hearing from our finance partner FinMatch, and how installers can prepare to 10x the opportunity.\n\nBecause there are two ways to approach a market shift like this.\n\nWait until homeowners start asking questions.\n\nOr get your business ready before everyone else catches up.\n\n250+ installers joined us last time. Don\u2019t miss the next one.\n\n\ud83d\udcc5 Wednesday 4 November 2026\n\ud83d\udd55 6:00\u20137:00pm GMT\n\ud83d\udccd Live online\n\ud83c\udf9f Free to attend\n\n\ud83d\udc47 Save your free seat below.",
+    "id": "1477120490994545"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 30",
+   "spend": "386.675429",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "181"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_custom",
+     "value": "2"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "14"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "56"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "31"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "56"
+    },
+    {
+     "action_type": "onsite_conversion.post_unlike",
+     "value": "1"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "201"
+    },
+    {
+     "action_type": "like",
+     "value": "3"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "20"
+    },
+    {
+     "action_type": "comment",
+     "value": "3"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "204"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "19"
+    },
+    {
+     "action_type": "post",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_comment",
+     "value": "3"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "13"
+    },
+    {
+     "action_type": "lead",
+     "value": "31"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "31"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "31"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "30"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "32"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "\u00a31.7bn is about to enter the renewables market. \ud83d\udc40\n\nOver 250 installers joined us live for our last Warm Homes Scheme webinar. The chat was still full of questions when we ran out of time.\n\nNow we know more. And it changes a lot.\n\nWith lenders expected to start offering Warm Homes loans in November, a huge opportunity is opening up for solar and heat pump installers.\n\nBut more homeowners interested doesn\u2019t automatically mean more installations.\n\nHow do you generate more qualified demand, overcome finance objections and turn more enquiries into paying customers?\n\nAnd how can your business make the most of what\u2019s coming?\n\nThat\u2019s exactly what we\u2019re covering.\n\nJoin Brad from InstallrHub for a free live webinar, in partnership with FinMatch, exploring how to 10x the opportunity.\n\n\ud83d\udcc5 Wednesday 4 November | 6pm (GMT)\n\n\ud83d\udc47 Save your free seat below.",
+    "id": "1477120497661211"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 29",
+   "spend": "0.58",
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "Your competitors don\u2019t need to be better installers. They just need to be better prepared.\n\nThink about it.\n\nTwo installers. Same area. Similar prices. Both fitting solar panels, batteries and heat pumps.\n\nA homeowner wants to know about the new Warm Homes finance.\n\nOne installer explains the options confidently, shows them what\u2019s possible and gives them a clear next step.\n\nThe other says they\u2019ll look into it and get back to them.\n\nWho do you think wins the job?\n\nNow multiply that across every enquiry, every survey and every quote.\n\nThat\u2019s the opportunity installers need to be thinking about.\n\n\u00a31.7bn has been allocated to support more affordable finance for home energy upgrades.\n\nAnd our finance partner FinMatch expects lenders to start offering loans in November.\n\nBut the real advantage won\u2019t come from simply knowing the scheme exists.\n\nIt\u2019ll come from what your business does with it.\n\nCan you generate demand before your competitors?\n\nCan you turn conversations about upfront costs into genuine buying interest?\n\nCan you get more homeowners through to survey?\n\nAnd can you close more of the opportunities you\u2019re already paying to generate?\n\nBecause a new finance scheme won\u2019t fix a poor sales process.\n\nAnd more leads won\u2019t help if you\u2019re losing half of them before they reach a quote.\n\nThat\u2019s what we\u2019re getting into on Wednesday 4 November.\n\nFollowing our last webinar, which attracted over 250 live attendees, we\u2019re going deeper into the commercial opportunity.\n\nBrad from InstallrHub will cover what we\u2019ve learned since, the latest information from our finance partner FinMatch, and what installers should be doing to make the most of the opportunity.\n\nNot just understanding the funding.\n\nTurning it into more surveys, more customers and more installations.\n\n\ud83d\udcc5 Wednesday 4 November\n\ud83d\udd55 6pm GMT\n\ud83c\udfa5 Free live webinar\n\ud83e\udd1d In partnership with FinMatch\n\nYour competitors are looking at the same opportunity. What you do next is what matters.\n\n\ud83d\udc47 Save your free seat.",
+    "id": "1477118437661417"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 29",
+   "spend": "0.03",
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "Your competitors don\u2019t need to be better installers. They just need to be better prepared.\n\nThink about it.\n\nTwo installers. Same area. Similar prices. Both fitting solar panels, batteries and heat pumps.\n\nA homeowner wants to know about the new Warm Homes finance.\n\nOne installer explains the options confidently, shows them what\u2019s possible and gives them a clear next step.\n\nThe other says they\u2019ll look into it and get back to them.\n\nWho do you think wins the job?\n\nNow multiply that across every enquiry, every survey and every quote.\n\nThat\u2019s the opportunity installers need to be thinking about.\n\n\u00a31.7bn has been allocated to support more affordable finance for home energy upgrades.\n\nAnd our finance partner FinMatch expects lenders to start offering loans in November.\n\nBut the real advantage won\u2019t come from simply knowing the scheme exists.\n\nIt\u2019ll come from what your business does with it.\n\nCan you generate demand before your competitors?\n\nCan you turn conversations about upfront costs into genuine buying interest?\n\nCan you get more homeowners through to survey?\n\nAnd can you close more of the opportunities you\u2019re already paying to generate?\n\nBecause a new finance scheme won\u2019t fix a poor sales process.\n\nAnd more leads won\u2019t help if you\u2019re losing half of them before they reach a quote.\n\nThat\u2019s what we\u2019re getting into on Wednesday 4 November.\n\nFollowing our last webinar, which attracted over 250 live attendees, we\u2019re going deeper into the commercial opportunity.\n\nBrad from InstallrHub will cover what we\u2019ve learned since, the latest information from our finance partner FinMatch, and what installers should be doing to make the most of the opportunity.\n\nNot just understanding the funding.\n\nTurning it into more surveys, more customers and more installations.\n\n\ud83d\udcc5 Wednesday 4 November\n\ud83d\udd55 6pm GMT\n\ud83c\udfa5 Free live webinar\n\ud83e\udd1d In partnership with FinMatch\n\nYour competitors are looking at the same opportunity. What you do next is what matters.\n\n\ud83d\udc47 Save your free seat.",
+    "id": "1477120484327879"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 29",
+   "spend": "0.75",
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "\u00a31.7bn is about to change the conversation between renewable installers and homeowners.\n\nAnd most installers aren\u2019t ready for what comes next.\n\nOver 250 installers joined us live for our last Warm Homes Scheme webinar.\n\nThe chat was still full of questions when we ran out of time.\n\nNow we know more. And it changes a lot.\n\nThe government has allocated \u00a31.7bn to support more affordable finance for home energy upgrades, including solar, battery storage and heat pumps.\n\nOur finance partner FinMatch expects lenders to start offering loans in November.\n\nFor installers, this could change the way homeowners approach a major investment in their property.\n\nThink about what that means commercially.\n\nToday, you can do everything right.\n\nGenerate the lead.\n\nBook the survey.\n\nDesign the system.\n\nBuild trust.\n\nProduce the quote.\n\nThen lose the job when the homeowner sees the upfront cost.\n\nThe Warm Homes Scheme could change that conversation.\n\nBut here\u2019s what installers can\u2019t afford to miss.\n\nFunding doesn\u2019t automatically turn into installations.\n\nSomeone still has to capture the demand.\n\nSomeone has to respond to enquiries.\n\nSomeone has to overcome objections.\n\nSomeone has to follow up.\n\nAnd someone ultimately has to win the customer.\n\nThat\u2019s where the real opportunity is.\n\nHow do you generate more qualified demand?\n\nHow do you turn finance into a reason to buy rather than another objection?\n\nHow do you convert more surveys into paying customers?\n\nAnd how do you position your business to win more of the work?\n\nThese are the questions we\u2019re tackling in our next free live webinar.\n\nBrad from InstallrHub will be sharing what we\u2019ve learned, what we\u2019re hearing from our finance partner FinMatch, and how installers can prepare to 10x the opportunity.\n\nBecause there are two ways to approach a market shift like this.\n\nWait until homeowners start asking questions.\n\nOr get your business ready before everyone else catches up.\n\n250+ installers joined us last time. Don\u2019t miss the next one.\n\n\ud83d\udcc5 Wednesday 4 November 2026\n\ud83d\udd55 6:00\u20137:00pm GMT\n\ud83d\udccd Live online\n\ud83c\udf9f Free to attend\n\n\ud83d\udc47 Save your free seat below.",
+    "id": "1477120490994545"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 29",
+   "spend": "0.2",
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "\u00a31.7bn is about to enter the renewables market. \ud83d\udc40\n\nOver 250 installers joined us live for our last Warm Homes Scheme webinar. The chat was still full of questions when we ran out of time.\n\nNow we know more. And it changes a lot.\n\nWith lenders expected to start offering Warm Homes loans in November, a huge opportunity is opening up for solar and heat pump installers.\n\nBut more homeowners interested doesn\u2019t automatically mean more installations.\n\nHow do you generate more qualified demand, overcome finance objections and turn more enquiries into paying customers?\n\nAnd how can your business make the most of what\u2019s coming?\n\nThat\u2019s exactly what we\u2019re covering.\n\nJoin Brad from InstallrHub for a free live webinar, in partnership with FinMatch, exploring how to 10x the opportunity.\n\n\ud83d\udcc5 Wednesday 4 November | 6pm (GMT)\n\n\ud83d\udc47 Save your free seat below.",
+    "id": "1477120497661211"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 29",
+   "spend": "50.86",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "37"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "4"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "8"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "2"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "8"
+    },
+    {
+     "action_type": "onsite_conversion.post_unlike",
+     "value": "1"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "43"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "6"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "43"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "5"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "3"
+    },
+    {
+     "action_type": "lead",
+     "value": "2"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "2"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "2"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "2"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "2"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "Your competitors don\u2019t need to be better installers. They just need to be better prepared.\n\nThink about it.\n\nTwo installers. Same area. Similar prices. Both fitting solar panels, batteries and heat pumps.\n\nA homeowner wants to know about the new Warm Homes finance.\n\nOne installer explains the options confidently, shows them what\u2019s possible and gives them a clear next step.\n\nThe other says they\u2019ll look into it and get back to them.\n\nWho do you think wins the job?\n\nNow multiply that across every enquiry, every survey and every quote.\n\nThat\u2019s the opportunity installers need to be thinking about.\n\n\u00a31.7bn has been allocated to support more affordable finance for home energy upgrades.\n\nAnd our finance partner FinMatch expects lenders to start offering loans in November.\n\nBut the real advantage won\u2019t come from simply knowing the scheme exists.\n\nIt\u2019ll come from what your business does with it.\n\nCan you generate demand before your competitors?\n\nCan you turn conversations about upfront costs into genuine buying interest?\n\nCan you get more homeowners through to survey?\n\nAnd can you close more of the opportunities you\u2019re already paying to generate?\n\nBecause a new finance scheme won\u2019t fix a poor sales process.\n\nAnd more leads won\u2019t help if you\u2019re losing half of them before they reach a quote.\n\nThat\u2019s what we\u2019re getting into on Wednesday 4 November.\n\nFollowing our last webinar, which attracted over 250 live attendees, we\u2019re going deeper into the commercial opportunity.\n\nBrad from InstallrHub will cover what we\u2019ve learned since, the latest information from our finance partner FinMatch, and what installers should be doing to make the most of the opportunity.\n\nNot just understanding the funding.\n\nTurning it into more surveys, more customers and more installations.\n\n\ud83d\udcc5 Wednesday 4 November\n\ud83d\udd55 6pm GMT\n\ud83c\udfa5 Free live webinar\n\ud83e\udd1d In partnership with FinMatch\n\nYour competitors are looking at the same opportunity. What you do next is what matters.\n\n\ud83d\udc47 Save your free seat.",
+    "id": "1477118437661417"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 29",
+   "spend": "6.03",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "1"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "1"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "1"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "Your competitors don\u2019t need to be better installers. They just need to be better prepared.\n\nThink about it.\n\nTwo installers. Same area. Similar prices. Both fitting solar panels, batteries and heat pumps.\n\nA homeowner wants to know about the new Warm Homes finance.\n\nOne installer explains the options confidently, shows them what\u2019s possible and gives them a clear next step.\n\nThe other says they\u2019ll look into it and get back to them.\n\nWho do you think wins the job?\n\nNow multiply that across every enquiry, every survey and every quote.\n\nThat\u2019s the opportunity installers need to be thinking about.\n\n\u00a31.7bn has been allocated to support more affordable finance for home energy upgrades.\n\nAnd our finance partner FinMatch expects lenders to start offering loans in November.\n\nBut the real advantage won\u2019t come from simply knowing the scheme exists.\n\nIt\u2019ll come from what your business does with it.\n\nCan you generate demand before your competitors?\n\nCan you turn conversations about upfront costs into genuine buying interest?\n\nCan you get more homeowners through to survey?\n\nAnd can you close more of the opportunities you\u2019re already paying to generate?\n\nBecause a new finance scheme won\u2019t fix a poor sales process.\n\nAnd more leads won\u2019t help if you\u2019re losing half of them before they reach a quote.\n\nThat\u2019s what we\u2019re getting into on Wednesday 4 November.\n\nFollowing our last webinar, which attracted over 250 live attendees, we\u2019re going deeper into the commercial opportunity.\n\nBrad from InstallrHub will cover what we\u2019ve learned since, the latest information from our finance partner FinMatch, and what installers should be doing to make the most of the opportunity.\n\nNot just understanding the funding.\n\nTurning it into more surveys, more customers and more installations.\n\n\ud83d\udcc5 Wednesday 4 November\n\ud83d\udd55 6pm GMT\n\ud83c\udfa5 Free live webinar\n\ud83e\udd1d In partnership with FinMatch\n\nYour competitors are looking at the same opportunity. What you do next is what matters.\n\n\ud83d\udc47 Save your free seat.",
+    "id": "1477120484327879"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 29",
+   "spend": "17.69",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "11"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_custom",
+     "value": "1"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "4"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "2"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "4"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "12"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "1"
+    },
+    {
+     "action_type": "comment",
+     "value": "1"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "12"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_comment",
+     "value": "1"
+    },
+    {
+     "action_type": "lead",
+     "value": "2"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "2"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "2"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "2"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "3"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "\u00a31.7bn is about to change the conversation between renewable installers and homeowners.\n\nAnd most installers aren\u2019t ready for what comes next.\n\nOver 250 installers joined us live for our last Warm Homes Scheme webinar.\n\nThe chat was still full of questions when we ran out of time.\n\nNow we know more. And it changes a lot.\n\nThe government has allocated \u00a31.7bn to support more affordable finance for home energy upgrades, including solar, battery storage and heat pumps.\n\nOur finance partner FinMatch expects lenders to start offering loans in November.\n\nFor installers, this could change the way homeowners approach a major investment in their property.\n\nThink about what that means commercially.\n\nToday, you can do everything right.\n\nGenerate the lead.\n\nBook the survey.\n\nDesign the system.\n\nBuild trust.\n\nProduce the quote.\n\nThen lose the job when the homeowner sees the upfront cost.\n\nThe Warm Homes Scheme could change that conversation.\n\nBut here\u2019s what installers can\u2019t afford to miss.\n\nFunding doesn\u2019t automatically turn into installations.\n\nSomeone still has to capture the demand.\n\nSomeone has to respond to enquiries.\n\nSomeone has to overcome objections.\n\nSomeone has to follow up.\n\nAnd someone ultimately has to win the customer.\n\nThat\u2019s where the real opportunity is.\n\nHow do you generate more qualified demand?\n\nHow do you turn finance into a reason to buy rather than another objection?\n\nHow do you convert more surveys into paying customers?\n\nAnd how do you position your business to win more of the work?\n\nThese are the questions we\u2019re tackling in our next free live webinar.\n\nBrad from InstallrHub will be sharing what we\u2019ve learned, what we\u2019re hearing from our finance partner FinMatch, and how installers can prepare to 10x the opportunity.\n\nBecause there are two ways to approach a market shift like this.\n\nWait until homeowners start asking questions.\n\nOr get your business ready before everyone else catches up.\n\n250+ installers joined us last time. Don\u2019t miss the next one.\n\n\ud83d\udcc5 Wednesday 4 November 2026\n\ud83d\udd55 6:00\u20137:00pm GMT\n\ud83d\udccd Live online\n\ud83c\udf9f Free to attend\n\n\ud83d\udc47 Save your free seat below.",
+    "id": "1477120490994545"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 29",
+   "spend": "119.94",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "61"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_custom",
+     "value": "1"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "1"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "17"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "14"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "17"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "64"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "3"
+    },
+    {
+     "action_type": "comment",
+     "value": "1"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "64"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "3"
+    },
+    {
+     "action_type": "post",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_comment",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "1"
+    },
+    {
+     "action_type": "lead",
+     "value": "14"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "14"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "14"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "14"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "15"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "\u00a31.7bn is about to enter the renewables market. \ud83d\udc40\n\nOver 250 installers joined us live for our last Warm Homes Scheme webinar. The chat was still full of questions when we ran out of time.\n\nNow we know more. And it changes a lot.\n\nWith lenders expected to start offering Warm Homes loans in November, a huge opportunity is opening up for solar and heat pump installers.\n\nBut more homeowners interested doesn\u2019t automatically mean more installations.\n\nHow do you generate more qualified demand, overcome finance objections and turn more enquiries into paying customers?\n\nAnd how can your business make the most of what\u2019s coming?\n\nThat\u2019s exactly what we\u2019re covering.\n\nJoin Brad from InstallrHub for a free live webinar, in partnership with FinMatch, exploring how to 10x the opportunity.\n\n\ud83d\udcc5 Wednesday 4 November | 6pm (GMT)\n\n\ud83d\udc47 Save your free seat below.",
+    "id": "1477120497661211"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 21",
+   "spend": "45.75",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "27"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "8"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "3"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "8"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "30"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "3"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "30"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "3"
+    },
+    {
+     "action_type": "post",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "2"
+    },
+    {
+     "action_type": "lead",
+     "value": "3"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "3"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "3"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "3"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "2"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "Your competitors don\u2019t need to be better installers. They just need to be better prepared.\n\nThink about it.\n\nTwo installers. Same area. Similar prices. Both fitting solar panels, batteries and heat pumps.\n\nA homeowner wants to know about the new Warm Homes finance.\n\nOne installer explains the options confidently, shows them what\u2019s possible and gives them a clear next step.\n\nThe other says they\u2019ll look into it and get back to them.\n\nWho do you think wins the job?\n\nNow multiply that across every enquiry, every survey and every quote.\n\nThat\u2019s the opportunity installers need to be thinking about.\n\n\u00a31.7bn has been allocated to support more affordable finance for home energy upgrades.\n\nAnd our finance partner FinMatch expects lenders to start offering loans in November.\n\nBut the real advantage won\u2019t come from simply knowing the scheme exists.\n\nIt\u2019ll come from what your business does with it.\n\nCan you generate demand before your competitors?\n\nCan you turn conversations about upfront costs into genuine buying interest?\n\nCan you get more homeowners through to survey?\n\nAnd can you close more of the opportunities you\u2019re already paying to generate?\n\nBecause a new finance scheme won\u2019t fix a poor sales process.\n\nAnd more leads won\u2019t help if you\u2019re losing half of them before they reach a quote.\n\nThat\u2019s what we\u2019re getting into on Wednesday 4 November.\n\nFollowing our last webinar, which attracted over 250 live attendees, we\u2019re going deeper into the commercial opportunity.\n\nBrad from InstallrHub will cover what we\u2019ve learned since, the latest information from our finance partner FinMatch, and what installers should be doing to make the most of the opportunity.\n\nNot just understanding the funding.\n\nTurning it into more surveys, more customers and more installations.\n\n\ud83d\udcc5 Wednesday 4 November\n\ud83d\udd55 6pm GMT\n\ud83c\udfa5 Free live webinar\n\ud83e\udd1d In partnership with FinMatch\n\nYour competitors are looking at the same opportunity. What you do next is what matters.\n\n\ud83d\udc47 Save your free seat.",
+    "id": "1477118437661417"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 21",
+   "spend": "24.21",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "5"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "2"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "1"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "2"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "7"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "2"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "7"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "2"
+    },
+    {
+     "action_type": "lead",
+     "value": "1"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "1"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "1"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "1"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "1"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "Your competitors don\u2019t need to be better installers. They just need to be better prepared.\n\nThink about it.\n\nTwo installers. Same area. Similar prices. Both fitting solar panels, batteries and heat pumps.\n\nA homeowner wants to know about the new Warm Homes finance.\n\nOne installer explains the options confidently, shows them what\u2019s possible and gives them a clear next step.\n\nThe other says they\u2019ll look into it and get back to them.\n\nWho do you think wins the job?\n\nNow multiply that across every enquiry, every survey and every quote.\n\nThat\u2019s the opportunity installers need to be thinking about.\n\n\u00a31.7bn has been allocated to support more affordable finance for home energy upgrades.\n\nAnd our finance partner FinMatch expects lenders to start offering loans in November.\n\nBut the real advantage won\u2019t come from simply knowing the scheme exists.\n\nIt\u2019ll come from what your business does with it.\n\nCan you generate demand before your competitors?\n\nCan you turn conversations about upfront costs into genuine buying interest?\n\nCan you get more homeowners through to survey?\n\nAnd can you close more of the opportunities you\u2019re already paying to generate?\n\nBecause a new finance scheme won\u2019t fix a poor sales process.\n\nAnd more leads won\u2019t help if you\u2019re losing half of them before they reach a quote.\n\nThat\u2019s what we\u2019re getting into on Wednesday 4 November.\n\nFollowing our last webinar, which attracted over 250 live attendees, we\u2019re going deeper into the commercial opportunity.\n\nBrad from InstallrHub will cover what we\u2019ve learned since, the latest information from our finance partner FinMatch, and what installers should be doing to make the most of the opportunity.\n\nNot just understanding the funding.\n\nTurning it into more surveys, more customers and more installations.\n\n\ud83d\udcc5 Wednesday 4 November\n\ud83d\udd55 6pm GMT\n\ud83c\udfa5 Free live webinar\n\ud83e\udd1d In partnership with FinMatch\n\nYour competitors are looking at the same opportunity. What you do next is what matters.\n\n\ud83d\udc47 Save your free seat.",
+    "id": "1477120484327879"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 21",
+   "spend": "21.36",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "10"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "1"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "1"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "11"
+    },
+    {
+     "action_type": "like",
+     "value": "1"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "1"
+    },
+    {
+     "action_type": "comment",
+     "value": "1"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "12"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_comment",
+     "value": "1"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "\u00a31.7bn is about to change the conversation between renewable installers and homeowners.\n\nAnd most installers aren\u2019t ready for what comes next.\n\nOver 250 installers joined us live for our last Warm Homes Scheme webinar.\n\nThe chat was still full of questions when we ran out of time.\n\nNow we know more. And it changes a lot.\n\nThe government has allocated \u00a31.7bn to support more affordable finance for home energy upgrades, including solar, battery storage and heat pumps.\n\nOur finance partner FinMatch expects lenders to start offering loans in November.\n\nFor installers, this could change the way homeowners approach a major investment in their property.\n\nThink about what that means commercially.\n\nToday, you can do everything right.\n\nGenerate the lead.\n\nBook the survey.\n\nDesign the system.\n\nBuild trust.\n\nProduce the quote.\n\nThen lose the job when the homeowner sees the upfront cost.\n\nThe Warm Homes Scheme could change that conversation.\n\nBut here\u2019s what installers can\u2019t afford to miss.\n\nFunding doesn\u2019t automatically turn into installations.\n\nSomeone still has to capture the demand.\n\nSomeone has to respond to enquiries.\n\nSomeone has to overcome objections.\n\nSomeone has to follow up.\n\nAnd someone ultimately has to win the customer.\n\nThat\u2019s where the real opportunity is.\n\nHow do you generate more qualified demand?\n\nHow do you turn finance into a reason to buy rather than another objection?\n\nHow do you convert more surveys into paying customers?\n\nAnd how do you position your business to win more of the work?\n\nThese are the questions we\u2019re tackling in our next free live webinar.\n\nBrad from InstallrHub will be sharing what we\u2019ve learned, what we\u2019re hearing from our finance partner FinMatch, and how installers can prepare to 10x the opportunity.\n\nBecause there are two ways to approach a market shift like this.\n\nWait until homeowners start asking questions.\n\nOr get your business ready before everyone else catches up.\n\n250+ installers joined us last time. Don\u2019t miss the next one.\n\n\ud83d\udcc5 Wednesday 4 November 2026\n\ud83d\udd55 6:00\u20137:00pm GMT\n\ud83d\udccd Live online\n\ud83c\udf9f Free to attend\n\n\ud83d\udc47 Save your free seat below.",
+    "id": "1477120490994545"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 21",
+   "spend": "130.72",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "99"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "25"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "9"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "25"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "105"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "6"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "105"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "5"
+    },
+    {
+     "action_type": "post",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_unsave",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "5"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "4"
+    },
+    {
+     "action_type": "lead",
+     "value": "9"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "9"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "9"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "9"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "9"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "\u00a31.7bn is about to enter the renewables market. \ud83d\udc40\n\nOver 250 installers joined us live for our last Warm Homes Scheme webinar. The chat was still full of questions when we ran out of time.\n\nNow we know more. And it changes a lot.\n\nWith lenders expected to start offering Warm Homes loans in November, a huge opportunity is opening up for solar and heat pump installers.\n\nBut more homeowners interested doesn\u2019t automatically mean more installations.\n\nHow do you generate more qualified demand, overcome finance objections and turn more enquiries into paying customers?\n\nAnd how can your business make the most of what\u2019s coming?\n\nThat\u2019s exactly what we\u2019re covering.\n\nJoin Brad from InstallrHub for a free live webinar, in partnership with FinMatch, exploring how to 10x the opportunity.\n\n\ud83d\udcc5 Wednesday 4 November | 6pm (GMT)\n\n\ud83d\udc47 Save your free seat below.",
+    "id": "1477120497661211"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 23",
+   "spend": "3.12",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "2"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "2"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "2"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "Last chance to register! \nYour competitors don\u2019t need to be better installers. They just need to be better prepared.\n\nThink about it.\n\nTwo installers. Same area. Similar prices. Both fitting solar panels, batteries and heat pumps.\n\nA homeowner wants to know about the new Warm Homes finance.\n\nOne installer explains the options confidently, shows them what\u2019s possible and gives them a clear next step.\n\nThe other says they\u2019ll look into it and get back to them.\n\nWho do you think wins the job?\n\nNow multiply that across every enquiry, every survey and every quote.\n\nThat\u2019s the opportunity installers need to be thinking about.\n\n\u00a31.7bn has been allocated to support more affordable finance for home energy upgrades.\n\nAnd our finance partner FinMatch expects lenders to start offering loans in November.\n\nBut the real advantage won\u2019t come from simply knowing the scheme exists.\n\nIt\u2019ll come from what your business does with it.\n\nCan you generate demand before your competitors?\n\nCan you turn conversations about upfront costs into genuine buying interest?\n\nCan you get more homeowners through to survey?\n\nAnd can you close more of the opportunities you\u2019re already paying to generate?\n\nBecause a new finance scheme won\u2019t fix a poor sales process.\n\nAnd more leads won\u2019t help if you\u2019re losing half of them before they reach a quote.\n\nThat\u2019s what we\u2019re getting into on Wednesday 4 November.\n\nFollowing our last webinar, which attracted over 250 live attendees, we\u2019re going deeper into the commercial opportunity.\n\nBrad from InstallrHub will cover what we\u2019ve learned since, the latest information from our finance partner FinMatch, and what installers should be doing to make the most of the opportunity.\n\nNot just understanding the funding.\n\nTurning it into more surveys, more customers and more installations.\n\n\ud83d\udcc5 Wednesday 4 November\n\ud83d\udd55 6pm GMT\n\ud83c\udfa5 Free live webinar\n\ud83e\udd1d In partnership with FinMatch\n\nYour competitors are looking at the same opportunity. What you do next is what matters.\n\n\ud83d\udc47 Save your free seat.",
+    "id": "1481914923848435"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 23",
+   "spend": "81.132431",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "37"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_custom",
+     "value": "1"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "4"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "9"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "5"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "9"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "44"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "7"
+    },
+    {
+     "action_type": "comment",
+     "value": "1"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "44"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "7"
+    },
+    {
+     "action_type": "post",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_comment",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "4"
+    },
+    {
+     "action_type": "lead",
+     "value": "5"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "5"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "5"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "5"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "5"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "Last chance to register! \nYour competitors don\u2019t need to be better installers. They just need to be better prepared.\n\nThink about it.\n\nTwo installers. Same area. Similar prices. Both fitting solar panels, batteries and heat pumps.\n\nA homeowner wants to know about the new Warm Homes finance.\n\nOne installer explains the options confidently, shows them what\u2019s possible and gives them a clear next step.\n\nThe other says they\u2019ll look into it and get back to them.\n\nWho do you think wins the job?\n\nNow multiply that across every enquiry, every survey and every quote.\n\nThat\u2019s the opportunity installers need to be thinking about.\n\n\u00a31.7bn has been allocated to support more affordable finance for home energy upgrades.\n\nAnd our finance partner FinMatch expects lenders to start offering loans in November.\n\nBut the real advantage won\u2019t come from simply knowing the scheme exists.\n\nIt\u2019ll come from what your business does with it.\n\nCan you generate demand before your competitors?\n\nCan you turn conversations about upfront costs into genuine buying interest?\n\nCan you get more homeowners through to survey?\n\nAnd can you close more of the opportunities you\u2019re already paying to generate?\n\nBecause a new finance scheme won\u2019t fix a poor sales process.\n\nAnd more leads won\u2019t help if you\u2019re losing half of them before they reach a quote.\n\nThat\u2019s what we\u2019re getting into on Wednesday 4 November.\n\nFollowing our last webinar, which attracted over 250 live attendees, we\u2019re going deeper into the commercial opportunity.\n\nBrad from InstallrHub will cover what we\u2019ve learned since, the latest information from our finance partner FinMatch, and what installers should be doing to make the most of the opportunity.\n\nNot just understanding the funding.\n\nTurning it into more surveys, more customers and more installations.\n\n\ud83d\udcc5 Wednesday 4 November\n\ud83d\udd55 6pm GMT\n\ud83c\udfa5 Free live webinar\n\ud83e\udd1d In partnership with FinMatch\n\nYour competitors are looking at the same opportunity. What you do next is what matters.\n\n\ud83d\udc47 Save your free seat.",
+    "id": "1481914923848435"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 23",
+   "spend": "26.550795",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "16"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "1"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "9"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "3"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "9"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "18"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "2"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "18"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "2"
+    },
+    {
+     "action_type": "post",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "1"
+    },
+    {
+     "action_type": "lead",
+     "value": "3"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "3"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "3"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "3"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "3"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "Last chance to register! \n\u00a31.7bn is about to change the conversation between renewable installers and homeowners.\n\nAnd most installers aren\u2019t ready for what comes next.\n\nOver 250 installers joined us live for our last Warm Homes Scheme webinar.\n\nThe chat was still full of questions when we ran out of time.\n\nNow we know more. And it changes a lot.\n\nThe government has allocated \u00a31.7bn to support more affordable finance for home energy upgrades, including solar, battery storage and heat pumps.\n\nOur finance partner FinMatch expects lenders to start offering loans in November.\n\nFor installers, this could change the way homeowners approach a major investment in their property.\n\nThink about what that means commercially.\n\nToday, you can do everything right.\n\nGenerate the lead.\n\nBook the survey.\n\nDesign the system.\n\nBuild trust.\n\nProduce the quote.\n\nThen lose the job when the homeowner sees the upfront cost.\n\nThe Warm Homes Scheme could change that conversation.\n\nBut here\u2019s what installers can\u2019t afford to miss.\n\nFunding doesn\u2019t automatically turn into installations.\n\nSomeone still has to capture the demand.\n\nSomeone has to respond to enquiries.\n\nSomeone has to overcome objections.\n\nSomeone has to follow up.\n\nAnd someone ultimately has to win the customer.\n\nThat\u2019s where the real opportunity is.\n\nHow do you generate more qualified demand?\n\nHow do you turn finance into a reason to buy rather than another objection?\n\nHow do you convert more surveys into paying customers?\n\nAnd how do you position your business to win more of the work?\n\nThese are the questions we\u2019re tackling in our next free live webinar.\n\nBrad from InstallrHub will be sharing what we\u2019ve learned, what we\u2019re hearing from our finance partner FinMatch, and how installers can prepare to 10x the opportunity.\n\nBecause there are two ways to approach a market shift like this.\n\nWait until homeowners start asking questions.\n\nOr get your business ready before everyone else catches up.\n\n250+ installers joined us last time. Don\u2019t miss the next one.\n\n\ud83d\udcc5 Wednesday 4 November 2026\n\ud83d\udd55 6:00\u20137:00pm GMT\n\ud83d\udccd Live online\n\ud83c\udf9f Free to attend\n\n\ud83d\udc47 Save your free seat below.",
+    "id": "1481950610511533"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 23",
+   "spend": "206.916199",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "102"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_custom",
+     "value": "1"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "6"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "41"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "26"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "41"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "112"
+    },
+    {
+     "action_type": "like",
+     "value": "3"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "10"
+    },
+    {
+     "action_type": "comment",
+     "value": "2"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "115"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "10"
+    },
+    {
+     "action_type": "post",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_comment",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "6"
+    },
+    {
+     "action_type": "lead",
+     "value": "26"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "26"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "26"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "24"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "22"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "Last chance to register! \nYour competitors don\u2019t need to be better installers. They just need to be better prepared.\n\nThink about it.\n\nTwo installers. Same area. Similar prices. Both fitting solar panels, batteries and heat pumps.\n\nA homeowner wants to know about the new Warm Homes finance.\n\nOne installer explains the options confidently, shows them what\u2019s possible and gives them a clear next step.\n\nThe other says they\u2019ll look into it and get back to them.\n\nWho do you think wins the job?\n\nNow multiply that across every enquiry, every survey and every quote.\n\nThat\u2019s the opportunity installers need to be thinking about.\n\n\u00a31.7bn has been allocated to support more affordable finance for home energy upgrades.\n\nAnd our finance partner FinMatch expects lenders to start offering loans in November.\n\nBut the real advantage won\u2019t come from simply knowing the scheme exists.\n\nIt\u2019ll come from what your business does with it.\n\nCan you generate demand before your competitors?\n\nCan you turn conversations about upfront costs into genuine buying interest?\n\nCan you get more homeowners through to survey?\n\nAnd can you close more of the opportunities you\u2019re already paying to generate?\n\nBecause a new finance scheme won\u2019t fix a poor sales process.\n\nAnd more leads won\u2019t help if you\u2019re losing half of them before they reach a quote.\n\nThat\u2019s what we\u2019re getting into on Wednesday 4 November.\n\nFollowing our last webinar, which attracted over 250 live attendees, we\u2019re going deeper into the commercial opportunity.\n\nBrad from InstallrHub will cover what we\u2019ve learned since, the latest information from our finance partner FinMatch, and what installers should be doing to make the most of the opportunity.\n\nNot just understanding the funding.\n\nTurning it into more surveys, more customers and more installations.\n\n\ud83d\udcc5 Wednesday 4 November\n\ud83d\udd55 6pm GMT\n\ud83c\udfa5 Free live webinar\n\ud83e\udd1d In partnership with FinMatch\n\nYour competitors are looking at the same opportunity. What you do next is what matters.\n\n\ud83d\udc47 Save your free seat.",
+    "id": "1481950613844866"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 23",
+   "spend": "19.190575",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "4"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "2"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "2"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "4"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "4"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "body_asset": {
+    "text": "Last chance to register! \n\u00a31.7bn is about to enter the renewables market. \ud83d\udc40\n\nOver 250 installers joined us live for our last Warm Homes Scheme webinar. The chat was still full of questions when we ran out of time.\n\nNow we know more. And it changes a lot.\n\nWith lenders expected to start offering Warm Homes loans in November, a huge opportunity is opening up for solar and heat pump installers.\n\nBut more homeowners interested doesn\u2019t automatically mean more installations.\n\nHow do you generate more qualified demand, overcome finance objections and turn more enquiries into paying customers?\n\nAnd how can your business make the most of what\u2019s coming?\n\nThat\u2019s exactly what we\u2019re covering.\n\nJoin Brad from InstallrHub for a free live webinar, in partnership with FinMatch, exploring how to 10x the opportunity.\n\n\ud83d\udcc5 Wednesday 4 November | 6pm (GMT)\n\n\ud83d\udc47 Save your free seat below.",
+    "id": "1481950627178198"
+   }
+  }
+ ],
+ "title_asset": [
+  {
+   "ad_name": "webinar3",
+   "spend": "263.49",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "321"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "16"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "42"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "24"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "42"
+    },
+    {
+     "action_type": "onsite_conversion.post_unlike",
+     "value": "2"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "366"
+    },
+    {
+     "action_type": "like",
+     "value": "9"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "45"
+    },
+    {
+     "action_type": "comment",
+     "value": "4"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "375"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "43"
+    },
+    {
+     "action_type": "post",
+     "value": "16"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "9"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_comment",
+     "value": "4"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "9"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "14"
+    },
+    {
+     "action_type": "lead",
+     "value": "24"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "24"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "24"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "24"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "20"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "Join InstallrHub, FinMatch & EasyPV Live",
+    "id": "1449657523740842"
+   }
+  },
+  {
+   "ad_name": "webinar3",
+   "spend": "112.09",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "88"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "11"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "8"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "11"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "90"
+    },
+    {
+     "action_type": "like",
+     "value": "1"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "2"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "91"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "2"
+    },
+    {
+     "action_type": "post",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "1"
+    },
+    {
+     "action_type": "lead",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "6"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "Last Chance: Free Installer Webinar, Tue 6pm",
+    "id": "1455243589848902"
+   }
+  },
+  {
+   "ad_name": "webinar4",
+   "spend": "419.722186",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "527"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "30"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "75"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "50"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "75"
+    },
+    {
+     "action_type": "onsite_conversion.post_unlike",
+     "value": "1"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "590"
+    },
+    {
+     "action_type": "like",
+     "value": "6"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "63"
+    },
+    {
+     "action_type": "comment",
+     "value": "4"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "596"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "62"
+    },
+    {
+     "action_type": "post",
+     "value": "18"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "11"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_comment",
+     "value": "4"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "11"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "29"
+    },
+    {
+     "action_type": "lead",
+     "value": "50"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "50"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "50"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "50"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "49"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "Join InstallrHub, FinMatch & EasyPV Live",
+    "id": "1449657523740842"
+   }
+  },
+  {
+   "ad_name": "webinar4",
+   "spend": "135.257814",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "94"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "4"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "11"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "8"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "11"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "102"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "8"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "102"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "8"
+    },
+    {
+     "action_type": "post",
+     "value": "4"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "4"
+    },
+    {
+     "action_type": "lead",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "10"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "Last Chance: Free Installer Webinar, Tue 6pm",
+    "id": "1455243589848902"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 30",
+   "spend": "406.512116",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "193"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_custom",
+     "value": "1"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "15"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "58"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "35"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "58"
+    },
+    {
+     "action_type": "onsite_conversion.post_unlike",
+     "value": "1"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "215"
+    },
+    {
+     "action_type": "like",
+     "value": "3"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "22"
+    },
+    {
+     "action_type": "comment",
+     "value": "3"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "218"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "21"
+    },
+    {
+     "action_type": "post",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "3"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_comment",
+     "value": "3"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "3"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "14"
+    },
+    {
+     "action_type": "lead",
+     "value": "35"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "35"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "35"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "34"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "35"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "A \u00a31.7bn Opportunity Is Opening Up for Installers",
+    "id": "1449660790407182"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 30",
+   "spend": "93.674357",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "74"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_custom",
+     "value": "2"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "2"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "13"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "4"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "13"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "77"
+    },
+    {
+     "action_type": "like",
+     "value": "2"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "3"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "79"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "3"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "2"
+    },
+    {
+     "action_type": "lead",
+     "value": "4"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "4"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "4"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "4"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "4"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "Free Webinar: The \u00a31.7bn Installer Opportunity",
+    "id": "1449660793740515"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 30",
+   "spend": "286.672128",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "148"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_custom",
+     "value": "1"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "14"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "38"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "25"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "38"
+    },
+    {
+     "action_type": "onsite_conversion.post_unlike",
+     "value": "2"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "169"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "21"
+    },
+    {
+     "action_type": "comment",
+     "value": "1"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "169"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "19"
+    },
+    {
+     "action_type": "post",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "4"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_comment",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "4"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "12"
+    },
+    {
+     "action_type": "lead",
+     "value": "25"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "25"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "25"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "24"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "25"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "\u00a31.7BN Is Coming. Will Your Competitors Win the Work?",
+    "id": "1477118414328086"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 30",
+   "spend": "51.511398",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "26"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_custom",
+     "value": "1"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "1"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "5"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "1"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "5"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "27"
+    },
+    {
+     "action_type": "like",
+     "value": "1"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "1"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "28"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "1"
+    },
+    {
+     "action_type": "lead",
+     "value": "1"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "1"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "1"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "1"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "3"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "\u00a31.7BN Is Coming. Will Your Competitors Win the Work?",
+    "id": "1477120494327878"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 29",
+   "spend": "0.05",
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "A \u00a31.7bn Opportunity Is Opening Up for Installers",
+    "id": "1449660790407182"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 29",
+   "spend": "0.01",
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "Free Webinar: The \u00a31.7bn Installer Opportunity",
+    "id": "1449660793740515"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 29",
+   "spend": "0.84",
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "\u00a31.7BN Is Coming. Will Your Competitors Win the Work?",
+    "id": "1477118414328086"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 29",
+   "spend": "0.66",
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "\u00a31.7BN Is Coming. Will Your Competitors Win the Work?",
+    "id": "1477120494327878"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 29",
+   "spend": "4.09",
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "A \u00a31.7bn Opportunity Is Opening Up for Installers",
+    "id": "1449660790407182"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 29",
+   "spend": "9.23",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "6"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "2"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "1"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "6"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "6"
+    },
+    {
+     "action_type": "lead",
+     "value": "2"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "2"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "2"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "2"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "2"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "Free Webinar: The \u00a31.7bn Installer Opportunity",
+    "id": "1449660793740515"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 29",
+   "spend": "71.71",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "49"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "4"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "11"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "2"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "11"
+    },
+    {
+     "action_type": "onsite_conversion.post_unlike",
+     "value": "1"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "55"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "6"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "55"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "5"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "3"
+    },
+    {
+     "action_type": "lead",
+     "value": "2"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "2"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "2"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "2"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "2"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "\u00a31.7BN Is Coming. Will Your Competitors Win the Work?",
+    "id": "1477118414328086"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 29",
+   "spend": "109.49",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "55"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_custom",
+     "value": "2"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "1"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "17"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "14"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "17"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "59"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "4"
+    },
+    {
+     "action_type": "comment",
+     "value": "2"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "59"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "4"
+    },
+    {
+     "action_type": "post",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_comment",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "1"
+    },
+    {
+     "action_type": "lead",
+     "value": "14"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "14"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "14"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "14"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "16"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "\u00a31.7BN Is Coming. Will Your Competitors Win the Work?",
+    "id": "1477120494327878"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 21",
+   "spend": "10.28",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "4"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "1"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "1"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "4"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "4"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "A \u00a31.7bn Opportunity Is Opening Up for Installers",
+    "id": "1449660790407182"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 21",
+   "spend": "97.58",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "87"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "23"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "10"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "23"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "93"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "6"
+    },
+    {
+     "action_type": "comment",
+     "value": "1"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "93"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "5"
+    },
+    {
+     "action_type": "onsite_conversion.post_unsave",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "5"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_comment",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "4"
+    },
+    {
+     "action_type": "lead",
+     "value": "10"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "10"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "10"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "10"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "10"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "Free Webinar: The \u00a31.7bn Installer Opportunity",
+    "id": "1449660793740515"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 21",
+   "spend": "68.23",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "34"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "1"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "9"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "3"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "9"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "38"
+    },
+    {
+     "action_type": "like",
+     "value": "1"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "4"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "39"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "4"
+    },
+    {
+     "action_type": "post",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "1"
+    },
+    {
+     "action_type": "lead",
+     "value": "3"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "3"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "3"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "3"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "2"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "\u00a31.7BN Is Coming. Will Your Competitors Win the Work?",
+    "id": "1477118414328086"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 21",
+   "spend": "45.95",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "16"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "1"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "3"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "3"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "18"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "2"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "18"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "2"
+    },
+    {
+     "action_type": "post",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "1"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "\u00a31.7BN Is Coming. Will Your Competitors Win the Work?",
+    "id": "1477120494327878"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 23",
+   "spend": "3.12",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "2"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "2"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "2"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "Last chance to register!",
+    "id": "1481954470511147"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 23",
+   "spend": "180.055394",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "95"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_custom",
+     "value": "1"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "5"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "37"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "22"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "37"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "104"
+    },
+    {
+     "action_type": "like",
+     "value": "3"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "9"
+    },
+    {
+     "action_type": "comment",
+     "value": "2"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "107"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "9"
+    },
+    {
+     "action_type": "post",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_comment",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "5"
+    },
+    {
+     "action_type": "lead",
+     "value": "22"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "22"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "22"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "22"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "21"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "A \u00a31.7bn Opportunity Is Opening Up for Installers",
+    "id": "1449660790407182"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 23",
+   "spend": "17.630528",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "4"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "2"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "2"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "4"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "4"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "Free Webinar: The \u00a31.7bn Installer Opportunity",
+    "id": "1449660793740515"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 23",
+   "spend": "2.700081",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "1"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "1"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "1"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "\u00a31.7BN Is Coming. Will Your Competitors Win the Work?",
+    "id": "1477120494327878"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 23",
+   "spend": "107.773229",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "51"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_custom",
+     "value": "1"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "5"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "19"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "8"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "19"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "60"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "9"
+    },
+    {
+     "action_type": "comment",
+     "value": "1"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "60"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "9"
+    },
+    {
+     "action_type": "post",
+     "value": "2"
+    },
+    {
+     "action_type": "onsite_conversion.post_save",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_comment",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_save",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "5"
+    },
+    {
+     "action_type": "lead",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "8"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "8"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "Last chance to register!",
+    "id": "1481954470511147"
+   }
+  },
+  {
+   "ad_name": "InstallrHub 23",
+   "spend": "25.630768",
+   "actions": [
+    {
+     "action_type": "link_click",
+     "value": "8"
+    },
+    {
+     "action_type": "post_reaction",
+     "value": "1"
+    },
+    {
+     "action_type": "landing_page_view",
+     "value": "3"
+    },
+    {
+     "action_type": "onsite_web_lead",
+     "value": "4"
+    },
+    {
+     "action_type": "omni_landing_page_view",
+     "value": "3"
+    },
+    {
+     "action_type": "post_engagement",
+     "value": "9"
+    },
+    {
+     "action_type": "post_interaction_gross",
+     "value": "1"
+    },
+    {
+     "action_type": "page_engagement",
+     "value": "9"
+    },
+    {
+     "action_type": "post_interaction_net",
+     "value": "1"
+    },
+    {
+     "action_type": "onsite_conversion.post_net_like",
+     "value": "1"
+    },
+    {
+     "action_type": "lead",
+     "value": "4"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_lead",
+     "value": "4"
+    },
+    {
+     "action_type": "offsite_lead_add_20_s_calls",
+     "value": "4"
+    },
+    {
+     "action_type": "offsite_conversion.custom.2258431381610266",
+     "value": "2"
+    },
+    {
+     "action_type": "offsite_conversion.custom.701599905991249",
+     "value": "1"
+    }
+   ],
+   "date_start": "2026-09-29",
+   "date_stop": "2026-11-23",
+   "title_asset": {
+    "text": "Last chance to register!",
+    "id": "1481956840510910"
+   }
+  }
+ ]
+}

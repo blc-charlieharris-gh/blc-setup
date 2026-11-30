@@ -233,3 +233,30 @@
 - [Nurture routes + after-webinar to-do (11-04)](project_nurture_routes_after_webinar_1104.md): call reminders never stopped by others; cancelled call = off nurture, on list; replay chip + route map next
 - [Client post brand motifs by hand (11-07)](feedback_client_post_brand_motifs_manual.md): Elect's lines etc. are Charlotte's manual work; no Hub setting
 - [EST heat pump savings (11-07)](reference_est_heat_pump_savings_infogram.md): figures in an Infogram embed, 403 to curl; read infographicData in the pane
+
+
+## Moved from index 2026-11-17
+- [Check branch after new worktree (10-21)](feedback_check_branch_before_commit_new_worktree.md): commit landed on an old merged branch, PR unmergeable; check branch + origin/main..HEAD before push
+- [No test ask when reusing a proven system (10-22)](feedback_no_test_ask_when_reusing_proven_system.md): verify the join myself, don't ask her to test
+- [Check feedback before status SQL (10-22)](feedback_check_feedback_before_status_sql.md): read notes/feedback and ask before SQL that changes a client's status; J&B site moved to approval mid-changes
+- [Check Meta activity log before saying who made an ad (10-22)](feedback_check_meta_activity_log_before_blaming.md): Erin made the "Test -" ads, not Meta; read act_<id>/activities actor_name first
+- [Test after switch-off (10-22)](feedback_test_after_switch_off.md): re-test once the old system is off; check which writer made the record; open the workflow before claiming what it does
+- [Test-row cleanup needs no Serafim (10-23)](feedback_test_row_cleanup_no_serafim.md): removing Hub test leads from app tables is ours; flag only real app behaviour changes
+- [Build gates never need Claude (10-24)](feedback_build_gates_must_never_need_claude.md): research checks ask covered not has; pre-build never waits on site check; badges only confirmed; sweep all gates at once
+- [Erin-facing info at the top (10-25)](feedback_erin_facing_info_at_top.md): summary box + Next line + board card, never a grey brief line
+- [Keep a running test list (10-25)](feedback_keep_running_test_list.md): marketing-agent .claude/docs/test-list.md (one list, all areas, from 10-28), every PR adds checks, real-life cycles, open items in each report
+- [UK time after clocks change (10-25)](feedback_uk_time_after_clocks_change.md): from 25 Oct UK = UTC; don't add an hour
+- [Hub UI: no overexplaining (10-25)](feedback_hub_ui_no_overexplaining.md): only what's needed at that spot; never repeat what's covered elsewhere; no jargon
+- [Serafim Claude note = SQL (10-26)](feedback_serafim_claude_note_is_sql.md): short message for him + cross_agent_notes INSERT for his Claude, both up front; verify by ref_id
+- [Finance category = choice, suggest not enforce (10-27)](feedback_finance_category_choice_not_enforced.md): Set it up in Meta offers both, suggested from the copied ad set
+- [Lead forms: verify number always (10-26)](feedback_lead_forms_verify_number_always.md): is_phone_sms_verify_enabled true, write-only; conditional logic not in API, Ads Manager only
+- [Drop parked items (10-26)](feedback_drop_parked_items.md): once she says leave it / ignore / on my taskboard, never list it again in summaries
+- [Handoff: commit, don't ask (10-26)](feedback_handoff_commit_without_asking.md): commit + push this session's handoff/CHANGELOG myself; she closes sessions without noticing a question
+- [Client site changes = save zip on the job, never a merge (10-26)](feedback_client_site_changes_via_hub_not_merge.md): old repo-built sites (J&B) switch on first save; check source.zip first
+- [Test list at prime + handoff (10-28)](feedback_test_list_in_prime_and_handoff.md): repo file only, counts at every prime/handoff until all ticked; no page; don't rename marketing-sync-meta
+- [Client copy: only if it strengthens (10-29)](feedback_client_copy_only_if_strengthens.md): no accuracy nits or weakening facts on client sites
+- [Daily clean-up at handoff (10-29)](feedback_daily_cleanup_at_handoff.md): first handoff of the day per device clears branches/worktrees/stashes/_deploy/temp/stacked docs; one zsh script for her
+- [Don't relay other sessions (10-29)](feedback_dont_relay_other_sessions.md): only my own work and what it needs from her; others' updates go quietly into the handoff
+- [New worktree needs env link (10-29)](feedback_new_worktree_needs_env_link.md): link node_modules + .env/.env.local from marketing-agent or vitest fails 'supabaseUrl is required'
+- [Browser pane: she types only after my turn (10-30)](feedback_browser_pane_blocks_typing_mid_turn.md): open the sign-in page, end the turn, then she signs in
+- [Creative test needs 2 designs (10-31)](feedback_creative_test_needs_two_designs.md): Hub refuses a one-design new test; joining a running test is fine

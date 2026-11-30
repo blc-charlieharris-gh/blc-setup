@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="-107.06 -107.06 214.12 214.12" width="214.12" height="214.12" xmlns="http://www.w3.org/2000/svg"><defs>
+      
+      
+      
+      
+      
+      
+      <clipPath id="b42cl"><circle r="99"/></clipPath>
+      <mask id="b42a"><circle r="100" fill="#fff"/><circle cx="9" cy="-4" r="95" fill="#000"/></mask>
+      <mask id="b42b"><circle cx="9" cy="7" r="85" fill="#fff"/><circle cx="-3" cy="3" r="82" fill="#000"/></mask>
+    </defs>
+    
+    <circle r="101" fill="#1f9fd8"/>
+    
+    
+    <g transform="scale(.8)" fill="#ffffff">
+      <circle r="100" mask="url(#b42a)"/>
+      <circle cx="9" cy="7" r="85" mask="url(#b42b)"/>
+    </g>
+    <g><path d="M-17.10-14L-17.10 14L-24.30 14L-24.30 2.60L-34.30 2.60L-34.30 14L-41.50 14L-41.50-14L-34.30-14L-34.30-3L-24.30-3L-24.30-14L-17.10-14ZM14.09-14L14.09 14L6.89 14L6.89 2.60L-3.11 2.60L-3.11 14L-10.31 14L-10.31-14L-3.11-14L-3.11-3L6.89-3L6.89-14L14.09-14ZM43.10 8.40L43.10 14L20.90 14L20.90-14L43.10-14L43.10-8.40L28.10-8.40L28.10-3L39.90-3L39.90 2.60L28.10 2.60L28.10 8.40L43.10 8.40Z" fill="#fff"/></g></svg>

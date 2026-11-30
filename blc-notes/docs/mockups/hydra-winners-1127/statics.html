@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Hydra round 2: winning messages, new designs</title><style>
+body{margin:0;background:#eceef0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#14181f}
+main{max-width:1500px;margin:0 auto;padding:26px}h1{font-size:24px;margin:0 0 4px}.sub{color:#5d6673;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}@media (max-width:1150px){.grid{grid-template-columns:repeat(2,1fr)}}
+.card{min-width:0;background:#fff;border:1px solid #dfe3e7;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.num{font-weight:700;font-size:16px}.num span{font-weight:400;color:#5d6673;font-size:13px}
+.st{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#e8f0fe;color:#1a56c4;margin-left:6px}
+.yn{background:#fff8dc;border-left:4px solid #e0a800;padding:6px 10px;font-size:13px;border-radius:4px}
+.frame{width:100%;aspect-ratio:1080/1350;overflow:hidden;border-radius:6px;cursor:zoom-in}.frame .ad{zoom:var(--z,.3)}
+.big{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:9}.big.on{display:flex}.big .ad{zoom:.62}
+body.full .frame{width:1080px;aspect-ratio:auto;overflow:visible}body.full .frame .ad{zoom:1}body.full .grid{display:block}
+.ad{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif}
+.ad .x,.ad .v{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;font-size:24px;font-weight:800;flex:none}
+.ad .c,.ad .cc,.ad .rl,.ad .th{min-width:0;overflow:hidden}.ad .c,.ad .cc{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.ad .rl,.ad .th{white-space:nowrap}
+/* A: dark scorecard */
+.A{background:radial-gradient(1200px 700px at 80% -10%,#123a26 0%,#0b0f0d 55%);color:#fff}
+.A .lg{position:absolute;left:60px;top:58px;width:250px}
+.A .pl{position:absolute;right:60px;top:60px;background:#4ee08a;color:#06120c;font-weight:800;font-size:24px;letter-spacing:1px;text-transform:uppercase;padding:10px 22px;border-radius:40px;white-space:nowrap}
+.A .hl{position:absolute;left:60px;right:60px;top:160px;font-weight:800;font-size:76px;line-height:1.02;letter-spacing:-2px;white-space:nowrap}.A .hl em{font-style:normal;color:#4ee08a}
+.A .tb{position:absolute;left:44px;right:44px;top:400px;display:grid;grid-template-columns:250px 206px 206px 326px;background:#141b17;border:2px solid #24302a;border-radius:28px;overflow:hidden}
+.A .th{padding:26px 14px;font-size:19px;font-weight:700;color:#8fa39a;text-transform:uppercase;letter-spacing:1px;border-bottom:2px solid #24302a}
+.A .th.ih{background:#4ee08a;color:#06120c;font-size:30px;letter-spacing:0;text-transform:none;font-weight:800}
+.A .rl{padding:30px 22px;font-size:30px;font-weight:700;line-height:1.2;border-bottom:2px solid #24302a}
+.A .c{padding:30px 14px;font-size:29px;line-height:1.2;color:#c6d0cb;border-bottom:2px solid #24302a}
+.A .c.ih{background:rgba(78,224,138,.14);color:#fff;font-weight:700}
+.A .x{background:rgba(255,90,90,.15);color:#ff6b6b}.A .v{background:#4ee08a;color:#06120c}
+.A .cta{position:absolute;left:60px;right:60px;top:1000px;background:#4ee08a;color:#06120c;text-align:center;font-weight:800;font-size:44px;padding:30px;border-radius:20px}
+.A .g{position:absolute;left:60px;right:60px;top:1142px;text-align:center;font-size:32px;font-weight:600;color:#cfe9da}
+/* B: Saturday alert */
+.B{background:linear-gradient(180deg,#dfe8f3 0%,#f6f8fb 60%);color:#0f1a33}
+.B .nt{position:absolute;left:90px;right:90px;top:56px;background:rgba(255,255,255,.85);border-radius:34px;padding:26px 30px;display:flex;gap:24px;align-items:center;box-shadow:0 18px 40px rgba(15,26,51,.14);font-size:29px;line-height:1.3}
+.B .ic{width:86px;height:86px;border-radius:20px;background:#0f1a33;display:flex;align-items:center;justify-content:center;flex:none}.B .ic{color:#fff;font-weight:800;font-size:44px}.B .ic b{color:#4ee08a}
+.B .nb{flex:1}.B .nh{display:flex;justify-content:space-between}.B .nh span{color:#6b7790}
+.B .hl{position:absolute;left:60px;right:60px;top:262px;font-weight:900;font-size:88px;line-height:1;letter-spacing:-2.5px;white-space:nowrap}.B .hl em{font-style:normal;color:#ff5a1f}
+.B .tb{position:absolute;left:44px;right:44px;top:478px;display:grid;grid-template-columns:282px 214px 214px 282px;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 14px 34px rgba(15,26,51,.10)}
+.B .th{padding:24px 16px;font-size:22px;font-weight:800;text-transform:uppercase;background:#eef2f7;color:#3b4a66}.B .th.ih{background:#0f1a33;display:flex;align-items:center}.B .th.ih img{width:210px}
+.B .rl{padding:28px 18px;font-size:28px;font-weight:800;line-height:1.2;border-top:2px solid #e8edf3}
+.B .c{padding:28px 12px;font-size:27px;line-height:1.2;border-top:2px solid #e8edf3;color:#3b4a66}
+.B .c.ih{background:#0f1a33;color:#fff;font-weight:700;border-top:2px solid #1d2b4d}
+.B .x{background:#ffe4dc;color:#e5432d}.B .v{background:#2fd17a;color:#fff}
+.B .cta{position:absolute;left:60px;top:1078px;background:#ff5a1f;color:#fff;font-weight:800;font-size:42px;padding:28px 40px;border-radius:22px;box-shadow:0 10px 0 #c8400f;white-space:nowrap}
+.B .g{position:absolute;left:60px;top:1215px;font-size:31px;font-weight:600;color:#3b4a66;white-space:nowrap}
+.B .lg2{position:absolute;right:60px;top:1212px;width:200px}
+/* D: spiky vs steady */
+.D{background:#101a3a;color:#fff}
+.D .lg3{position:absolute;left:60px;top:56px;width:230px}
+.D .hl{position:absolute;left:60px;right:60px;top:130px;font-weight:900;font-size:96px;line-height:1;letter-spacing:-3px;white-space:nowrap}
+.D .hl u{text-decoration:none;color:#2ee88a}
+.D .chart{position:absolute;left:60px;right:60px;top:360px;width:960px;height:110px}
+.D .ck{position:absolute;top:334px;font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:1px;padding:4px 12px;border-radius:8px;white-space:nowrap}
+.D .ckr{left:60px;background:#ff5a5f;color:#fff}.D .ckg{right:60px;top:300px;background:#2ee88a;color:#06120c}
+.D .pt{position:absolute;left:40px;right:40px;top:500px;display:grid;grid-template-columns:186px 236px 226px 310px;gap:14px;align-items:stretch}
+.D .col{background:#1a2650;border-radius:22px;display:flex;flex-direction:column}
+.D .col.ih{background:#2ee88a;color:#06120c}
+.D .lab{display:flex;flex-direction:column}
+.D .ch{height:84px;display:flex;align-items:center;padding:0 18px;font-weight:800;font-size:23px;text-transform:uppercase;letter-spacing:.5px;color:#aab6d8;white-space:nowrap}
+.D .col.ih .ch img{width:200px;filter:brightness(0)}
+.D .cc{height:150px;padding:0 18px;font-size:26px;line-height:1.2;border-top:2px solid #26346a;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}
+.D .lab .cc{border-top:none;font-weight:800;font-size:26px;padding:0 4px;justify-content:center}
+.D .col.ih .cc{border-top:2px solid rgba(6,18,12,.15);font-weight:800}
+.D .x,.D .v{width:34px;height:34px;font-size:20px}.D .x{background:rgba(255,90,95,.18);color:#ff7a7e}.D .v{background:#06120c;color:#2ee88a}
+.D .cta{position:absolute;left:60px;right:60px;top:1072px;background:#2ee88a;color:#06120c;text-align:center;font-weight:900;font-size:44px;padding:28px;border-radius:20px;white-space:nowrap}
+.D .g{position:absolute;left:60px;right:60px;top:1202px;text-align:center;font-size:31px;font-weight:600;color:#cdd6f0;white-space:nowrap}
+</style></head><body><main>
+<h1>Hydra next round, round 3</h1>
+<p class="sub">27 Nov, round 3. A and B approved (A's budget line now "We check and price-qualify"). D redesigned: sans serif, navy, a spiky referrals line against a steady InstallrHub line; row 1 now promises monthly surveys (not 12+ enquiries) and row 2 is "Predictable pipeline?". Click an ad to enlarge.</p>
+<div class="grid"><div class="card"><div class="num">A · Warm Homes Loan, who fills your diary <span>from 79</span><span class="st">Approved, 1 line changed</span></div>
+<div class="yn">Dark InstallrHub house look, table as a scorecard.</div><div class="frame"><div class="ad A">
+ <img class="lg" src="statics/installrhub-logo-white.svg" alt=""><div class="pl">For heat pump &amp; solar installers</div>
+ <div class="hl">Warm Homes Loan is&nbsp;here.<br><em>Who fills your&nbsp;diary?</em></div>
+ <div class="tb"><div class="th"></div><div class="th">Lead broker</div><div class="th">Most agencies</div><div class="th ih"><img src="statics/installrhub-logo-alldark.svg" alt="" style="width:230px"></div><div class="rl">Who calls<br>the enquiry?</div><div class="c"><i class="x">✗</i><span>You do</span></div><div class="c"><i class="x">✗</i><span>You do</span></div><div class="c ih"><i class="v">✓</i><span>Called in<br>five minutes</span></div><div class="rl">Who checks<br>the budget?</div><div class="c"><i class="x">✗</i><span>You do</span></div><div class="c"><i class="x">✗</i><span>You do</span></div><div class="c ih"><i class="v">✓</i><span>We check and<br>price-qualify</span></div><div class="rl">Who books<br>the survey?</div><div class="c"><i class="x">✗</i><span>You do</span></div><div class="c"><i class="x">✗</i><span>You do</span></div><div class="c ih"><i class="v">✓</i><span>We book<br>and confirm</span></div></div>
+ <div class="cta">Book your free demonstration now.</div><div class="g">We guarantee price-qualified surveys every month.</div>
+</div></div></div><div class="card"><div class="num">B · Demand is surging, are you ready? <span>from 62 and the &quot;Get ready for the surge&quot; headline</span><span class="st">Approved</span></div>
+<div class="yn">Saturday-morning enquiry alert on top, then the table. The alert (Sat 08:47, 3 bed semi) is made up, as illustration.</div><div class="frame"><div class="ad B">
+ <div class="nt"><div class="ic">i<b>h</b></div><div class="nb"><div class="nh"><b>New enquiry</b><span>Sat 08:47</span></div><div>Air source heat pump, 3 bed semi. Budget checked.</div></div></div>
+ <div class="hl">Demand is&nbsp;surging.<br><em>Are you&nbsp;ready?</em></div>
+ <div class="tb"><div class="th"></div><div class="th">On your own</div><div class="th">Lead broker</div><div class="th ih"><img src="statics/installrhub-logo-white.svg" alt=""></div><div class="rl">Enquiry on<br>Saturday morning?</div><div class="c"><i class="x">✗</i><span>It goes to<br>voicemail</span></div><div class="c"><i class="x">✗</i><span>Other firms<br>share it</span></div><div class="c ih"><i class="v">✓</i><span>Called within<br>5 minutes</span></div><div class="rl">Who sorts the<br>freebie hunters?</div><div class="c"><i class="x">✗</i><span>You chase<br>them all</span></div><div class="c"><i class="x">✗</i><span>You pay<br>for them</span></div><div class="c ih"><i class="v">✓</i><span>We filter<br>them out</span></div><div class="rl">Survey in<br>the diary?</div><div class="c"><i class="x">✗</i><span>You chase<br>it up</span></div><div class="c"><i class="x">✗</i><span>You follow<br>it up</span></div><div class="c ih"><i class="v">✓</i><span>Booked and<br>confirmed</span></div></div>
+ <div class="cta">Book your free demonstration now. <span>→</span></div><div class="g">We guarantee price-qualified surveys every month.</div>
+ 
+</div></div></div><div class="card"><div class="num">D · Referrals aren&#x27;t a pipeline <span>from the shared text with the most leads</span><span class="st">Redesigned</span></div>
+<div class="yn">Navy, sans serif, a spiky referrals line against a steady InstallrHub line, then the table as cards.</div><div class="frame"><div class="ad D">
+ <img class="lg3" src="statics/installrhub-logo-white.svg" alt="">
+ <div class="hl">Referrals&nbsp;aren't<br><u>a&nbsp;pipeline.</u></div>
+ <svg class="chart" viewBox="0 0 1000 170" preserveAspectRatio="none">
+<polyline points="0,120 60,40 110,150 170,70 220,155 290,30 340,140 400,95 450,160 520,45 570,150 640,80 690,158 760,35 810,140 870,100 930,160 1000,60" fill="none" stroke="#ff5a5f" stroke-width="7" stroke-linejoin="round"/>
+<polyline points="0,150 1000,40" fill="none" stroke="#2ee88a" stroke-width="9" stroke-linecap="round"/>
+</svg><div class="ck ckr">Referrals</div><div class="ck ckg">InstallrHub</div>
+ <div class="pt"><div class="lab"><div class="ch"></div><div class="cc">Steady flow<br>of enquiries?</div><div class="cc">Predictable<br>pipeline?</div><div class="cc">A quiet<br>month?</div></div><div class="col "><div class="ch">Referrals</div><div class="cc"><i class="x">✗</i><span>No idea where<br>the next one's<br>coming from</span></div><div class="cc"><i class="x">✗</i><span>Feast or<br>famine</span></div><div class="cc"><i class="x">✗</i><span>You take<br>the hit</span></div></div><div class="col "><div class="ch">Lead broker</div><div class="cc"><i class="x">✗</i><span>No idea of<br>the quality</span></div><div class="cc"><i class="x">✗</i><span>Volume keeps<br>changing</span></div><div class="cc"><i class="x">✗</i><span>You lose out</span></div></div><div class="col ih"><div class="ch"><img src="statics/installrhub-logo-allwhite.svg" alt=""></div><div class="cc"><i class="v">✓</i><span>Yes, monthly<br>surveys, guaranteed</span></div><div class="cc"><i class="v">✓</i><span>Steady flow,<br>so you can scale</span></div><div class="cc"><i class="v">✓</i><span>We refund<br>or replace</span></div></div></div>
+ <div class="cta">Book your free demonstration now.</div><div class="g">We guarantee price-qualified surveys every month.</div>
+</div></div></div>
+<div class="card"><div class="num">58 · the original <span>the one to beat, stays live in Hydra 3</span></div><div class="yn">For comparison only.</div>
+<div class="frame" style="cursor:default"><img src="src/58.png" style="width:100%;display:block" alt=""></div></div>
+</div></main><div class="big" id="big"></div><script>
+if(location.search.includes('full'))document.body.classList.add('full');
+const fit=()=>{if(document.body.classList.contains('full'))return;document.querySelectorAll('.frame').forEach(f=>{const a=f.querySelector('.ad');if(a)a.style.setProperty('--z',f.clientWidth/1080)})};
+addEventListener('resize',fit);fit();const big=document.getElementById('big');
+document.querySelectorAll('.frame .ad').forEach(a=>a.parentElement.onclick=()=>{big.innerHTML='';const c=a.cloneNode(true);c.style.removeProperty('--z');big.appendChild(c);big.classList.add('on')});
+big.onclick=()=>big.classList.remove('on');</script></body></html>

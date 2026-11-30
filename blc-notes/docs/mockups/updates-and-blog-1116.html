@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Updates and blog decision</title>
+<style>
+  :root { --ink:#0f172a; --muted:#475569; --soft:#64748b; --line:#e2e8f0; --sheet:#f1f5f9; --green:#357539; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--sheet); color:var(--ink); font:14px/1.45 Inter, system-ui, -apple-system, sans-serif; }
+  .wrap { max-width:780px; margin:0 auto; padding:24px 16px; }
+  h1 { font-size:20px; margin:0; font-weight:600; }
+  .sub { color:var(--muted); margin:4px 0 0; }
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 20px; }
+  .tab { border:1px solid var(--line); background:#fff; color:#334155; border-radius:8px; padding:7px 12px; font:500 13px Inter, system-ui, sans-serif; cursor:pointer; }
+  .tab.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:16px; }
+  .hidden { display:none; }
+  .eyebrow { font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--soft); font-weight:600; margin:0 0 8px; }
+  .strip { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .chip { border-radius:999px; padding:4px 10px; font-size:12px; font-weight:600; }
+  .amberc { background:#fef3c7; color:#92400e; }
+  .greenc { background:#dcfce7; color:#166534; }
+  .greyc { background:#f1f5f9; color:#475569; }
+  .group { border:1px solid var(--line); border-radius:12px; margin-bottom:12px; overflow:hidden; }
+  .ghead { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; background:#f8fafc; border-bottom:1px solid var(--line); }
+  .gtitle { font-weight:600; display:flex; align-items:center; gap:8px; }
+  .dot { width:10px; height:10px; border-radius:3px; display:inline-block; }
+  .row { padding:10px 12px; border-bottom:1px solid #f1f5f9; display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+  .row:last-child { border-bottom:0; }
+  .what { min-width:0; }
+  .meta { font-size:12px; color:var(--soft); }
+  .pill { font-size:12px; border-radius:6px; padding:2px 8px; white-space:nowrap; font-weight:500; }
+  .need { background:#fffbeb; color:#92400e; border:1px solid #fde68a; }
+  .done { background:#f0fdf4; color:#166534; }
+  .read { background:#f1f5f9; color:#475569; }
+  .btn { background:var(--green); color:#fff; border:0; border-radius:8px; padding:6px 11px; font:500 12px Inter, system-ui, sans-serif; cursor:pointer; }
+  .btn2 { background:#fff; color:#334155; border:1px solid var(--line); border-radius:8px; padding:6px 11px; font:500 12px Inter, system-ui, sans-serif; cursor:pointer; }
+  .note { font-size:12px; color:var(--muted); }
+  .fold { padding:10px 12px; font-size:12px; color:#0369a1; }
+  .foot { font-size:12px; color:var(--soft); margin-top:10px; }
+  .action { border:1px solid #fde68a; background:#fffbeb; border-radius:12px; padding:12px; }
+  .opts { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .jobline { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid #f1f5f9; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  td, th { text-align:left; padding:6px 8px; border-bottom:1px solid #f1f5f9; }
+  th { font-size:12px; color:var(--soft); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Client updates + blog decision (mock-up)</h1>
+  <p class="sub">Each button is a view.</p>
+  <div class="tabs">
+    <button class="tab" data-v="updates">1. Updates tab, things open</button>
+    <button class="tab" data-v="clear">2. Updates tab, all dealt with</button>
+    <button class="tab" data-v="blog">3. Blog not decided (Infused)</button>
+    <button class="tab" data-v="who">4. Who has an undecided blog today</button>
+  </div>
+
+  <!-- 1 -->
+  <section class="card view" data-view="updates">
+    <p class="eyebrow">Infused Solar · Updates</p>
+    <div class="strip">
+      <span class="chip amberc">2 need resolving</span>
+      <span class="chip greenc">5 dealt with</span>
+      <span class="chip greyc">3 survey feedback to read</span>
+    </div>
+
+    <div class="group">
+      <div class="ghead"><span class="gtitle"><span class="dot" style="background:#2563eb"></span>For a Crew build</span><span class="pill need">1 needs resolving</span></div>
+      <div class="row"><div class="what"><div>Website: they answered a question (blog)</div><div class="meta">14 Nov · "With a blogging app: Soro. Talk to me about hosting."</div></div><button class="btn">Open and resolve</button></div>
+      <div class="row"><div class="what"><div>Social: change to their cover photo</div><div class="meta">10 Nov · resolved by Erin, 11 Nov</div></div><span class="pill done">Dealt with</span></div>
+    </div>
+
+    <div class="group">
+      <div class="ghead"><span class="gtitle"><span class="dot" style="background:#7c3aed"></span>Support request (from their Hub page)</span><span class="pill need">1 needs resolving</span></div>
+      <div class="row"><div class="what"><div>"Can you change the phone number on the site?"</div><div class="meta">15 Nov</div></div><button class="btn">Open and resolve</button></div>
+    </div>
+
+    <div class="group">
+      <div class="ghead"><span class="gtitle"><span class="dot" style="background:#0d9488"></span>Feedback they sent</span><span class="pill done">All dealt with</span></div>
+      <div class="row"><div class="what"><div>Website preview feedback, 3 notes</div><div class="meta">8 Nov · resolved by Charlie, 9 Nov</div></div><span class="pill done">Dealt with</span></div>
+      <div class="row"><div class="what"><div>Photos: they sent 12 from their page</div><div class="meta">6 Nov · resolved by Erin, 7 Nov</div></div><span class="pill done">Dealt with</span></div>
+    </div>
+
+    <div class="group">
+      <div class="ghead"><span class="gtitle"><span class="dot" style="background:#ea580c"></span>Added by us</span><span class="pill done">All dealt with</span></div>
+      <div class="row"><div class="what"><div>Email logged: "new accreditations attached"</div><div class="meta">4 Nov · added by Charlie · resolved 4 Nov</div></div><span class="pill done">Dealt with</span></div>
+      <div class="row"><div class="what"><div>Sale won: Social management</div><div class="meta">2 Nov · resolved by Charlie</div></div><span class="pill done">Dealt with</span></div>
+    </div>
+
+    <div class="group">
+      <div class="ghead"><span class="gtitle"><span class="dot" style="background:#94a3b8"></span>Survey feedback</span><span class="pill read">To read, nothing to resolve</span></div>
+      <div class="row"><div class="what"><div>Week to 14 Nov: 4 surveys marked</div><div class="meta">2 good, 1 no-show, 1 wrong area · filled in 15 Nov</div></div><span class="pill read">Read</span></div>
+      <div class="fold">Older weeks (2) ▾</div>
+    </div>
+
+    <p class="foot">Groups that need resolving go to the top; groups that are all dealt with fold down to one line once you've looked. Survey feedback is always last and never counts as something to resolve. "Still waiting on them" (questions we asked) and the Ask / log an email box stay below, as now.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="card view hidden" data-view="clear">
+    <p class="eyebrow">Gas Worx · Updates</p>
+    <div class="strip">
+      <span class="chip greenc">Everything dealt with</span>
+      <span class="chip greyc">1 survey feedback to read</span>
+    </div>
+    <div class="group"><div class="ghead"><span class="gtitle"><span class="dot" style="background:#2563eb"></span>For a Crew build</span><span class="pill done">All dealt with (6) ▸</span></div></div>
+    <div class="group"><div class="ghead"><span class="gtitle"><span class="dot" style="background:#7c3aed"></span>Support request</span><span class="pill done">All dealt with (1) ▸</span></div></div>
+    <div class="group"><div class="ghead"><span class="gtitle"><span class="dot" style="background:#0d9488"></span>Feedback they sent</span><span class="pill done">All dealt with (3) ▸</span></div></div>
+    <div class="group"><div class="ghead"><span class="gtitle"><span class="dot" style="background:#ea580c"></span>Added by us</span><span class="pill done">All dealt with (2) ▸</span></div></div>
+    <div class="group">
+      <div class="ghead"><span class="gtitle"><span class="dot" style="background:#94a3b8"></span>Survey feedback</span><span class="pill read">To read</span></div>
+      <div class="row"><div class="what"><div>Week to 14 Nov: 6 surveys marked</div><div class="meta">filled in 15 Nov</div></div><span class="pill read">Read</span></div>
+    </div>
+    <p class="foot">One glance: the green chip says nothing is waiting on us. A group with nothing open shows as one closed line you can open.</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="card view hidden" data-view="blog">
+    <p class="eyebrow">Infused Solar · Builds</p>
+    <div class="jobline"><span>Website</span><span><span class="pill done">Done</span> <span class="pill need">Blog not decided</span></span></div>
+    <div class="jobline" style="border:0"><span>Social</span><span class="pill done">Done</span></div>
+    <p class="note" style="margin:6px 0 14px">The site is finished and hosted, but the job stays on the board (Live column, with this badge) until the blog is decided.</p>
+
+    <p class="eyebrow">Actions · for the site owner (Charlie or Erin)</p>
+    <div class="action">
+      <div style="font-weight:600">Infused Solar: what are we doing with their blog?</div>
+      <div class="note" style="margin-top:2px">Their old site had 9 blog posts (they came across). They said: "With a blogging app: Soro. Talk to me about hosting." Nothing decided yet.</div>
+      <div class="opts">
+        <button class="btn">Show their Soro posts on the site</button>
+        <button class="btn2">We'll write their blog</button>
+        <button class="btn2">No new posts</button>
+        <button class="btn2">They post on their own host</button>
+      </div>
+      <div class="note" style="margin-top:8px">Pressing one records it on the job's Their blog step, clears this card and the badge. "Still chasing" snoozes it a week.</div>
+    </div>
+    <p class="foot">Same card wherever a site had blog posts or a Blog page and no choice is recorded: before or after hand-over, hosted or not. It shows on Actions and on the job's own page, not as a sales card.</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="card view hidden" data-view="who">
+    <p class="eyebrow">Sites with a blog and nothing decided (live data, 16 Nov)</p>
+    <table>
+      <tr><th>Client</th><th>Site</th><th>Their answer</th></tr>
+      <tr><td>Infused Solar</td><td>Hosted, done</td><td>Soro, talk to me about hosting</td></tr>
+      <tr><td>Helix Power</td><td>Hosted, at preview</td><td>Talk to me about your weekly blog</td></tr>
+      <tr><td>Castle Eco</td><td>Hand-over, at preview</td><td>Talk to me about your weekly blog</td></tr>
+      <tr><td>Harvard Heating</td><td>Hand-over, deployed</td><td>No answer yet</td></tr>
+      <tr><td>SWH</td><td>Hand-over, at preview</td><td>No answer yet</td></tr>
+    </table>
+    <p class="foot">Gas Worx is decided (Soro feed), so no card. These five would each get one card.</p>
+  </section>
+</div>
+<script>
+  var tabs = document.querySelectorAll('.tab');
+  function show(v) {
+    document.querySelectorAll('.view').forEach(function (s) { s.classList.toggle('hidden', s.dataset.view !== v); });
+    tabs.forEach(function (t) { t.classList.toggle('on', t.dataset.v === v); });
+  }
+  tabs.forEach(function (t) { t.onclick = function () { show(t.dataset.v); }; });
+  show('updates');
+</script>
+</body>
+</html>

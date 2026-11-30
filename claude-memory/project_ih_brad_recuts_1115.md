@@ -17,7 +17,7 @@ Findings:
 - Brad Clark is the speaker in MOF-VIDEO3-11, 13-17, 20-27, the YT clips and the Warm Homes webinar (src 3, 85 min). MOF18/19 are a client podcast, MOF1/12 another person, TOF15/16/20 not Brad.
 - Webinar deck names the call "Growth Session": "Free, 30 minutes, one to one". Late webinar slides show a QR code and "offer ends Friday 6 Nov": cover them.
 
-Built (drafts, Brad's real voice, existing music from videos-for-charlotte/new-angles-1114/music, no paid tools): youtubevideos/reedit/out/IH re-cut 01-06. Files: `_work/spec_reedit.json` + `reedit_render.py` (webinar re-cuts), `cut_short.py` (re-order vertical shorts + hook headline), `finish.py` (3s Growth Session card, slide cover, music bed, -14 LUFS), `snap.py` (snap cuts to quiet gaps).
+Built (drafts, Brad's real voice, existing music (now in ~/.claude/skills/ih-video-ads/music; new-angles-1114 deleted 23 Nov), no paid tools): youtubevideos/reedit/out/IH re-cut 01-06. Files: `_work/spec_reedit.json` + `reedit_render.py` (webinar re-cuts), `cut_short.py` (re-order vertical shorts + hook headline), `finish.py` (3s Growth Session card, slide cover, music bed, -14 LUFS), `snap.py` (snap cuts to quiet gaps).
 
 Gotcha: whisper-cli word times on the long webinar drift up to ~1.5s, and short-window times are loose too. Snap cuts to RMS gaps and always re-transcribe the finished cut to check the first/last words.
 

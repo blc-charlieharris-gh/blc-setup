@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pick 5 for the test</title>
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#16201a;--mute:#66706a;--line:#dde2de;--green:#2f8f4e;--pick:#e9f6ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121614;--card:#1b211e;--ink:#e8ece9;--mute:#9aa49e;--line:#2c3430;--pick:#173322}}
+:root[data-theme="dark"]{--bg:#121614;--card:#1b211e;--ink:#e8ece9;--mute:#9aa49e;--line:#2c3430;--pick:#173322}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,sans-serif}
+header{position:sticky;top:0;background:var(--bg);padding:16px 20px 10px;border-bottom:1px solid var(--line);z-index:2}
+h1{margin:0 0 4px;font-size:20px}
+p{margin:0;color:var(--mute)}
+#picked{margin-top:8px;font-weight:600}
+h2{font-size:15px;margin:22px 20px 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding:0 20px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;position:relative}
+.card.on{border-color:var(--green);background:var(--pick)}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#eee}
+.b{padding:8px 10px 10px}
+.n{font-weight:600}
+.s{color:var(--mute);font-size:13px;margin-top:3px}
+.tag{position:absolute;top:8px;left:8px;background:#000a;color:#fff;font-size:12px;padding:2px 7px;border-radius:5px}
+.tick{position:absolute;top:8px;right:8px;background:var(--green);color:#fff;font-weight:700;width:26px;height:26px;border-radius:50%;display:none;align-items:center;justify-content:center}
+.card.on .tick{display:flex}
+.good{color:var(--green);font-weight:600}
+</style></head><body>
+<header><h1>Pick 5 ads for the webinar creative test</h1>
+<p>New ad set, £100 a day today and tomorrow, all of it in Meta's creative test, split evenly between the 5. Results are everything since the campaign started (sign-ups = webinar registrations), then today.</p>
+<div id="picked">Picked 0 of 5</div></header>
+<h2>New: past winners, dates updated</h2><div class="grid" id="new"></div>
+<h2>Current webinar ads, best cost per sign-up first</h2><div class="grid" id="cur"></div>
+<script>
+const picked = new Set();
+fetch('ads.json').then(r => r.json()).then(ads => {
+  const money = n => '£' + Math.round(n);
+  const card = a => {
+    const d = document.createElement('div'); d.className = 'card';
+    const each = a.su ? `<span class="good">${money(a.spend / a.su)} each</span>` : 'no sign-ups';
+    d.innerHTML = `${a.video ? '<span class="tag">Video</span>' : ''}<span class="tick">✓</span><img src="${a.img}" alt="">
+      <div class="b"><div class="n">${a.name}</div>
+      <div class="s">${money(a.spend)} spent, ${a.su} sign-up${a.su === 1 ? '' : 's'}, ${each}</div>
+      <div class="s">Today: ${money(a.tspend)}, ${a.tsu} sign-up${a.tsu === 1 ? '' : 's'}</div></div>`;
+    d.onclick = () => {
+      if (picked.has(a.name)) picked.delete(a.name); else if (picked.size < 5) picked.add(a.name); else return;
+      d.classList.toggle('on', picked.has(a.name));
+      document.getElementById('picked').textContent = `Picked ${picked.size} of 5` + (picked.size ? ': ' + [...picked].map(x => x.split(' ')[0]).join(', ') : '');
+    };
+    return d;
+  };
+  const rate = a => a.su ? a.spend / a.su : 1e9 - a.spend;
+  ads.filter(a => a.name.startsWith('PW')).forEach(a => document.getElementById('new').appendChild(card(a)));
+  ads.filter(a => !a.name.startsWith('PW')).sort((x, y) => rate(x) - rate(y)).forEach(a => document.getElementById('cur').appendChild(card(a)));
+});
+</script></body></html>

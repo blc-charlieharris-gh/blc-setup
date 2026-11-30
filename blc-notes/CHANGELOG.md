@@ -1,5 +1,42 @@
 # Changelog
 
+## 2026-11-26 (25 Nov webinar: attendance, replay, after broadcasts)
+
+### InstallrHub webinar
+- Replay cut and re-saved (779MB, 1h11), live on the event as https://youtu.be/R5FA0a5yQ2Q (open 168 hours).
+- Attendance tagged from the Meet log (pitch at 40 min): 44 sign-ups came, 76 no-shows, 10 new people added, 56 to Meta's past attendees list.
+- Four after broadcasts launched 26 Nov, all stopping on booking. [project: blc]
+
+## 2026-11-23 (Everflow, Heatwise, client-card ad pickers)
+
+### Clients
+- Everflow GBP: invites were Business Manager, not the profile; asked David to add access@installrhub.com on the profile.
+- Heatwise renamed Heat Wise Innovations Ltd; new onboarding link live with saved answers; 10-survey order recorded (£2,000, 23 Nov).
+- set_direct_booking NM code bug found (Heatwise + Smart Energie stuck); sent to Serafim.
+
+### Hub
+- #3670 client-card ad pickers hide other clients' own ads (read owner_company_id + task_id). Live, checked on Everflow. [project: marketing-agent]
+
+## 2026-11-20 (25 Nov webinar ads: plan, Surveys off, retargeting)
+
+### Ads / InstallrHub webinar
+- Daily plan £500 to £1,000 up to 5pm 25 Nov (about £5,000), run nightly by meta-access/webinar-budget-ramp.py.
+- Surveys ad set paused (3 sign-ups at £75); its share moved to Nationals and Masterclass.
+- New retargeting campaign 120251309390200731: warm installers, widening off, 8 reused ads, £60/day inside the same plan.
+- Webinar statics and B-roll in the Creative Library; 6 videos still to upload; copy in Elements as 25 Nov sets. [project: blc]
+
+## 2026-11-20 (webinar emails: light for demo bookers)
+
+### Hub / Nurture
+- Steps can be ticked "Demo bookers get this too": anyone with a demo booked gets only the ticked webinar emails (25 Nov: You're in, day before, one hour before). Live: #3629, SQL 20261120150000, nurture-run v101. The 2 demo bookers from this morning moved to Tuesday by SQL. [project: blc]
+
+## 2026-11-17 (InstallrHub ads: copy, statics, videos, Hydra live)
+
+### Ads / InstallrHub
+- Stats re-signed off; FACTS.md and the shared installrhub copy updated (national installer 14+ a week under £60, Brad's ads wording, off-gas on oil).
+- Statics 03, 05, 06, 07 and 50 updated in the Hub (now 71-75); 9 final videos in as 76-84; 46 and 47 restored; library = 29 ads.
+- Hydra rebuilt (3 ad sets x 29 ads, 45 old ads deleted) and switched on at £300/day, form INSTALLRHUB-DTO-V5; CRM/website events dataset ticked on all 87 ads. [project: blc]
+
 ## 2026-11-14 (InstallrHub statics, copy, team page)
 
 ### Ads / InstallrHub

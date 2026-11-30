@@ -1,15 +1,17 @@
 ---
 name: reference-openrouter-key-location
-description: "Local OpenRouter key lives in ~/code/BLC/.env.local (OPENROUTER_API_KEY); was dead (401 \"User not found\") on 2026-09-30, needs a fresh one from Serafim"
+description: "Two OpenRouter accounts (11-20): main org (Vercel + Mac key) and a second one behind the Supabase secret (media-mcp, hub-call-summaries); merge planned at next top-up"
 metadata:
   node_type: memory
   type: reference
-  originSessionId: c9743f89-10d9-4cb9-9a11-64461f10cc18
-  modified: 2026-10-02T14:40:15.610Z
+  originSessionId: 09f585dc-63dd-4fb7-b1e8-6bb1b3af106e
+  modified: 2026-11-20T08:47:38.556Z
 ---
 
-The only local OpenRouter key is `OPENROUTER_API_KEY` in `~/code/BLC/.env.local` (workspace root, not a repo). marketing-agent's `.env.local` has it blank because it's a Sensitive Vercel var; Hub/Supabase copies are write-only.
+As of 2026-11-20 there are TWO OpenRouter accounts, so Charlotte's boss was checking/topping up both:
+- **Main org** (org id starts `org_3LHDOK`): the key in `~/code/BLC/.env.local` (`OPENROUTER_API_KEY`, quoted, strip trailing literal `\n`) is the SAME key as Vercel's (identical usage). Key has a $250/month cap; account had $180 bought, ~$34.49 left on 11-20. Check with `/api/v1/credits` and `/api/v1/key`.
+- **Second account**: Supabase secret `OPENROUTER_API_KEY`, read by media-mcp (Erin's videos/pictures) and hub-call-summaries. Can't be read back. Hit 402 "exceeds your available credits" 19 Nov 11:18 (Erin saw ~$1.80). Boss topped it up 11-20.
 
-Still 401 on 2026-10-02 (wanted for GPT rewrites of Harvard's area pages; Charlotte asked Serafim for a new key with a spend limit). website-factory/config.json does not exist on the Mac. On 2026-09-30 that local key returned 401 "User not found" from `openrouter.ai/api/v1/key` (revoked or account removed). Charlotte has no OpenRouter login; Serafim issues keys. When a new one arrives, replace the line in that file.
+**Agreed plan, do it at the next top-up:** boss makes a key called "Hub Supabase" on the main org and sends it to Charlotte privately; she pastes it over the Supabase secret; Claude then runs a cheap media-mcp test (account-level model/privacy settings differ per account). Ask Serafim whether the app uses OpenRouter and which account. Then only the main org gets topped up. Top-up page: openrouter.ai/settings/credits (pick the org in the top-left switcher).
 
-Used by `meta-access/outputs/gasworx-video/gen_music.py` (Lyria 3 music for ads, see [[project-gasworx-video-montage]]). Never grep the filesystem for keys: the auto-mode classifier blocks it as credential exploration; ask Charlotte where the key is.
+Used by `meta-access/outputs/gasworx-video/gen_music.py` (Lyria music). Never grep the filesystem for keys (the classifier blocks it as credential exploration).

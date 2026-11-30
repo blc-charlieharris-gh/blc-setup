@@ -1,0 +1,126 @@
+<title>InstallrHub Ad Stats Sign-off</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* Layout: one reading column, a decisions panel up top, then grouped rows each with a tick / amend control */
+:root{
+  --bg:#f4f6f8;--card:#ffffff;--fg:#141a22;--mut:#5a6573;--line:#dfe4ea;--soft:#eef1f5;
+  --accent:#1f5fbf;--ok:#11743b;--okb:#e3f4ea;--chg:#b3261e;--chgb:#fbe9e7;--chk:#8a5a00;--chkb:#fff4d4;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--disp:"Space Grotesk","Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1318;--card:#171d24;--fg:#e8edf3;--mut:#9aa6b4;--line:#2a333d;--soft:#1e252e;
+  --accent:#7aa9f0;--ok:#6fd49a;--okb:#16301f;--chg:#f2998f;--chgb:#3a1b18;--chk:#f0c766;--chkb:#33290f;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1318;--card:#171d24;--fg:#e8edf3;--mut:#9aa6b4;--line:#2a333d;--soft:#1e252e;
+  --accent:#7aa9f0;--ok:#6fd49a;--okb:#16301f;--chg:#f2998f;--chgb:#3a1b18;--chk:#f0c766;--chkb:#33290f;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--font)}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:700 28px/1.2 var(--disp);margin:0 0 6px;text-wrap:balance}
+h2{font:700 19px/1.3 var(--disp);margin:34px 0 12px;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 6px;max-width:68ch}
+.who{font-size:13px;color:var(--mut);margin:0 0 18px}
+.panel{background:var(--chkb);border:1px solid color-mix(in srgb,var(--chk) 35%,transparent);border-radius:10px;padding:16px 18px}
+.panel ol{margin:8px 0 0;padding-left:20px;display:grid;gap:8px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);color:var(--mut);font-size:12px;letter-spacing:.03em;text-transform:uppercase}
+.list{display:grid;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px}
+.top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.name{font-weight:700}
+.chip{font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:99px}
+.c-ok{background:var(--okb);color:var(--ok)}.c-chg{background:var(--chgb);color:var(--chg)}.c-chk{background:var(--chkb);color:var(--chk)}
+.says{margin:0;min-width:0}
+.says q{quotes:"\201C" "\201D";font-style:italic}
+.note{margin:0;color:var(--mut);font-size:14px}
+.note b{color:var(--fg)}
+.act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:600 13px var(--font);border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--fg);padding:7px 12px;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on-ok{background:var(--okb);color:var(--ok);border-color:var(--ok)}
+button.on-am{background:var(--chgb);color:var(--chg);border-color:var(--chg)}
+button.save{background:var(--accent);color:var(--card);border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+textarea{width:100%;box-sizing:border-box;min-height:64px;font:14px/1.45 var(--font);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical}
+.amend{display:grid;gap:6px}
+.votes{display:grid;gap:4px;font-size:13px}
+.vote{color:var(--mut)}
+.vote .s-ok{color:var(--ok);font-weight:600}.vote .s-am{color:var(--chg);font-weight:600}
+.vote .txt{color:var(--fg)}
+.status{font-size:13px;color:var(--mut)}
+td.nu{color:var(--mut)}
+.tally{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<h1>InstallrHub ad stats sign-off</h1>
+<p class="sub">These are the stats and claims we want to use across our ads, with where each one comes from. If you don't agree with any of them, or think one should be worded differently, let Charlotte know.</p>
+<h2>How we'll pair them, ad by ad</h2>
+<p class="sub">Each row is one ad. Each cell is exactly what that ad says about that client. NIBE is never named in the ads: they're always “a national installer we work with”.</p>
+<div class="tbl"><table>
+<tr><th>Ad</th><th>LJP</th><th>GasWorx</th><th>NIBE (as “a national installer”)</th></tr>
+<tr><td><b>Video 01 Capacity Trap</b></td><td>£67k won in the few weeks they've been with us, and win 56% of the jobs they quote</td><td>Averaging 8 surveys a week, and £10 back for every £1 they spend</td><td>Averaging 14+ surveys a week, at £36 per booked survey</td></tr>
+<tr><td><b>Video 02 Warm Homes Loan</b></td><td>£67k won in the few weeks they've been with us, and hiring engineers (Sophie's clip)</td><td>£58k won so far, and hiring a sales rep (Stuart's clip)</td><td class="nu">Not used</td></tr>
+<tr><td><b>Video 03 Burned Before</b></td><td>£67k won, win 56% of the jobs they quote, and hiring engineers (Sophie's clip)</td><td>Averaging 8 surveys a week, and hiring a sales rep (Stuart's clip)</td><td>Averaging 14+ surveys a week, at £36 per booked survey</td></tr>
+<tr><td><b>Video 04 Social Proof 2027</b></td><td>6+ surveys a week, and £15 back for every £1 they spend</td><td>£58k won so far</td><td>Averaging 14+ surveys a week</td></tr>
+<tr><td><b>Video 05 Case Study</b></td><td>The £14,188 job, then £67k won in the few weeks they've been with us, and win 56% of the jobs they quote</td><td>Hiring a sales rep, and averaging 8 surveys a week</td><td class="nu">Not used</td></tr>
+<tr><td><b>Video 06 Case Studies (Brad)</b></td><td>£67k won, and 56% of quoted jobs won</td><td>£58k won so far</td><td class="nu">Not used</td></tr>
+<tr><td><b>Video 11 Chicken &amp; Egg Hiring</b></td><td>£67k won in the few weeks they've been with us, and hiring engineers (Sophie's clip)</td><td>£58k won so far, and now hiring (Stuart's clip)</td><td>Averaging 14+ surveys a week</td></tr>
+<tr><td><b>Videos 07 and 08 (Brad)</b></td><td class="nu">Not used</td><td class="nu">Not used</td><td class="nu">Not used</td></tr>
+<tr><td><b>Static 04 Vanity metrics</b></td><td>15 surveys in the last 14 days, £48 per survey, 56%+ of quoted jobs won, hiring engineers (shown as “a real live installer”)</td><td class="nu">Not used</td><td class="nu">Not used</td></tr>
+<tr><td><b>Statics 06 and 07</b></td><td>£67k won so far, and hiring engineers to keep up with demand</td><td>£58k won so far, and hiring a sales rep to keep up with demand</td><td class="nu">Not used</td></tr>
+<tr><td><b>Other statics</b></td><td class="nu">Not used</td><td class="nu">Not used</td><td class="nu">Not used</td></tr>
+<tr><td><b>Meta copy (on every ad)</b></td><td>Text 1: £67k won, and win 56% of the jobs they quote. Text 3: the £14,188 job</td><td class="nu">Not used</td><td class="nu">Not used</td></tr>
+</table></div>
+<p class="sub" style="margin-top:12px">Also in the ads (not client results): 2,000+ surveys this year (01, 02), 150+ installers (04, statics, copy), 12+ surveys a month guaranteed (11, statics, copy), five-minute calls (most ads), the Warm Homes Loan amounts and the 10x line (02, static 08).</p>
+
+<h2>More client results we could mix in</h2>
+<p class="sub">So the ads don't keep showing the same two clients. Each ad would use one or two of these instead of LJP or GasWorx.</p>
+<div class="tbl"><table>
+<tr><th>Client</th><th>What we'd say</th><th>Where it comes from</th></tr>
+<tr><td><b>Madola Energy (or “an installer” if they'd rather not be named)</b></td><td>“Madola signed a £12k job four days after the enquiry came in, in their first three weeks with us.”</td><td>Hub: enquiry 10 Nov, survey booked the same day, marked won 14 Nov at £12,000. Their first survey with us was booked 27 Oct.</td></tr>
+<tr><td><b>NIBE (as “a national installer”)</b></td><td>“A national installer we work with is averaging 14+ surveys a week.”</td><td>Already on this page. Using it in more ads gives a third result without a name.</td></tr>
+<tr><td><b>Our heat pump installers (average)</b></td><td>“Last week our heat pump installers averaged £47 per booked survey. At £2,500 margin an install, that's break-even at under 2% of surveys closed (1 in 53). Close 1 in 5 and every £1 brings back over £10.”</td><td>Hub, 10 to 16 Nov: ad spend for our 4 heat pump installers (LJP, GasWorx, NIBE, Elect) was £1,867 for 40 booked surveys = £46.70 each. £2,500 margin is an example figure. 20% close: £500 margin per survey against £46.70 = £10.70 per £1. Our fee isn't included.</td></tr>
+<tr><td><b>Harvard Renewables (clip)</b></td><td>On camera: “They've been our best leads since we started.”</td><td>Existing client clip, already used in video 03. Could go in more ads.</td></tr>
+<tr><td><b>HQ Group (clip)</b></td><td>On camera: “more than 700 installs… doubled” their volume compared with other companies.</td><td>Existing client clip, used in video 06. Could go in more ads.</td></tr>
+</table></div>
+
+<h2>Every stat and where it comes from</h2>
+<div id="groups"></div>
+</div>
+
+<script>
+const ITEMS = [
+ {g:"LJP Plumbing & Heating", id:"l-won", says:"LJP have won £67k of jobs in the few weeks they've been with us.", src:"Jobs LJP have marked won in the Hub (£25,185 quoted), with the £9k or £7.5k Boiler Upgrade grant added back on each, as they quote without it. They started with us at the end of August."},
+ {g:"LJP Plumbing & Heating", id:"l-close", says:"LJP win 56% of the jobs they quote.", src:"Hub: LJP have won 5 of the 9 quotes that have been decided either way. 15 more are still waiting on the homeowner."},
+ {g:"LJP Plumbing & Heating", id:"l-week", says:"LJP are averaging 6+ surveys booked a week.", src:"Hub bookings, last 2 weeks (3 to 16 Nov): 13 surveys, so 6.5 a week. 7 and 6 in each week."},
+ {g:"LJP Plumbing & Heating", id:"l-roi", says:"LJP get £15 back for every £1 they spend.", src:"£67.2k won divided by their ad spend in the Hub (£4,382 from 12 Aug to 17 Nov)."},
+ {g:"LJP Plumbing & Heating", id:"l-hire", says:"LJP are hiring more engineers to keep up with demand.", src:"Sophie at LJP, in our 12 Nov catch-up call: \u201cwe probably need to employ a few more now\u201d."},
+ {g:"LJP Plumbing & Heating", id:"l-job", says:"One of our ads brought LJP a £14,188 air source heat pump job.", src:"Hub record for the job: enquired 4 Sep from our ad, survey 8 Oct, signed 20 Oct for £14,188 (£5,188 plus the £9,000 grant)."},
+ {g:"LJP Plumbing & Heating", id:"l-48", says:"15 qualified surveys booked in the last 14 days, at £48 per price-qualified survey. Shown as \u201cBased on a real live installer\u201d.", src:"LJP's ad spend in the Hub for the 14 days to 16 Nov (£723), divided by the 15 surveys booked in that time."},
+ {g:"GasWorx", id:"g-won", says:"GasWorx have won £58k of jobs so far.", src:"Hub: 3 jobs GasWorx marked won (£44.1k) plus 1 lost only because they had no capacity to fit it, which we count as won."},
+ {g:"GasWorx", id:"g-roi", says:"GasWorx get £10 back for every £1 they spend.", src:"£58.8k won divided by their ad spend in the Hub (£5,869 from 11 Aug to 17 Nov)."},
+ {g:"GasWorx", id:"g-hire", says:"GasWorx are hiring a sales rep to keep up with demand.", src:"Stuart at GasWorx, on camera: hiring \u201csomeone to tackle the local sales\u201d and \u201canother engineer\u201d."},
+ {g:"GasWorx", id:"g-week", says:"GasWorx are averaging 8 surveys booked a week, with 10 booked in the last week.", src:"Hub bookings, last 2 weeks (3 to 16 Nov): 16 surveys, so 8 a week. 10 in the last 7 days (10 to 16 Nov). Not cancelled."},
+ {g:"NIBE (named in ads as \u201ca national installer\u201d, not NIBE)", id:"n-week", says:"A national installer we work with is averaging 14+ surveys booked a week, with 19 booked in the last week.", src:"NIBE in the Hub, last 2 weeks (3 to 16 Nov): 29 surveys, so 14.5 a week. 19 in the last 7 days. Not cancelled."},
+ {g:"NIBE (named in ads as \u201ca national installer\u201d, not NIBE)", id:"n-cps", says:"A national installer we work with gets booked surveys for £36 each.", src:"NIBE's ad spend in the Hub for 10 to 16 Nov (£687) divided by the 19 surveys booked. Over the last 2 weeks it averages £56 (£1,610 for 29). Our fee isn't included."},
+ {g:"NIBE (named in ads as \u201ca national installer\u201d, not NIBE)", id:"n-brand", says:"Only if NIBE give written permission: \u201cTrusted by NIBE, one of Europe's biggest heat pump makers.\u201d", src:"NIBE GB is a client (their Green Heat Pumps ads, surveys booked for their installers). Without their permission we won't use their name anywhere."},
+ {g:"InstallrHub", id:"c-150", says:"We've served 150+ renewable installers.", src:"Charlotte's figure for installers we've worked with."},
+ {g:"InstallrHub", id:"c-2000", says:"Over 2,000 surveys booked this year.", src:"Hub: 2,056 surveys booked in 2026 so far. That includes ones later cancelled (1,771 without them)."},
+ {g:"InstallrHub", id:"c-10k", says:"Over 10,000 surveys booked in the last 4 years.", src:"Charlotte's figure for the last 4 years."},
+ {g:"InstallrHub", id:"c-12", says:"12+ qualified surveys a month, guaranteed in writing.", src:"Our written guarantee in the client agreement."},
+ {g:"InstallrHub", id:"c-replace", says:"Surveys that can't be quoted are replaced.", src:"Our written guarantee in the client agreement."},
+ {g:"InstallrHub", id:"c-refund", says:"Miss the guarantee and we refund it.", src:"Charlotte's own ad copy: miss the guarantee and we refund the difference or fund replacement surveys."},
+ {g:"InstallrHub", id:"c-5min", says:"We call every enquiry within five minutes.", src:"Our call team's process. Every enquiry is called within five minutes."},
+ {g:"InstallrHub", id:"c-avg", says:"Results like these are about average for our installers.", src:"From the copy. LJP and GasWorx are the two results we can show, so this needs the team to agree it's true across clients."},
+ {g:"InstallrHub", id:"c-surge", says:"We're already seeing a surge in homeowner enquiries.", src:"Charlotte's ad copy (Warm Homes Loan primary text). Not yet checked against enquiry numbers."},
+ {g:"Warm Homes Loan", id:"w-loan", says:"Solar gets up to £15,000 of government-backed finance, air source £20,000, ground source £35,000.", src:"The government's Warm Homes Loan amounts, from Charlotte's ad copy."},
+ {g:"Warm Homes Loan", id:"w-10x", says:"2027 is the year you could seriously 10x your business.", src:"Charlotte's ad copy. It's a forward-looking line, not a result."}
+];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const groups = [...new Set(ITEMS.map(i => i.g))];
+document.getElementById("groups").innerHTML = groups.map(g => `<h2>${esc(g)}</h2><div class="list">` + ITEMS.filter(i => i.g === g).map(i => `<div class="row"><p class="says name">${esc(i.says)}</p>${i.src ? `<p class="note">Source: ${esc(i.src)}</p>` : ""}</div>`).join("") + `</div>`).join("");
+</script>

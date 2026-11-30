@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketplace Ad Sets</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<style>
+  body { background: #f8fafc; }
+  .tab[aria-selected="true"] { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1rem; }
+  .hub { border-left: 4px solid #f59e0b; background: #fffbeb; border-radius: .75rem; padding: .75rem; font-size: .875rem; }
+  .ok { border-left-color: #16a34a; background: #f0fdf4; }
+  .bad { border-left-color: #dc2626; background: #fef2f2; }
+</style>
+</head>
+<body class="text-slate-800">
+<div class="max-w-4xl mx-auto px-4 py-6 space-y-4">
+  <header class="space-y-1">
+    <h1 class="text-xl font-semibold">How marketplace ad sets work</h1>
+    <p class="text-sm text-slate-600">22 Nov. Re-audited by running every situation (each paused client coming back, each new client, clients filling up, budget raises, unlink and pause) through the Hub's real code with today's clients. Tab 1 is the rules, tab 2 shows what you'd see, tab 3 is what's wrong today and the fix.</p>
+  </header>
+  <nav class="flex flex-wrap gap-2">
+    <button class="tab rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium" data-tab="rules" aria-selected="true">1. The rules</button>
+    <button class="tab rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium" data-tab="see">2. What you'd see</button>
+    <button class="tab rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium" data-tab="gaps">3. What's wrong today</button>
+  </nav>
+
+  <section data-panel="rules" class="space-y-3">
+    <div class="card space-y-2">
+      <h2 class="font-semibold">The one fact everything rests on</h2>
+      <p class="text-sm">An ad set has one budget, and Meta spends it across all its areas. We can't point money at one client's areas inside it. So money spent in the areas of a client who doesn't need leads is wasted, whoever asked for it.</p>
+    </div>
+    <ol class="space-y-2">
+      <li class="card text-sm"><b>1. One ad set per area.</b> Only ad sets that are switched on count. Before switching an ad set on, the areas another ad set that's on already covers are taken out of the suggestion.</li>
+      <li class="card text-sm"><b>2. Share an ad set only while everyone on it needs leads.</b> "Needs leads" means they have more left to deliver than their open leads should bring. A live client who is nearly full counts as not needing leads.</li>
+      <li class="card text-sm"><b>3. Only raise a budget where the money lands on need.</b> Raise a shared ad set only when the areas of clients who need leads bring over half of its leads. Otherwise: their own small ad set, or leave those areas out.</li>
+      <li class="card text-sm"><b>4. Keep original ad sets as they are.</b> A client coming back joins whatever ad set is on for the areas they share with it. Their other areas go on their original ad set, switched on with the shared areas taken out, or a small ad set of their own. Never switch off an ad set another client still needs.</li>
+      <li class="card text-sm"><b>5. Fill the order, not a percentage.</b> Pick the fewest, cheapest ad sets that can bring about 34 leads in their areas in 2 weeks. A 95-area client doesn't switch on half our ad sets for 10 surveys.</li>
+      <li class="card text-sm"><b>6. Every change shows its impact first.</b> Changing areas, budget, linking, unlinking or pausing shows a box first: everyone on that ad set, whether they need leads, what they gain or lose, and how much spend would land where nobody needs it.</li>
+      <li class="card text-sm"><b>7. One answer per client.</b> The client card, the "is back" card and the daily checks all use the same plan, so they can't contradict each other.</li>
+    </ol>
+    <div class="card text-sm text-slate-600">Unchanged: target £100 to £120 a survey; budgets capped at £150 a day unless surveys cost £100 or less; never stop delivering an order; ads are your call on Performance.</div>
+  </section>
+
+  <section data-panel="see" class="space-y-3 hidden">
+    <p class="text-sm text-slate-600">Real clients, with AS05 reshaped to My Energy Care's 23 areas. Green = what the Hub would say once tab 3 is fixed.</p>
+
+    <div class="card space-y-2">
+      <div class="font-semibold text-sm">My Energy Care now (13 to go)</div>
+      <div class="hub ok"><b>Targeting > AS05 > Change locations.</b> Impact box: "My Energy Care (needs 13) gains 14 areas. RSSS (paused) loses DE and NG: put back only if RSSS renews and My Energy Care is full. Meta's learning restarts: expect a few dearer days."</div>
+    </div>
+
+    <div class="card space-y-2">
+      <div class="font-semibold text-sm">RSSS renews while My Energy Care still needs leads</div>
+      <div class="hub ok"><b>RSSS is back: join AS05.</b> "AS05 covers 11 of their 13 areas and My Energy Care still needs leads, so sharing works. Derby and Nottingham: leave them out, or a small ad set of their own (about £X a day). Don't add them to AS05: that spreads My Energy Care's budget thinner."</div>
+      <div class="hub ok">Later, once My Energy Care is full: <b>AS05: My Energy Care no longer needs leads.</b> "RSSS covers 11 of its 23 areas. Put DE and NG back and take out My Energy Care's 12 west areas, or switch to AS05 for Yorkshire only."</div>
+    </div>
+
+    <div class="card space-y-2">
+      <div class="font-semibold text-sm">Links renews</div>
+      <div class="hub ok"><b>Links is back.</b> "9 of their 14 areas are on AS05 with My Energy Care, who still needs leads: join AS05 for those. Their other 5 (Blackburn, Bolton, Oldham, Stockport, North Wales): switch AS01 on with the 9 shared areas taken out, or leave them out." No "switch AS05 off".</div>
+    </div>
+
+    <div class="card space-y-2">
+      <div class="font-semibold text-sm">Castle renews alone</div>
+      <div class="hub ok"><b>Castle is back.</b> "AS04 is Cozy's 26 areas; Castle is 33% of it and Cozy is paused, so AS04 would mostly pay for nobody. Build Castle their own ad set." Not "put them on AS04".</div>
+    </div>
+
+    <div class="card space-y-2">
+      <div class="font-semibold text-sm">Harvard (Tunbridge Wells) goes live</div>
+      <div class="hub ok"><b>Their own ad set for TN.</b> AS02 is off, so TN is free. If Plumb Guys renew later, the overlap check compares the two and moves everyone onto the cheaper one.</div>
+    </div>
+
+    <div class="card space-y-2">
+      <div class="font-semibold text-sm">Core Electrics goes live (solar, North West, Yorkshire, North East)</div>
+      <div class="hub ok"><b>Join AS05</b> (covers their Yorkshire and North West areas, shared with My Energy Care while both need leads). <b>New ad set for the North East.</b> Not "switch AS01 on", which would overlap AS05.</div>
+    </div>
+
+    <div class="card space-y-2">
+      <div class="font-semibold text-sm">Smart Energie goes live (95 areas, 10 surveys)</div>
+      <div class="hub ok"><b>Join AS05</b> (on, cheapest, enough leads for 10 in 2 weeks). Nothing switched on just for them.</div>
+    </div>
+
+    <div class="card space-y-2">
+      <div class="font-semibold text-sm">Two clients share AS05, one nearly full</div>
+      <div class="hub ok"><b>AS05: about £X a day lands in My Energy Care's areas and they've nearly had their fill.</b> "Core still needs 10. Their areas bring 40% of AS05's leads, so don't raise it. Build Core their own ad set, or wait: My Energy Care's areas come out when they're full."</div>
+    </div>
+
+    <div class="card space-y-2">
+      <div class="font-semibold text-sm">Unlink or pause</div>
+      <div class="hub ok">The confirm shows the impact box, not just "is anyone live left": who's left on it, whether they need leads, and how much spend would then land in areas nobody needs.</div>
+    </div>
+  </section>
+
+  <section data-panel="gaps" class="space-y-3 hidden">
+    <p class="text-sm text-slate-600">12 places where the Hub today would waste money, contradict itself, or say nothing. Each is fixed by one of the rules in tab 1.</p>
+    <div id="gapList" class="space-y-2"></div>
+    <div class="card text-sm text-slate-600">Not tested: real budget history (the raise-then-check task), and how telesales handle a lead offered to two clients.</div>
+  </section>
+</div>
+<script>
+const GAPS = [
+  ['RSSS renews: nobody is told', 'The "is back" card only fires when none of their ad sets is on. AS05 is on for My Energy Care, so silence, and Derby and Nottingham stay out.', 'Rule 4: fire on any new order; join AS05 for shared areas; DE and NG left out or their own small ad set.'],
+  ['Links renews: three cards contradict', 'Client card says AS01; "unreached" says build their own; "is back" says switch AS05 off (killing My Energy Care\'s Yorkshire).', 'Rules 4 and 7: one plan; never switch off an ad set another client needs.'],
+  ['Castle renews: sent to an ad set that\'s mostly someone else\'s', '"Is back" recommends AS04 where Castle is 33%, then the waste card fires the next day.', 'Rule 2: the same half rule everywhere.'],
+  ['Harvard: blocked by an ad set that\'s off', 'AS02 is off but Plumb Guys are live, so TN counts as taken.', 'Rule 1: only ad sets that are on take areas.'],
+  ['Core: switching on an ad set that overlaps one that\'s on', 'Setup suggests switching AS01 on, which overlaps the reshaped AS05; the overlap card fires the next day.', 'Rule 1: take out areas an on ad set covers before suggesting a switch-on.'],
+  ['Smart Energie: switching on a 49-area ad set for 10 surveys', 'Setup still aims for 70% of their areas.', 'Rule 5: enough leads for the order.'],
+  ['A nearly full client still counts as using the ad set', 'Waste is judged on live clients, not clients who need leads.', 'Rule 2.'],
+  ['Launch budget assumes all leads land on the client who needs them', 'On a shared ad set it can suggest £225 a day that mostly lands in other areas.', 'Rule 3: scale by where leads land; under half = their own ad set.'],
+  ['Day 4 "raise" on a shared ad set', 'Raising spends more in everyone\'s areas.', 'Rule 3.'],
+  ['Change locations shows no impact', 'Adding DE and NG back looked harmless.', 'Rule 6: impact box.'],
+  ['Unlink and Pause only ask "is anyone live left"', 'Partial waste is only caught a day later.', 'Rule 6: impact box there too.'],
+  ['Overlap and drift can fall back to "no cost yet"', 'Only if lead postcodes fail to load (minor).', 'Say clearly when the comparison couldn\'t be made.'],
+]
+document.getElementById('gapList').innerHTML = GAPS.map((g, i) => `
+  <div class="card text-sm space-y-1">
+    <div class="font-semibold">${i + 1}. ${g[0]}</div>
+    <div class="hub bad">${g[1]}</div>
+    <div><span class="text-slate-500">Fix:</span> ${g[2]}</div>
+  </div>`).join('')
+const tabs = document.querySelectorAll('.tab')
+tabs.forEach((t) => t.addEventListener('click', () => {
+  tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)))
+  document.querySelectorAll('[data-panel]').forEach((p) => p.classList.toggle('hidden', p.dataset.panel !== t.dataset.tab))
+}))
+</script>
+</body>
+</html>

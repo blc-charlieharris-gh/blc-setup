@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video funnel build</title>
+<style>
+body{margin:0;background:#f5f7f6;color:#14201a;font:15px/1.5 system-ui,-apple-system,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:18px 20px 40px}
+h1{margin:0 0 6px;font-size:22px}h2{font-size:17px;margin:28px 0 6px}p{margin:0 0 8px;color:#45524b;max-width:80ch}
+.box{background:#fff;border:1px solid #dde3df;border-radius:10px;padding:14px 16px;margin:10px 0}
+.box b{color:#14201a}
+ol,ul{margin:6px 0;padding-left:20px;color:#34413b}li{margin:3px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:10px}
+.card{background:#fff;border:1px solid #dde3df;border-radius:10px;overflow:hidden}
+.card video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#e8ece9}
+.card img.tall{aspect-ratio:9/16}
+.b{padding:7px 9px 9px}.n{font-weight:600}.s{font-size:13px;color:#5f6c65}
+.flag{display:inline-block;background:#fdf3d0;color:#8a5a00;font-size:12px;font-weight:600;padding:1px 7px;border-radius:99px;margin-top:3px}
+.ok{display:inline-block;background:#e2f0e8;color:#1f6f4a;font-size:12px;font-weight:600;padding:1px 7px;border-radius:99px;margin-top:3px}
+table{border-collapse:collapse;font-size:14px}td,th{padding:6px 10px;border-bottom:1px solid #dde3df;text-align:left}
+</style></head><body><div class="wrap">
+<h1>Video funnel: what we'd launch</h1>
+<p>Starting now. Videos go live first; the lead form statics go live 2 days later, once some people have watched.</p>
+
+<div class="box"><b>How it runs</b>
+<table>
+<tr><th>Step</th><th>Who sees it</th><th>Ads</th><th>Budget</th></tr>
+<tr><td>1. Videos (top of funnel)</td><td>Broad UK audience, Meta's Advantage audience on, as last time. Optimised for ThruPlay (watched 15 seconds, or the whole video if it's shorter).</td><td>18 videos, one ad set each. Each ad set leaves out people who already ThruPlayed that video, so nobody sees the same video twice.</td><td>£3.50 a day each, £63 in all</td></tr>
+<tr><td>2. Lead form statics (from day 3)</td><td>Anyone who ThruPlayed any of the 18 videos, visited our website, or engaged with our Facebook page or Instagram, in the last 180 days.<br>Left out: anyone who has sent any of our lead forms, signed up or booked on the website, or is a client.</td><td>All the statics below in one ad set; Meta shows each person the ones that work.</td><td>£67 a day</td></tr>
+</table>
+<p style="margin-top:8px">£130 a day in all, as agreed, split about half and half like the good weeks last time.</p></div>
+
+<div class="box"><b>Why not a chain (video 1, then video 2 to people who watched 1, and so on)?</b>
+<p>Only video 1 would reach new people. Each next video could only show to people who finished the one before, so by video 4 or 5 the audience is a few hundred people and Meta stops showing it. Leaving each video's own watchers out of that video gets the same result (people keep meeting new videos) without shrinking the reach. Anyone who watches any video moves to the statics.</p></div>
+
+<h2>1. Top of funnel: 18 videos, one ad set each</h2>
+<p>Every InstallrHub video made from 12 Nov on (the two from September are left out). Click to play with sound.</p>
+<div class="grid" id="vids"></div>
+
+<h2>2. Lead form statics: one ad set</h2>
+<p>The three statics that have booked calls on Hydra, last time's winner, and three that cover angles the winners don't.</p>
+<div class="grid" id="stat"></div>
+</div>
+<script>
+const L='https://ozmyjrzleejbqxqphbut.supabase.co/storage/v1/object/public/creative-library/';
+const V=[['46','2f2978d8-d300-46ab-a6a0-db7fb7d9d866','Our process'],['47','b16b54e6-63cc-41a2-ba6c-fd1bad9244f4','News surge'],['51','998a2f3a-a38b-4f04-b337-1dc8902d6948','You paid for that survey'],['52','df3f665a-d362-403b-9ebe-ff9f94248201','Quick maths'],['76','f0ed2664-864a-4d93-8be3-0fec51e73d15','Hire first?'],['77','6adc1234-bffc-4096-8540-c659b61933bd','Social proof'],['78','84485d7d-59b6-408a-970a-ba776304900f','Burned before'],['79','fc00d0c1-ba15-4b88-910d-d912f616394a','Warm Homes Loan: biggest objection gone','best'],['80','b129f5d7-2a65-43ab-b082-b3d2de6519d1','Capacity trap'],['81','5830c6cc-db0a-491b-9ab4-5bcc4eebff62','Social proof'],['82','e9f06d18-898e-4b4e-b95c-581fdc370b6d','Social proof'],['83','90f0316d-e6c0-40f6-a55b-8259c3bac0ab','Warm Homes Loan'],['84','3c749a3e-8d41-4f57-9139-cc274b331e3b','Warm Homes Loan'],['133','68a54809-61f5-45f7-9179-11f07baea113','Unreliable pipeline'],['134','9a8ed007-46be-4970-a5a6-ab0e8c09a906','Client story: Stuart, Gas Worx'],['135','c7094d0a-8ca9-412d-beea-be27232d902b','Breaking news: Warm Homes Loan live'],['136','6728eda3-145b-42b7-b533-2a6a58e87ff7','Typical results'],['137','f2064de9-df32-4c53-826f-2aeade0647b4',"Your agency won't want you watching this"]];
+const S=[['72','79b55654-d1d9-4814-93ba-af46f8b589a9','Just got MCS? 2 calls on Hydra','ok'],['58','e95be647-5b49-4c36-bf6d-10dd5d97bda5','Who loses money? 1 call on Hydra','ok'],['62','aa5007cb-5e43-4d21-ba66-5b040770d493','Warm Homes Loan surge chart. 1 call on Hydra','ok'],['hp1',null,'Last time\'s winner: all 3 clients came from it. Runs as it is.','ok'],['117','9a24cbc4-82f7-44ed-b325-afe7736f914b','This is not a lead list (what you get)'],['118','8952dd24-5fab-442f-ab94-29bf252700cd','12+ surveys guaranteed in writing (comparison)'],['115','c4b8ceaa-d863-43fe-bead-c25d00850193','Breaking: homeowners can borrow £20,000']];
+const vg=document.getElementById('vids');
+for(const [n,id,h,t] of V){const c=document.createElement('div');c.className='card';c.innerHTML=`<video src="${L}${id}/portrait.mp4" poster="${L}${id}/poster.jpg" controls preload="none" playsinline></video><div class="b"><div class="n">InstallrHub ${n}</div><div class="s">${h}</div>${t==='best'?'<span class="ok">Our best Hydra ad</span>':''}${t==='old'?'<span class="flag">Older (28 Sep): check its claims</span>':''}</div>`;vg.appendChild(c)}
+const sg=document.getElementById('stat');
+for(const [n,id,h,t] of S){const c=document.createElement('div');c.className='card';c.innerHTML=(id?`<img src="${L}${id}/square.png">`:`<img class="tall" src="hp1.jpg">`)+`<div class="b"><div class="n">${id?'InstallrHub '+n:'hp1 - Copy 2'}</div><div class="s">${h}</div>${t==='ok'?'<span class="ok">Booked calls</span>':''}${t==='flag'?'<span class="flag">Needs a new version</span>':''}</div>`;sg.appendChild(c)}
+</script></body></html>

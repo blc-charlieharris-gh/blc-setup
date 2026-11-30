@@ -1,0 +1,195 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InstallrHub Marketing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: a short brief, then the Hub in its dark frame with ONE page (InstallrHub › Marketing) whose tabs are the
+   Scorecard and one tab per channel. Every channel tab opens with the same six-stage strip. Single light theme: the Hub
+   has no dark mode. */
+:root {
+  --ink: #070b12; --ink-2: #111a26; --ink-3: #1d2a3a; --ink-text: #c9d3df;
+  --sheet: #fbfbfc; --card: #ffffff; --line: #e2e8f0; --line-2: #eef2f6;
+  --text: #0f172a; --text-2: #475569; --text-3: #64748b;
+  --green: #4a9e4f; --green-dark: #357539; --green-light: #7dd87f; --green-bg: #ecf7ec;
+  --amber: #b45309; --amber-bg: #fef3c7; --red: #b91c1c; --red-bg: #fee2e2; --blue: #1d4ed8; --blue-bg: #e0e7ff;
+  --page: #eef1f5;
+  --f-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-num: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--page); color: var(--text); font-family: var(--f-body); font-size: 14px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); font-weight: 600; }
+.brief { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+.brief h1 { font-size: 22px; }
+.brief p { max-width: 82ch; color: var(--text-2); }
+.changed { background: var(--green-bg); border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+.changed ul { margin: 0; padding-left: 18px; color: var(--text-2); display: flex; flex-direction: column; gap: 3px; }
+.changed b { color: var(--text); }
+.legend { font-size: 12px; color: var(--text-3); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; font-family: var(--f-body); }
+.tag.ex { background: var(--blue-bg); color: var(--blue); }
+.gr { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; font-family: var(--f-body); font-size: 11px; font-weight: 700; vertical-align: 1px; margin-left: 4px; flex: none; }
+.gr.A { background: var(--green-bg); color: var(--green-dark); } .gr.B { background: var(--blue-bg); color: var(--blue); }
+.gr.C { background: var(--amber-bg); color: var(--amber); } .gr.D { background: var(--red-bg); color: var(--red); }
+.up { color: var(--green-dark); } .down { color: var(--red); } .flat { color: var(--text-3); }
+.good { color: var(--green-dark); } .warn { color: var(--amber); } .bad { color: var(--red); }
+
+.board-label { font-size: 13px; color: var(--text-2); }
+.board-label b { color: var(--text); }
+.hub { background: var(--ink); background-image: radial-gradient(60% 55% at 22% 0%, rgba(52,74,104,.55) 0%, rgba(13,18,27,0) 70%), radial-gradient(40% 40% at 8% 6%, rgba(74,158,79,.12) 0%, rgba(7,11,18,0) 70%);
+  border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: 196px 1fr; grid-template-rows: 52px 1fr; min-height: 760px; }
+.top { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 0 18px; color: #fff; font-weight: 700; letter-spacing: -.01em; }
+.top i { font-style: normal; color: var(--green-light); }
+.side { padding: 10px 10px 20px; display: flex; flex-direction: column; gap: 2px; }
+.side .sec { font-size: 11px; letter-spacing: .08em; color: #7d8ba0; padding: 12px 10px 4px; font-weight: 600; }
+.side .item { color: var(--ink-text); padding: 7px 10px; border-radius: 8px; font-size: 13px; }
+.side .item.on { background: var(--ink-2); color: #fff; box-shadow: inset 2px 0 0 var(--green-light); }
+.side .dim { color: #5d6b7f; padding: 7px 10px; font-size: 13px; }
+.sheet { background: var(--sheet); border-top-left-radius: 18px; padding: 24px 28px 32px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+@media (max-width: 760px) { .hub { grid-template-columns: 1fr; } .side { display: none; } .sheet { border-radius: 18px 18px 0 0; padding: 18px 14px 24px; } }
+.ph { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.ph h2 { font-size: 22px; font-weight: 600; }
+.ph p { margin-top: 2px; color: var(--text-3); font-size: 13px; }
+.controls { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 2px; }
+.seg span { padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; color: var(--text-2); }
+.seg .on { background: var(--green-dark); color: #fff; }
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.tabs button { all: unset; cursor: pointer; padding: 9px 12px; font-size: 13px; font-weight: 500; color: var(--text-3); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.tabs button.on { color: var(--text); border-color: var(--green); }
+.tabs button.first { font-weight: 600; }
+.tabs button:focus-visible, .row-link:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.tab { display: flex; flex-direction: column; gap: 16px; }
+@media (prefers-reduced-motion: no-preference) { .tab { animation: fade .18s ease-out; } @keyframes fade { from { opacity: .4 } to { opacity: 1 } } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.card h3 { font-size: 15px; font-weight: 600; }
+.card .sub { font-size: 12px; color: var(--text-3); margin-top: -8px; }
+.note { font-size: 12px; color: var(--text-3); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 960px) { .cols { grid-template-columns: 1fr; } }
+
+/* KPI tiles */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 1060px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; grid-template-columns: 1fr 84px; gap: 2px 8px; align-items: end; }
+.kpi .k { grid-column: 1 / -1; font-size: 12px; color: var(--text-3); display: flex; align-items: center; gap: 6px; }
+.kpi .v { font-family: var(--f-num); font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.kpi .v small { font-size: 12px; color: var(--text-3); font-weight: 500; }
+.kpi .s { grid-column: 1 / -1; font-size: 12px; }
+.kpi svg { width: 84px; height: 30px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 999px; flex: none; }
+.dot.g { background: var(--green); } .dot.a { background: #d97706; } .dot.r { background: #dc2626; } .dot.n { background: #cbd5e1; }
+
+/* The grid on the Scorecard */
+.tw { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: right; font-weight: 500; color: var(--text-3); font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { text-align: right; padding: 8px; border-bottom: 1px solid var(--line-2); font-family: var(--f-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; font-family: var(--f-body); }
+td.l { text-align: left; font-family: var(--f-body); white-space: normal; }
+tr.total td { font-weight: 600; border-bottom: 0; border-top: 1px solid var(--line); }
+tr.muted td { color: var(--text-3); }
+tr:hover td { background: #f8fafc; }
+table.grid { min-width: 900px; }
+table.grid td.c { text-align: center; }
+table.grid td.c .cell { display: inline-flex; align-items: center; gap: 4px; }
+table.grid td.c.D { color: var(--text-3); font-family: var(--f-body); font-size: 12px; }
+table.grid td.c.n { color: #cbd5e1; }
+table.grid tr.place td { color: var(--text-2); font-style: normal; background: #fafbfc; }
+.row-link { cursor: pointer; color: var(--text); font-weight: 500; border-bottom: 1px dashed var(--text-3); }
+.pill { display: inline-block; font-family: var(--f-body); font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+.pill.amber { background: var(--amber-bg); color: var(--amber); } .pill.grey { background: var(--line-2); color: var(--text-2); }
+
+/* Stage strip: the same six stages opening every channel tab */
+.stages { display: grid; grid-template-columns: repeat(7, 1fr); background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+@media (max-width: 1060px) { .stages { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 560px) { .stages { grid-template-columns: repeat(2, 1fr); } }
+.st { padding: 12px 14px; border-left: 1px solid var(--line-2); display: flex; flex-direction: column; gap: 2px; position: relative; }
+.st:first-child { border-left: 0; }
+.st .k { font-size: 12px; color: var(--text-3); display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.st .n { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+.st .v { font-family: var(--f-num); font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.st .s { font-size: 12px; color: var(--text-2); }
+.st.D { background: repeating-linear-gradient(135deg, #fff, #fff 6px, #fdf2f2 6px, #fdf2f2 12px); }
+.st.D .v { font-family: var(--f-body); font-size: 13px; font-weight: 500; color: var(--red); }
+.st.cost { background: #fafbfc; }
+.gap { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line-2); }
+.gap:first-of-type { border-top: 0; padding-top: 0; }
+.gap .n { width: 24px; height: 24px; border-radius: 999px; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+.gap .n.red { background: var(--red-bg); color: var(--red); } .gap .n.amber { background: var(--amber-bg); color: var(--amber); }
+.gap b { display: block; }
+.gap p { margin-top: 2px; color: var(--text-2); font-size: 13px; }
+.empty { border: 1px dashed #f3b4b4; background: #fffafa; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.empty b { color: var(--text); }
+.empty p { color: var(--text-2); font-size: 13px; }
+.btn { align-self: flex-start; background: var(--green-dark); color: #fff; border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 500; }
+.ghost { opacity: .55; }
+.fun2 { display: flex; flex-direction: column; gap: 8px; }
+.fun2 .r { display: grid; grid-template-columns: 190px 1fr 60px 90px; gap: 10px; align-items: center; font-size: 13px; }
+@media (max-width: 640px) { .fun2 .r { grid-template-columns: 120px 1fr 46px; } .fun2 .r .pc { display: none; } }
+.fun2 .track { height: 22px; background: var(--line-2); border-radius: 6px; overflow: hidden; }
+.fun2 .track i { display: block; height: 100%; background: var(--green); border-radius: 6px; }
+.fun2 .num { text-align: right; font-family: var(--f-num); }
+.fun2 .pc { text-align: right; font-size: 12px; color: var(--text-3); }
+svg text { font-family: var(--f-body); fill: var(--text-3); font-size: 11px; }
+td small { display: block; font-size: 11px; color: var(--text-3); font-weight: 500; }
+tr.sub td { background: #fafbfc; color: var(--text-2); }
+tr.sub td:first-child { padding-left: 22px; }
+.roas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 760px) { .roas { grid-template-columns: 1fr; } }
+.roas .kpi { grid-template-columns: 1fr; }
+.roas .v { font-size: 28px; }
+.says { display: flex; flex-direction: column; gap: 8px; }
+.says p { color: var(--text-2); }
+.says b { color: var(--text); }
+.tab[hidden], .subtab[hidden] { display: none; }
+.subtabs { display: inline-flex; gap: 4px; }
+.subtabs button { all: unset; cursor: pointer; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--text-2); background: var(--line-2); }
+.subtabs button.on { background: var(--green-dark); color: #fff; }
+.subtab { display: flex; flex-direction: column; gap: 16px; }
+details summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+td.hi { background: var(--red-bg); }
+.bar { display:flex; align-items:center; gap:8px; } .bar .track { flex:1; height:18px; background:var(--line-2); border-radius:6px; overflow:hidden; } .bar .track i { display:block; height:100%; background:var(--green); }
+.bar .lab { width:150px; font-size:13px; } .bar .num { width:90px; text-align:right; font-family:var(--f-num); font-size:13px; }
+@media (max-width:640px){ .bar .lab{width:110px} .bar .num{width:70px} }
+.path { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:13px; }
+.path span.step { background:var(--line-2); border-radius:999px; padding:2px 10px; }
+.path span.won { background:var(--green-bg); color:var(--green-dark); border-radius:999px; padding:2px 10px; font-weight:600; }
+.tl { border-left:2px solid var(--line); margin-left:6px; padding-left:14px; display:flex; flex-direction:column; gap:8px; }
+.tl div { font-size:13px; color:var(--text-2); } .tl b { color:var(--text); font-family:var(--f-num); font-weight:500; margin-right:6px; }
+.var { display:flex; flex-direction:column; gap:12px; }
+.var h2 { font-size:16px; } .var p.d { font-size:13px; color:var(--text-2); max-width:80ch; }
+.t4 { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; } @media (max-width:1000px){ .t4{grid-template-columns:repeat(2,1fr);} } @media (max-width:560px){ .t4{grid-template-columns:1fr;} }
+.tile { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:6px; }
+.tile .k { font-size:12px; color:var(--text-3); } .tile .big { font-family:var(--f-num); font-size:28px; font-weight:600; letter-spacing:-.02em; line-height:1.1; }
+.tile .big small { font-size:14px; color:var(--text-3); font-weight:500; } .tile .s { font-size:12px; color:var(--text-2); }
+.chips { display:flex; flex-wrap:wrap; gap:4px; } .chips span { background:var(--line-2); border-radius:999px; padding:1px 8px; font-size:11px; color:var(--text-2); font-family:var(--f-num); }
+.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; border-top:1px solid var(--line-2); padding-top:6px; }
+.steps div { font-size:11px; color:var(--text-3); } .steps b { display:block; font-family:var(--f-num); font-size:14px; color:var(--text); font-weight:600; }
+.meter { position:relative; height:10px; background:var(--line-2); border-radius:999px; overflow:hidden; } .meter i { position:absolute; left:0; top:0; bottom:0; background:var(--green); border-radius:999px; }
+.meter i.a { background:#a7d8a9; } .meter i.b { background:#6fbf73; } .meter i.c { background:var(--green-dark); }
+.mlab { display:flex; justify-content:space-between; font-size:11px; color:var(--text-3); font-family:var(--f-num); }
+.split { display:flex; height:12px; border-radius:999px; overflow:hidden; gap:2px; } .split i { display:block; height:100%; }
+.legend2 { display:flex; flex-direction:column; gap:3px; } .legend2 div { display:grid; grid-template-columns:10px 1fr auto; gap:6px; align-items:center; font-size:12px; color:var(--text-2); }
+.legend2 div b { font-family:var(--f-num); color:var(--text); font-weight:600; } .legend2 em { width:10px; height:10px; border-radius:3px; display:block; }
+</style>
+
+<div class="wrap">
+  <section class="brief"><div class="eyebrow">Mock-up · Touch points top figures · 4 ways</div><h1>Which way of showing the top figures reads best?</h1>
+  <p>Same real figures in each. The headline is the time or count (4 days, 15 days, 6 messages, 18 people); what sits underneath changes.</p></section>
+  <section class="brief var" style="border:2px solid var(--green)"><h2>E · The 80% figure, then a split that adds up to 100% <span class="pill grey">recommended</span></h2>
+  <p class="d">The big number is where at least 80% of people are covered: "2 weeks" means 87% booked a demo within 2 weeks. Times use plain steps (days, weeks, a month), and the headline is the first step that covers 80% or more. The line under it shows the quicker group. Underneath, every person sits in one group only, so the groups add up to the whole; the green groups make up that 80%+, the grey ones are the slower or heavier tail.</p>
+  <div class="t4"><div class="tile"><span class="k">Time to book a demo</span><span class="big">2 <small>weeks</small></span><span class="s">87% of the 103 (90 of 103) booked a demo within 2 weeks of first coming in.</span><span class="s"><b>43%</b> (44 of 103) booked within <b>3 days</b>.</span><div class="split"><i style="width:19.4%;background:#c8e6c9"></i><i style="width:23.3%;background:#8fd093"></i><i style="width:27.2%;background:#4a9e4f"></i><i style="width:17.5%;background:#2f6b33"></i><i style="width:12.6%;background:#e5e7eb"></i></div><div class="legend2"><div><em style="background:#c8e6c9"></em><span>Same day or next</span><span><b>20</b> · 19%</span></div><div><em style="background:#8fd093"></em><span>2 to 3 days</span><span><b>24</b> · 23%</span></div><div><em style="background:#4a9e4f"></em><span>4 to 7 days</span><span><b>28</b> · 27%</span></div><div><em style="background:#2f6b33"></em><span>1 to 2 weeks</span><span><b>18</b> · 17%</span></div><div><em style="background:#e5e7eb"></em><span>Over 2 weeks</span><span><b>13</b> · 13%</span></div></div></div><div class="tile"><span class="k">Time to win</span><span class="big">6 <small>weeks</small></span><span class="s">92% of the 13 wins (12 of 13) closed within 6 weeks of first coming in.</span><span class="s"><b>46%</b> (6 of 13) closed within <b>2 weeks</b>.</span><div class="split"><i style="width:23.1%;background:#c8e6c9"></i><i style="width:23.1%;background:#8fd093"></i><i style="width:23.1%;background:#4a9e4f"></i><i style="width:23.1%;background:#2f6b33"></i><i style="width:7.7%;background:#e5e7eb"></i></div><div class="legend2"><div><em style="background:#c8e6c9"></em><span>Within a week</span><span><b>3</b> · 23%</span></div><div><em style="background:#8fd093"></em><span>1 to 2 weeks</span><span><b>3</b> · 23%</span></div><div><em style="background:#4a9e4f"></em><span>2 weeks to a month</span><span><b>3</b> · 23%</span></div><div><em style="background:#2f6b33"></em><span>1 month to 6 weeks</span><span><b>3</b> · 23%</span></div><div><em style="background:#e5e7eb"></em><span>Over 6 weeks</span><span><b>1</b> · 8%</span></div></div></div><div class="tile"><span class="k">Messages before booking</span><span class="big">12 <small>messages</small></span><span class="s">83% of the 103 (86 of 103) booked after 12 or fewer of our emails and texts.</span><span class="s"><b>45%</b> (46 of 103) booked after <b>5 or fewer</b>.</span><div class="split"><i style="width:2.9%;background:#c8e6c9"></i><i style="width:41.7%;background:#8fd093"></i><i style="width:38.8%;background:#4a9e4f"></i><i style="width:16.5%;background:#e5e7eb"></i></div><div class="legend2"><div><em style="background:#c8e6c9"></em><span>None</span><span><b>3</b> · 3%</span></div><div><em style="background:#8fd093"></em><span>1 to 5</span><span><b>43</b> · 42%</span></div><div><em style="background:#4a9e4f"></em><span>6 to 12</span><span><b>40</b> · 39%</span></div><div><em style="background:#e5e7eb"></em><span>13 or more</span><span><b>17</b> · 17%</span></div></div></div><div class="tile"><span class="k">Forms before booking</span><span class="big">1 <small>form</small></span><span class="s">83% of the 103 booked after filling in just one of our forms.</span><span class="s"><b>17%</b> came in <b>more than once</b> first.</span><div class="split"><i style="width:82.5%;background:#c8e6c9"></i><i style="width:14.6%;background:#e5e7eb"></i><i style="width:2.9%;background:#e5e7eb"></i></div><div class="legend2"><div><em style="background:#c8e6c9"></em><span>One form</span><span><b>85</b> · 83%</span></div><div><em style="background:#e5e7eb"></em><span>Two</span><span><b>15</b> · 15%</span></div><div><em style="background:#e5e7eb"></em><span>Three or more</span><span><b>3</b> · 3%</span></div></div></div></div>
+  <p class="d">Time to win is from 13 wins, so it will move as more come in.</p></section>
+  <section class="brief var"><h2>A to D below build on each other</h2><p class="d">In these, each percentage includes the ones before it ("69% within a month" already counts the 50% within 15 days). That's why they read confusingly.</p></section>
+<section class="brief var"><h2>A · Headline, one sentence, then small tags</h2><p class="d">The sentence says what the number means; the tags give the other cut-offs.</p><div class="t4"><div class="tile"><span class="k">Time to book a demo</span><span class="big">4 <small>days</small></span><span class="s">50% of people who booked did it within 4 days of coming in</span><div class="chips"><span>3 days: 43%</span><span>1 week: 70%</span><span>2 weeks: 87%</span></div></div><div class="tile"><span class="k">Time to win</span><span class="big">15 <small>days</small></span><span class="s">50% of our 13 wins closed within 15 days of coming in</span><div class="chips"><span>1 week: 23%</span><span>1 month: 69%</span><span>Slowest: 49 days</span></div></div><div class="tile"><span class="k">Messages before booking</span><span class="big">6 <small>messages</small></span><span class="s">50% booked after 6 or fewer of our emails and texts</span><div class="chips"><span>5 or fewer: 45%</span><span>10 or fewer: 75%</span><span>Clicked none: 51%</span></div></div><div class="tile"><span class="k">Came in more than once</span><span class="big">18 <small>people</small></span><span class="s">17% of the 103 who booked filled in 2 or more of our forms first</span><div class="chips"><span>1 form or none: 83%</span><span>2 forms: 15%</span><span>3+ forms: 3%</span></div></div></div></section>
+  <section class="brief var"><h2>B · Headline, sentence, then three mini figures</h2><p class="d">Like A, but the other cut-offs sit as three small numbers you can scan across.</p><div class="t4"><div class="tile"><span class="k">Time to book a demo</span><span class="big">4 <small>days</small></span><span class="s">50% of people who booked did it within 4 days of coming in</span><div class="steps"><div><b>43%</b>3 days</div><div><b>70%</b>1 week</div><div><b>87%</b>2 weeks</div></div></div><div class="tile"><span class="k">Time to win</span><span class="big">15 <small>days</small></span><span class="s">50% of our 13 wins closed within 15 days of coming in</span><div class="steps"><div><b>23%</b>1 week</div><div><b>69%</b>1 month</div><div><b>49 days</b>Slowest</div></div></div><div class="tile"><span class="k">Messages before booking</span><span class="big">6 <small>messages</small></span><span class="s">50% booked after 6 or fewer of our emails and texts</span><div class="steps"><div><b>45%</b>5 or fewer</div><div><b>75%</b>10 or fewer</div><div><b>51%</b>Clicked none</div></div></div><div class="tile"><span class="k">Came in more than once</span><span class="big">18 <small>people</small></span><span class="s">17% of the 103 who booked filled in 2 or more of our forms first</span><div class="steps"><div><b>83%</b>1 form or none</div><div><b>15%</b>2 forms</div><div><b>3%</b>3+ forms</div></div></div></div></section>
+  <section class="brief var"><h2>C · Headline with a bar</h2><p class="d">One line of words and a bar that fills up: how many had reached it by each point.</p><div class="t4"><div class="tile"><span class="k">Time to book a demo</span><span class="big">4 <small>days</small></span><span class="s">Half reach it by 4 days</span><div class="meter"><i class="c" style="width:87%"></i><i class="b" style="width:70%"></i><i class="a" style="width:43%"></i></div><div class="mlab"><span>3d 43%</span><span>1wk 70%</span><span>2wk 87%</span></div></div><div class="tile"><span class="k">Time to win</span><span class="big">15 <small>days</small></span><span class="s">Half reach it by 15 days</span><div class="meter"><i class="c" style="width:100%"></i><i class="b" style="width:69%"></i><i class="a" style="width:23%"></i></div><div class="mlab"><span>1wk 23%</span><span>1mo 69%</span><span>49d 100%</span></div></div><div class="tile"><span class="k">Messages before booking</span><span class="big">6 <small>messages</small></span><span class="s">Half reach it by 6 messages</span><div class="meter"><i class="c" style="width:100%"></i><i class="b" style="width:75%"></i><i class="a" style="width:45%"></i></div><div class="mlab"><span>≤5 45%</span><span>≤10 75%</span><span>all 100%</span></div></div><div class="tile"><span class="k">Came in more than once</span><span class="big">18 <small>people</small></span><span class="s">Half reach it by 20 people</span><div class="meter"><i class="c" style="width:100%"></i><i class="b" style="width:97%"></i><i class="a" style="width:83%"></i></div><div class="mlab"><span>1 form 83%</span><span>2 forms 15%</span><span>3+ 3%</span></div></div></div></section>
+  <section class="brief var"><h2>D · Read it as a sentence</h2><p class="d">The words lead into the number, so it reads "Half of people book a demo within 4 days". No extra cut-offs.</p><div class="t4"><div class="tile"><span class="k">Time to book a demo</span><span class="s" style="font-size:13px">Half of people book a demo within</span><span class="big">4 <small>days</small></span><span class="s">50% of people who booked did it within 4 days of coming in.</span></div><div class="tile"><span class="k">Time to win</span><span class="s" style="font-size:13px">Half of wins close within</span><span class="big">15 <small>days</small></span><span class="s">50% of our 13 wins closed within 15 days of coming in.</span></div><div class="tile"><span class="k">Messages before booking</span><span class="s" style="font-size:13px">Half book after</span><span class="big">6 <small>messages</small></span><span class="s">50% booked after 6 or fewer of our emails and texts.</span></div><div class="tile"><span class="k">Came in more than once</span><span class="s" style="font-size:13px">People who came in more than once</span><span class="big">18 <small>people</small></span><span class="s">17% of the 103 who booked filled in 2 or more of our forms first.</span></div></div></section>
+</div>

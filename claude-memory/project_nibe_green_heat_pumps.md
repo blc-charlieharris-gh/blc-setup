@@ -11,3 +11,4 @@ metadata:
 - Ad set also has a redundant Northern Ireland exclusion (harmless), Advantage+ audience ON (age 25-65 + interests are suggestions only), home+recent location types.
 - **Why:** coverage must be sector-level, not district, per Charlotte.
 - **How to apply:** if coverage changes, rebuild with [[meta-zip-sector-validation]] and update the ad set via API (it's published now, so API edits work; warn that targeting edits reset learning per docs/meta-ops-sop.md).
+- **27 Nov update:** coverage changed 26 Nov ~14:00 to 4,494 sectors (bulk paste, no output files saved). Hub areas now 55 (added DE DN LE NG S; dropped BH CF DT HR NP TA), companies + company_bases + client_coverage_districts all match. Verified Meta no longer covers the dropped areas (excluding their 415 old sectors barely moves the 21.0-24.7M estimate; they alone are 2.7-3.2M). Pre-change leads from those areas look 'out of area' in the Hub but weren't.

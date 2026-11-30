@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IH Marketing Analysis</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>body{font-family:Inter,system-ui,sans-serif;background:#fbfbfc}.mono{font-family:'JetBrains Mono',monospace}</style>
+</head>
+<body class="text-slate-800">
+<div class="max-w-5xl mx-auto px-4 py-6 space-y-5">
+
+  <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-900">
+    Mock-up. Real figures from 25 Aug to 22 Nov (the page's own counting). The words are what the AI would be told to write: plain, each point resting on numbers, how sure it is.
+  </div>
+
+  <div>
+    <h1 class="text-xl lg:text-2xl font-semibold text-slate-900">InstallrHub › Marketing</h1>
+    <div class="mt-3 flex gap-2">
+      <button onclick="show('analysis')" id="b-analysis" class="px-3 py-1.5 rounded-md text-sm font-medium bg-slate-900 text-white">View 1: Analysis tab</button>
+      <button onclick="show('overview')" id="b-overview" class="px-3 py-1.5 rounded-md text-sm font-medium bg-white border border-slate-200">View 2: Overview box</button>
+    </div>
+  </div>
+
+  <div class="flex gap-1 border-b border-slate-200 overflow-x-auto text-sm">
+    <span id="t-overview" class="px-3 py-2 border-b-2 -mb-px border-transparent text-slate-500">Overview</span>
+    <span class="px-3 py-2 text-slate-500">Ads</span><span class="px-3 py-2 text-slate-500">Email &amp; SMS</span>
+    <span class="px-3 py-2 text-slate-500">Social</span><span class="px-3 py-2 text-slate-500">Organic</span>
+    <span class="px-3 py-2 text-slate-500">Touch points</span>
+    <span id="t-analysis" class="px-3 py-2 border-b-2 -mb-px border-green-500 text-slate-900 font-medium">Analysis <span class="ml-1 rounded bg-green-100 text-green-800 text-xs px-1.5">new</span></span>
+  </div>
+
+  <!-- ============ VIEW 1: ANALYSIS TAB ============ -->
+  <section id="v-analysis" class="space-y-5">
+    <div class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-wrap items-center gap-3">
+      <div class="text-sm">
+        <div class="font-semibold text-slate-900">Analysed 23 Nov, 19:10 · 25 Aug to 22 Nov</div>
+        <div class="text-xs text-slate-500">Reads every figure on this page for the dates picked. Each point says which numbers it rests on, and how sure it is from how many people are behind it. About 5p a run.</div>
+      </div>
+      <button class="ml-auto rounded-lg bg-[#357539] text-white text-sm font-medium px-4 py-2">Analyse again</button>
+    </div>
+
+    <h2 class="text-base font-semibold text-slate-900">Working</h2>
+
+    <article class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
+      <div class="flex items-start gap-2"><span class="rounded bg-green-100 text-green-800 text-xs font-medium px-2 py-0.5">Working</span><span class="rounded bg-slate-100 text-slate-700 text-xs px-2 py-0.5">Fairly sure</span></div>
+      <h3 class="font-semibold text-slate-900">Webinar ads win more per £1 than Direct to offer, because their demos turn up</h3>
+      <p class="text-sm"><b>The numbers:</b> the "webinar4" ad spent <span class="mono">£555</span> for 141 sign-ups, 17 demos, 11 turned up and 4 wins worth <span class="mono">£13,500</span> (<span class="mono">24x</span>). The biggest Direct to offer ad, "hp1 - Copy 2", spent <span class="mono">£3,293</span> for 25 demos, but only 7 turned up, and 3 wins worth <span class="mono">£20,000</span> (<span class="mono">6x</span>).</p>
+      <p class="text-sm"><b>Likely why:</b> Direct to offer books plenty of demos, but most of them don't come. Webinar people have already spent an hour with us, so the demo is the next step they expect.</p>
+      <p class="text-sm"><b>Try:</b> make more ads in the "webinar4" style. On Direct to offer, give people a reason to turn up before the demo: a short video or a text from the person they'll meet.</p>
+      <div class="flex gap-2 pt-1"><button class="text-xs rounded-md border border-slate-200 px-2.5 py-1">See the numbers (Ads)</button><button class="text-xs rounded-md border border-slate-200 px-2.5 py-1">Make a task</button></div>
+    </article>
+
+    <article class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
+      <div class="flex items-start gap-2"><span class="rounded bg-green-100 text-green-800 text-xs font-medium px-2 py-0.5">Working</span><span class="rounded bg-slate-100 text-slate-700 text-xs px-2 py-0.5">Sure about why · not sure the fix works</span></div>
+      <h3 class="font-semibold text-slate-900">The "1 hour to go" email books the most demos because its button is the way into the live webinar</h3>
+      <p class="text-sm"><b>The numbers:</b> October's and November's 1-hour emails were sent 622 times, clicked 151 times, and 21 people booked a demo within a week of clicking. No other message booked more than 4. But only 9 of those 21 turned up and 9 didn't.</p>
+      <p class="text-sm"><b>Likely why:</b> it isn't the wording or the time of day. Clicking that email is how people join the webinar, and most demos get booked during the live pitch. So this email measures live attendance. The last reminder text goes about 8 hours before we start.</p>
+      <p class="text-sm"><b>Try:</b> get more people in live. Send a text with the join link 15 minutes before and a "we're live now" email at 6pm. Anyone who books during the webinar gets a reminder the next day, because half of them don't turn up.</p>
+      <div class="flex gap-2 pt-1"><button class="text-xs rounded-md border border-slate-200 px-2.5 py-1">See the numbers (Email &amp; SMS)</button><button class="text-xs rounded-md border border-slate-200 px-2.5 py-1">Make a task</button></div>
+    </article>
+
+    <h2 class="text-base font-semibold text-slate-900">Not working</h2>
+
+    <article class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
+      <div class="flex items-start gap-2"><span class="rounded bg-red-100 text-red-800 text-xs font-medium px-2 py-0.5">Not working</span><span class="rounded bg-slate-100 text-slate-700 text-xs px-2 py-0.5">Sure</span></div>
+      <h3 class="font-semibold text-slate-900">Demos our sales team books turn up least and win least</h3>
+      <p class="text-sm"><b>The numbers:</b> the team booked 72 people's demos; 27 turned up (38%) and 4 won (<span class="mono">£16,500</span>). People who booked themselves: 50 demos, 28 turned up (56%), 8 won (<span class="mono">£53,400</span>). How far ahead the demo was booked made no clear difference.</p>
+      <p class="text-sm"><b>Likely why:</b> a call can get a yes on the phone from someone who wasn't ready. People who pick a time themselves meant it.</p>
+      <p class="text-sm"><b>Try:</b> on the call, send the booking link and let them pick the time while you're still on the phone. Send every demo the team books a text the day before, saying what they'll get from it.</p>
+      <div class="flex gap-2 pt-1"><button class="text-xs rounded-md border border-slate-200 px-2.5 py-1">See the numbers (Touch points)</button><button class="text-xs rounded-md border border-slate-200 px-2.5 py-1">Make a task</button></div>
+    </article>
+
+    <article class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
+      <div class="flex items-start gap-2"><span class="rounded bg-red-100 text-red-800 text-xs font-medium px-2 py-0.5">Not working</span><span class="rounded bg-slate-100 text-slate-700 text-xs px-2 py-0.5">Sure</span></div>
+      <h3 class="font-semibold text-slate-900">Invites to the whole mailing list get clicks but almost no demos</h3>
+      <p class="text-sm"><b>The numbers:</b> the November and 25 November invite runs went out about 5,500 times. Their texts were clicked 333 times, but all the invites together led to 4 demos, and 1 turned up.</p>
+      <p class="text-sm"><b>Likely why:</b> most of the list are old contacts who looked once. A click from them is curiosity, not a wish to talk.</p>
+      <p class="text-sm"><b>Try:</b> keep one invite email and one text per webinar to the old list, and spend the effort on people who signed up recently.</p>
+      <div class="flex gap-2 pt-1"><button class="text-xs rounded-md border border-slate-200 px-2.5 py-1">See the numbers (Email &amp; SMS)</button><button class="text-xs rounded-md border border-slate-200 px-2.5 py-1">Make a task</button></div>
+    </article>
+
+    <article class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
+      <div class="flex items-start gap-2"><span class="rounded bg-red-100 text-red-800 text-xs font-medium px-2 py-0.5">Not working</span><span class="rounded bg-slate-100 text-slate-700 text-xs px-2 py-0.5">Fairly sure</span></div>
+      <h3 class="font-semibold text-slate-900">Three webinar ads spent £1,784 and brought nothing back</h3>
+      <p class="text-sm"><b>The numbers:</b> "InstallrHub 30": <span class="mono">£838</span>, 56 sign-ups, 3 demos, 1 turned up, no wins. "MC5 Breaking news": <span class="mono">£683</span>, 18 sign-ups, 1 demo, none turned up. "InstallrHub 32": <span class="mono">£263</span>, 16 sign-ups, no demos.</p>
+      <p class="text-sm"><b>Likely why:</b> they got sign-ups, but not from people looking to grow. Compare their hooks with "webinar4" before writing new ones.</p>
+      <p class="text-sm"><b>Try:</b> if any of them is still on, switch it off and move its budget to the webinar ads that win.</p>
+      <div class="flex gap-2 pt-1"><button class="text-xs rounded-md border border-slate-200 px-2.5 py-1">See the numbers (Ads)</button><button class="text-xs rounded-md border border-slate-200 px-2.5 py-1">Make a task</button></div>
+    </article>
+
+    <h2 class="text-base font-semibold text-slate-900">Too early to say</h2>
+
+    <article class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
+      <div class="flex items-start gap-2"><span class="rounded bg-slate-200 text-slate-700 text-xs font-medium px-2 py-0.5">Watch</span><span class="rounded bg-slate-100 text-slate-700 text-xs px-2 py-0.5">Not sure yet</span></div>
+      <h3 class="font-semibold text-slate-900">November's webinar has booked half as many demos per sign-up as October's</h3>
+      <p class="text-sm"><b>The numbers:</b> October: 390 sign-ups, 51 demos (13%), 9 wins worth <span class="mono">£37,500</span>. November: 214 sign-ups, 16 demos (7%), 2 wins worth <span class="mono">£16,400</span>.</p>
+      <p class="text-sm"><b>Likely why:</b> partly time, because November's people have had less of it. Check again on 7 December. If it's still half by then, the November pitch or offer is the place to look.</p>
+    </article>
+
+    <article class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
+      <div class="flex items-start gap-2"><span class="rounded bg-slate-200 text-slate-700 text-xs font-medium px-2 py-0.5">Watch</span><span class="rounded bg-slate-100 text-slate-700 text-xs px-2 py-0.5">Too few people</span></div>
+      <h3 class="font-semibold text-slate-900">"Test - Vid2 - Copy": every demo it booked turned up</h3>
+      <p class="text-sm"><b>The numbers:</b> <span class="mono">£561</span>, 12 people, 4 demos, 4 turned up, no wins yet. That's too few people to call, but no other Direct to offer ad came close on turning up.</p>
+    </article>
+  </section>
+
+  <!-- ============ VIEW 2: OVERVIEW BOX ============ -->
+  <section id="v-overview" class="space-y-5 hidden">
+    <p class="text-sm text-slate-500">The Overview keeps its tiles and channel table. Its "What this says" box shows the newest analysis's top three points:</p>
+    <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+      <div class="flex items-center"><h2 class="text-base font-semibold text-slate-900">What this says</h2><span class="ml-auto text-xs text-slate-500">Analysed 23 Nov, 19:10</span></div>
+      <ul class="text-sm space-y-2 list-disc pl-5">
+        <li><b>Webinar ads win more per £1 than Direct to offer</b>, because their demos turn up ("webinar4": 24x against 6x).</li>
+        <li><b>Demos our sales team books turn up least:</b> 38% against 56% for people who booked themselves.</li>
+        <li><b>The "1 hour to go" email books the most demos</b> because it's the way into the live webinar. Get more people in live.</li>
+      </ul>
+      <button class="text-sm text-[#357539] font-medium">See all 7 points →</button>
+    </div>
+    <p class="text-xs text-slate-500">If the dates picked haven't been analysed, the box keeps today's plain-figures lines, with an "Analyse these dates" button.</p>
+  </section>
+
+</div>
+<script>
+function show(v){
+  for (const k of ['analysis','overview']) {
+    document.getElementById('v-'+k).classList.toggle('hidden', k!==v)
+    document.getElementById('b-'+k).className = 'px-3 py-1.5 rounded-md text-sm font-medium ' + (k===v ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200')
+    document.getElementById('t-'+k).className = 'px-3 py-2 border-b-2 -mb-px ' + (k===v ? 'border-green-500 text-slate-900 font-medium' : 'border-transparent text-slate-500')
+  }
+  document.getElementById('t-analysis').innerHTML = 'Analysis <span class="ml-1 rounded bg-green-100 text-green-800 text-xs px-1.5">new</span>'
+}
+</script>
+</body>
+</html>

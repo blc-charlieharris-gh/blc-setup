@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IH creatives 21 Nov</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,500&family=Anton&family=Archivo+Black&family=DM+Sans:wght@400;700&family=Manrope:wght@500;800&family=Space+Grotesk:wght@500;700&family=Bebas+Neue&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1a33;--green:#3ddc84;--deep:#00a05a;--yellow:#ffd43b;--red:#e0262b;--ink:#111;--bg:#eef0f3;--card:#fff;--muted:#5b6575}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+header.top{background:var(--navy);color:#fff;padding:28px 32px}
+header.top h1{margin:0 0 6px;font-size:26px}
+header.top p{margin:4px 0;color:#c9d3e3;font-size:14px;max-width:1100px;line-height:1.5}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 20px 80px}
+.ask{background:#fff7d6;border:2px solid #f0c400;border-radius:12px;padding:18px 22px;margin:0 0 24px;line-height:1.55;font-size:15px}
+.ask h2{margin:0 0 8px;font-size:18px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.legend a{font-size:12px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid #d6dae1;border-radius:20px;padding:5px 10px}
+.legend a b{color:var(--deep)}
+h2.sec{margin:36px 0 14px;font-size:20px}
+.item{background:var(--card);border-radius:14px;padding:20px;margin:0 0 22px;box-shadow:0 1px 3px rgba(0,0,0,.06);display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
+.item.video{grid-template-columns:1fr}
+.meta h3{margin:0 0 6px;font-size:19px}
+.num{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;padding:2px 8px;font-size:13px;margin-right:8px;vertical-align:2px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:2px 7px;margin:0 4px 6px 0;text-transform:uppercase;letter-spacing:.04em}
+.t-v{background:#e4edff;color:#2346a8}.t-s{background:#e3f7ec;color:#06763f}.t-j{background:#f1f1f1;color:#444}.t-n{background:#fff0c2;color:#7a5a00}.t-w{background:#fde4e4;color:#9b1c1c}
+.meta p,.meta li{font-size:14px;line-height:1.5;color:#2a3140;margin:4px 0}
+.meta ul{padding-left:18px;margin:6px 0}
+.why{color:var(--muted)!important}
+.check{font-size:13px;background:#f5f7fa;border-left:3px solid var(--deep);padding:8px 10px;margin-top:10px;border-radius:4px}
+.check.warn{border-color:#e0a100;background:#fffaeb}
+/* static canvas: 1080x1350 shown at 0.4 */
+.frame{width:432px;height:540px;overflow:hidden;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.18);flex:none}
+.cv{width:1080px;height:1350px;transform:scale(.4);transform-origin:0 0;position:relative;overflow:hidden;font-family:Inter,sans-serif}
+.cta{position:absolute;left:60px;right:60px;bottom:56px;height:118px;border-radius:22px;background:var(--green);color:#06210f;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:50px;letter-spacing:-.01em}
+.cta small{display:block}
+.pill{display:inline-block;background:var(--green);color:#06210f;font-weight:800;font-size:32px;padding:12px 26px;border-radius:40px;letter-spacing:.04em;text-transform:uppercase}
+.pill.dark{background:#111;color:#fff;text-transform:none;letter-spacing:0}
+.logo{position:absolute;width:250px}
+.qual{font-size:30px;font-weight:700;opacity:.8}
+/* news */
+.news{background:#eef0f3}
+.news .post{position:absolute;left:34px;right:34px;top:34px;bottom:34px;background:#fff;border-radius:22px;overflow:hidden}
+.news .ph{padding:30px 34px 0;display:flex;gap:20px;align-items:center}
+.news .av{width:84px;height:84px;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center}
+.news .av img{width:66px}
+.news .nm{font-size:34px;font-weight:700}.news .nm small{display:block;font-size:28px;color:#777;font-weight:400}
+.news .lead{font-size:31px;line-height:1.3;padding:18px 34px 22px}
+.news .img{height:360px;background-size:cover;background-position:center;position:relative}
+.news .img .pill{position:absolute;left:30px;top:26px;font-size:28px}
+.news .dark{background:#0d110f;color:#fff;padding:34px 40px 0;height:600px;position:relative}
+.news .kick{display:flex;gap:18px;align-items:center;font-size:30px;font-weight:700;color:#aab;letter-spacing:.06em}
+.news .kick span{background:var(--red);color:#fff;padding:8px 16px;font-size:34px;letter-spacing:.06em}
+.news .hl{font-size:62px;font-weight:900;line-height:1.05;letter-spacing:-.025em;margin:22px 0 12px}
+.news .gr{font-size:50px;font-weight:900;color:var(--green);letter-spacing:-.02em}
+.news .sub{font-size:30px;font-weight:700;margin-top:16px;color:#dfe5dc}
+.news .cta{left:40px;right:40px;bottom:40px;height:104px;font-size:44px}
+/* chart */
+.chart{background:var(--yellow)}
+.chart .k{position:absolute;left:48px;top:44px}
+.chart .flow{position:absolute;left:40px;right:40px;top:122px}
+.chart h1{margin:0 0 30px 8px;font-size:74px;line-height:.98;font-weight:900;letter-spacing:-.035em;text-transform:uppercase}
+.chart h1 em{font-style:normal;background:#111;color:var(--yellow);padding:0 18px;display:inline-block;transform:rotate(-1.2deg);margin-top:10px}
+.chart table{border-collapse:collapse;width:1000px;border:5px solid #111}
+.chart td,.chart th{border:3px solid #111;padding:16px 18px;font-size:32px;font-weight:700;text-align:left;vertical-align:top;line-height:1.15}
+.chart th{background:#efefef;font-size:34px}
+.chart th.us{background:var(--navy)}
+.chart th.us img{width:220px}
+.chart td.r{background:#111;color:var(--yellow);font-size:28px;width:220px}
+.chart td.x{background:#fff}.chart td.x:before{content:"✗";display:block;color:var(--red);font-size:44px}
+.chart td.y{background:var(--deep);color:#fff}.chart td.y:before{content:"✓";display:block;font-size:44px}
+.chart .foot{margin:30px 8px 0;font-size:42px;font-weight:800;line-height:1.15}
+/* navy house */
+.house{background:var(--navy);color:#fff}
+.house .in{position:absolute;left:60px;right:60px;top:60px}
+.house h1{font-size:84px;line-height:1.02;font-weight:900;letter-spacing:-.03em;margin:34px 0 20px}
+.house h1 b{color:var(--green)}
+.house p.s{font-size:38px;line-height:1.3;color:#d5ddeb;margin:0}
+.ticks{list-style:none;padding:0;margin:30px 0 0}
+.ticks li{font-size:40px;font-weight:700;margin:0 0 22px;padding-left:66px;position:relative;line-height:1.2}
+.ticks li:before{content:"✓";position:absolute;left:0;top:-4px;width:48px;height:48px;border-radius:50%;background:var(--green);color:var(--navy);font-size:34px;display:flex;align-items:center;justify-content:center;font-weight:900}
+.map{position:absolute;right:50px;top:560px;width:430px;height:430px}
+.tile{background:#13284d;border-radius:20px;padding:26px 30px;margin:0 0 20px}
+.tile b{display:block;font-size:60px;color:var(--green);font-weight:900;letter-spacing:-.02em}
+.tile span{font-size:36px;color:#d5ddeb;line-height:1.25}
+.tile i{display:block;font-style:normal;font-size:32px;color:#8ea0bd;margin-top:6px}
+/* text post / notice */
+.paper{background:#fbfaf6}
+.paper .in{position:absolute;left:80px;right:80px;top:90px}
+.paper .nt{font-size:44px;font-weight:900;color:var(--red);letter-spacing:.08em}
+.paper h1{font-size:76px;line-height:1.08;font-weight:900;letter-spacing:-.03em;margin:26px 0}
+.paper p{font-size:40px;line-height:1.35;margin:0 0 24px;color:#222}
+.paper .hl{background:#fff1a8;padding:0 6px}
+.paper .cta{background:var(--navy);color:#fff}
+.tweet{background:#fff}
+.tweet .in{position:absolute;left:70px;right:70px;top:110px}
+.tweet .who{display:flex;gap:22px;align-items:center;margin-bottom:40px}
+.tweet .who .av{width:110px;height:110px;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center}
+.tweet .who .av img{width:86px}
+.tweet .who b{font-size:42px;display:block}.tweet .who span{font-size:32px;color:#777}
+.tweet p{font-size:50px;line-height:1.32;margin:0 0 34px;font-weight:500}
+/* photo top */
+.photo{background:var(--navy);color:#fff}
+.photo .img{position:absolute;left:0;right:0;top:0;height:640px;background-size:cover;background-position:center}
+.photo .img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,26,51,0) 40%,rgba(11,26,51,1))}
+.photo .in{position:absolute;left:60px;right:60px;top:560px}
+.photo h1{font-size:80px;line-height:1.03;font-weight:900;letter-spacing:-.03em;margin:0 0 22px}
+.photo h1 b{color:var(--green)}
+.amts{display:flex;gap:18px;margin-top:20px}
+.amts div{flex:1;background:#13284d;border-radius:18px;padding:20px 18px;text-align:center}
+.amts b{display:block;font-size:56px;color:var(--green);font-weight:900}
+.amts span{font-size:26px;color:#cdd6e6;font-weight:600}
+/* reel */
+.reelrow{display:flex;gap:10px;flex-wrap:wrap}
+.reelrow .frame{width:216px;height:270px}
+.reelrow .cv{transform:scale(.2)}
+/* storyboard */
+.sb{display:grid;grid-template-columns:200px 1fr;gap:22px;margin-top:12px}
+.phone{width:200px;height:356px;border-radius:22px;background:#000;position:relative;overflow:hidden;border:6px solid #1b1b1b}
+.phone img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.phone .cap{position:absolute;left:8px;right:8px;bottom:70px;color:#fff;font-weight:900;font-size:17px;line-height:1.15;text-align:center;text-shadow:0 2px 6px #000}
+.phone .cap b{color:var(--green)}
+.phone .pl{position:absolute;top:12px;left:10px;background:var(--green);color:#06210f;font-size:10px;font-weight:800;border-radius:10px;padding:3px 8px;text-transform:uppercase}
+table.beats{border-collapse:collapse;width:100%;font-size:13.5px}
+table.beats th{background:#f2f4f7;text-align:left;padding:7px 8px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#556}
+table.beats td{border-top:1px solid #e6e9ee;padding:7px 8px;vertical-align:top;line-height:1.4}
+table.beats td.t{white-space:nowrap;font-weight:700;color:var(--navy)}
+table.beats td.f{width:250px}
+table.beats td.f img{width:54px;height:96px;object-fit:cover;border-radius:4px;float:left;margin-right:8px}
+table.beats td.f small{color:#667;display:block}
+table.beats tr.endrow td{background:#eafaf1}
+table.beats tr.hook td{background:#fff8e1}
+.ost{font-weight:700}
+
+/* video style frames: 1080x1920 shown at .25 */
+.strip{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0 6px}
+.vfw{display:flex;flex-direction:column;gap:6px;align-items:center}
+.vframe{width:270px;height:480px;overflow:hidden;border-radius:16px;border:4px solid #1b1b1b;flex:none;background:#000}
+.vf{width:1080px;height:1920px;position:relative;overflow:hidden;transform:scale(.25);transform-origin:0 0;font-family:Inter,sans-serif;color:#111}
+.flab{font-size:12px;color:var(--muted);font-weight:600}
+.stylebox{background:var(--soft);border-radius:10px;padding:10px 14px;margin:10px 0 4px;font-size:14px;line-height:1.5;color:var(--body)}
+.stylebox b{color:var(--ink)}
+.t-st{background:#efe4ff;color:#5b2aa8}
+.vbtn{position:absolute;left:90px;right:90px;bottom:200px;height:160px;border-radius:34px;background:#3ddc84;color:#06210f;font-weight:900;font-size:58px;padding:0 30px;display:flex;align-items:center;justify-content:center;text-align:center}
+.vsub{position:absolute;left:0;right:0;bottom:110px;text-align:center;font-size:40px;font-weight:700}
+.pip{position:absolute;width:330px;height:330px;border-radius:50%;background-size:cover;background-position:center 30%;border:10px solid #fff;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.bigcap{position:absolute;left:70px;right:70px;text-align:center;font-weight:900;color:#fff;font-size:92px;line-height:1.08;text-shadow:0 6px 24px rgba(0,0,0,.9)}
+.bigcap b{color:#3ddc84}
+/* notepad */
+.np{background:#fdfbf3 repeating-linear-gradient(180deg,transparent 0 118px,#bcd5ef 118px 121px);font-family:Caveat,cursive;color:#1d3d8f}
+.np:before{content:"";position:absolute;left:150px;top:0;bottom:0;width:4px;background:#e6a0a0}
+.np .w{position:absolute;left:200px;right:80px;font-size:132px;line-height:121px;font-weight:700}
+.np .circ{border:8px solid #d4282e;border-radius:50%;padding:10px 40px;display:inline-block;transform:rotate(-3deg);color:#d4282e}
+.np .ul{text-decoration:underline;text-decoration-color:#d4282e;text-decoration-thickness:10px}
+.np .sticky{position:absolute;left:150px;right:150px;top:640px;height:640px;background:#ffe866;transform:rotate(-4deg);box-shadow:0 20px 40px rgba(0,0,0,.25);padding:80px 70px;font-size:130px;line-height:1.05;font-weight:700;color:#1b1b1b}
+.np .sticky small{display:block;font-size:66px;margin-top:40px;color:#444}
+/* split */
+.sp .h{position:absolute;left:0;right:0;height:960px;padding:90px 80px}
+.sp .top{top:0;background:#3a1114;color:#ffd9d9}.sp .bot{top:960px;background:#0b1a33;color:#fff}
+.sp .lbl{font-size:44px;font-weight:900;letter-spacing:.1em}
+.sp .top .lbl{color:#ff6b6b}.sp .bot .lbl{color:#3ddc84}
+.sp .big{font-size:120px;font-weight:900;line-height:1.02;margin-top:50px;letter-spacing:-.02em}
+.sp .vs{position:absolute;left:440px;top:860px;width:200px;height:200px;border-radius:50%;background:#fff;color:#111;font-weight:900;font-size:80px;display:flex;align-items:center;justify-content:center;z-index:2}
+.sp .ph{position:absolute;right:80px;bottom:80px;width:380px;height:500px;border-radius:24px;background-size:cover;background-position:center}
+/* search */
+.sr{background:#f4f6fa}
+.sr .bar{position:absolute;left:70px;right:70px;top:520px;height:170px;border-radius:85px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.12);display:flex;align-items:center;padding:0 60px;font-size:56px;gap:30px}
+.sr .bar i{font-style:normal;width:6px;height:70px;background:#1a73e8;display:inline-block;margin-left:4px}
+.sr .sug{position:absolute;left:70px;right:70px;top:720px;background:#fff;border-radius:40px;padding:30px 60px;box-shadow:0 10px 40px rgba(0,0,0,.08)}
+.sr .sug div{font-size:48px;padding:26px 0;border-bottom:2px solid #eee;color:#333}.sr .sug div:last-child{border:0}
+.sr .hk{position:absolute;left:70px;right:70px;top:200px;font-size:92px;font-weight:900;line-height:1.05;letter-spacing:-.02em}
+.sr .res{position:absolute;left:70px;right:70px;top:740px;background:#fff;border-radius:40px;padding:60px;box-shadow:0 10px 40px rgba(0,0,0,.1)}
+.sr .res small{font-size:40px;color:#0b6b3a;font-weight:700}.sr .res b{display:block;font-size:72px;margin:16px 0;color:#1a0dab}.sr .res p{font-size:46px;margin:0;color:#444;line-height:1.3}
+/* documentary */
+.doc{background:#000}
+.doc .shot{position:absolute;left:0;right:0;top:330px;height:1260px;background-size:230%;background-position:47% 42%;filter:contrast(1.05) saturate(.85)}
+.doc .lt{position:absolute;left:80px;top:1340px;color:#fff;font-family:'Playfair Display',serif}
+.doc .lt b{display:block;font-size:76px}.doc .lt span{font-size:46px;font-style:italic;opacity:.85}
+.doc .lt:before{content:"";display:block;width:160px;height:6px;background:#3ddc84;margin-bottom:24px}
+.doc .subt{position:absolute;left:60px;right:60px;top:1630px;text-align:center;color:#fff;font-size:54px;line-height:1.25}
+.doc .card{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 110px;color:#fff;font-family:'Playfair Display',serif}
+.doc .card b{font-size:150px;line-height:1.02}.doc .card i{font-size:70px;margin-top:40px;opacity:.85}
+.doc .obtn{position:absolute;left:110px;right:110px;bottom:260px;height:150px;border:5px solid #fff;border-radius:80px;color:#fff;font-size:58px;font-weight:700;display:flex;align-items:center;justify-content:center}
+/* phone notifications */
+.nt{background:linear-gradient(160deg,#28364f,#0d131d 60%,#1d2a1c)}
+.nt .clock{position:absolute;left:0;right:0;top:190px;text-align:center;color:#fff;font-size:230px;font-weight:300;letter-spacing:-.02em}
+.nt .date{position:absolute;left:0;right:0;top:150px;text-align:center;color:#dfe6f1;font-size:50px;font-weight:600}
+.nt .stack{position:absolute;left:50px;right:50px;top:560px;display:flex;flex-direction:column;gap:26px}
+.nt .n{background:rgba(255,255,255,.88);border-radius:46px;padding:36px 44px;display:flex;gap:30px;align-items:center;font-size:44px}
+.nt .n .ic{width:100px;height:100px;border-radius:24px;flex:none;display:flex;align-items:center;justify-content:center;font-size:56px;color:#fff;font-weight:900}
+.nt .n b{display:block;font-size:46px}.nt .n span{color:#444}
+.nt .hk{position:absolute;left:70px;right:70px;bottom:230px;color:#fff;font-size:92px;font-weight:900;line-height:1.05;text-align:center}
+/* calendar */
+.cal{background:#fff}
+.cal .hd{position:absolute;left:0;right:0;top:0;height:250px;background:#0b1a33;color:#fff;padding:70px 60px;font-size:64px;font-weight:800}
+.cal .grid{position:absolute;left:40px;right:40px;top:300px;height:1150px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:3px solid #dde2ea}
+.cal .col{border-right:3px solid #dde2ea;position:relative;background:repeating-linear-gradient(180deg,#fff 0 189px,#eef1f5 189px 192px)}
+.cal .col:last-child{border:0}
+.cal .day{text-align:center;font-size:40px;font-weight:800;padding:14px 0;border-bottom:3px solid #dde2ea;background:#f7f9fb}
+.cal .ev{position:absolute;left:8px;right:8px;height:170px;border-radius:16px;background:#3ddc84;color:#06210f;font-size:30px;font-weight:800;padding:14px;line-height:1.15}
+.cal .hk{position:absolute;left:60px;right:60px;top:1500px;font-size:84px;font-weight:900;line-height:1.05;letter-spacing:-.02em;color:#111}
+/* proof wall */
+.pw{background:#080b10}
+.pw .g{position:absolute;inset:40px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:24px}
+.pw .t{border-radius:28px;background:#18202b center/cover;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.pw .t.ph{background:#26303d;color:#8a97aa;font-size:36px;align-items:center;justify-content:center;text-align:center;padding:30px}
+.pw .st{background:#3ddc84;color:#06210f;font-weight:900;font-size:46px;line-height:1.08;padding:22px 26px;margin:20px;border-radius:18px;transform:rotate(-2deg)}
+.pw .nm{position:absolute;top:18px;left:20px;background:rgba(0,0,0,.6);color:#fff;font-size:28px;padding:6px 14px;border-radius:10px}
+.pw .dim{position:absolute;inset:0;background:rgba(8,11,16,.72)}
+.pw .mid{position:absolute;left:70px;right:70px;top:640px;color:#fff;font-size:150px;font-weight:900;line-height:1;letter-spacing:-.03em;text-align:center}
+.pw .mid b{color:#3ddc84}
+/* tv news */
+.tv{background:radial-gradient(circle at 30% 20%,#1f3e7a,#08142c 70%)}
+.tv .live{position:absolute;left:60px;top:90px;background:#e0262b;color:#fff;font-weight:900;font-size:46px;padding:10px 26px;letter-spacing:.08em}
+.tv .chan{position:absolute;right:60px;top:96px;color:#fff;font-size:40px;font-weight:800;letter-spacing:.06em;opacity:.85}
+.tv .box{position:absolute;left:60px;right:60px;top:240px;height:900px;border:6px solid #fff;background-size:cover;background-position:center 25%}
+.tv .l3{position:absolute;left:0;right:0;top:1200px}
+.tv .l3 .r{display:inline-block;background:#e0262b;color:#fff;font-weight:900;font-size:50px;padding:14px 30px;margin-left:60px;letter-spacing:.06em}
+.tv .l3 .w{background:#fff;color:#0b1a33;font-weight:900;font-size:72px;line-height:1.08;padding:30px 60px;margin-top:0}
+.tv .tick{position:absolute;left:0;right:0;bottom:0;height:130px;background:#ffd43b;color:#111;font-weight:900;font-size:50px;display:flex;align-items:center;padding:0 40px;white-space:nowrap}
+.tv .bars{position:absolute;left:80px;right:80px;top:300px;display:flex;flex-direction:column;gap:50px}
+.tv .bar{color:#fff;font-size:52px;font-weight:800}.tv .bar div{height:110px;background:#3ddc84;border-radius:0 20px 20px 0;margin-top:14px;color:#06210f;font-size:64px;font-weight:900;display:flex;align-items:center;padding-left:30px}
+/* control */
+.ct{background:#000}.ct .full{position:absolute;inset:0;background-size:cover;background-position:center 30%}
+.ct .nav{position:absolute;inset:0;background:#0b1a33;color:#fff;padding:0 90px;display:flex;flex-direction:column;justify-content:center}
+.ct .nav .pl{align-self:flex-start;background:#3ddc84;color:#06210f;font-weight:800;font-size:40px;padding:12px 30px;border-radius:40px}
+.ct .nav h1{font-size:140px;line-height:1.02;margin:40px 0 0;letter-spacing:-.03em}.ct .nav h1 b{color:#3ddc84}
+.ct .tag2{position:absolute;left:60px;top:1240px;background:rgba(0,0,0,.65);color:#fff;font-size:40px;font-weight:700;padding:10px 24px;border-radius:12px}
+
+/* one typeface per style */
+.sp{font-family:'Archivo Black',sans-serif;font-synthesis:none}
+.sr{font-family:'DM Sans',sans-serif}
+.nt{font-family:Manrope,sans-serif}
+.cal{font-family:'Space Grotesk',sans-serif}
+.pw{font-family:'Bebas Neue',sans-serif;font-synthesis:none;letter-spacing:.02em}
+.pw .mid{font-size:190px;line-height:.95}.pw .st{font-size:60px;line-height:1}.pw .nm,.pw .t.ph{font-family:Inter,sans-serif}
+.tv{font-family:Oswald,sans-serif}.tv .l3 .w{font-weight:700;text-transform:uppercase;font-size:66px}
+/* bold / controversial */
+.bd{background:#0a0a0a;font-family:Anton,Impact,sans-serif;font-synthesis:none;color:#fff}
+.bd .tape{position:absolute;left:-80px;right:-80px;height:130px;background:#ffd43b;color:#111;font-size:72px;display:flex;align-items:center;justify-content:center;transform:rotate(-5deg);letter-spacing:.03em;white-space:nowrap}
+.bd .huge{position:absolute;left:60px;right:40px;font-size:330px;line-height:.9;text-transform:uppercase}
+.bd .y{color:#ffd43b}.bd .r{color:#ff3b30}
+.bd .sm{position:absolute;left:60px;right:60px;font-family:Inter,sans-serif;font-weight:800;font-size:54px;line-height:1.2;color:#d8d8d8}
+.bd .face{position:absolute;left:60px;width:440px;height:560px;background-size:cover;background-position:center 30%;filter:grayscale(1) contrast(1.25);border:10px solid #ffd43b}
+.bd .bnum{position:absolute;left:540px;right:40px;font-size:260px;line-height:.9;color:#ffd43b}
+.bd .bnum small{display:block;font-size:76px;color:#fff;line-height:1.05;margin-top:16px}
+.bd .vbtn{background:#ffd43b;color:#111;font-size:76px}
+.t-wn{background:#e3f7ec;color:#06763f}.t-un{background:#f1f1f1;color:#666}
+
+@media (max-width:820px){.item{grid-template-columns:1fr}.sb{grid-template-columns:1fr}table.beats td.f{width:auto}}
+@page{size:1300px 1500px;margin:20px}
+@media print{.item{break-inside:avoid;page-break-inside:avoid}.ask,header.top{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>InstallrHub next batch: 26 creatives, mock-ups (21 Nov) · APPROVED</h1>
+  <p>All 26 go into ONE ad set: Hydra 3 Lookalike 1%. Retainer only, no pay-per-appointment angle. Every creative ends on "Book a 30-minute demo" and says it's for installers doing 5+ installs a month.</p>
+  <p><b>Words on these mock-ups are placeholders to show the layout and angle.</b> After you sign off, the final wording (on-image text, voiceover lines, primary text, headlines) goes through GPT, and only FACTS.md claims are used. Nothing is built, uploaded or switched on yet.</p>
+</header>
+<div class="wrap">
+
+<div class="ask" style="background:#eafaf1;border-color:#00a05a">
+  <h2>Signed off by Charlotte, 21 Nov: all 26 approved</h2>
+  <p><b>Angle 13, the £10k:</b> say "£10k of ad spend" (LJP £4,382 + GasWorx £5,869 = £10,251 on ads). Never our fee.</p>
+  <p><b>Expanding locations:</b> true for GasWorx, they've told us, it just isn't in the footage we have. It goes on screen as a card, not as a clip line.</p>
+  <p>Next: final wording through GPT, then the build, then a review page. Nothing uploaded or switched on.</p>
+</div>
+
+<div class="legend" id="legend"></div>
+
+<h2 class="sec">Videos (9): nine different looks, nine typefaces</h2>
+<p style="margin:-6px 0 16px;color:var(--muted);font-size:14px">Each video now has its own style so we can test which look gets clicks. Video 26 stays in our usual style as the control. The clips and claims are the same as before; only the look changed.</p>
+<div id="videos"></div>
+<h2 class="sec">Statics (17)</h2>
+<div id="statics"></div>
+
+</div>
+<script>
+const T='ih-creatives-1121/thumbs/';
+const LOGO='ih-creatives-1121/installrhub-logo-white.svg', LOGOD='ih-creatives-1121/installrhub-logo.svg';
+const IMG=n=>'ih-creatives-1121/'+n+'.jpg';
+const CTA=(t='Book a 30-minute demo →')=>`<div class="cta">${t}</div>`;
+
+/* ---------- static templates ---------- */
+const S={
+news:d=>`<div class="cv news"><div class="post">
+  <div class="ph"><div class="av"><img src="${LOGO}"></div><div class="nm">InstallrHub<small>Sponsored · 🌐</small></div></div>
+  <div class="lead">${d.lead}</div>
+  <div class="img" style="background-image:url(${IMG(d.photo)})"><span class="pill">${d.pill||'For heat pump & solar installers'}</span></div>
+  <div class="dark"><div class="kick"><span>${d.k||'BREAKING'}</span>INSTALLER NEWS · NOV 2026</div>
+  <div class="hl">${d.hl}</div><div class="gr">${d.gr}</div><div class="sub">${d.sub||'For installers doing 5+ installs a month'}</div>
+  ${CTA(d.cta)}</div></div></div>`,
+chart:d=>`<div class="cv chart"><div class="k"><span class="pill dark">UK heat pump and solar installers, 5+ installs a month</span></div>
+  <div class="flow"><h1>${d.h1}<br><em>${d.h2}</em></h1>
+  <table><tr><th style="background:#111"></th>${d.cols.map((c,i)=>`<th class="${i==d.cols.length-1?'us':''}">${i==d.cols.length-1?`<img src="${LOGO}">`:c}</th>`).join('')}</tr>
+  ${d.rows.map(r=>`<tr><td class="r">${r[0]}</td>${r.slice(1).map((c,i)=>`<td class="${i==r.length-2?'y':'x'}">${c}</td>`).join('')}</tr>`).join('')}</table>
+  <div class="foot">${d.foot}</div></div>${CTA(d.cta)}</div>`,
+vetted:d=>`<div class="cv house"><div class="in"><span class="pill">${d.pill||'Not a lead list'}</span>
+  <h1>${d.h1}</h1><p class="s">${d.s||''}</p><ul class="ticks" style="width:${d.map?'540px':'auto'}">${d.ticks.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+  ${d.map?`<svg class="map" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#13284d" stroke="#3ddc84" stroke-width="1" stroke-dasharray="3 2"/><circle cx="50" cy="50" r="30" fill="none" stroke="#2a4a7a" stroke-width=".6"/>${[[38,30],[62,40],[45,62],[70,64],[30,52],[55,24],[60,78]].map(([x,y])=>`<g><circle cx="${x}" cy="${y}" r="4.5" fill="#3ddc84"/><path d="M${x-2} ${y}l1.5 1.6 3-3.2" stroke="#0b1a33" stroke-width="1.2" fill="none"/></g>`).join('')}<rect x="38" y="44" width="24" height="12" rx="3" fill="#fff"/><text x="50" y="52" font-size="5" text-anchor="middle" font-weight="800" fill="#0b1a33">YOUR PATCH</text></svg>`:''}
+  <img class="logo" src="${LOGO}" style="right:60px;top:70px;width:220px">${CTA(d.cta)}</div>`,
+results:d=>`<div class="cv house"><div class="in"><span class="pill">${d.pill}</span><h1 style="font-size:72px">${d.h1}</h1>
+  ${d.tiles.map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span><i>${t[2]||''}</i></div>`).join('')}</div>
+  <img class="logo" src="${LOGO}" style="right:60px;top:70px;width:220px">${CTA(d.cta)}</div>`,
+paper:d=>`<div class="cv paper"><div class="in"><div class="nt">${d.nt}</div><h1>${d.h1}</h1>${d.ps.map(p=>`<p>${p}</p>`).join('')}</div>
+  <img class="logo" src="${LOGOD}" style="left:80px;bottom:210px;width:230px">${CTA(d.cta)}</div>`,
+tweet:d=>`<div class="cv tweet"><div class="in"><div class="who"><div class="av"><img src="${LOGO}"></div><div><b>Brad Clark · InstallrHub</b><span>For heat pump & solar installers</span></div></div>
+  ${d.ps.map(p=>`<p>${p}</p>`).join('')}</div>${CTA(d.cta)}</div>`,
+photo:d=>`<div class="cv photo"><div class="img" style="background-image:url(${IMG(d.photo)})"></div>
+  <span class="pill" style="position:absolute;left:60px;top:50px">${d.pill}</span><img class="logo" src="${LOGO}" style="right:60px;top:56px;width:220px">
+  <div class="in"><h1>${d.h1}</h1>${d.amts?`<div class="amts">${d.amts.map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')}</div>`:''}
+  ${d.s?`<p style="font-size:36px;color:#d5ddeb;margin:22px 0 0;line-height:1.3">${d.s}</p>`:''}</div>${CTA(d.cta)}</div>`
+};
+
+/* ---------- statics ---------- */
+const statics=[
+{n:3,j:true,title:'Referral roulette',tpl:'tweet',
+ why:'Jeremy concept 3. Old static 69 "Referrals aren\'t a pipeline" was a designed graphic and didn\'t win, so this one is a plain text post from Brad.',
+ d:{ps:['Word of mouth converts at 90%+.','But you can\'t book it. You can\'t plan hiring around it. And one quiet month wipes out the next.','We put price-qualified surveys in your diary every week, on top of your referrals.']},
+ claims:'"Word of mouth converts at 90%+" is in FACTS.md (Charlotte\'s angle copy). "Price-qualified" allowed.'},
+{n:4,j:true,title:'The guarantee (chart)',tpl:'chart',
+ why:'Jeremy concept 4, changed: his "£120 per appointment, refund the difference" breaks the rules (price per appointment, gives away our fee). Uses the real guarantee, in the style of winner 58.',
+ d:{h1:'What happens if',h2:'you get no surveys?',cols:['Lead broker','Most agencies','IH'],rows:[['YOU GET','A name and number','Clicks and a report','Surveys booked in your diary'],['IF IT DOESN\'T WORK','You still pay','You still pay','We refund the difference'],['IN WRITING?','No','No','12+ surveys a month, guaranteed']],foot:'12+ qualified surveys a month, guaranteed in writing.'},
+ claims:'Guarantee wording and "refund the difference" from FACTS.md. No price, no pay-per-appointment. "Miss one, we refund it" left off per Charlotte\'s brevity rule.'},
+{n:7,j:true,title:'Someone\'s booking your patch (news)',tpl:'news',
+ why:'Jeremy concept 7, changed: "four surveys in your area this week" can\'t be proved for every viewer, so it\'s a general claim. MC5 news style, our best static.',
+ d:{photo:'street',lead:'Every week a homeowner near you books a heat pump survey. The only question is whose diary it lands in. 👇',hl:'Homeowners in your area are booking surveys this week.',gr:'Whose diary are they in?'},
+ claims:'General claim, no area numbers. 2,000+ surveys this year could go in the copy.'},
+{n:8,j:true,title:'Not a lead list (vetted graphic)',tpl:'vetted',hi:true,
+ why:'Jeremy concept 8, high priority. Same angle as winner 68 (vetted leads mapped to your area).',
+ d:{h1:'This is <b>not</b> a lead list.',s:'Every enquiry is called within five minutes, checked and booked before it reaches you.',ticks:['Price-qualified: they know the investment range','Checked on property, heating and budget','Exclusive to you','Booked into your diary'],map:true},
+ claims:'All process lines from FACTS.md.'},
+{n:10,j:true,title:'The window won\'t wait (loan + amounts)',tpl:'photo',
+ why:'Jeremy concept 10, with the proof the comments asked for: the real loan amounts. Loan is our best volume hook. Only the Warm Homes Loan, no ended schemes.',
+ d:{photo:'heatpump',pill:'Warm Homes Loan',h1:'Homeowners can now borrow up to <b>£35,000</b>. They won\'t still be looking in March.',amts:[['£15k','Solar'],['£20k','Air source'],['£35k','Ground source']],s:'Government-backed, no and low interest. Who gets those jobs in your area?'},
+ claims:'Amounts and "government-backed, no and low interest" from FACTS.md. No "surge" claim on its own (that\'s what the comments pushed back on).'},
+{n:11,j:true,title:'Dead quotes (static reel)',tpl:'reel',
+ why:'Jeremy concept 11. A 4-frame static reel (each frame about 2.5 seconds). Database reactivation is a listed service.',
+ frames:[
+  {tpl:'paper',d:{nt:'1/4',h1:'How many quotes did you send last year that went quiet?',ps:[],cta:'Keep watching →'}},
+  {tpl:'paper',d:{nt:'2/4',h1:'Those homeowners still need a new heating system.',ps:['And now they can borrow for it.'],cta:'Keep watching →'}},
+  {tpl:'vetted',d:{pill:'Database reactivation',h1:'We bring old enquiries <b>back to life</b>.',ticks:['Called, checked, rebooked'],cta:'Keep watching →'}},
+  {tpl:'paper',d:{nt:'4/4',h1:'Money sitting in your old customers.',ps:['Book a demo call and we\'ll show you how.']}}],
+ claims:'Database reactivation is a listed service. <b>Check with Brad first</b>: the brief says confirm it\'s "part of every package" before we say that. Mock-up doesn\'t say it.',warn:true},
+{n:14,v:'MC5 news',title:'News: Warm Homes Loan amounts',tpl:'news',
+ why:'Variation of MC5 (11 sign-ups, our workhorse) for the demo campaign, with the amounts as proof.',
+ d:{photo:'street',lead:'The Warm Homes Loan is live. Homeowners near you can now borrow for a heat pump or solar. Are you ready for the calls? 👇',hl:'Homeowners can now borrow up to £20,000 for a heat pump.',gr:'Who\'s booking them in your area?',sub:'Solar up to £15k · Ground source up to £35k'},
+ claims:'Loan amounts from FACTS.md. "Enquiries already rising" also allowed for the copy.'},
+{n:15,v:'MC5 news',title:'News: national installer 14+ a week',tpl:'news',
+ why:'MC5 style with a client result instead of loan news. NIBE stays unnamed.',
+ d:{photo:'van',k:'UPDATE',lead:'A major national heat pump installer we work with is averaging 14+ price-qualified surveys booked a week. 👇',hl:'National installer now averaging 14+ surveys booked a week.',gr:'Want that in your diary?'},
+ claims:'Exact signed-off shared copy line for NIBE (unnamed). Weekly number only, no £ won next to it.'},
+{n:16,v:'MC5 news',title:'News: Suffolk installer £67k won',tpl:'news',
+ why:'MC5 style. LJP result as news, unnamed like static 06.',
+ d:{photo:'door',k:'UPDATE',lead:'A heat pump installer in Suffolk has won £67k of work in the few weeks they\'ve been with us. 👇',hl:'Suffolk heat pump installer wins £67k of work in a few weeks.',gr:'And wins 56% of the jobs they quote.'},
+ claims:'LJP combo A: £ won + close rate. "In the few weeks they\'ve been with us", never a week count. No survey count.'},
+{n:17,v:'58 chart',title:'Us vs an agency (chart)',tpl:'chart',hi:true,
+ why:'Variation of winner 58 (10+ installer, demo). Keeps "us vs agency, guaranteed", drops the pay-per-appointment row.',
+ d:{h1:'Your agency sends',h2:'clicks. We send surveys.',cols:['Most agencies','IH'],rows:[['WHO CALLS THE ENQUIRY?','You do','We do, within 5 minutes'],['WHO QUALIFIES THEM?','Nobody','We check property, heating, budget'],['WHAT LANDS IN YOUR DIARY?','Nothing','Booked surveys'],['GUARANTEED?','No','12+ a month, in writing']],foot:'We run the ads, call, qualify and book. You turn up and quote.'},
+ claims:'All process and guarantee lines from FACTS.md.'},
+{n:18,v:'58 chart',title:'Us vs a lead broker (chart)',tpl:'chart',
+ why:'Second 58 variation, aimed at installers burned by lead lists (a different pain from agencies).',
+ d:{h1:'Bought leads vs',h2:'booked surveys',cols:['Lead broker','IH'],rows:[['SHARED WITH','Other installers','Nobody, exclusive to you'],['PRICE-QUALIFIED?','No','Yes, they know the range'],['WHO CHASES THEM?','You','We confirm until the surveyor knocks'],['MISSED THE NUMBER?','Your problem','We refund the difference']],foot:'Stop chasing names and numbers.'},
+ claims:'"Exclusive", "price-qualified", "confirm until the surveyor knocks" and "refund the difference" all from FACTS.md. No number of rival installers (none signed off).'},
+{n:19,v:'68 vetted',title:'Vetted surveys mapped to your patch',tpl:'vetted',
+ why:'Variation of winner 68 (vetted leads mapped to your area, guaranteed volume).',
+ d:{pill:'Your area only',h1:'Price-qualified surveys, <b>in your patch</b>.',ticks:['Hyper-targeted local ads','Every enquiry called within 5 minutes','12+ surveys a month, guaranteed'],map:true},
+ claims:'Uses "hyper-targeted local ads" (approved wording, never "targeted" or "premium").'},
+{n:20,v:'68 vetted',title:'Three checks before it reaches you',tpl:'vetted',
+ why:'Second 68 variation, the "vetted" story told as checks. Brad has a clip with this exact line if we want a video version later.',
+ d:{pill:'Vetted, not dumped',h1:'Three checks before a survey <b>hits your diary</b>.',s:'You only see the ones that pass.',ticks:['The property','How they heat and use energy','The budget'],map:true},
+ claims:'Qualify on property, usage/heating and budget: FACTS.md. No pass/fail percentages (none signed off).'},
+{n:21,v:'Video 79',title:'Static of video 79: objection vanished',tpl:'photo',
+ why:'Static version of winning video 79 (2 x 10+ installers on Lookalike, 1 demo). Same hook, amounts on screen.',
+ d:{photo:'door',pill:'Heat pump & solar installers',h1:'Your biggest homeowner objection <b>just vanished</b>.',s:'"I can\'t afford it up front." Now they can borrow, no and low interest, government-backed.',amts:[['£15k','Solar'],['£20k','Air source'],['£35k','Ground source']]},
+ claims:'Loan facts from FACTS.md.'},
+{n:22,v:'Video 84',title:'Static of video 84: £14k up front',tpl:'paper',
+ why:'Static version of video 84 (most leads, but small installers on Broad). On Lookalike plus the 5+ cut it should bring bigger ones.',
+ d:{nt:'HEAT PUMP INSTALLERS',h1:'Homeowner said no to £14k up front?',ps:['<span class="hl">Now they can borrow it.</span> The Warm Homes Loan covers up to £20,000 for air source, no and low interest.','We find the homeowners who want it, check them and book them into your diary.']},
+ claims:'Loan facts from FACTS.md. "£14k" is the homeowner\'s quote in the YouTube 05 clip, not a client stat.'},
+{n:24,v:'62 notice',title:'Notice: £12k signed on the spot',tpl:'paper',
+ why:'Same plain NOTICE format as 62 (1 demo), but proof instead of a bare "surge" claim, which is what the comments doubted.',
+ d:{nt:'NOTICE',h1:'Madola Energy signed a £12k job on the spot.',ps:['<span class="hl">Just 4 days after the enquiry came in.</span>','In their first three weeks with us.','The homeowner came from our ads, was called, checked and booked straight into their diary.']},
+ claims:'Approved Madola wording, named (Charlotte OK\'d on static 07). Never "first job won".'},
+{n:25,v:'Static 06',title:'Results wall: "about average"',tpl:'results',
+ why:'Social proof static, spread across three clients so we don\'t lean on LJP and GasWorx only. Signed-off line "Results like these are about average for our installers".',
+ d:{pill:'Real installers, real results',h1:'Results like these are about average for our installers.',tiles:[['£67k won','Heat pump installer, Suffolk','and wins 56% of the jobs they quote'],['£12k job','Solar installer, Wales','signed on the spot, 4 days after the enquiry'],['14+ a week','National heat pump installer','surveys booked, under £60 a survey']]},
+ claims:'Same pairings as static 06 (signed off 17 Nov). One combo per client.'},
+];
+
+/* ---------- videos ---------- */
+const th=n=>T+n+'.jpg';
+const C={
+ w414:['Webinar_4_Nov_-_14_Too_busy_for_marketing','Webinar 4 Nov 14 Too busy for marketing'],
+ w601:['Webinar_6_Oct_-_01_More_demand_wont_be_shared_equally','Webinar 6 Oct 01 More demand wont be shared equally'],
+ w605:['Webinar_6_Oct_-_05_More_leads_wont_fix_a_leaky_bucket','Webinar 6 Oct 05 More leads wont fix a leaky bucket'],
+ w609:['Webinar_6_Oct_-_09_Ready_to_quote_not_just_a_name_and_number','Webinar 6 Oct 09 Ready to quote not just a name and number'],
+ w602:['Webinar_6_Oct_-_02_The_loan_scheme_opens_a_whole_new_market','Webinar 6 Oct 02 The loan scheme opens a whole new market'],
+ w607:['Webinar_6_Oct_-_07_Call_every_lead_in_under_five_minutes','Webinar 6 Oct 07 Call every lead in under five minutes'],
+ w401:['Webinar_4_Nov_-_01_Enquiry_to_booked_survey_in_10_minutes','Webinar 4 Nov 01 Enquiry to booked survey in 10 minutes'],
+ w407:['Webinar_4_Nov_-_07_What_InstallrHub_does','Webinar 4 Nov 07 What InstallrHub does'],
+ w406:['Webinar_4_Nov_-_06_Gas_Worx_first_impressions','Webinar 4 Nov 06 Gas Worx first impressions'],
+ w403:['Webinar_4_Nov_-_03_Their_ad_vs_ours','Webinar 4 Nov 03 Their ad vs ours'],
+ y04:['YouTube_-_04_Warm_Homes_Loan_is_live','YouTube 04 Warm Homes Loan is live'],
+ y05:['YouTube_-_05_Customer_cant_pay_14k_up_front','YouTube 05 Customer cant pay 14k up front'],
+ y08:['YouTube_-_08_Hiring_a_sales_rep_for_the_wrong_reasons','YouTube 08 Hiring a sales rep for the wrong reasons'],
+ y10:['YouTube_-_10_Get_the_process_in_place_before_you_hire','YouTube 10 Get the process in place before you hire'],
+ y09:['YouTube_-_09_Marketing_is_the_tougher_nut_to_crack','YouTube 09 Marketing is the tougher nut to crack'],
+ bplat:['Brad_-_Your_install_numbers_have_plateaued','Brad: Your install numbers have plateaued'],
+ bcare:['Brad_-_We_take_care_of_everything_up_until_the_survey','Brad: We take care of everything up until the survey'],
+ b150:['Brad_-_We_have_worked_with_over_150_installers','Brad: We have worked with over 150 installers'],
+ bsal:['Brad_-_Bad_weeks_still_have_salaries_to_pay_slides','Brad: Bad weeks still have salaries to pay'],
+ bgap:['Brad_-_We_plug_the_gaps_around_your_other_lead_sources','Brad: We plug the gaps around your other lead sources'],
+ g20:['Gas_Worx_-_20_leads_and_only_me_and_one_admin_to_call_them','Gas Worx: 20 leads and only me and one admin to call them'],
+ gerr:['Gas_Worx_-_Leads_were_erratic_then_dropped_off_a_cliff','Gas Worx: Leads were erratic then dropped off a cliff'],
+ gwarm:['Gas_Worx_-_Booked_and_pre-screened_leads_are_warmer','Gas Worx: Booked and pre-screened leads are warmer'],
+ gconf:['Gas_Worx_-_First_time_in_a_long_time_I_feel_confident_starts_at_end','Gas Worx: First time in a long time I feel confident'],
+ gheli:['Gas_Worx_-_Get_yourself_that_helicopter','Gas Worx: Get yourself that helicopter'],
+ gtry:['Gas_Worx_-_Try_it_out_and_trust_the_process','Gas Worx: Try it out and trust the process'],
+ gqual:['Gas_Worx_-_You_pay_more_per_lead_but_the_quality_is_better','Gas Worx: You pay more per lead but the quality is better'],
+ ljp:['LJP_Sophie','LJP catch-up 12 Nov (Sophie)'],
+ card:[null,'Navy InstallrHub card (HTML)'],
+ end:[null,'End card: navy, logo, green button'],
+ screen:[null,'Screencast (Playwright): Hub enquiry to booked survey'],
+ hq:[null,'Hub > Client footage: HQ Group clip (not on this Mac, download first)'],
+ hv:[null,'Hub > Client footage: Harvard Renewables clip (not on this Mac, download first)'],
+};
+const ftd=k=>{const c=C[k];return `<td class="f">${c[0]?`<img src="${th(c[0])}">`:''}<b>${c[1]}</b></td>`};
+const END=(t='15')=>['endrow',t,'end','"Book a 30-minute demo. Installers doing 5+ installs a month."','<span class="ost">Book a 30-minute demo →</span> (button) · held 3s after the voice ends'];
+
+const videos=[
+{n:1,j:true,hi:true,title:'£10k in, £126k out',len:'about 18s',hook:'£10K IN. <b>£126K OUT.</b>',hk:'ljp',win:'Bold news-style hook like MC5 and NA9 (our best click-through), plus the payback numbers',
+ why:'Replaces "Empty diary maths" (Jeremy concept 1), which looked too much like AI. Same money angle, much louder: the biggest true numbers we have, up front.',
+ beats:[['hook','0-1.5s','card','Impact hit, no voice','<span class="ost">YOUR AGENCY WON\'T LIKE THIS AD</span> tape + <span class="ost">£10K IN.</span> slams in'],
+ ['hook','1.5-3s','card','Second hit','<span class="ost">£126K OUT.</span> slams in red · "Not a typo."'],
+ ['','3-6s','ljp','Sophie: "...seems to be kicking on nicely." (0:29 in the catch-up)','Black-and-white face · <span class="ost">£15 back for every £1 they spend</span>'],
+ ['','6-9s','gtry','Stuart: try it out and trust the process (his part starts about 7s in; Brad\'s question before it is cut)','Black-and-white face · <span class="ost">£10 back for every £1 they spend</span>'],
+ ['','9-12s','card','VO: "Together, £10k of ad spend turned into £126k of work. That\'s £12 back for every £1."','<span class="ost">£12 BACK FOR EVERY £1.</span>'],
+ ['','12-14s','bplat','Brad: "your install numbers have plateaued?"','Caption'],END('14-18s')],
+ claims:'£126k = LJP £67.2k + GasWorx £58.8k. £10k = their ad spend together (£4,382 + £5,869 = £10,251). £12 per £1 = £126k ÷ £10,251 (£12.29, rounded down). <b>Needs your OK:</b> the £12 is LJP and GasWorx added together, it isn\'t in FACTS.md yet, and it puts £ won next to £ back per £1, which the one-combo rule normally bans for a single client. Per client the ad still shows only the £1 line. Watch the "Try it out" clip in full first.',warn:true},
+{n:2,win:'Winning static 58 (us vs agency, guaranteed: brought a 10+ installer and a demo)',j:true,hi:true,title:'Burned by the agency',len:'about 18s',hook:'Your last agency sent you <b>clicks</b>. Not surveys.',hk:'w609',
+ why:'Jeremy concept 2, high priority. Same angle as winning static 58.',
+ beats:[['hook','0-2s','card','Text hook, fast','<span class="ost">Burned by a marketing agency?</span>'],
+ ['','2-7s','w609','Brad: ready to quote, not just a name and number','Caption'],
+ ['','7-12s','bcare','Brad: we take care of everything up until the survey','Caption'],
+ ['','12-15s','card','VO: "12+ qualified surveys a month. Guaranteed in writing."','<span class="ost">12+ a month, guaranteed</span>'],END('15-18s')],
+ claims:'<b>Change from the brief:</b> I dropped "Webinar 4 Nov 12 Pay only for appointments you get". Its message is pay-per-appointment, which you\'ve ruled out. Swapped for the Brad "everything up until the survey" clip.',warn:true},
+{n:5,win:'No proven winner behind it: Jeremy concept for owners still selling themselves. A test.',j:true,title:'The founder-led trap',len:'about 20s',hook:'You can\'t hire your way out of an <b>empty diary</b>',hk:'y10',
+ why:'Jeremy concept 5 (minority audience: owners still doing sales themselves).',
+ beats:[['hook','0-2s','y10','Brad\'s strongest line from "Get the process in place before you hire"','<span class="ost">Thinking of hiring a sales rep?</span>'],
+ ['','2-8s','y08','Brad: hiring a sales rep for the wrong reasons','Caption'],
+ ['','8-13s','bcare','Brad: we take care of everything up until the survey','Caption'],
+ ['','13-15s','card','VO: "Get the surveys in first. Then hire."','<span class="ost">Surveys first. Then hire.</span>'],END('15-20s')],
+ claims:'No numbers. Watch both YouTube clips in full for burned captions or old offers before using.'},
+{n:6,win:'Social proof (our proof videos got watched but few clicks), so the end card adds the guarantee from winner 58',j:true,title:'Hiring engineers to keep up (LJP)',len:'about 18s',hook:'<b>"Ridiculously busy."</b>',hk:'ljp',
+ why:'Jeremy concept 6 "6 to 20", changed: there is no real 6-to-20 client. Uses the real LJP story with Sophie on camera.',
+ beats:[['hook','0-2s','ljp','Sophie: "Ridiculously busy." (4.3s in the catch-up)','Name tag <span class="ost">Sophie, LJP Plumbing & Heating</span>'],
+ ['','2-6s','ljp','Sophie: "Business is good. But engineer wise, we probably need to employ a few more now." (2:44)','Caption'],
+ ['','6-12s','card','VO: "In the few weeks they\'ve been with us, LJP have won £67k of work, and win 56% of the jobs they quote."','<span class="ost">£67k won · wins 56%</span>'],
+ ['','12-15s','b150','Brad: we\'ve worked with over 150 installers','Caption'],END('15-18s')],
+ claims:'LJP combo A (£ won + close rate). No survey count, no week count. The LJP catch-up mp4 isn\'t on this Mac any more (only stills): I\'ll get it from the Hub before building.',warn:true},
+{n:9,win:'Winning static 68 (vetted leads, process): called within 5 minutes, qualified, booked',j:true,title:'The leak isn\'t demand (screen walkthrough)',len:'about 20s',hook:'More leads <b>won\'t fix</b> a leaky bucket',hk:'w605',
+ why:'Jeremy concept 9. Screencast of the Hub flow, plus two webinar clips.',
+ beats:[['hook','0-2s','w605','Brad: "more leads won\'t fix a leaky bucket"','<span class="ost">Heat pump & solar installers</span> pill + caption'],
+ ['','2-7s','screen','Screen: enquiry arrives, called, qualified, booked (sped up)','Ding on <span class="ost">BOOKED</span>'],
+ ['','7-12s','w401','Brad: enquiry to booked survey in 10 minutes','Caption'],
+ ['','12-15s','w607','Brad: call every lead in under five minutes','Caption'],END('15-20s')],
+ claims:'"Within five minutes" is in FACTS.md. "10 minutes" is Brad\'s own spoken line about one example, kept as said.'},
+{n:12,win:'Warm Homes Loan hook, our biggest lead winner (79, MC8), on the capacity angle',j:true,title:'Capacity ready',len:'about 18s',hook:'The demand is coming. <b>Can you take it?</b>',hk:'w601',
+ why:'Jeremy concept 12. Our capacity video (80) got watched but no clicks, so the CTA is earlier and harder, with the reason to tap on screen.',
+ beats:[['hook','0-2s','w601','Brad: "more demand won\'t be shared equally"','<span class="ost">Warm Homes Loan enquiries are rising. Is your diary ready?</span> over the empty week'],
+ ['','2-7s','g20','Stuart: 20 leads and only me and one admin to call them','Name tag <span class="ost">Stuart, GasWorx</span>'],
+ ['','7-11s','bcare','Brad: we take care of everything up until the survey','Caption'],
+ ['','11-13s','card','VO: "On the demo we\'ll show you how many surveys your patch can take."','<span class="ost">See what your area could book</span>'],END('13-18s')],
+ claims:'No GasWorx close rate. No numbers beyond what\'s spoken.'},
+{n:13,win:'New angle 13 (your ask), with the payback numbers',nw:true,hi:true,title:'£10k that kick-started their growth',len:'about 20s',hook:'What <b>£10k</b> did for these installers',hk:'gheli',
+ why:'New angle 13, high priority. Loads of social proof, fast cuts (about 1.5s each), results on screen. £10k = ad spend, expanding locations confirmed by Charlotte (21 Nov).',
+ beats:[['hook','0-2s','card','VO: "Two installers put £10k of ad spend in. Here\'s what came back."','<span class="ost">£10k of ad spend. Then this.</span>'],
+ ['','2-4s','ljp','Sophie: "Ridiculously busy."','<span class="ost">LJP: £15 back for every £1 they spend</span>'],
+ ['','4-6s','ljp','Sophie: "...we probably need to employ a few more now."','<span class="ost">Hiring engineers to keep up</span>'],
+ ['','6-8s','gconf','Stuart: first time in a long time I feel confident','<span class="ost">GasWorx: £10 back for every £1 they spend</span>'],
+ ['','8-9.5s','card','Card','<span class="ost">GasWorx: hiring a sales rep and expanding into new locations</span>'],
+ ['','9.5-11s','hq','HQ Group clip','<span class="ost">700+ installs, doubled</span>'],
+ ['','11-12.5s','hv','Harvard Renewables clip','<span class="ost">"Best leads since we started"</span>'],
+ ['','12.5-14s','card','Card','<span class="ost">£12k job signed on the spot, 4 days after the enquiry</span> (Madola)'],
+ ['','14-15s','card','Card','<span class="ost">National installer: 14+ surveys booked a week</span>'],END('15-20s')],
+ claims:'One result per client: LJP and GasWorx use the £1 lines only (no £ won next to them). GasWorx expanding into new locations confirmed by Charlotte 21 Nov, shown on a card only. NIBE unnamed. HQ and Harvard clips need downloading from the Hub.',warn:true},
+{n:23,win:'Our two best winners together: Warm Homes Loan (79, 84) in MC5 breaking-news style',v:'Video 79',title:'Loan hook, new body: "£20,000, no interest"',len:'about 18s',hook:'Homeowners can now borrow <b>£20,000</b> for a heat pump',hk:'y04',
+ why:'Different hook on the body of video 79 (our best Lookalike loan video). More proof up front because the loan comments doubted it.',
+ beats:[['hook','0-2s','y04','Brad: "the Warm Homes Loan is live"','<span class="ost">Up to £20,000 for a heat pump</span>'],
+ ['','2-6s','card','Amounts card','<span class="ost">Solar £15k · Air source £20k · Ground source £35k</span>'],
+ ['','6-10s','w602','Brad: the loan scheme opens a whole new market','Caption'],
+ ['','10-14s','y05','Brad: customer can\'t pay 14k up front','Caption'],END('14-18s')],
+ claims:'Loan facts only. No "surge" line on its own.'},
+{n:26,win:'Control: our usual look, to measure the new styles against',v:'Social proof',title:'GasWorx story: from erratic to confident',len:'about 20s',hook:'<b>"Leads were erratic, then dropped off a cliff."</b>',hk:'gerr',
+ why:'One-client story video (our social-proof videos got watched but no clicks, so this one has the demo CTA by 15s and the reason to tap on screen).',
+ beats:[['hook','0-2s','gerr','Stuart: leads were erratic then dropped off a cliff','Name tag <span class="ost">Stuart, GasWorx</span>'],
+ ['','2-6s','gwarm','Stuart: booked and pre-screened leads are warmer','Caption'],
+ ['','6-10s','gqual','Stuart: the quality is better','Caption'],
+ ['','10-13s','card','VO: "GasWorx have won £58k of work so far, and they\'re hiring a sales rep to keep up with demand."','<span class="ost">£58k won so far</span>'],
+ ['','13-15s','gheli','Stuart: "get yourself that helicopter"','Caption'],END('15-20s')],
+ claims:'GasWorx £ won alone (no weekly number, no close rate). Watch the "quality is better" clip in full: its title mentions paying more per lead, which may hint at price. If it does, I\'ll cut before that line.',warn:true},
+];
+
+
+/* ---------- video styles: 3 frames each ---------- */
+const BRAD=th('Brad_-_We_take_care_of_everything_up_until_the_survey');
+const img=k=>th(C[k][0]);
+const vbtn=(t='Book a 30-minute demo →')=>`<div class="vbtn">${t}</div>`;
+const STY={
+1:{name:'Bold and loud',desc:'Black screen, huge condensed yellow and red numbers that slam in on the beat, a yellow tape strip, black-and-white client faces. Fast and a bit cheeky ("Your agency won\'t like this ad"), built to stop the scroll in the first second.',
+ f:[`<div class="vf bd"><div class="tape" style="top:150px">YOUR AGENCY WON'T LIKE THIS AD</div><div class="huge" style="top:420px"><span class="y">£10K</span> IN.</div><div class="huge" style="top:760px"><span class="r">£126K</span><br>OUT.</div><div class="sm" style="top:1480px">Two heat pump installers.<br>Real numbers. Not a typo.</div></div>`,
+    `<div class="vf bd"><div class="face" style="top:200px;background-image:url(${img('ljp')})"></div><div class="bnum" style="top:240px">£15<small>back for every £1 they spend</small></div><div class="sm" style="top:780px;color:#ffd43b">Sophie, LJP Plumbing & Heating</div><div class="face" style="top:960px;background-image:url(${img('gtry')})"></div><div class="bnum" style="top:1000px">£10<small>back for every £1 they spend</small></div><div class="sm" style="top:1540px;color:#ffd43b">Stuart, GasWorx</div></div>`,
+    `<div class="vf bd"><div class="huge" style="top:200px;font-size:230px"><span class="y">£12</span> BACK<br>FOR EVERY<br><span class="r">£1.</span></div><div class="sm" style="top:900px">LJP and GasWorx together: £10k of ad spend, £126k of work won.</div>${vbtn()}<div class="vsub" style="color:#ffd43b;font-family:Inter;font-weight:800;font-size:34px">Heat pump & solar installers doing 5+ installs a month</div></div>`]},
+2:{name:'Split screen: them vs us',desc:'The screen is cut in half the whole way through: "Their agency" on top in red, "InstallrHub" below in navy. It\'s the moving version of winning static 58.',
+ f:[`<div class="vf sp"><div class="h top"><div class="lbl">THEIR AGENCY</div><div class="big">Clicks.</div></div><div class="vs">VS</div><div class="h bot" style="padding-top:200px"><div class="lbl">INSTALLRHUB</div><div class="big">Surveys in your diary.</div></div></div>`,
+    `<div class="vf sp"><div class="h top"><div class="lbl">THEIR AGENCY</div><div class="big" style="font-size:96px">A name and a number.<br>You chase it.</div></div><div class="vs">VS</div><div class="h bot" style="padding-top:200px"><div class="lbl">INSTALLRHUB</div><div class="big" style="font-size:90px;width:520px">Ready to quote.</div><div class="ph" style="background-image:url(${img('w609')})"></div></div></div>`,
+    `<div class="vf sp"><div class="h top"><div class="lbl">THEIR AGENCY</div><div class="big">✗ No guarantee</div></div><div class="vs">VS</div><div class="h bot" style="padding-top:200px"><div class="lbl">INSTALLRHUB</div><div class="big" style="font-size:96px">✓ 12+ surveys a month, in writing</div></div>${vbtn()}</div>`]},
+5:{name:'Search bar',desc:'Opens on a search being typed, the question owners actually ask themselves. Brad then answers it on camera, and the final search lands on us.',
+ f:[`<div class="vf sr"><div class="hk">Every owner searches this at some point:</div><div class="bar">🔍 should I hire a sales rep<i></i></div><div class="sug"><div>🔍 should I hire a sales rep before I have leads</div><div>🔍 should I hire a sales rep for heat pumps</div><div>🔍 should I hire a sales rep or do it myself</div></div></div>`,
+    `<div class="vf ct"><div class="full" style="background-image:url(${img('y10')})"></div><div class="bigcap" style="top:1080px">Get the <b>process</b> in place before you hire.</div><div class="tag2" style="top:1120px">Brad Clark, InstallrHub</div></div>`,
+    `<div class="vf sr"><div class="hk">Surveys first. Then hire.</div><div class="bar" style="top:480px">🔍 how do I fill my diary<i></i></div><div class="res"><small>InstallrHub · for installers doing 5+ installs a month</small><b>Book a 30-minute demo</b><p>We run the ads, call, qualify and book surveys into your diary.</p></div>${vbtn()}</div>`]},
+6:{name:'Documentary',desc:'Shot like a short documentary: black bars top and bottom, Sophie talking, a serif name caption, small subtitles, no music hits. Calm and believable, the opposite of a loud ad.',
+ f:[`<div class="vf doc"><div class="shot" style="background-image:url(${img('ljp')})"></div><div class="lt"><b>Sophie</b><span>LJP Plumbing & Heating</span></div><div class="subt">"Ridiculously busy."</div></div>`,
+    `<div class="vf doc"><div class="shot" style="background-image:url(${img('ljp')});background-size:260%;background-position:47% 38%"></div><div class="subt">"Engineer wise, we probably need to employ a few more now."</div></div>`,
+    `<div class="vf doc"><div class="card"><b>£67k won.</b><i>In the few weeks they've been with us. They win 56% of the jobs they quote.</i><i style="font-size:56px;margin-top:70px;font-style:normal;color:#3ddc84">12+ surveys a month, guaranteed in writing.</i></div><div class="obtn">Book a 30-minute demo</div></div>`]},
+9:{name:'Phone lock screen',desc:'Seen from the installer\'s own phone: missed calls stacking up while they\'re on a job, then our notifications showing the enquiry called, checked and booked. Brad joins at the end.',
+ f:[`<div class="vf nt"><div class="date">Tuesday 18 November</div><div class="clock">10:42</div><div class="stack"><div class="n"><div class="ic" style="background:#e0262b">✆</div><div><b>Missed call</b><span>Mobile · 2 min ago</span></div></div><div class="n"><div class="ic" style="background:#e0262b">✆</div><div><b>Missed call</b><span>Mobile · 9 min ago</span></div></div><div class="n"><div class="ic" style="background:#8a94a6">✉</div><div><b>New enquiry</b><span>"Can someone call me about a heat pump?"</span></div></div></div><div class="hk">More leads won't fix a <span style="color:#ff6b6b">leaky bucket.</span></div></div>`,
+    `<div class="vf nt"><div class="date">Tuesday 18 November</div><div class="clock">10:47</div><div class="stack"><div class="n"><div class="ic" style="background:#0b1a33;color:#3ddc84">IH</div><div><b>Enquiry called within 5 minutes</b><span>InstallrHub</span></div></div><div class="n"><div class="ic" style="background:#0b1a33;color:#3ddc84">IH</div><div><b>Qualified ✓</b><span>Property · heating · budget</span></div></div><div class="n" style="background:#3ddc84"><div class="ic" style="background:#0b1a33;color:#3ddc84">IH</div><div><b>Survey booked: Thu 10:00</b><span style="color:#06210f">In your diary</span></div></div></div></div>`,
+    `<div class="vf nt"><div class="pip" style="left:375px;top:300px;background-image:url(${img('w607')})"></div><div class="bigcap" style="top:760px">Every enquiry called in <b>under five minutes.</b></div>${vbtn()}<div class="vsub" style="color:#fff">For installers doing 5+ installs a month</div></div>`]},
+12:{name:'Diary filling up',desc:'A week view of the installer\'s diary. It starts empty, then survey bookings drop in one by one as Stuart and Brad talk. The full diary is the reason to tap.',
+ f:[`<div class="vf cal"><div class="hd">Next week</div><div class="grid">${['Mon','Tue','Wed','Thu','Fri'].map(d=>`<div class="col"><div class="day">${d}</div></div>`).join('')}</div><div class="hk">Warm Homes Loan enquiries are rising.<br><span style="color:#d4282e">Is your diary ready?</span></div></div>`,
+    `<div class="vf cal"><div class="hd">Next week</div><div class="grid">${['Mon','Tue','Wed','Thu','Fri'].map((d,i)=>`<div class="col"><div class="day">${d}</div>${[[1,3],[2],[0,4],[1],[3]][i].map(r=>`<div class="ev" style="top:${90+r*200}px">Survey booked ✓</div>`).join('')}</div>`).join('')}</div><div class="pip" style="right:50px;top:1180px;background-image:url(${img('g20')})"></div><div class="hk" style="right:420px;font-size:64px">"20 leads and only me and one admin to call them"</div></div>`,
+    `<div class="vf cal"><div class="hd">Next week</div><div class="grid">${['Mon','Tue','Wed','Thu','Fri'].map((d,i)=>`<div class="col"><div class="day">${d}</div>${[[0,1,3],[0,2,4],[0,2,4],[1,3],[1,2,4]][i].map(r=>`<div class="ev" style="top:${90+r*200}px">Survey booked ✓</div>`).join('')}</div>`).join('')}</div>${vbtn('See what your area could book')}</div>`]},
+13:{name:'Proof wall',desc:'Fast and busy on purpose: a grid of real client faces and results that stamps in tile by tile, cutting about every 1.5 seconds. Lots of proof in one screen.',
+ f:[`<div class="vf pw"><div class="g"><div class="t" style="background-image:url(${img('ljp')})"></div><div class="t" style="background-image:url(${img('gconf')})"></div><div class="t ph">HQ Group clip</div><div class="t ph">Harvard Renewables clip</div><div class="t" style="background-image:url(${img('gheli')})"></div><div class="t ph">Madola</div></div><div class="dim"></div><div class="mid">Two installers.<br><b>£10k</b> of ad spend.<br>Then this.</div></div>`,
+    `<div class="vf pw"><div class="g"><div class="t" style="background-image:url(${img('ljp')})"><span class="nm">Sophie, LJP</span><div class="st">£15 back for every £1 they spend</div></div><div class="t" style="background-image:url(${img('gconf')})"><span class="nm">Stuart, GasWorx</span><div class="st">£10 back for every £1 they spend</div></div><div class="t ph" style="align-items:flex-end;justify-content:flex-start;padding:0"><span class="nm">HQ Group</span><div class="st">700+ installs, doubled</div></div><div class="t ph" style="align-items:flex-end;justify-content:flex-start;padding:0"><span class="nm">Harvard Renewables</span><div class="st">"Best leads since we started"</div></div><div class="t ph" style="align-items:flex-end;justify-content:flex-start;padding:0"><span class="nm">Madola Energy</span><div class="st">£12k signed on the spot</div></div><div class="t ph" style="align-items:flex-end;justify-content:flex-start;padding:0"><span class="nm">National installer</span><div class="st">14+ surveys a week</div></div></div></div>`,
+    `<div class="vf pw"><div class="g"><div class="t" style="background-image:url(${img('ljp')})"><div class="st">Hiring engineers</div></div><div class="t" style="background-image:url(${img('gheli')})"><div class="st">Hiring + new locations</div></div><div class="t ph"></div><div class="t ph"></div><div class="t ph"></div><div class="t ph"></div></div><div class="dim"></div><div class="mid" style="top:520px;font-size:120px">Your turn.</div>${vbtn()}</div>`]},
+23:{name:'TV news bulletin',desc:'Made to look like a breaking news report: LIVE tag, Brad framed as the reporter, a red "Breaking" caption and a yellow ticker running the loan amounts. The video version of the news-style statics that win for us. Our own "Installer News" name, not a real channel.',
+ f:[`<div class="vf tv"><div class="live">● LIVE</div><div class="chan">INSTALLER NEWS</div><div class="box" style="background-image:url(${img('y04')})"></div><div class="l3"><span class="r">BREAKING</span><div class="w">Homeowners can now borrow up to £20,000 for a heat pump</div></div><div class="tick">SOLAR UP TO £15K · AIR SOURCE UP TO £20K · GROUND SOURCE UP TO £35K ·</div></div>`,
+    `<div class="vf tv"><div class="live">● LIVE</div><div class="chan">INSTALLER NEWS</div><div class="bars"><div class="bar">Solar<div style="width:43%">£15k</div></div><div class="bar">Air source<div style="width:57%">£20k</div></div><div class="bar">Ground source<div style="width:100%">£35k</div></div><div class="bar" style="font-size:44px;font-weight:600;opacity:.8">Warm Homes Loan · government-backed · no and low interest</div></div><div class="tick">"I CAN'T PAY 14K UP FRONT" · NOW THEY CAN BORROW IT ·</div></div>`,
+    `<div class="vf tv"><div class="live">● LIVE</div><div class="chan">INSTALLER NEWS</div><div class="box" style="background-image:url(${img('w602')});height:700px"></div><div class="l3" style="top:1000px"><span class="r">FOR INSTALLERS</span><div class="w">Who's booking these surveys in your area?</div></div>${vbtn()}<div class="tick">5+ INSTALLS A MONTH? BOOK A 30-MINUTE DEMO ·</div></div>`]},
+26:{name:'Our usual look (the control)',desc:'Kept in our current style on purpose: full-screen client talking, big captions, navy InstallrHub card, end card. It\'s the baseline the eight new styles get compared against.',
+ f:[`<div class="vf ct"><div class="full" style="background-image:url(${img('gerr')})"></div><div class="tag2">Stuart, GasWorx</div><div class="bigcap" style="top:1360px">"Leads were erratic, then <b>dropped off a cliff.</b>"</div></div>`,
+    `<div class="vf ct"><div class="nav"><span class="pl">GasWorx</span><h1><b>£58k</b> won so far.</h1><p style="font-size:60px;color:#d5ddeb;margin-top:40px">Hiring a sales rep to keep up with demand.</p></div></div>`,
+    `<div class="vf ct"><div class="nav"><span class="pl">Heat pump & solar installers</span><h1>5+ installs a month?</h1></div>${vbtn()}</div>`]},
+};
+
+/* ---------- render ---------- */
+const tagFor=x=>(x.j?'<span class="tag t-j">Jeremy concept '+x.n+'</span>':'')+(x.nw?'<span class="tag t-n">New angle</span>':'')+(x.v?'<span class="tag t-j">Variation of '+x.v+'</span>':'')+(x.hi?'<span class="tag t-w">High priority</span>':'');
+const lg=document.getElementById('legend');
+const all=[...videos.map(v=>({...v,k:'V'})),...statics.map(s=>({...s,k:'S'}))].sort((a,b)=>a.n-b.n);
+all.forEach(x=>lg.insertAdjacentHTML('beforeend',`<a href="#c${x.n}"><b>${x.n}</b> ${x.k=='V'?'🎬':'🖼'} ${x.title}</a>`));
+
+document.getElementById('videos').innerHTML=videos.sort((a,b)=>a.n-b.n).map(v=>`<div class="item video" id="c${v.n}"><div class="meta">
+ <h3><span class="num">${v.n}</span>${v.title}, video</h3><span class="tag t-v">Video 9:16 · ${v.len}</span><span class="tag t-st">${STY[v.n].name}</span>${tagFor(v)}
+ <p class="why">${v.why}</p>
+ <div class="stylebox"><b>Style: ${STY[v.n].name}.</b> ${STY[v.n].desc}<br><b>Built on:</b> ${v.win}</div>
+ <div class="strip">${STY[v.n].f.map((h,i)=>`<div class="vfw"><div class="vframe">${h}</div><div class="flab">${['Opening (0-2s)','Middle','Ending (CTA)'][i]}</div></div>`).join('')}</div>
+ <div class="sbt"><table class="beats"><tr><th>Time</th><th>Footage</th><th>Voice / audio</th><th>On screen</th></tr>
+ ${v.beats.map(b=>`<tr class="${b[0]}"><td class="t">${b[1]}</td>${ftd(b[2])}<td>${b[3]}</td><td>${b[4]}</td></tr>`).join('')}</table></div>
+ <div class="check ${v.warn?'warn':''}"><b>Claims check:</b> ${v.claims}</div></div></div>`).join('');
+
+document.getElementById('statics').innerHTML=statics.sort((a,b)=>a.n-b.n).map(s=>`<div class="item ${s.tpl=='reel'?'video':''}" id="c${s.n}">
+ ${s.tpl=='reel'?`<div class="reelrow">${s.frames.map(f=>`<div class="frame"><div class="cv-wrap">${S[f.tpl](f.d)}</div></div>`).join('')}</div>`:`<div class="frame">${S[s.tpl](s.d)}</div>`}
+ <div class="meta"><h3><span class="num">${s.n}</span>${s.title}, static</h3><span class="tag t-s">${s.tpl=='reel'?'Static reel, 4 frames':'Static 1080x1350'}</span>${tagFor(s)}
+ <p class="why">${s.why}</p><div class="check ${s.warn?'warn':''}"><b>Claims check:</b> ${s.claims}</div></div></div>`).join('');
+</script>
+</body>
+</html>

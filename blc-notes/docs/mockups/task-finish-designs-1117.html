@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finish the designs, in the task (v2)</title>
+<script src="https://cdn.tailwindcss.com/3.4.1"></script>
+<style>body{font-family:Inter,system-ui,sans-serif}</style>
+</head>
+<body class="bg-slate-100 p-4 sm:p-8">
+<div class="mx-auto max-w-4xl space-y-6">
+  <p class="text-xs text-slate-500">Mock-up v2, 17 Nov. Erin's "Static ad showing the area the brand covers" task.</p>
+
+  <!-- 1. In the task: one small box -->
+  <div>
+    <div class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">1. In the task (Designs): one small box</div>
+    <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-6 space-y-3">
+      <h2 class="text-base font-semibold text-slate-900">Designs (4)</h2>
+      <div class="rounded-xl border border-amber-300 bg-amber-50 p-3 sm:p-4 space-y-2">
+        <div class="text-sm font-semibold text-amber-900">4 designs to finish before Done</div>
+        <div class="flex items-center gap-2">
+          <div class="h-12 w-12 rounded bg-gradient-to-br from-sky-300 to-green-300"></div>
+          <div class="h-12 w-12 rounded bg-gradient-to-br from-amber-200 to-green-300"></div>
+          <div class="h-12 w-12 rounded bg-gradient-to-br from-rose-200 to-sky-300"></div>
+          <div class="h-12 w-12 rounded bg-gradient-to-br from-violet-200 to-green-200"></div>
+        </div>
+        <div class="text-xs text-amber-800">Ingredients and tech to check on all 4. Finance set, sizes fine.</div>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button class="rounded-lg bg-green-700 text-white text-sm font-medium px-3 py-1.5">Go through them (4)</button>
+          <button class="rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-medium px-3 py-1.5">They all look right</button>
+        </div>
+        <div class="rounded-lg border border-slate-200 bg-white p-2 text-xs text-slate-600">
+          <b>They all look right</b>, pressed: <i>"Mark the AI's ingredients and tech as checked on all 4, and their sizes as fine? Nothing is changed on the pictures."</i> <button class="ml-1 rounded bg-green-700 text-white px-2 py-0.5">Yes, all 4</button> <a class="underline ml-1">Cancel</a>
+          <div class="mt-1 text-slate-500">Only offered when nothing needs a choice from her: if any design has no finance tag (or a video has no hook), that button isn't there and she uses Go through them.</div>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400">(The design rows carry on below as now.)</div>
+    </div>
+  </div>
+
+  <!-- 2. The pop-up -->
+  <div>
+    <div class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">2. Go through them: one pop-up over the task, one design at a time</div>
+    <div class="rounded-2xl bg-white border border-slate-300 shadow-xl overflow-hidden">
+      <div class="flex items-center justify-between border-b border-slate-200 px-4 py-2">
+        <div class="text-sm font-semibold text-slate-900">Design 1 of 4: Solar 128</div>
+        <div class="flex items-center gap-3 text-xs text-slate-500"><span>‹ Back</span><span>Skip ›</span><span class="text-lg leading-none">×</span></div>
+      </div>
+      <div class="grid sm:grid-cols-[1.1fr_1fr] gap-0">
+        <!-- left: the three sizes -->
+        <div class="bg-slate-50 p-4 space-y-2">
+          <div class="flex items-end gap-3">
+            <div class="text-center"><div class="h-40 w-40 rounded bg-gradient-to-br from-sky-300 to-green-300"></div><div class="text-xs text-slate-500 mt-1">Square</div></div>
+            <div class="text-center"><div class="h-48 w-[108px] rounded bg-gradient-to-br from-sky-300 to-green-300"></div><div class="text-xs text-slate-500 mt-1">Portrait</div></div>
+          </div>
+          <div class="text-center w-fit"><div class="h-[84px] w-40 rounded bg-gradient-to-br from-sky-300 to-green-300"></div><div class="text-xs text-slate-500 mt-1">Landscape</div></div>
+          <div class="text-xs text-green-700">✓ Sizes fine</div>
+          <div class="text-xs text-slate-500">When a size was made by fitting: <b>Sizes look fine</b> or <b>Fix in the Library</b> (opens the design's own window for the zoom).</div>
+        </div>
+        <!-- right: what she checks -->
+        <div class="p-4 space-y-3">
+          <div class="rounded-lg border border-slate-200 px-3 py-2 flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-semibold text-slate-700">Finance</span>
+            <button class="rounded-full border border-green-600 bg-green-50 text-green-800 px-2 py-0.5 text-xs">None</button>
+            <button class="rounded-full border border-slate-300 px-2 py-0.5 text-xs">Simple</button>
+            <button class="rounded-full border border-slate-300 px-2 py-0.5 text-xs">Specific</button>
+          </div>
+          <div class="text-xs text-slate-500">Hook: shown here only for a video.</div>
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold text-slate-700">Ingredients and tech (the AI's read)</div>
+            <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+              <span class="text-slate-500">Tech</span><span>Solar</span>
+              <span class="text-slate-500">Angle</span><span>Local coverage</span>
+              <span class="text-slate-500">Format</span><span>Map / area graphic</span>
+              <span class="text-slate-500">Offer</span><span class="rounded bg-amber-100 px-1">Finance available</span>
+              <span class="text-slate-500">Style</span><span>Branded</span>
+            </div>
+            <div class="text-xs text-amber-700">Amber = the AI wasn't sure. Click any line to change it.</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+            <button class="rounded-lg bg-green-700 text-white text-sm font-medium px-4 py-2">All good, next (Enter)</button>
+            <span class="text-xs text-slate-500">ticks ingredients, tech and sizes for this design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rounded-xl bg-white border border-slate-200 p-4 text-sm text-slate-700 space-y-1">
+    <div class="font-semibold">How it behaves</div>
+    <ul class="list-disc pl-5 space-y-1">
+      <li>Only designs with something left come up; a design that's already ready is skipped.</li>
+      <li>One screen per design shows everything at once: the three sizes, finance, hook (videos), ingredients and tech. One press, <b>All good, next</b>, ticks it all and moves on. Six designs = six presses.</li>
+      <li>Not scanned yet: it scans when it opens (a few seconds), then shows the ingredients.</li>
+      <li>After the last one, the pop-up closes, the box goes, and the task can go to Done.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

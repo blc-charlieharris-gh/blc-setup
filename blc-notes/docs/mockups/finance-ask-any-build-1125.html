@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance ask from any build: mock-up</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body{font-family:Inter,system-ui,sans-serif}</style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<div class="max-w-3xl mx-auto p-4 sm:p-8 space-y-5">
+  <div>
+    <h1 class="text-2xl font-semibold text-slate-900">Ask for their finance details from any build</h1>
+    <p class="text-sm text-slate-600 mt-1">The same question box is on the website job (Ask something else), the Google profile, Facebook page and logo jobs. Example client: Core Electrics, who offer finance.</p>
+  </div>
+  <div class="flex flex-wrap gap-2" id="tabs">
+    <button data-v="a" class="tab rounded-lg px-3 py-1.5 text-sm font-medium">1. Not asked yet</button>
+    <button data-v="b" class="tab rounded-lg px-3 py-1.5 text-sm font-medium">2. Asked, waiting on them</button>
+    <button data-v="d" class="tab rounded-lg px-3 py-1.5 text-sm font-medium">3. What they see in the build</button>
+    <button data-v="c" class="tab rounded-lg px-3 py-1.5 text-sm font-medium">4. Approved</button>
+  </div>
+
+  <section data-view="a" class="view space-y-3">
+    <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-900"><b>What changes:</b> "Their finance details" is in the standard questions on every build. Adding it puts the finance form in THIS build's questions (view 3): they fill it in right there, where they're already looking. It is the one finance record, filled in with what we know, so their answer updates their client card, their portal and every build. It only shows for a client who offers finance or hasn't said.</div>
+    <div class="rounded-2xl bg-white border border-slate-200 p-4 space-y-3">
+      <div class="text-sm font-semibold text-slate-900">Questions <span class="font-normal text-slate-500">(Google profile job)</span></div>
+      <div class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-500">Opening hours: asked 25 Nov, waiting</div>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <div class="flex-1 text-sm border-2 border-green-600 rounded-lg px-3 py-2 bg-white text-slate-900">Their finance details (one ask for all their jobs) ▾</div>
+        <span class="inline-flex items-center justify-center text-xs font-semibold border border-slate-200 rounded-lg px-3 py-2">+ Add it</span>
+      </div>
+      <div class="rounded-lg border border-slate-200 bg-white text-xs text-slate-700 p-2 space-y-1">
+        <div class="text-slate-400">Add a standard question…</div>
+        <div class="bg-green-50 rounded px-1.5 py-1 font-medium text-green-900">Their finance details (one ask for all their jobs)</div>
+        <div>Opening hours</div><div>Accreditations</div><div>Photos and videos</div>
+      </div>
+      <div class="text-xs text-slate-500">Their finance details: Not sent to them yet. <span class="text-green-700 underline">Open their Finance box</span></div>
+    </div>
+  </section>
+
+  <section data-view="b" class="view space-y-3 hidden">
+    <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-900"><b>What changes:</b> once asked, from any build or the client card, it leaves the list (no second ask) and every build shows where it stands, the same line as the client card and Erin's chase.</div>
+    <div class="rounded-2xl bg-white border border-slate-200 p-4 space-y-3">
+      <div class="text-sm font-semibold text-slate-900">Ask something else <span class="font-normal text-slate-500">(website job)</span></div>
+      <div class="flex flex-col sm:flex-row gap-2"><div class="flex-1 text-sm border border-slate-200 rounded-lg px-3 py-2 text-slate-500">Add a standard question… ▾</div><span class="inline-flex items-center justify-center text-xs font-semibold border border-slate-200 rounded-lg px-3 py-2">+ Add it</span></div>
+      <div class="text-xs"><span class="rounded-full px-2 py-0.5 bg-amber-100 text-amber-800 font-medium">Their finance details: Sent 25 Nov, waiting 0 days</span> <span class="text-green-700 underline ml-1">Open their Finance box</span></div>
+    </div>
+  </section>
+
+
+  <section data-view="d" class="view space-y-3 hidden">
+    <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-900"><b>What changes:</b> on the build's own page (their website preview, logo page, Google or Facebook page), the finance form sits in "Before we finish" with the other questions, the same form as their portal's Finance page. Approve saves their one finance record: their client card, portal and every build update, and the question shows as answered everywhere it was asked.</div>
+    <div class="rounded-2xl bg-white border border-slate-200 p-4 space-y-3">
+      <div class="text-xs text-slate-500">Their website preview</div>
+      <div class="text-base font-bold text-slate-900">Before we finish, we need</div>
+      <div class="rounded-xl border border-slate-200 p-3 text-sm text-slate-700">Did our test enquiry arrive? <span class="text-slate-400">(Yes / No)</span></div>
+      <div class="rounded-xl border-2 border-green-600 p-4 space-y-3">
+        <div class="text-base font-bold text-slate-900">Your finance details</div>
+        <p class="text-sm text-slate-700">We'll use these on your website and your finance ads. Please check them, change anything that's wrong, then approve.</p>
+        <div class="text-sm font-semibold">Do you offer finance? <span class="font-normal ml-2">● Yes ○ No</span></div>
+        <label class="block text-sm font-semibold">Legal statement<textarea rows="2" class="mt-1 w-full border border-slate-300 rounded-lg px-2 py-1 text-sm font-normal" placeholder="As your broker gave it to you"></textarea></label>
+        <div class="text-sm"><b>Interest rate</b> <input class="w-16 border border-slate-300 rounded px-1" value=""> % APR over <input class="w-12 border border-slate-300 rounded px-1" value="10"> years · <b>No deposit (£0 upfront)?</b> ○ Yes ○ No</div>
+        <div class="text-xs font-medium text-green-800">+ Add another offer</div>
+        <span class="inline-block rounded-lg bg-green-700 text-white text-sm px-3 py-1.5">Approve</span>
+        <p class="text-xs text-slate-500">Saved once for everything we make for you: your website, your ads and your portal.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-view="c" class="view space-y-3 hidden">
+    <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-900"><b>What changes:</b> approved on their portal, it is on their client card and every build reads it (the website kit, finance ads). Changing it later is from the Finance box, or by them on their portal.</div>
+    <div class="rounded-2xl bg-white border border-slate-200 p-4 space-y-3">
+      <div class="text-sm font-semibold text-slate-900">Questions <span class="font-normal text-slate-500">(logo job)</span></div>
+      <div class="text-xs"><span class="rounded-full px-2 py-0.5 bg-green-100 text-green-800 font-medium">Their finance details: Approved 26 Nov (their portal)</span> <span class="text-green-700 underline ml-1">Open their Finance box</span></div>
+    </div>
+  </section>
+</div>
+<script>
+const show=(v)=>{document.querySelectorAll('.view').forEach(s=>s.classList.toggle('hidden',s.dataset.view!==v));document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.v===v;b.className='tab rounded-lg px-3 py-1.5 text-sm font-medium '+(on?'bg-slate-900 text-white':'bg-white border border-slate-200 text-slate-700')})};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.v));show('a');
+</script>
+</body></html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booked surveys ads</title>
+<style>
+:root{--bg:#f4f5f3;--ink:#14201b;--mut:#5d6b64;--card:#fff;--line:#dfe3df;--g:#2fbf5b;--navy:#0e1a15}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:20px;margin:40px 0 6px}.lead{color:var(--mut);margin:0 0 6px}
+.rules{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px}
+.rules b{color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:14px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.s .meta{padding:10px 12px 12px;font-size:13px}.s .meta b{font-size:14px}.s .meta p{margin:4px 0 0;color:var(--mut)}
+.ad{aspect-ratio:4/5;background:var(--navy);color:#fff;position:relative;padding:16px;display:flex;flex-direction:column;font-family:"Arial Rounded MT Bold",Arial,sans-serif;overflow:hidden}
+.ad .hl{font-size:19px;line-height:1.15;font-weight:800}.ad .hl em{font-style:normal;color:var(--g)}
+.ad .cta{margin-top:auto;background:var(--g);color:#06120c;border-radius:6px;padding:7px 9px;font-size:11.5px;font-weight:800;text-align:center}
+.ad .tag{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#9fe3b4;margin-bottom:6px}
+.ad .logo{position:absolute;top:12px;right:12px;font-size:10px;opacity:.8}
+.diary{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:10px 0}
+.diary div{background:#1d3a2b;border-left:3px solid var(--g);font-size:7.5px;padding:3px;border-radius:2px;min-height:26px}
+.diary .h{background:none;border:0;color:#9fe3b4;min-height:0;text-align:center;font-size:8px}
+.steps{margin:10px 0;display:flex;flex-direction:column;gap:5px}.steps div{background:#16281f;border-radius:5px;padding:5px 8px;font-size:11px}.steps span{color:var(--g);font-weight:800;margin-right:6px}
+.tiles{display:grid;grid-template-columns:1fr;gap:6px;margin:10px 0}.tiles div{background:#16281f;border-radius:6px;padding:6px 9px;font-size:10.5px}.tiles b{font-size:20px;color:var(--g);display:block;line-height:1.1}
+.doc{background:#f3efe4;color:#222;border-radius:4px;padding:10px;margin:10px 0;font:10px/1.7 "Courier New",monospace;transform:rotate(-2deg);position:relative}
+.doc i{display:inline-block;background:#111;height:9px;vertical-align:middle;border-radius:1px}
+.stamp{position:absolute;right:6px;bottom:8px;border:2px solid #d33;color:#d33;font:800 11px Arial;padding:2px 6px;transform:rotate(-12deg)}
+.notif{background:rgba(255,255,255,.93);color:#111;border-radius:10px;padding:6px 8px;font-size:9.5px;margin-top:5px;font-family:-apple-system,sans-serif}.notif b{font-size:10px}
+.loan{display:flex;gap:5px;margin:10px 0}.loan div{flex:1;background:#16281f;border-radius:5px;padding:6px;text-align:center;font-size:9px}.loan b{display:block;color:var(--g);font-size:15px}
+.tl{margin:10px 0;border-left:2px solid var(--g);padding-left:10px;display:flex;flex-direction:column;gap:6px;font-size:10.5px}.tl b{color:var(--g);margin-right:5px}
+.ok{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:#e3f6e8;color:#1a7a3a;margin-left:6px}.new{background:#fff1d6;color:#8a5a00}
+.vid{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:16px}
+.vid h3{margin:0 0 2px;font-size:18px}.vid .why{color:var(--mut);margin:0 0 12px;font-size:14px}
+.shots{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
+.shot{flex:0 0 190px;font-size:12.5px}.shot .f{aspect-ratio:9/16;background:#000;border-radius:8px;overflow:hidden;position:relative}
+.shot .f img,.shot .f video{width:100%;height:100%;object-fit:cover;display:block}
+.shot .fx{position:absolute;left:6px;right:6px;bottom:8px;background:rgba(0,0,0,.72);color:#fff;font:800 13px/1.15 Arial;padding:5px 6px;border-radius:4px;text-align:center}
+.shot .fx.g{color:#5ff28a}.shot .t{color:var(--mut);font-size:11px;margin-top:5px}.shot .d{margin-top:2px}
+.shot .card{position:absolute;inset:0;background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:14px;font:800 17px/1.2 Arial;text-align:center}
+.shot .card em{font-style:normal;color:var(--g)}.shot .card small{display:block;font-size:11px;margin-top:10px;background:var(--g);color:#06120c;border-radius:5px;padding:6px}
+.play{position:absolute;top:6px;left:6px;background:var(--g);color:#06120c;border:0;border-radius:12px;font:700 11px Arial;padding:3px 8px;cursor:pointer}
+.ask{background:#fff8e6;border:1px solid #f0d58a;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px}
+</style></head><body><div class="wrap">
+<h1>Webinar ads, booked-surveys angle: mock-ups</h1>
+<p class="lead">7 statics + 3 videos. Every ad sends people to save a seat at the free live webinar (installrhub.com/webinar/surveys). On-image words here are rough placeholders to show the layout: GPT writes the final words once you pick the themes.</p>
+<div class="rules">On every ad: <b>Warm Homes Loan Scheme</b> + <b>surge in homeowner enquiries</b> + act-now urgency, <b>2,000+ surveys booked this year</b> (2,078, checked live today), "<b>buyer-intent advertising</b>", "<b>price-qualified surveys every week</b>", ending on <b>Free live webinar [date]: save your seat</b>.</div>
+
+<h2>Statics (7)</h2>
+<div class="grid">
+
+<div class="s"><div class="ad"><span class="logo">InstallrHub</span><div class="tag">Free live webinar</div>
+<div class="hl">Behind the scenes of how we book <em>2,000+ surveys a year</em></div>
+<div class="diary"><div class="h">Mon</div><div class="h">Tue</div><div class="h">Wed</div><div class="h">Thu</div><div class="h">Fri</div>
+<div>9:00 ASHP survey</div><div>9:30 Solar + battery</div><div>10:00 ASHP survey</div><div>9:00 Solar survey</div><div>11:00 ASHP survey</div>
+<div>13:00 Solar survey</div><div>12:00 ASHP survey</div><div>14:00 Battery</div><div>13:30 ASHP survey</div><div>14:00 Solar survey</div></div>
+<div style="font-size:11px">Warm Homes Loan enquiries are surging. See how we fill installers' diaries.</div>
+<div class="cta">Free live webinar [date]: save your seat</div></div>
+<div class="meta"><b>1. The packed diary</b><span class="ok">you approved</span><p>An installer's week, full of booked surveys.</p></div></div>
+
+<div class="s"><div class="ad"><span class="logo">InstallrHub</span><div class="tag">The system, step by step</div>
+<div class="hl">How a homeowner becomes a <em>booked survey</em></div>
+<div class="steps"><div><span>1</span>Buyer-intent advertising</div><div><span>2</span>Called within 5 minutes</div><div><span>3</span>Price-qualified on the phone</div><div><span>4</span>Booked into your diary</div><div><span>5</span>Confirmed until the surveyor knocks</div></div>
+<div style="font-size:11px">Warm Homes Loan demand is here. We'll walk you through every step, live.</div>
+<div class="cta">Free live webinar [date]: save your seat</div></div>
+<div class="meta"><b>2. The system in 5 steps</b><span class="ok">you approved, "buyer-intent advertising"</span><p>Same idea as our "Speed is only the start" and "Price before you knock" statics.</p></div></div>
+
+<div class="s"><div class="ad"><span class="logo">InstallrHub</span><div class="tag">Price-qualified surveys, every week</div>
+<div class="hl">Our installers' diaries <em>right now</em></div>
+<div class="tiles"><div><b>6+ a week</b>LJP Plumbing &amp; Heating</div><div><b>8 a week</b>GasWorx (average)</div><div><b>14+ a week</b>A national installer we work with</div></div>
+<div style="font-size:11px">How? We're showing you, live, as Warm Homes Loan enquiries surge.</div>
+<div class="cta">Free live webinar [date]: save your seat</div></div>
+<div class="meta"><b>3. Results tiles</b><span class="ok">you approved</span><p>Looks like our statics 06/07. Weekly numbers only (no £ won next to them, per the rules). Other results you could add: see the question at the bottom.</p></div></div>
+
+<div class="s"><div class="ad"><span class="logo">InstallrHub</span><div class="tag">Pulling back the curtain</div>
+<div class="hl">The playbook behind <em>2,000+ booked surveys</em></div>
+<div class="doc">INSTALLRHUB: INTERNAL<br>BOOKING PLAYBOOK v4<br>1. Ad angle: <i style="width:80px"></i><br>2. First call within <i style="width:30px"></i><br>3. Qualifying questions: <i style="width:60px"></i><br>4. Price range script: <i style="width:70px"></i><br>5. Confirmation: <i style="width:55px"></i><span class="stamp">UNREDACTED LIVE</span></div>
+<div style="font-size:11px">Warm Homes Loan enquiries are surging. We're opening the whole thing up.</div>
+<div class="cta">Free live webinar [date]: save your seat</div></div>
+<div class="meta"><b>4. The redacted playbook</b><span class="ok new">new, replaces the old no. 4</span><p>"Exposing a secret": a blacked-out internal document, stamped "unredacted live [date]".</p></div></div>
+
+<div class="s"><div class="ad" style="background:linear-gradient(#1a2a3a,#0e1a15)"><span class="logo">InstallrHub</span><div class="tag">Free live webinar</div>
+<div class="hl">What an installer's phone looks like <em>when it works</em></div>
+<div class="notif"><b>New survey booked</b><br>Air source heat pump, Tue 10:00. Price-qualified.</div>
+<div class="notif"><b>New survey booked</b><br>Solar + battery, Wed 13:30. Warm Homes Loan interest.</div>
+<div class="notif"><b>New survey booked</b><br>Air source heat pump, Thu 09:00. Oil heating.</div>
+<div class="cta">See how, free live webinar [date]</div></div>
+<div class="meta"><b>5. Phone notifications</b><span class="ok">you approved</span><p>Looks like a real lock screen. All examples, no names.</p></div></div>
+
+<div class="s"><div class="ad"><span class="logo">InstallrHub</span><div class="tag">Warm Homes Loan Scheme</div>
+<div class="hl">The loans are live. <em>Homeowner enquiries are surging.</em></div>
+<div class="loan"><div><b>£15k</b>solar</div><div><b>£20k</b>air source</div><div><b>£35k</b>ground source</div></div>
+<div style="font-size:11px">The installers who book those enquiries first win the work. See how we booked 2,000+ this year.</div>
+<div class="cta">Free live webinar [date]: save your seat</div></div>
+<div class="meta"><b>6. Warm Homes Loan surge</b><span class="ok new">new</span><p>The most topical one, pure FOMO. Loan amounts from FACTS.md.</p></div></div>
+
+<div class="s"><div class="ad"><span class="logo">InstallrHub</span><div class="tag">A real booking, minute by minute</div>
+<div class="hl">Enquiry to booked survey in <em>11 minutes</em></div>
+<div class="tl"><div><b>8:34</b>Homeowner fills in the form</div><div><b>8:35</b>Our booking team is on the phone</div><div><b>8:37</b>Qualifying: heating, boiler age, bills</div><div><b>8:40</b>Price range agreed</div><div><b>8:45</b>Survey in LJP's diary</div></div>
+<div style="font-size:11px">See the full system behind it, live.</div>
+<div class="cta">Free live webinar [date]: save your seat</div></div>
+<div class="meta"><b>7. The 11-minute booking</b><span class="ok new">new</span><p>Brad's real "Barry" example from the last webinar (8:34 to 8:45). 8:37 and 8:40 are my estimates from what he says ("2 minutes into that call"), so we'd only show 8:34, 8:35 and 8:45 unless you know the others.</p></div></div>
+</div>
+
+<h2>Videos (3), all from footage we already have</h2>
+<p class="lead">Press play on any shot to hear the actual line. The final cuts are much faster than these clips: these are the raw lines.</p>
+
+<div class="vid"><h3>V1. "Pull back the curtain": real calls, booked or not booked <span class="ok new">behind the scenes</span></h3>
+<p class="why">About 35s. Real booking-team call recordings, stamped live on screen as NOT BOOKED or BOOKED, then Brad's 10-minute Barry booking, ending on the webinar. Looks like a leaked internal recording: waveforms, timestamps, red/green stamps, no slides.</p>
+<div class="shots">
+<div class="shot"><div class="f"><video src="webinar-booked-surveys/curtain-qualify.mp4" poster="webinar-booked-surveys/curtain-qualify.jpg" preload="none"></video><button class="play">play</button><div class="fx">We'll pull back the curtain</div></div><div class="t">0 to 4s · Brad, MOF video 6</div><div class="d">"We'll pull back the curtain on exactly how we qualify our leads." Snap zoom in.</div></div>
+<div class="shot"><div class="f"><video src="webinar-booked-surveys/bad-call.mp4" poster="webinar-booked-surveys/bad-call.jpg" preload="none"></video><button class="play">play</button><div class="fx" style="color:#ff6b6b">NOT BOOKED ✕</div></div><div class="t">4 to 11s · real call audio</div><div class="d">Homeowner asking "will it replace my boiler?". Waveform on screen, red stamp slams down: no problem to solve, no buying signals.</div></div>
+<div class="shot"><div class="f"><video src="webinar-booked-surveys/good-call.mp4" poster="webinar-booked-surveys/good-call.jpg" preload="none"></video><button class="play">play</button><div class="fx g">BOOKED ✓</div></div><div class="t">11 to 19s · real call audio</div><div class="d">"Boiler on its way out... next month or two... already got solar and battery." Green stamp, survey card drops into a diary.</div></div>
+<div class="shot"><div class="f"><video src="webinar-booked-surveys/barry-10min.mp4" poster="webinar-booked-surveys/barry-10min.jpg" preload="none"></video><button class="play">play</button><div class="fx g">8:34 → 8:45</div></div><div class="t">19 to 29s · Brad, last webinar</div><div class="d">"61 seconds later our booking team was on the phone... by 8:45 that was a survey in LJP's diary." Live clock ticking in the corner.</div></div>
+<div class="shot"><div class="f"><div class="card">Warm Homes Loan enquiries are surging.<br><em>2,000+ surveys booked this year.</em><small>See the whole system: free live webinar [date]</small></div></div><div class="t">29 to 35s · end card</div><div class="d">Webinar card with the date and "Save your seat".</div></div>
+</div></div>
+
+<div class="vid"><h3>V2. "Diary overload": the high-energy one <span class="ok new">out there</span></h3>
+<p class="why">About 20s. Cut to a hard beat: every shot 0.5 to 1s, whip pans, punch-in zooms, screen shake, a booking counter racing 0 → 2,000+, notification pings stacking until the screen is buried. Then everything stops dead: black, silence, one line. Nothing like a slideshow.</p>
+<div class="shots">
+<div class="shot"><div class="f"><video src="webinar-booked-surveys/whl-live.mp4" poster="webinar-booked-surveys/whl-live.jpg" preload="none"></video><button class="play">play</button><div class="fx">THE WARM HOMES LOAN IS LIVE</div></div><div class="t">0 to 2s · Brad, WHL video</div><div class="d">"The Warm Homes Loan Scheme is live." Hard cut on the beat.</div></div>
+<div class="shot"><div class="f"><div class="card" style="background:#000"><em style="font-size:44px">2,000+</em>surveys booked<br>this year<small style="background:#fff">ping ping ping ping</small></div></div><div class="t">2 to 5s · counter + pings</div><div class="d">Counter spins up, booked-survey notifications flood in and stack.</div></div>
+<div class="shot"><div class="f"><video src="webinar-booked-surveys/gw-schedule.mp4" poster="webinar-booked-surveys/gw-schedule.jpg" preload="none"></video><button class="play">play</button><div class="fx">"each and every week"</div></div><div class="t">5 to 7s · client, MOF video 12</div><div class="d">"I've got three or four bookings for surveys each and every week." (Hub file name says GasWorx: please confirm who he is.)</div></div>
+<div class="shot"><div class="f"><img src="webinar-booked-surveys/sophie.jpg" alt=""><div class="fx">"need to employ more engineers"</div></div><div class="t">7 to 9s · Sophie, LJP (Hub clip ljp-6)</div><div class="d">The hiring line we already use. Punch-in zoom.</div></div>
+<div class="shot"><div class="f"><video src="webinar-booked-surveys/best-leads.mp4" poster="webinar-booked-surveys/best-leads.jpg" preload="none"></video><button class="play">play</button><div class="fx">"best leads since we started"</div></div><div class="t">9 to 11s · Harvard Renewables</div><div class="d">Whip pan in and out.</div></div>
+<div class="shot"><div class="f"><video src="webinar-booked-surveys/hq-700.mp4" poster="webinar-booked-surveys/hq-700.jpg" preload="none"></video><button class="play">play</button><div class="fx">700+ installs. Doubled.</div></div><div class="t">11 to 13s · HQ Group</div><div class="d">Big number slams onto the screen.</div></div>
+<div class="shot"><div class="f"><video src="webinar-booked-surveys/gw-consistent.mp4" poster="webinar-booked-surveys/gw-consistent.jpg" preload="none"></video><button class="play">play</button><div class="fx">"lack of consistent surveys"</div></div><div class="t">13 to 15s · GasWorx, sales rep video</div><div class="d">"The biggest issue we had was the lack of consistent surveys." Glitch out.</div></div>
+<div class="shot"><div class="f"><div class="card" style="background:#000">How?<br><em>We're showing you.</em><br>Live.<small>Free webinar [date]: save your seat</small></div></div><div class="t">15 to 20s · dead stop</div><div class="d">Music cuts. Black. Words land one at a time.</div></div>
+</div></div>
+
+<div class="vid"><h3>V3. "The race": Installer A vs Installer B, split screen</h3>
+<p class="why">About 30s. Brad's "one enquiry at 10am, two outcomes" from the last webinar, played over a split screen of two live clocks. Installer A: called at 10:04, booked, Warm Homes Loan proposal in front of them. Installer B: phone rings out, a competitor quote counter goes 1, 2, 3. Ends on "every Warm Homes Loan enquiry is a race".</p>
+<div class="shots">
+<div class="shot"><div class="f"><video src="webinar-booked-surveys/a-vs-b.mp4" poster="webinar-booked-surveys/a-vs-b.jpg" preload="none"></video><button class="play">play</button><div class="fx">10:00 enquiry</div></div><div class="t">0 to 8s · Brad, last webinar</div><div class="d">"Gets the enquiry at 10am, phones that customer at 10:04..." Screen splits, A's clock is green.</div></div>
+<div class="shot"><div class="f"><div class="card" style="background:#1a0c0c">Installer B<br><em style="color:#ff6b6b">calls 2 days later</em><small style="background:#ff6b6b">3 other quotes already</small></div></div><div class="t">8 to 18s · same clip continues</div><div class="d">B's clock spins through two days, missed-call icons, rival quotes stack up.</div></div>
+<div class="shot"><div class="f"><video src="webinar-booked-surveys/peel-curtain.mp4" poster="webinar-booked-surveys/peel-curtain.jpg" preload="none"></video><button class="play">play</button><div class="fx">"peel back the curtain"</div></div><div class="t">18 to 23s · Brad, Clip 5</div><div class="d">"Just wanted to peel back the curtain a little bit." Only this line (the rest of Clip 5 has the 36% and cost per booking, which are off limits).</div></div>
+<div class="shot"><div class="f"><div class="card">Every Warm Homes Loan enquiry is a race.<br><em>See how we win it 2,000+ times a year.</em><small>Free live webinar [date]: save your seat</small></div></div><div class="t">23 to 30s · end card</div><div class="d">Webinar card.</div></div>
+</div></div>
+
+<div class="ask"><b>Kept off on purpose:</b> Brad's GasWorx "over one in three book a survey" (c16), "99 enquiries, 43 booked" (c12) and Clip 5's 36% / cost per booking: they're booking rates, which the rules rule out. Stuart's "two or three a day" includes their own referrals, so I left it out too.</div>
+</div>
+<script>
+document.querySelectorAll('.play').forEach(b=>b.onclick=()=>{const v=b.parentNode.querySelector('video');document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()});if(v.paused){v.play();b.textContent='pause'}else{v.pause();b.textContent='play'}});
+</script>
+</body></html>
