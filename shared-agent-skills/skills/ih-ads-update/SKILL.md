@@ -82,9 +82,12 @@ section per call. The template:
 
 - **Lead (2 to 3 sentences):** the headline result since last update with its numbers, what we're doing this week, and
   the budget picture ("so overall Hydra stays at £300 a day").
-- **1. Results since last update:** "<from> to <to>, against the <n> days before it". One table: Strategy (and the
-  "before" row for the main one) | Spend | Leads | Cost per lead | Demos booked | Cost per demo. Then 3 to 4 bullets on
-  who booked from which ad, and when the demos are. One line: how leads and demos are counted.
+- **1. Results since last update:** one line: "The last update was on <day date>. This compares the <n> days since
+  then with the <n> days just before it." Then ONE table (Charlotte 30 Nov: "Hydra since last update / Hydra 3 days
+  before" rows were unclear): columns = blank | "Before the last update (<dates>)" | "Since the last update (<dates>)" |
+  a one-word verdict (Better, Worse, Same, First leads, Too early). Rows = **Strategy** cost per lead (with leads and
+  spend in brackets), **Strategy** cost per demo (with demos in brackets), for each strategy. Then 3 to 4 bullets on who
+  booked from which ad, and when the demos are. One line: how leads and demos are counted.
 - **2. Trend:** one lead sentence (which way cost per lead and cost per demo are heading), then one table per
   strategy: rows Spend, Cost per lead (leads), Cost per demo (demos); columns Last 14 days | Last 7 days | Since last
   update, each with dates. A strategy younger than 14 days shows "Since it started". Close with the targets and that
