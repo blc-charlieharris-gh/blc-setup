@@ -99,7 +99,12 @@ section per call. The template:
     **If nothing changed, say so and why** ("Nothing changed this week, on purpose": too early, still building the
     audience, still testing) and when we'll judge it.
 
-End with a short line in chat and the link. Charlotte shares it herself.
+End with a short line in chat and the link. Charlotte shares it herself: the doc is the template she sends the team
+for every InstallrHub ads update.
+
+Then list in chat **Ads to switch off or change**: every ad or ad set the update says goes off, changes budget or gets
+judged on a date, checked live on Meta, so nothing is missed. Repeat this list at /session-end (Charlotte 30 Nov: "I'm
+a bit scared that I'll miss turning ads off").
 
 ## Rules that apply here
 
