@@ -108,3 +108,7 @@ Plain UK English everywhere, **no em dashes** (on the ad, in notes, in messages)
 - [ ] Finals exactly 1080x1350; dated variants made
 - [ ] In the Hub Library (checked by SQL); local copies deleted
 - [ ] Meta only after a yes to the exact files
+
+## Real and safe (Charlotte 30 Nov)
+
+- **Real and safe, every picture and video (Charlotte 11-30: "installers and homeowners will notice").** Every AI picture or clip (ads, posts, covers, websites, Google) must look like genuine footage of a qualified UK installer on a real job: real UK homes and real kit (a heat pump has its fan grille, pipework and an isolator; solar panels sit in neat rows on proper rails). Work at height only from full scaffolding with guard rails and toe boards; hard hats, hi-vis, harnesses and gloves on scaffold; workwear and safety boots always; eye protection when drilling or cutting; never anyone on a ladder or an open roof edge. Put this in every prompt (the Hub wording is `MEDIA_SAFETY_RULE` in `src/lib/mediaPolicy.js`), then look at every picture and several frames of every clip before showing it: a missing hard hat or guard rail, a box that does not look like a heat pump, or anything else off means redo it. Cheap drafts are fine when they pass.
