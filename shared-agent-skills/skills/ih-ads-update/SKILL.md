@@ -49,7 +49,11 @@ from sp left join agg using (label,strategy) order by 2,1;
 
 Also pull: who booked since the last update and from which ad (names, ad, ad set, demo date, went ahead / coming up /
 no-show), the live ad sets with budgets and live ads (`ads_adsets` / `ads_ads`, or Meta), and for the video funnel its
-video views and clicks. Targets: `ad_report { client: "6252dfdc-ba42-4f3a-b84d-558d4affc670" }` (on 30 Nov: £80 a lead,
+video views and clicks, its spend split by step (Videos = top of funnel, Lead form = middle of funnel; always show both,
+the strategy's spend is the two added), and the warm audience sizes the lead form ad set targets, then and now (Meta:
+the lead form ad set's `targeting{custom_audiences}`, then each audience's `approximate_count_lower_bound` /
+`_upper_bound`; keep last update's figures in the doc to compare). While its trend isn't clear, the audience growth is
+the sign to show (Charlotte 30 Nov). Targets: `ad_report { client: "6252dfdc-ba42-4f3a-b84d-558d4affc670" }` (on 30 Nov: £80 a lead,
 £160 booked). Never count an ad's spend across ad sets.
 
 ## 3. What's booking demos (only when it changed or Charlotte asks)
@@ -101,6 +105,9 @@ End with a short line in chat and the link. Charlotte shares it herself.
 
 - Claims rules: `~/.claude/skills/ih-video-ads/references/claims.md`. Never a close rate, never our fee.
 - Name clients and people only as they appear in the Hub (first name and company); this is internal.
-- Thunderdome terms: Hydra 3 = the original with the proven winners; each new round is a copy aimed at the same people,
+- Call Hydra "our main test", never Thunderdome (Charlotte 30 Nov: "that isn't Thunderdome"). Hydra 3 = the original with the proven winners; each new round is a copy aimed at the same people,
   winners off, new ads on; the original is never changed except its budget at go-live.
-- AI pictures and video must look real and follow health and safety (see the "Real and safe" section in ih-video-ads).
+- AI pictures and video must look real and follow health and safety (see the "Real and safe" section in ih-video-ads),
+  but don't say so in the report (Charlotte 30 Nov: "a weird line to include").
+- Scaling: say the overall Hydra budget from and to, and the % (30 Nov: £300 to £330, 10%, Hydra 3 to £150; Hydra 5
+  held as too early on 3 days).
