@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The playbook · Inside InstallrHub (mock-up)</title>
+<link rel="stylesheet" href="inside.css">
+<style>
+.head{padding:36px 0 6px}
+.feat{margin-top:34px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:stretch}
+.feat .txt{padding:34px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.feat h2{font-size:32px;font-weight:900;letter-spacing:-.035em;line-height:1.08}
+.feat p{color:var(--fg2)}
+.thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000;border:0;padding:0;cursor:pointer;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.thumb:hover img{transform:scale(1.03)}
+.feat .thumb .play i{width:76px;height:76px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.row.four{grid-template-columns:repeat(4,1fr)}
+.v{text-decoration:none;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel2),var(--panel));border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line),0 12px 30px rgba(0,0,0,.25);border:0;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.v:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(125,216,127,.35),0 18px 44px rgba(0,0,0,.4)}
+.v .thumb{border-radius:0}
+.v .thumb .play i{width:48px;height:48px}
+.v .thumb .play i::after{border-width:7px 0 7px 12px}
+.v .b{padding:14px 16px 16px;display:grid;gap:6px}
+.v b{font-size:15px;line-height:1.3;letter-spacing:-.01em}
+.v small{color:var(--fg3);font-size:12.5px}
+.row.four .v b{font-size:14px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.rail .v{flex:0 0 260px;scroll-snap-align:start}
+.rail::-webkit-scrollbar{height:6px}.rail::-webkit-scrollbar-thumb{background:var(--line2);border-radius:9px}
+
+/* player */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(3,5,8,.86);backdrop-filter:blur(8px);display:none;place-items:center;padding:24px}
+.modal.on{display:grid}
+.modal .box{width:min(1100px,100%);aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal iframe{width:100%;height:100%;border:0}
+.modal .x{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}
+
+@media (max-width:980px){.feat{grid-template-columns:1fr}.row,.row.four{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.feat .txt{padding:22px 20px}.feat h2{font-size:26px}.row,.row.four{grid-template-columns:1fr}.rail .v{flex-basis:78%}}
+
+/* video cards */
+.thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.v{border:0;text-decoration:none;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel2),var(--panel));border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line),0 12px 30px rgba(0,0,0,.25);color:inherit;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.v:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(125,216,127,.35),0 18px 44px rgba(0,0,0,.4)}
+.v:hover .thumb img{transform:scale(1.03)}
+.v .thumb .play i{width:46px;height:46px}.v .thumb .play i::after{border-width:7px 0 7px 12px}
+.v .b{padding:13px 15px 15px;display:grid;gap:5px}
+.v b{font-size:14.5px;line-height:1.3;letter-spacing:-.01em}
+.v small{color:var(--fg3);font-size:12.5px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.rail .v{flex:0 0 250px;scroll-snap-align:start}
+.rail::-webkit-scrollbar{height:6px}.rail::-webkit-scrollbar-thumb{background:var(--line2);border-radius:9px}
+.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(3,5,8,.86);backdrop-filter:blur(8px);display:none;place-items:center;padding:24px}
+.modal.on{display:grid}
+.modal .box{width:min(1100px,100%);aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.modal .box.tall{width:auto;height:min(86vh,900px);aspect-ratio:9/16}
+.modal iframe,.modal video{width:100%;height:100%;border:0;display:block}
+.modal .x{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}
+@media (max-width:980px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.vgrid{grid-template-columns:minmax(0,1fr)}.rail .v{flex-basis:78%}}
+
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media (max-width:980px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:720px){.row{grid-template-columns:minmax(0,1fr)}}
+
+.ph{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1.5px var(--line2);background:rgba(255,255,255,.02)}
+.ph .thumb{background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 12px,transparent 12px 24px);display:grid;place-items:center;color:var(--fg3);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.ph .b{padding:13px 15px 15px;display:grid;gap:5px}.ph b{font-size:14.5px;color:var(--fg2)}.ph small{color:var(--fg3);font-size:12.5px}
+.next{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+</style>
+</head>
+<body>
+<div class="mock">Mock-up: Inside InstallrHub pages
+  <a href="pages.html">All pages</a><a href="login.html">Password</a><a href="index.html">Inside (main)</a><a href="live.html">Live dashboard</a><a href="watch.html">Watch before your call</a><a href="faqs-before.html">FAQs before</a><a href="case-gasworx.html">GasWorx</a><a href="case-swh.html">SWH</a><a href="case-impact.html">Impact and SmartWay</a><a href="interviews.html">Interviews</a><a href="faqs-after.html">FAQs after</a><a href="speak.html">Speak to an installer</a><a href="learn.html" class="on">Playbook</a><a href="websites.html">Websites</a><a href="top-ads.html">Top ads</a><a href="forecast.html">Forecast</a><a href="results.html">Results (Inside only)</a>
+  <span style="margin-left:auto;opacity:.8">9 videos we have, all from the Inside main page. This is the "Education and content" link.</span></div>
+
+<header class="bar">
+  <span class="logo"><img class="ic" src="img/ih-icon-white.svg" alt=""><img class="wm" src="img/ih-wordmark-white.svg" alt="InstallrHub"></span>
+  <span class="crumb"><b>The playbook</b></span>
+</header>
+
+<main class="wrap">
+
+  <section class="head">
+    <span class="eyebrow">Education</span>
+    <h1 class="mid">The playbook</h1>
+    <p class="lede">How our best installers win more of the work they quote: leads, sales and growing the business.</p>
+  </section>
+  <div class="secrow"><h2 class="sec">Watch in any order</h2></div>
+  <div class="vgrid" id="play"></div>
+</main>
+
+<footer class="foot"><span>© InstallrHub</span></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video player"><button class="x" aria-label="Close">×</button><div class="box" id="box"></div></div>
+<script>
+(function(){
+const inline=/localhost|installrhub\.com/.test(location.hostname);
+function card(id,t,sub,ext){const a=document.createElement('a');a.className='v';a.dataset.v=id;a.href='https://www.youtube.com/watch?v='+id;a.target='_blank';a.rel='noopener';a.innerHTML=`<span class="thumb"><img src="img/${id}.${ext||'webp'}" alt="" loading="lazy"><span class="play"><i></i></span></span><span class="b"><b>${t}</b><small>${sub}</small></span>`;return a}
+window.fillVideos=function(el,list,sub){list.forEach(([id,t,ext])=>el.append(card(id,t,sub,ext)))};
+const m=document.getElementById('modal'),box=document.getElementById('box');
+function close(){m.classList.remove('on');box.innerHTML='';box.className='box'}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-clip]');
+  if(c){e.preventDefault();box.className='box tall';box.innerHTML=`<video src="${c.dataset.clip}" controls autoplay playsinline></video>`;m.classList.add('on');return}
+  const t=e.target.closest('[data-v]');
+  if(t&&inline){e.preventDefault();box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${t.dataset.v}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video"></iframe>`;m.classList.add('on');return}
+  if(e.target===m||e.target.closest('.x'))close();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+})();
+</script>
+<script>fillVideos(document.getElementById('play'),[['SGs0ICuLBxg','Our lead quality framework'],['9b-no7CdIjE','The #1 question that spots a good lead'],['-kyuZCDILzA','Getting your sales reps closing 35%+'],['MtlojaJVTik','Handling sales objections: a 6-step framework'],['xTcZnjl_YZA','Solar leads that actually convert'],['mF8O773C544','How many leads should it take to sell a system?'],['fOUofnbeE_Q','The real reason your business stopped growing'],['5IdZPRXzCc4','4 traits of installers who scale'],['P5ofkzyVvU0','5 lead generation myths killing your revenue','jpg']],'Playbook');</script>
+</body>
+</html>

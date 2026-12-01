@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>All pages · Inside InstallrHub (mock-up)</title>
+<link rel="stylesheet" href="inside.css">
+<style>
+.head{padding:36px 0 10px}
+.list{margin-top:24px;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:34px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.1fr) 150px;gap:18px;align-items:center;padding:18px 22px;border-radius:16px;background:linear-gradient(180deg,var(--panel2),var(--panel));box-shadow:inset 0 0 0 1px var(--line)}
+.row .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:900;color:var(--g);background:rgba(125,216,127,.1);box-shadow:inset 0 0 0 1px rgba(125,216,127,.3)}
+.row b{display:block;font-size:16px}
+.row small{display:block;color:var(--fg3);font-size:13px;margin-top:3px}
+.row .lk{font-size:13.5px;color:var(--fg2)}
+.row .lk code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;color:#fff;background:rgba(255,255,255,.06);padding:2px 6px;border-radius:6px}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.new{background:rgba(251,191,36,.14);color:#fbbf24;box-shadow:inset 0 0 0 1px rgba(251,191,36,.35)}
+.old{background:rgba(255,255,255,.06);color:var(--fg2);box-shadow:inset 0 0 0 1px var(--line2)}
+.ok{color:var(--g);font-size:13.5px;font-weight:600}
+.need{color:#fbbf24;font-size:13.5px;font-weight:600}
+.row .go{justify-self:end}
+.th{display:grid;grid-template-columns:34px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.1fr) 150px;gap:18px;padding:0 22px;color:var(--fg3);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:980px){.row,.th{grid-template-columns:34px 1fr}.th span:nth-child(n+3){display:none}.row>*:nth-child(n+3){grid-column:2}.row .go{justify-self:start}}
+</style>
+</head>
+<body>
+<div class="mock">Mock-up: Inside InstallrHub pages
+  <a href="pages.html" class="on">All pages</a><a href="login.html">Password</a><a href="index.html">Inside (main)</a><a href="live.html">Live dashboard</a><a href="watch.html">Watch before your call</a><a href="faqs-before.html">FAQs before</a><a href="case-gasworx.html">GasWorx</a><a href="case-swh.html">SWH</a><a href="case-impact.html">Impact and SmartWay</a><a href="interviews.html">Interviews</a><a href="faqs-after.html">FAQs after</a><a href="speak.html">Speak to an installer</a><a href="learn.html">Playbook</a><a href="websites.html">Websites</a><a href="top-ads.html">Top ads</a><a href="forecast.html">Forecast</a><a href="results.html">Results (Inside only)</a>
+  <span style="margin-left:auto;opacity:.8">For your approval, 1 Dec</span></div>
+
+<header class="bar">
+  <a class="logo" href="index.html"><img class="ic" src="img/ih-icon-white.svg" alt=""><img class="wm" src="img/ih-wordmark-white.svg" alt="InstallrHub"></a>
+  <span class="crumb"><b>Every page the trust links open</b></span>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <span class="eyebrow">For Charlotte, not prospects</span>
+    <h1 class="mid">Every page, in the order sales would send them</h1>
+    <p class="lede">Click Open to see each one. Each page shows only what its link is for, with no links to other pages (except the Inside page). <span class="pill new">New today</span> = new or changed today.</p>
+  </section>
+
+  <div class="th"><span></span><span>Page</span><span>Sales kit link</span><span>Videos</span><span></span></div>
+  <div class="list">
+    <div class="row"><span class="n">★</span><div><b>Websites we’ve built</b><small>Screenshots of installers’ sites, each opening the real site.</small> <span class="pill new">New</span></div><div class="lk"><code>/websites</code></div><div class="ok">None needed</div><a class="btn ghost sm go" href="websites.html">Open</a></div>
+    <div class="row"><span class="n">★</span><div><b>Top performing ads</b><small>Best ads per trade, picked automatically by results.</small> <span class="pill new">New</span></div><div class="lk"><code>/top-ads</code></div><div class="ok">None needed</div><a class="btn ghost sm go" href="top-ads.html">Open</a></div>
+    <div class="row"><span class="n">1</span><div><b>Watch before your call</b><small>One video.</small> <span class="pill new">New today</span></div><div class="lk"><code>/watch-first</code></div><div class="ok">1 of 1, we have it</div><a class="btn ghost sm go" href="watch.html">Open</a></div>
+    <div class="row"><span class="n">2</span><div><b>FAQs: before your demo</b><small>Short answer videos.</small> <span class="pill new">New today</span></div><div class="lk"><code>/before-your-demo</code></div><div class="ok">4 we have <span class="need">· check the split</span></div><a class="btn ghost sm go" href="faqs-before.html">Open</a></div>
+    <div class="row"><span class="n">3</span><div><b>Live dashboard</b><small>Look signed off 30 Nov.</small> <span class="pill old">30 Nov</span></div><div class="lk"><code>/dashboard</code></div><div class="ok">None needed</div><a class="btn ghost sm go" href="live.html">Open</a></div>
+    <div class="row"><span class="n">4</span><div><b>Case study: GasWorx</b><small>Just this case study.</small> <span class="pill new">New today</span></div><div class="lk"><code>/gasworx-story</code></div><div class="ok">None needed</div><a class="btn ghost sm go" href="case-gasworx.html">Open</a></div>
+    <div class="row"><span class="n">5</span><div><b>Case study: SWH Electrical</b><small>Just this case study.</small> <span class="pill new">New today</span></div><div class="lk"><code>/swh-story</code></div><div class="ok">None needed</div><a class="btn ghost sm go" href="case-swh.html">Open</a></div>
+    <div class="row"><span class="n">6</span><div><b>Case study: Impact and SmartWay</b><small>Just this case study, with their 2 interviews.</small> <span class="pill new">New today</span></div><div class="lk"><code>/impact-story</code></div><div class="ok">2 we have</div><a class="btn ghost sm go" href="case-impact.html">Open</a></div>
+    <div class="row"><span class="n">7</span><div><b>Client interviews</b><small>Brad's interviews with installers.</small> <span class="pill old">30 Nov</span></div><div class="lk"><code>/interviews</code></div><div class="ok">6 we have</div><a class="btn ghost sm go" href="interviews.html">Open</a></div>
+    <div class="row"><span class="n">8</span><div><b>FAQs: after your demo</b><small>Price, what if it doesn't work, getting started.</small> <span class="pill new">New today</span></div><div class="lk"><code>/after-your-demo</code></div><div class="need">2 we have, more to come</div><a class="btn ghost sm go" href="faqs-after.html">Open</a></div>
+    <div class="row"><span class="n">9</span><div><b>Speak to one of our installers</b><small>A form that tells sales; no installer details shown.</small> <span class="pill old">30 Nov</span></div><div class="lk"><code>/speak-to-an-installer</code></div><div class="ok">None needed</div><a class="btn ghost sm go" href="speak.html">Open</a></div>
+    <div class="row"><span class="n">10</span><div><b>The playbook</b><small>Education: leads, sales, growing.</small> <span class="pill new">New today</span></div><div class="lk"><code>/learn</code></div><div class="ok">9 we have</div><a class="btn ghost sm go" href="learn.html">Open</a></div>
+    <div class="row"><span class="n">11</span><div><b>Your forecast</b><small>Today the link opens the live site's forecast. This Inside version could replace it.</small> <span class="pill old">30 Nov</span></div><div class="lk"><code>/forecast</code></div><div class="ok">None needed</div><a class="btn ghost sm go" href="forecast.html">Open</a></div>
+    <div class="row"><span class="n">12</span><div><b>Inside InstallrHub (everything)</b><small>The main page, bottom of the list in Sales kit. The only page that links to others.</small> <span class="pill old">30 Nov</span></div><div class="lk"><code>/inside</code></div><div class="ok">Uses the videos above</div><a class="btn ghost sm go" href="index.html">Open</a></div>
+    <div class="row"><span class="n">13</span><div><b>Password page</b><small>What someone sees without a personal link, e.g. a forwarded bare address.</small> <span class="pill old">30 Nov</span></div><div class="lk">No link of its own</div><div class="ok">None needed</div><a class="btn ghost sm go" href="login.html">Open</a></div>
+  </div>
+</main>
+<footer class="foot"><span>© InstallrHub</span></footer>
+</body>
+</html>

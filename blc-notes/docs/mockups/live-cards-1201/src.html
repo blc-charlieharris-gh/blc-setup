@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock-up: Live dashboard cards, simple (1 Dec)</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="bg-hub-sheet text-slate-900 antialiased">
+<div class="sticky top-0 z-50 flex flex-wrap items-center gap-2 bg-amber-300 px-4 py-2 text-sm">
+  <span class="font-bold">Mock-up, 1 Dec</span>
+  <span class="text-amber-900">Sales kit, Trust links, Assets: the Live dashboard section, simplified. Today's real figures (15:05). Click Change on any row.</span>
+</div>
+
+<main class="mx-auto max-w-6xl px-4 py-6 sm:px-8">
+  <section class="rounded-xl border border-slate-200 bg-white">
+    <div class="flex flex-wrap items-end justify-between gap-3 border-b border-slate-100 p-5">
+      <div class="max-w-3xl">
+        <h2 class="text-base font-bold text-slate-900">Live dashboard</h2>
+        <p class="mt-1 text-sm text-slate-500">Each card shows today's real figure when it's strong. When it isn't, it shows its back-up card instead.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-sm text-slate-600"><span id="nlive" class="font-semibold text-green-700"></span> live, <span id="npre" class="font-semibold text-amber-700"></span> on back-up right now</span>
+        <button class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700">Pause the page</button>
+      </div>
+    </div>
+
+    <div class="hidden border-b border-slate-100 px-5 py-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400 lg:grid lg:grid-cols-[180px_1fr_1fr_150px] lg:gap-5">
+      <span>Card</span><span>Shows the real figure when</span><span>Otherwise shows</span><span>Right now</span>
+    </div>
+    <div id="rows" class="divide-y divide-slate-100"></div>
+  </section>
+</main>
+
+<script>
+const R = [
+  ['Best client', 'the best client costs <b>under £{100}</b> a booked survey', 'Best client this quarter: <b>£61</b> a booked survey', true, '£59'],
+  ['Average', 'the average is <b>under £{120}</b> a booked survey', 'Typical client by week 8: <b>~£114</b> a booked survey', true, '£97'],
+  ['Hardest client', 'the hardest costs <b>£{160} or less</b> and is in <b>month {2} or earlier</b>', 'Learning phase: <b>~£144</b> in the first 6 weeks, coming down after', true, '£151, month 2'],
+  ['Calls made', 'today is at least <b>{70}%</b> of the same time last week', '<b>1,400+</b> calls a week', true, '292, 75%'],
+  ['Homeowners spoken to', 'today is at least <b>{70}%</b> of the same time last week', '<b>480+</b> homeowners spoken to a week', false, '67, 64%'],
+  ['Survey reminders', 'today is at least <b>{70}%</b> of the same time last week', '<b>180+</b> confirmations and reminders a week', true, '30, 107%'],
+  ['Time on the phone', 'today is at least <b>{70}%</b> of the same time last week', '<b>20+ hrs</b> a week on the phone with homeowners', false, '1h 57m, 50%'],
+  ['Callbacks today', 'at least <b>{95}%</b> are called back on time', '<b>9 in 10</b> enquiries contacted within 24 hours', true, '8 of 8'],
+  ['Speed to lead', 'the typical first call is <b>under {300} seconds</b> and <b>{75}%+</b> are called within a minute', '<b>8 in 10</b> called within 5 minutes', true, '6 sec, 76%'],
+  ['Latest booking', 'a booking today came <b>within an hour</b> of the enquiry, first call within 5 minutes', 'This week\'s fastest booking', true, 'Swindon, 12 min'],
+  ['Ad spend this quarter', 'it\'s <b>£{30,000} or more</b>', 'Last quarter\'s ad spend: <b>£45k</b>', true, '£61k'],
+  ['Best and hardest installer', 'the hardest is coming down on its expected path', 'How a typical client\'s cost comes down: <b>£144 → £114 → £85</b>', true, 'Both lines'],
+  ['Top ads', 'the best ad per trade books <b>{30}%+</b> of enquiries', 'The other trade\'s next best ad', true, '55% and 50%'],
+  ['Top headlines', 'a headline books <b>{30}%+</b> of enquiries', 'Fewer headlines (at least 1)', true, '2 shown'],
+  ['For every enquiry', 'all six figures pass: <b>{60}%</b> same day, <b>{4}</b> calls or fewer, <b>{70}%</b> reached, text <b>{60}s</b> or quicker, <b>{40}%</b> over a minute book, <b>{30}%</b> call to booking', 'The same six figures from the last 90 days', true, 'All six pass'],
+]
+const fill = (s, edit) => s.replace(/\{([^}]+)\}/g, (_, v) => edit ? `<input value="${v}" class="mx-0.5 w-16 rounded border border-slate-300 px-1.5 py-0.5 text-sm font-semibold">` : v)
+function render() {
+  document.getElementById('rows').innerHTML = R.map((r, i) => `
+    <div class="grid gap-2 px-5 py-4 lg:grid-cols-[180px_1fr_1fr_150px] lg:items-start lg:gap-5" data-i="${i}">
+      <div class="text-sm font-semibold text-slate-900">${r[0]}</div>
+      <div class="text-sm text-slate-700"><span class="lg:hidden text-xs font-semibold uppercase tracking-wide text-slate-400">Real figure when: </span>${fill(r[1], r.edit)}</div>
+      <div class="text-sm text-slate-700"><span class="lg:hidden text-xs font-semibold uppercase tracking-wide text-slate-400">Otherwise: </span>${r.edit ? `<input value="${r[2].replace(/<[^>]+>/g,'').replace(/"/g,'&quot;')}" class="w-full rounded border border-slate-300 px-2 py-1 text-sm">` : r[2]}</div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${r[3] ? 'bg-green-50 text-green-700' : 'bg-amber-50 text-amber-800'}"><span class="h-1.5 w-1.5 rounded-full ${r[3] ? 'bg-green-500' : 'bg-amber-500'}"></span>${r[3] ? 'Live' : 'Back-up'}</span>
+        <span class="text-xs text-slate-500">${r[4]}</span>
+        ${r.edit ? '<button class="save rounded-lg bg-hub-green-dark px-3 py-1 text-xs font-bold text-white">Save</button>' : '<button class="chg text-xs font-medium text-slate-500 underline">Change</button>'}
+      </div>
+    </div>`).join('')
+  document.querySelectorAll('.chg').forEach(b => b.onclick = () => { R[+b.closest('[data-i]').dataset.i].edit = true; render() })
+  document.querySelectorAll('.save').forEach(b => b.onclick = () => { R[+b.closest('[data-i]').dataset.i].edit = false; render() })
+  document.getElementById('nlive').textContent = R.filter(r => r[3]).length
+  document.getElementById('npre').textContent = R.filter(r => !r[3]).length
+}
+render()
+</script>
+</body>
+</html>

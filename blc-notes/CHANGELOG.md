@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-01 (Hydra 7 video, Hydra 8 built, trust pages, CPM fixes, telesales fix)
+
+### InstallrHub
+- G1 guarantee video in Library as 148 and live in Hydra 7; 142/143 rejected for loan wording, appealed.
+- Hydra 8 built paused (1-2% lookalike, 58/116/62/79); go-live script on branch hydra7-video-hydra8-1201, waiting on merge.
+- Sales kit Trust links, Inside pages (live dashboard, 4 case studies, post-demo page), reference calls to Brad (#3785 to #3812).
+- Pre-call emails 10 live (2 added); 6 no-booked-call emails live.
+- Telesales slowdown: one shared read per Hub tab, focus reload at most every 30s (#3783).
+- CRM top-ups now become orders (crm-events v21, hub-action-alerts v92); client how-to videos in portal Help.
+
+### Clients
+- Madola, LMG, Everflow, Jones and Baker: ages 25 to 64 hard limit, in-stream video removed; campaign budgets (Madola £80, LMG £66, Everflow £60; Jones and Baker retry tomorrow).
+- Green Tide Solar Wales (Madola areas) and Green Tide Solar LMG built, off until Serafim confirms routing.
+- SWH: Ad3 back on; website at Ask the client.
+- Outlook: card added, ad payment errors cleared by off/on.
+- Infused: back to Live.
+
 ## 2026-11-30 (one way of working, move jobs from Claude, Hydra 7, Library, reporting)
 
 ### Claude and the Hub

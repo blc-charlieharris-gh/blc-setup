@@ -63,3 +63,7 @@ no longer booked by any automation; /book-discovery stays only for the team to s
   never use the sequence delete button to remove a step.
 
 Related: [[reference_ih_cost_per_discovery_demo]]
+
+- 1 Dec: Joe / Impact Energy (step 6, 270 min before, youtu.be/j36Qz9rXIfQ) and Remi / Q Smart (step 8, 120 min) added
+  to the demo sequence on her yes (_deploy/demo-precall-joe-remi-1201.sql); demo is now 10 emails = all 13 of Brad's
+  emails in the Hub. current_step holds the step_order value, so renumbering steps must move enrolments with them.

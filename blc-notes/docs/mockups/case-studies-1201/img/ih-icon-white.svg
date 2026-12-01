@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <style>
+    .logo { fill: #ffffff; stroke: #ffffff; }
+  </style>
+  <path class="logo" d="m5.67 18.91h32.65v143.7c0 14.2 5.19 20.3 20.61 20.71h113.7v29.42h-118.8c-32.85 0-48.2-11.89-48.2-48.1v-145.7z"/>
+  <path class="logo" d="m63.78 18.91h32.57v152.5h-32.57v-152.5z"/>
+  <path class="logo" d="m117 171.4v-27.63c0-30.41 6.83-51.69 46.74-51.69h26v28.35h-16.36c-17.76 0-24.01 6.3-24.01 24.28v26.69h-32.37z" stroke-miterlimit="10" stroke-width="1.197"/>
+  <path d="m234.3 171.2h-47.67v46.8h47.67v-46.8z" fill="#00A462"/>
+</svg>
