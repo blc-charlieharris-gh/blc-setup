@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-11-30 (one way of working, move jobs from Claude, Hydra 7, Library, reporting)
+
+### Claude and the Hub
+- One shared set of day skills for Charlie and Erin, plain /prime-project, /session-start, /session-end, /handoff (Crew skills 0.9.2); old private copies retired.
+- Connector: only live clients flagged (the Hub's own status rule), client and campaign named on every line, team handoffs shown to everyone, move_job (board moves and build tasks). media-mcp v28.
+- Client emails from Email client and Claude now go from access@ (#3780).
+
+### InstallrHub
+- Hydra 7 live at £50 (141-144 on); Hydra 6 runs 137 only at £30; Hydra 3 £150, Hydra 5 £100.
+- Library Needs doing 63 to 0; one demo count everywhere with new Performance and Dashboard cards and a nightly check.
+- Inside InstallrHub planned (#3779), round 3 mock-ups for sign-off.
+
+### Clients
+- Infused AS07 cut to Brad's 35 areas (paused), 2 returns approved. Outlook ad set fixed (Advantage audience off, CA removed). [project: blc]
+
 ## 2026-11-26 (25 Nov webinar: attendance, replay, after broadcasts)
 
 ### InstallrHub webinar

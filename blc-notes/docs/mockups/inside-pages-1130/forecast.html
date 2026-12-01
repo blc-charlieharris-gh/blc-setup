@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your forecast · Inside InstallrHub (mock-up)</title>
+<link rel="stylesheet" href="inside.css">
+<style>
+.head{padding:36px 0 6px}
+.fc{margin-top:30px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.inputs{padding:32px;display:grid;gap:24px;align-content:start;border-right:1px solid var(--line)}
+.q{display:grid;gap:10px}
+.q>label,.q legend{font-size:13.5px;font-weight:700;color:var(--fg2);padding:0}
+fieldset{border:0;margin:0;padding:0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line2);border-radius:12px;padding:4px}
+.seg label{cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;padding:10px 6px;border-radius:9px;font-weight:700;font-size:14px;color:var(--fg2)}
+.seg input:checked+span{background:var(--green);color:#fff;box-shadow:0 6px 16px rgba(74,158,79,.35)}
+.seg input:focus-visible+span{outline:2px solid var(--g)}
+.money{display:flex;align-items:center;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line2);border-radius:12px;padding:0 14px}
+.money:focus-within{box-shadow:inset 0 0 0 1.5px var(--g),0 0 0 4px rgba(125,216,127,.12)}
+.money b{color:var(--fg3);font-size:18px}
+.money input{flex:1;min-width:0;background:none;border:0;color:#fff;font:800 22px/1 Inter,sans-serif;padding:14px 8px;letter-spacing:-.02em}
+.money input:focus{outline:none}
+.range{display:grid;gap:8px}
+.range .top{display:flex;align-items:baseline;justify-content:space-between}
+.range .top b{font-size:30px;font-weight:900;letter-spacing:-.04em}
+.range .top small{color:var(--fg3)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--green) var(--p,10%),rgba(255,255,255,.1) var(--p,10%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(125,216,127,.3),0 4px 12px rgba(0,0,0,.4);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(125,216,127,.3)}
+.err{color:#ff8a7a;font-size:13px;font-weight:600;min-height:18px}
+
+.out{padding:32px;display:grid;gap:22px;align-content:start;background:radial-gradient(70% 60% at 80% 0%,rgba(74,158,79,.2),transparent 70%)}
+.out .k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3)}
+.res{font-size:clamp(44px,6.4vw,76px);font-weight:900;letter-spacing:-.055em;line-height:1;font-variant-numeric:tabular-nums}
+.res .to{font-size:.4em;font-weight:700;color:var(--fg3);letter-spacing:0;margin:0 .35em;vertical-align:middle}
+.res-sub{color:var(--fg2);font-size:14.5px;margin-top:8px;max-width:460px}
+.closes{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.closes button{border:0;cursor:pointer;font:700 13px/1 Inter,sans-serif;color:var(--fg2);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line2);border-radius:999px;padding:9px 14px}
+.closes button[aria-pressed=true]{background:rgba(125,216,127,.15);color:#fff;box-shadow:inset 0 0 0 1.5px var(--g)}
+.closes small{color:var(--fg3);font-size:12.5px;margin-left:4px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid3 div{border-radius:14px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line);padding:14px}
+.grid3 b{display:block;font-size:30px;font-weight:900;letter-spacing:-.045em;line-height:1.1;font-variant-numeric:tabular-nums}
+.grid3 small{font-size:12.5px;color:var(--fg3);line-height:1.35;display:block;margin-top:3px}
+.checks{display:flex;gap:8px;flex-wrap:wrap}
+.checks span{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--fg2);background:rgba(125,216,127,.07);box-shadow:inset 0 0 0 1px rgba(125,216,127,.25);border-radius:999px;padding:7px 12px}
+.checks span::before{content:"✓";color:var(--g);font-weight:900}
+.fit{display:none;font-size:13px;color:var(--gold);background:rgba(251,191,36,.08);box-shadow:inset 0 0 0 1px rgba(251,191,36,.3);border-radius:12px;padding:10px 12px}
+.fit.on{display:block}
+.how{margin-top:16px;color:var(--fg3);font-size:12.5px;max-width:820px}
+.pulse{animation:pl .5s var(--ease)}
+@keyframes pl{40%{color:var(--g)}}
+
+@media (max-width:980px){.fc{grid-template-columns:minmax(0,1fr)}.inputs,.out{min-width:0}.inputs{border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:720px){.inputs,.out{padding:22px 18px}.grid3 b{font-size:22px}.grid3 div{padding:11px}}
+</style>
+</head>
+<body>
+<div class="mock">Mock-up: Inside InstallrHub pages
+  <a href="login.html">Password</a><a href="index.html">Inside (main)</a><a href="live.html">Live dashboard</a><a href="results.html">Results</a><a href="interviews.html">Interviews</a><a href="forecast.html" class="on">Forecast</a><a href="speak.html">Speak to an installer</a>
+  <span style="margin-left:auto;opacity:.8">Same maths as installrhub.com/forecast, no contact form, answer shown straight away</span></div>
+
+<header class="bar">
+  <a class="logo" href="index.html"><img class="ic" src="img/ih-icon-white.svg" alt=""><img class="wm" src="img/ih-wordmark-white.svg" alt="InstallrHub"></a>
+  <span class="crumb"><a href="index.html" style="text-decoration:none">Inside</a> / <b>Your forecast</b></span>
+  <div class="r"><a class="btn ghost sm" href="index.html">← Inside</a></div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <span class="eyebrow">Your forecast</span>
+    <h1 class="mid">What could this add up to for you?</h1>
+    <p class="lede">Put in your own numbers. We'll show your take-home over the next 12 months, after campaign and management costs, based on the installers we already work with.</p>
+  </section>
+
+  <section class="card fc">
+    <form class="inputs" id="f" onsubmit="return false">
+      <fieldset class="q"><legend>What do you install?</legend>
+        <div class="seg">
+          <label><input type="radio" name="trade" value="hp"><span>Heat pumps</span></label>
+          <label><input type="radio" name="trade" value="solar"><span>Solar</span></label>
+          <label><input type="radio" name="trade" value="both" checked><span>Both</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q"><legend>How many installs a month do you do now?</legend>
+        <div class="seg">
+          <label><input type="radio" name="now" value="0"><span>0 to 4</span></label>
+          <label><input type="radio" name="now" value="5" checked><span>5 to 9</span></label>
+          <label><input type="radio" name="now" value="10"><span>10+</span></label>
+        </div>
+      </fieldset>
+      <div class="q range">
+        <div class="top"><label for="deals">Installs a month you want</label><b id="dealsv" class="num">10</b></div>
+        <input type="range" id="deals" min="1" max="100" value="10">
+        <div class="top"><small>1</small><small>100</small></div>
+      </div>
+      <div class="q">
+        <label for="profit">Average profit per install</label>
+        <div class="money"><b>£</b><input id="profit" inputmode="numeric" value="2,000" aria-describedby="perr"></div>
+        <p class="err" id="perr"></p>
+      </div>
+    </form>
+
+    <div class="out" aria-live="polite">
+      <div>
+        <span class="k">Your profit over the next 12 months</span>
+        <div class="res" id="res" style="margin-top:8px">£0</div>
+        <p class="res-sub">Your take-home after campaign and management costs.</p>
+      </div>
+      <div class="closes" role="group" aria-label="Close rate">
+        <button type="button" data-c="20" aria-pressed="false">20% close</button>
+        <button type="button" data-c="30" aria-pressed="true">30% close</button>
+        <button type="button" data-c="40" aria-pressed="false">40% close</button>
+        <small>of the surveys you quote</small>
+      </div>
+      <div class="grid3">
+        <div><b id="sv" class="num">~0</b><small>qualified surveys a month</small></div>
+        <div><b id="iv" class="num">10</b><small>installs a month</small></div>
+        <div><b id="gv" class="num">£0</b><small>gross profit a year</small></div>
+      </div>
+      <div>
+        <span class="k">Every survey is</span>
+        <div class="checks" style="margin-top:10px"><span>Price qualified</span><span>Property checked</span><span>Appointment confirmed</span></div>
+      </div>
+      <p class="fit" id="fit">We work with installers already doing 5+ installs a month, so we may not be the right fit just yet. Worth talking it through with your contact.</p>
+    </div>
+  </section>
+  <p class="how">How this works: surveys needed = installs ÷ close rate. Costs are ad spend per booked survey plus our management fee, which steps down as spend grows. The range allows for your profit per install being 10% either side of your figure.</p>
+</main>
+
+<footer class="foot"><span>© InstallrHub</span><span class="r"><a href="index.html">Back to Inside</a></span></footer>
+<script>
+// Same model as js/forecast.js on installrhub.com (CPL £110, £1,500 base fee, tiered %, ±10% profit band, £1,250 floor).
+const CPL=110,BASE=1500,TOL=.10,PMIN=1250,TIERS=[[2500,.30],[5000,.275],[10000,.25],[20000,.20],[30000,.18],[50000,.15],[75000,.12],[100000,.10]];
+const tier=s=>{let p=TIERS[0][1];for(const[t,v]of TIERS)if(s>=t)p=v;return p};
+function leg(d,c,p){const b=Math.ceil(d/(c/100)),ad=b*CPL,fee=ad>0?BASE+tier(ad)*ad:0,tot=ad+fee;return{b,net:(d*p-tot)*12}}
+const k=n=>{n=Math.max(0,Math.round(n));if(n<1000)return'£'+n;if(n<1e6){const x=n/1000;return'£'+(x>=100?Math.round(x):Math.round(x*10)/10)+'k'}const m=n/1e6;return'£'+(m>=100?Math.round(m):Math.round(m*10)/10)+'M'};
+let close=30;const $=id=>document.getElementById(id);
+function run(){
+  const d=+$('deals').value;$('dealsv').textContent=d;$('iv').textContent=d;$('deals').style.setProperty('--p',(d-1)/99*100+'%');
+  let p=parseFloat($('profit').value.replace(/[^0-9.]/g,''))||0;$('perr').textContent='';
+  if(p&&p<PMIN){$('perr').textContent='Enter £1,250 or more a install.';p=PMIN}if(!p)p=2000;
+  const lo=leg(d,close,p*(1-TOL)),hi=leg(d,close,p*(1+TOL)),mid=leg(d,close,p);
+  const a=k(Math.max(0,lo.net)),b=k(Math.max(0,hi.net));
+  $('res').innerHTML=a===b?a:`${a}<span class="to">to</span>${b}`;$('res').classList.remove('pulse');void $('res').offsetWidth;$('res').classList.add('pulse');
+  $('sv').textContent='~'+mid.b;$('gv').textContent=k(d*p*12);
+  $('fit').classList.toggle('on',document.querySelector('input[name=now]:checked').value==='0');
+}
+$('deals').oninput=run;$('profit').oninput=run;
+$('profit').onblur=()=>{const v=parseFloat($('profit').value.replace(/[^0-9.]/g,''));if(v)$('profit').value=v.toLocaleString('en-GB')};
+document.querySelectorAll('input[name=now]').forEach(r=>r.onchange=run);
+document.querySelectorAll('.closes button').forEach(b=>b.onclick=()=>{close=+b.dataset.c;document.querySelectorAll('.closes button').forEach(x=>x.setAttribute('aria-pressed',x===b));run()});
+run();
+</script>
+</body>
+</html>

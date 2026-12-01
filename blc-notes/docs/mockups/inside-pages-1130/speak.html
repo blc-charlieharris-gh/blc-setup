@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speak to an installer · Inside InstallrHub (mock-up)</title>
+<link rel="stylesheet" href="inside.css">
+<style>
+.split{padding-top:36px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.steps{margin-top:30px;display:grid;gap:4px}
+.step{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:12px 0}
+.step i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-weight:900;color:var(--g);background:rgba(125,216,127,.1);box-shadow:inset 0 0 0 1px rgba(125,216,127,.3)}
+.step b{display:block;font-size:15.5px}
+.step p{color:var(--fg3);font-size:14px}
+.faces{display:flex;align-items:center;gap:14px;margin-top:26px}
+.faces .f{display:flex}
+.faces img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--bg);margin-left:-12px}
+.faces img:first-child{margin-left:0}
+.faces small{color:var(--fg3);font-size:13px}
+
+form.card{padding:30px;display:grid;gap:18px}
+form h2{font-size:22px;font-weight:850;letter-spacing:-.02em}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:grid;gap:7px}
+.fld label,.fld legend{font-size:13px;font-weight:700;color:var(--fg2);padding:0}
+.fld input,.fld select,.fld textarea{background:rgba(255,255,255,.04);border:0;box-shadow:inset 0 0 0 1px var(--line2);border-radius:11px;padding:13px 14px;color:#fff;font:500 15px/1.3 Inter,sans-serif;width:100%}
+.fld textarea{min-height:90px;resize:vertical}
+.fld select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23aab' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--g),0 0 0 4px rgba(125,216,127,.12)}
+fieldset{border:0;margin:0;padding:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--fg2);background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line2)}
+.chips input:checked+span{background:rgba(125,216,127,.14);color:#fff;box-shadow:inset 0 0 0 1.5px var(--g)}
+.small{color:var(--fg3);font-size:12.5px}
+.done{display:none;padding:40px 30px;text-align:center}
+.done .ok{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:rgba(125,216,127,.14);box-shadow:inset 0 0 0 1px rgba(125,216,127,.4);font-size:28px;color:var(--g)}
+.done h2{font-size:26px;font-weight:900;letter-spacing:-.03em}
+.done p{color:var(--fg2);margin-top:8px}
+.sent form.card{display:none}.sent .done{display:block}
+
+@media (max-width:980px){.split{grid-template-columns:1fr;gap:26px}}
+@media (max-width:720px){.f2{grid-template-columns:1fr}form.card{padding:22px 18px}}
+</style>
+</head>
+<body>
+<div class="mock">Mock-up: Inside InstallrHub pages
+  <a href="login.html">Password</a><a href="index.html">Inside (main)</a><a href="live.html">Live dashboard</a><a href="results.html">Results</a><a href="interviews.html">Interviews</a><a href="forecast.html">Forecast</a><a href="speak.html" class="on">Speak to an installer</a>
+  <span style="margin-left:auto;opacity:.8">Sending tells sales; no installer names or numbers are ever shown</span></div>
+
+<header class="bar">
+  <a class="logo" href="index.html"><img class="ic" src="img/ih-icon-white.svg" alt=""><img class="wm" src="img/ih-wordmark-white.svg" alt="InstallrHub"></a>
+  <span class="crumb"><a href="index.html" style="text-decoration:none">Inside</a> / <b>Speak to an installer</b></span>
+  <div class="r"><a class="btn ghost sm" href="index.html">← Inside</a></div>
+</header>
+
+<main class="wrap">
+  <div class="split">
+    <section>
+      <span class="eyebrow">References</span>
+      <h1 class="mid">Speak to one of our installers</h1>
+      <p class="lede">The best way to know what it's like is to ask someone already doing it. Tell us a bit about you and we'll match you with an installer like you.</p>
+      <div class="steps">
+        <div class="step"><i>1</i><div><b>Tell us what you'd like to ask</b><p>Your trade, your area and what matters most to you.</p></div></div>
+        <div class="step"><i>2</i><div><b>We match you</b><p>We pick an installer close to your trade and size, and check they're happy to talk.</p></div></div>
+        <div class="step"><i>3</i><div><b>You speak to them</b><p>We'll send you their details so you can call them when it suits you both.</p></div></div>
+      </div>
+      <div class="faces"><span class="f"><img src="img/installer-ljp-sophie.webp" alt=""><img src="img/installer-12.webp" alt=""><img src="img/installer-13.webp" alt=""><img src="img/installer-18.webp" alt=""></span><small>Installers across heat pumps and solar</small></div>
+    </section>
+
+    <section id="box">
+      <form class="card" onsubmit="event.preventDefault();document.getElementById('box').classList.add('sent')">
+        <h2>Ask for a reference call</h2>
+        <div class="f2">
+          <div class="fld"><label for="n">Your name</label><input id="n" required autocomplete="name"></div>
+          <div class="fld"><label for="c">Company</label><input id="c" required autocomplete="organization"></div>
+        </div>
+        <div class="f2">
+          <div class="fld"><label for="p">Mobile number</label><input id="p" type="tel" required autocomplete="tel"></div>
+          <div class="fld"><label for="e">Work email</label><input id="e" type="email" required autocomplete="email"></div>
+        </div>
+        <fieldset class="fld"><legend>Who would you most like to speak to?</legend>
+          <div class="chips"><label><input type="radio" name="who" checked><span>A smaller installer scaling up</span></label><label><input type="radio" name="who"><span>A larger, established installer</span></label><label><input type="radio" name="who"><span>A solar specialist</span></label><label><input type="radio" name="who"><span>A heat pump specialist</span></label></div>
+        </fieldset>
+        <fieldset class="fld"><legend>What do you install?</legend>
+          <div class="chips"><label><input type="checkbox" name="t" checked><span>Heat pumps</span></label><label><input type="checkbox" name="t"><span>Solar</span></label><label><input type="checkbox" name="t"><span>Batteries</span></label><label><input type="checkbox" name="t"><span>Something else</span></label></div>
+        </fieldset>
+        <div class="f2">
+          <div class="fld"><label for="a">Where do you cover?</label><input id="a" placeholder="e.g. Norfolk and Suffolk"></div>
+          <div class="fld"><label for="s">Installs a month now</label><select id="s"><option>Fewer than 5</option><option>5 to 10</option><option>11 to 25</option><option>More than 25</option></select></div>
+        </div>
+        <div class="fld"><label for="q">Anything you'd most like to ask them?</label><textarea id="q" placeholder="e.g. How good are the surveys? How quickly did it start working?"></textarea></div>
+        <button class="btn pri" type="submit" style="justify-self:start">Ask for a reference call</button>
+        <p class="small">We'll only use this to arrange the call. See our <a href="#">privacy policy</a>.</p>
+      </form>
+      <div class="card done">
+        <div class="ok">✓</div>
+        <h2>Thanks, we're on it</h2>
+        <p>Our team will match you with an installer and be in touch.</p>
+        <p style="margin-top:22px"><a class="btn ghost" href="index.html">Back to Inside</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot"><span>© InstallrHub</span><span class="r"><a href="index.html">Back to Inside</a></span></footer>
+</body>
+</html>

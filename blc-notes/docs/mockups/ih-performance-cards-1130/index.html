@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Mock-up: InstallrHub reporting: Performance, Marketing, Dashboard (round 11)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#070b12; --green:#4a9e4f; --green-dark:#357539; --sheet:#fbfbfc; --line:#e2e8f0; --muted:#64748b; --text:#0f172a; --amber:#b45309; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter, system-ui, sans-serif; background:#eef1f5; color:var(--text); }
+  .intro { max-width:1180px; margin:0 auto; padding:28px 24px 8px; }
+  .intro h1 { font-size:22px; margin:0 0 6px; }
+  .intro p { margin:4px 0; color:#334155; font-size:14px; line-height:1.5; }
+  .path { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:14px 0 0; font-size:13px; color:#334155; }
+  .path b { color:var(--text); }
+  .board { max-width:1180px; margin:22px auto; padding:0 24px; }
+  .label { display:flex; align-items:center; gap:10px; margin:0 0 8px; font-size:13px; color:#334155; }
+  .tag { font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; padding:3px 8px; border-radius:999px; }
+  .tag.before { background:#f1f5f9; color:#475569; }
+  .tag.rec { background:#dcfce7; color:#166534; }
+  .frame { background:var(--ink); background-image:radial-gradient(60% 55% at 22% 0%, rgba(52,74,104,.55) 0%, rgba(13,18,27,0) 70%); border-radius:16px; padding:10px 0 0 10px; overflow:hidden; }
+  .topbar { height:36px; display:flex; align-items:center; gap:10px; padding:0 14px; color:#cbd5e1; font-size:13px; }
+  .topbar .logo { font-weight:700; color:#fff; } .topbar .logo span { color:#7dd87f; }
+  .shell { display:flex; }
+  .side { width:150px; padding:10px 8px; color:#94a3b8; font-size:12.5px; }
+  .side div { padding:6px 8px; border-radius:8px; } .side .on { background:rgba(255,255,255,.08); color:#fff; }
+  .sheet { flex:1; background:var(--sheet); border-top-left-radius:16px; padding:22px 26px 26px; min-height:300px; }
+  .sheet h2 { margin:0; font-size:20px; } .sheet .sub { color:var(--muted); font-size:13px; margin:2px 0 14px; }
+  .filters { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+  .pill { border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 10px; font-size:12.5px; }
+  .pill.on { background:var(--green); color:#fff; border-color:var(--green); }
+  .eyebrow { font-size:12px; font-weight:600; color:var(--muted); margin:0 0 6px; text-transform:uppercase; letter-spacing:.04em; }
+  .row { display:grid; gap:10px; margin-bottom:14px; }
+  .r7 { grid-template-columns:repeat(7, 1fr); } .r5 { grid-template-columns:1.3fr repeat(4, 1fr); } .r2 { grid-template-columns:repeat(2, 1fr); } .r2w { grid-template-columns:2fr 1fr; }
+  table.lines { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:4px; } table.lines td { padding:3px 0; border-top:1px solid #f1f5f9; } table.lines td:nth-child(2) { text-align:right; font-family:'JetBrains Mono', monospace; font-weight:600; } table.lines td:nth-child(3) { text-align:right; color:var(--muted); font-family:'JetBrains Mono', monospace; padding-left:12px; } .r4 { grid-template-columns:repeat(4, 1fr); } .r3 { grid-template-columns:repeat(3, 1fr); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 13px; position:relative; }
+  .card .k { font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:#94a3b8; }
+  .card .v { font-family:'JetBrains Mono', monospace; font-size:20px; font-weight:600; margin:2px 0 3px; }
+  .card .s { font-size:11.5px; color:var(--muted); line-height:1.35; }
+  .card .n { font-size:11.5px; color:var(--amber); margin-top:3px; line-height:1.35; }
+  .card .sum { font-size:12px; color:#334155; line-height:1.45; margin-top:4px; }
+  .card .sum .m { font-family:'JetBrains Mono', monospace; font-weight:600; color:var(--text); }
+  .card button.how { margin-top:8px; background:none; border:0; padding:0; color:var(--green-dark); font:500 12px Inter, sans-serif; cursor:pointer; }
+  .card .more { display:none; margin-top:8px; border-top:1px dashed var(--line); padding-top:8px; font-size:12px; color:#334155; line-height:1.5; }
+  .card.open .more { display:block; }
+  .card .more table { width:100%; border-collapse:collapse; font-size:12px; }
+  .card .more td { padding:2px 0; } .card .more td:last-child { text-align:right; font-family:'JetBrains Mono', monospace; }
+  .card.big .v { font-size:24px; }
+  .group { background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px 4px; margin-bottom:14px; }
+  .group .gh { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
+  .group .gh b { font-size:14px; } .group .gh span { font-size:12px; color:var(--muted); }
+  .group .card { border-color:#eef2f6; background:#fcfdfe; }
+  .changed { outline:2px solid #86efac; outline-offset:2px; }
+  table.tbl { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:12px; font-size:12.5px; }
+  table.tbl th { text-align:right; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:#94a3b8; padding:8px 10px; font-weight:500; }
+  table.tbl th:first-child, table.tbl td:first-child { text-align:left; }
+  table.tbl td { text-align:right; padding:8px 10px; border-top:1px solid #f1f5f9; font-family:'JetBrains Mono', monospace; }
+  table.tbl td:first-child { font-family:Inter, sans-serif; }
+  table.tbl i { font-style:normal; color:var(--muted); font-size:11.5px; font-family:Inter, sans-serif; }
+  .sum.new { color:#166534; background:#f0fdf4; display:inline-block; padding:1px 6px; border-radius:6px; margin-top:3px; }
+  .span3 { margin-top:-2px; } .how.ex { color:#166534; background:#f0fdf4; border-radius:6px; padding:2px 7px; font-size:12px; margin-top:4px; }
+  .exrow { font-size:12px; line-height:1.5; } .exrow a { color:var(--green-dark); }
+  .g12 { display:grid; grid-template-columns:repeat(12, 1fr); gap:10px; } .g12.head { margin-bottom:-4px; } .c2 { grid-column:span 2; } .c3 { grid-column:span 3; } .c6 { grid-column:span 6; }
+  table.lines.l4 td:nth-child(2), table.lines.l4 td:nth-child(3), table.lines.l4 td:nth-child(4) { text-align:right; font-family:'JetBrains Mono', monospace; padding-left:12px; } table.lines.l4 tr:first-child td { font-family:Inter, sans-serif; font-size:11px; color:#94a3b8; text-transform:uppercase; letter-spacing:.04em; border-top:0; } table.lines.l4 i { font-style:normal; color:var(--muted); font-size:11px; font-family:Inter, sans-serif; }
+  .notes { max-width:1180px; margin:6px auto 40px; padding:0 24px; font-size:13px; color:#334155; }
+  .notes li { margin:4px 0; }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>InstallrHub reporting: Performance, Marketing and Dashboard read the same</h1>
+  <p>Round 11: section 2 is the list with demos and cost per demo; the booking rate lives in section 1 only. Before that, round 7: Spent on its own; lead forms and sign-ups side by side in one row of six; underneath, two cards each: booked a demo so far, and the cost per person who booked. Existing clients clickable to see who. Performance as approved in round 2; Marketing changed to keep its own counts; Dashboard as round 3. Today's cards (InstallrHub, last 14 days, 16 to 29 Nov) and the same figures laid out so each one says what it's made of. Same numbers, nothing new counted: only the words and the order change.</p>
+  <div class="path"><a href="#marketing">Jump to Marketing</a> · <a href="#dashboard">Jump to Dashboard</a><br><b>Click through:</b> look at <b>Today</b>, then the <b>Recommended</b> board below it. Every card now shows its sum, so there's nothing to open.</div>
+</div>
+
+<!-- BEFORE -->
+<div class="board">
+  <div class="label"><span class="tag before">Today</span> Charlotte opens Performance, InstallrHub, 14 days</div>
+  <div class="frame">
+    <div class="topbar"><span class="logo">Installr<span>hub</span></span> INTERNAL</div>
+    <div class="shell">
+      <div class="side"><div>Dashboard</div><div>Actions</div><div class="on">Performance</div><div>Creative Testing</div><div>Marketing</div></div>
+      <div class="sheet">
+        <h2>Performance</h2>
+        <div class="sub">Spend, leads and bookings by campaign and creative</div>
+        <div class="filters"><span class="pill">7d</span><span class="pill on">14d</span><span class="pill">30d</span><span class="pill">InstallrHub ▾</span></div>
+        <div class="eyebrow">Selected period</div>
+        <div class="row r7">
+          <div class="card"><div class="k">Spent</div><div class="v">£8,978</div></div>
+          <div class="card"><div class="k">Total leads</div><div class="v">37</div><div class="s">Meta leads 42</div></div>
+          <div class="card"><div class="k">Cost per lead</div><div class="v">£105.43</div></div>
+          <div class="card"><div class="k">Sign-ups</div><div class="v">101</div><div class="s">£50.27 per sign-up · £163.78 per demo</div><div class="n">Webinar, guides: not in cost per lead</div></div>
+          <div class="card"><div class="k">Demos booked</div><div class="v">50</div><div class="s">41 still going ahead, 9 cancelled since</div><div class="s">27.2% booking rate so far (34 of 125 who came in these dates)</div><div class="n">First call from our ads, however they booked</div></div>
+          <div class="card"><div class="k">Cost per demo</div><div class="v">£179.56</div><div class="s">all spend, webinars included</div></div>
+          <div class="card" style="visibility:hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AFTER -->
+<div class="board">
+  <div class="label"><span class="tag rec">Recommended</span> Two sections: what came in during the 14 days, and what happened in them</div>
+  <div class="frame">
+    <div class="topbar"><span class="logo">Installr<span>hub</span></span> INTERNAL</div>
+    <div class="shell">
+      <div class="side"><div>Dashboard</div><div>Actions</div><div class="on">Performance</div><div>Creative Testing</div><div>Marketing</div></div>
+      <div class="sheet">
+        <h2>Performance</h2>
+        <div class="sub">Spend, leads and bookings by campaign and creative</div>
+        <div class="filters"><span class="pill">7d</span><span class="pill on">14d</span><span class="pill">30d</span><span class="pill">InstallrHub ▾</span></div>
+
+        <div class="group">
+          <div class="gh"><b>1. What came in</b><span>16 to 29 Nov: the spend, and the people it brought in</span></div>
+          <div class="card changed" style="margin-bottom:10px"><div class="k">Spent</div><div class="v">£8,978</div><div class="sum">all our ads, the same as Meta</div></div>
+
+          <div class="g12 head"><div class="eyebrow c6">Lead forms</div><div class="eyebrow c6">Sign-up campaigns (webinars, lead magnets)</div></div>
+          <div class="g12">
+            <div class="card changed c2"><div class="k">Spent on lead forms</div><div class="v">£3,901</div><div class="sum">Hydra £3,461 · Video Funnel £146 + £295 awareness</div></div>
+            <div class="card changed c2"><div class="k">Leads</div><div class="v">37</div>
+              <button class="how ex">of which 1 existing client ▾</button>
+              <div class="more"><div class="exrow"><b>Example Eco Ltd</b> · marketplace client since March, churned<br>Hydra lead form 18 Nov · no demo booked<br><a href="#">Open their client card →</a></div></div>
+            </div>
+            <div class="card changed c2"><div class="k">Cost per lead</div><div class="v">£108.36</div><div class="sum">£3,901 ÷ 36 new leads</div></div>
+            <div class="card changed c2"><div class="k">Spent on sign-ups</div><div class="v">£5,077</div><div class="sum">25 Nov webinar £4,981 · retargeting £97</div></div>
+            <div class="card changed c2"><div class="k">Sign-ups</div><div class="v">101</div>
+              <button class="how ex">of which 1 existing client ▾</button>
+              <div class="more"><div class="exrow"><b>Example Energy Ltd</b> · live marketplace client since June<br>Signed up to the 25 Nov webinar · no demo booked<br><a href="#">Open their client card →</a></div></div>
+            </div>
+            <div class="card changed c2"><div class="k">Cost per sign-up</div><div class="v">£50.77</div><div class="sum">£5,077 ÷ 100 new sign-ups</div></div>
+
+            <div class="card changed c3"><div class="k">Leads who booked a demo so far</div><div class="v">53%</div><div class="sum"><span class="m">19</span> of the <span class="m">36</span> new leads</div></div>
+            <div class="card changed c3"><div class="k">Cost per lead who booked</div><div class="v">£205.32</div><div class="sum">£3,901 ÷ 19</div></div>
+            <div class="card changed c3"><div class="k">Sign-ups who booked a demo so far</div><div class="v">23%</div><div class="sum"><span class="m">23</span> of the <span class="m">100</span> new sign-ups</div></div>
+            <div class="card changed c3"><div class="k">Cost per sign-up who booked</div><div class="v">£220.74</div><div class="sum">£5,077 ÷ 23</div></div>
+          </div>
+          <div class="s" style="margin:6px 0 4px">Booked so far is still filling for people from the last few days.</div>
+        </div>
+
+        <div class="group">
+          <div class="gh"><b>2. What happened</b><span>16 to 29 Nov: demos booked in these dates, whenever the person first came in</span></div>
+          <div class="row r2w">
+            <div class="card big changed">
+              <div class="k">Demos booked</div><div class="v">50</div>
+              <table class="lines l4">
+                <tr><td></td><td>Demos</td><td>Cost per demo</td></tr>
+                <tr><td>From lead forms</td><td>19</td><td>£205.32</td></tr>
+                <tr><td>From sign-up campaigns</td><td>31</td><td>£169.23</td></tr>
+                <tr><td><b>All</b></td><td><b>50</b></td><td><b>£183.22</b></td></tr>
+              </table>
+              <div class="sum" style="margin-top:8px"><span class="m">41</span> going ahead · <span class="m">9</span> cancelled with no rebook</div>
+              <button class="how ex" style="margin-top:6px">of which 1 existing client ▾</button>
+              <div class="more"><div class="exrow"><b>Example Renewables Ltd</b> · live marketplace client since May<br>Signed up to the webinar 4 Nov · booked a demo 19 Nov<br><a href="#">Open their client card →</a></div></div>
+              <div class="s" style="margin-top:6px">Every demo booked in these 14 days. Cost per demo leaves out existing clients.</div>
+            </div>
+            <div class="card big changed">
+              <div class="k">Cost per demo</div><div class="v">£183.22</div>
+              <div class="sum">All spend £8,978 ÷ 49 demos from new people</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="eyebrow">Funnels (unchanged, below the cards)</div>
+        <div class="card" style="color:var(--muted);font-size:12.5px">Each campaign's spend, leads or sign-ups, booking rate, demos and cost per demo, as today.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="notes">
+  <b>What changed since round 1</b>
+  <ul>
+    <li>Two sections: <b>1. What came in</b> (spend, leads, sign-ups and their costs) and <b>2. What happened</b> (demos booked in the dates).</li>
+    <li>Spent shows two lines: lead forms and webinars.</li>
+    <li>Cost per sign-up is its own card, the same pattern as cost per lead.</li>
+    <li>The booking rate moves into section 1 and is split: leads who booked, sign-ups who booked. The "125 new people" card is gone.</li>
+    <li>Demos booked is a list by where people came from, each with its cost per demo; the overall cost per demo sits beside it.</li>
+    <li>Demos booked says how many came in during the 14 days and how many came in earlier.</li>
+    <li>The All time row below gets the same layout.</li>
+  </ul>
+</div>
+
+
+<!-- MARKETING -->
+<div class="board" id="marketing">
+  <div class="label"><span class="tag before">Today</span> InstallrHub &gt; Marketing &gt; Ads, 16 to 29 Nov</div>
+  <div class="frame"><div class="topbar"><span class="logo">Installr<span>hub</span></span> INTERNAL</div><div class="shell">
+    <div class="side"><div>Dashboard</div><div>Performance</div><div class="on">Marketing</div><div>Sales Model</div></div>
+    <div class="sheet">
+      <h2>InstallrHub Marketing</h2><div class="sub">Ads · people who came in during 16 to 29 Nov, followed to today</div>
+      <div class="eyebrow">Which ad funnel wins</div>
+      <table class="tbl">
+        <tr><th>Funnel</th><th>Cost</th><th>Came in</th><th>Booked a call</th><th>Turned up</th><th>No-show</th><th>Cancelled</th><th>Not logged</th><th>Won</th></tr>
+        <tr><td>Webinars</td><td>£5,077</td><td>87<br><i>£58 each</i></td><td>19<br><i>21.8% · £267 each</i></td><td>3</td><td>0</td><td>5</td><td>11</td><td>0</td></tr>
+        <tr><td>Direct to offer<br><i>incl. awareness £295</i></td><td>£3,901</td><td>28<br><i>£139 each</i></td><td>13<br><i>46.4% · £300 each</i></td><td>1</td><td>4</td><td>2</td><td>6</td><td>0</td></tr>
+        <tr><td><b>All ads</b></td><td>£8,978</td><td>115</td><td>32<br><i>27.8%</i></td><td>4</td><td>4</td><td>7</td><td>17</td><td>0</td></tr>
+      </table>
+    </div></div></div>
+</div>
+
+<div class="board">
+  <div class="label"><span class="tag rec">Recommended</span> Marketing keeps its own job (the journey), uses Performance's words, and says why its counts differ</div>
+  <div class="frame"><div class="topbar"><span class="logo">Installr<span>hub</span></span> INTERNAL</div><div class="shell">
+    <div class="side"><div>Dashboard</div><div>Performance</div><div class="on">Marketing</div><div>Sales Model</div></div>
+    <div class="sheet">
+      <h2>InstallrHub Marketing</h2><div class="sub">Ads · the journey: people who came in during 16 to 29 Nov, followed to today</div>
+      <div class="card changed" style="margin-bottom:12px;background:#f8fafc">
+        <div class="sum"><b>Each person is counted once, by how they first came in.</b> Someone who signed up to a webinar in October and filled in a lead form this fortnight counts under the webinar, in October. So these won't match Performance for the same dates, which counts what came in and what was booked in the dates.</div>
+        <button class="how" style="margin-top:6px">See 16 to 29 Nov on Performance →</button>
+      </div>
+      <div class="eyebrow">Which ad funnel wins</div>
+      <table class="tbl changed">
+        <tr><th>Funnel</th><th>Spent</th><th>Came in</th><th>Booked a demo</th><th>Turned up</th><th>No-show</th><th>Cancelled, no rebook</th><th>Still to happen or not logged</th><th>Won</th></tr>
+        <tr><td>Webinars</td><td>£5,077</td><td>87 people<br><i>£58 each</i></td><td>19<br><i>21.8% · £267 a demo</i></td><td>3</td><td>0</td><td>5</td><td>11</td><td>0</td></tr>
+        <tr><td>Lead forms<br><i>incl. £295 awareness</i></td><td>£3,901</td><td>28 people<br><i>£139 each</i></td><td>13<br><i>46.4% · £300 a demo</i></td><td>1</td><td>4</td><td>2</td><td>6</td><td>0</td></tr>
+        <tr><td><b>All ads</b></td><td>£8,978</td><td>115 people</td><td>32<br><i>27.8%</i></td><td>4</td><td>4</td><td>7</td><td>17</td><td>0</td></tr>
+      </table>
+      <div class="s" style="margin-top:8px">Same counts as today. Only the words and the note at the top change.</div>
+    </div></div></div>
+</div>
+
+<div class="notes">
+  <b>Marketing: what changes (round 4)</b>
+  <ul>
+    <li>It keeps its own job and its own counts: each person once, by how they first came in.</li>
+    <li>A note at the top says so in plain words, with a button to the same dates on Performance.</li>
+    <li>Same words as Performance: <b>Lead forms</b> (was "Direct to offer"), <b>Booked a demo</b> (was "Booked a call"), <b>Cancelled, no rebook</b>, cost per demo.</li>
+    <li>The Overview's "Where we are" table uses the same words.</li>
+  </ul>
+</div>
+
+<!-- DASHBOARD -->
+<div class="board" id="dashboard">
+  <div class="label"><span class="tag before">Today</span> Dashboard, InstallrHub picked</div>
+  <div class="frame"><div class="topbar"><span class="logo">Installr<span>hub</span></span> INTERNAL</div><div class="shell">
+    <div class="side"><div class="on">Dashboard</div><div>Performance</div><div>Marketing</div></div>
+    <div class="sheet">
+      <h2>Dashboard</h2><div class="sub">Today so far · Meta last synced 12:15</div>
+      <div class="row r4">
+        <div class="card"><div class="k">CPL today</div><div class="v">–</div><div class="s">0 leads · £159 spent</div></div>
+        <div class="card"><div class="k">CPL 7 days</div><div class="v">£111.33</div><div class="s">21 (24) total leads (Meta) · 14% vs prev 7d</div></div>
+        <div class="card"><div class="k">Cost / demo · 7 days</div><div class="v">£115.00</div><div class="s">demos booked from our ads: their first call</div></div>
+        <div class="card"><div class="k">Spent today</div><div class="v">£159 / £393</div><div class="s">daily budget · Spend (30d) £14,072</div></div>
+      </div>
+      <div class="s">Lead magnet CPL (7 days) £51.92 · 48 lead magnet leads (webinar, guides), not in CPL</div>
+      <div class="s">Booking 51.6% · Lost 15.8% · Cancelled 6.5%</div>
+      <div class="s">Lifetime: CPL £72.11 · cost / demo £112.91 · lost (all time) 82 prospects · lead magnet CPL £15.93</div>
+    </div></div></div>
+</div>
+
+<div class="board">
+  <div class="label"><span class="tag rec">Recommended</span> Dashboard, InstallrHub picked: the Performance layout, last 7 days, plus today</div>
+  <div class="frame"><div class="topbar"><span class="logo">Installr<span>hub</span></span> INTERNAL</div><div class="shell">
+    <div class="side"><div class="on">Dashboard</div><div>Performance</div><div>Marketing</div></div>
+    <div class="sheet">
+      <h2>Dashboard</h2><div class="sub">Today so far · Meta last synced 12:15</div>
+      <div class="group">
+        <div class="gh"><b>1. What came in</b><span>last 7 days, 23 to 29 Nov</span></div>
+        <div class="row r5">
+          <div class="card changed"><div class="k">Spent</div><div class="v">£4,830</div><table class="lines"><tr><td>Lead forms</td><td>£2,338</td></tr><tr><td>Webinars</td><td>£2,492</td></tr></table></div>
+          <div class="card changed"><div class="k">Leads</div><div class="v">21</div><div class="sum">14% fewer than the 7 days before</div><div class="sum new">of which N existing clients, when there are any</div></div>
+          <div class="card changed"><div class="k">Cost per lead</div><div class="v">£111.33</div><div class="sum">£2,338 ÷ 21 · target £80</div></div>
+          <div class="card changed"><div class="k">Sign-ups</div><div class="v">48</div><div class="sum">from webinars</div></div>
+          <div class="card changed"><div class="k">Cost per sign-up</div><div class="v">£51.92</div><div class="sum">£2,492 ÷ 48</div></div>
+        </div>
+      </div>
+      <div class="group">
+        <div class="gh"><b>2. What happened</b><span>last 7 days</span></div>
+        <div class="row r3">
+          <div class="card changed"><div class="k">Demos booked</div><div class="v">42</div><div class="sum">see Performance for where they came from</div></div>
+          <div class="card changed"><div class="k">Cost per demo</div><div class="v">£115.00</div><div class="sum">All spend £4,830 ÷ 42 · target £160</div></div>
+          <div class="card changed"><div class="k">Leads booking a demo</div><div class="v">51.6%</div><div class="sum">of leads from 18 Oct to 16 Nov, within 14 days (the latest dates old enough to judge)</div></div>
+        </div>
+      </div>
+      <div class="row r2">
+        <div class="card"><div class="k">Spent today</div><div class="v">£159 / £393</div><div class="s">daily budget, live from Meta</div></div>
+        <div class="card"><div class="k">Leads today</div><div class="v">0</div><div class="s">no cost per lead yet today</div></div>
+      </div>
+      <div class="s">Lost, cancelled and the lifetime line move to Performance's All time row, laid out the same way.</div>
+    </div></div></div>
+</div>
+
+<div class="notes">
+  <b>Dashboard: what changes (InstallrHub only; heat pump, solar and Greentide stay as they are)</b>
+  <ul>
+    <li>The same two sections as Performance, for the last 7 days, with the same words and sums.</li>
+    <li>"Lead magnet CPL" becomes <b>Cost per sign-up</b> with its own card.</li>
+    <li>Spent splits into lead forms and webinars.</li>
+    <li>The booking rate says which leads it's about and over what time.</li>
+    <li>Today's spend and leads stay at the bottom, as today's quick check.</li>
+  </ul>
+</div>
+<script>
+  document.querySelectorAll('button.how').forEach((b) => { const t = b.textContent; b.addEventListener('click', () => {
+    const c = b.closest('.card'); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? t.replace('▾', '▴') : t
+  }) })
+</script>
+</body>
+</html>

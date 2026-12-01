@@ -102,3 +102,11 @@
 - [One shared day-skill set with Erin (11-30)](feedback_main_session_vs_work_sessions_1130.md): Crew plugin /prime-project /session-start /session-end /handoff for both; Hub = shared record; never repeat other sessions' links
 - [Plain day-skill names on this Mac (11-30)](reference_plain_day_skill_names_1130.md): plugin skills always /crew:...; ~/.claude/skills symlinks to the marketplace clone give /session-start etc.; Gmail = charlieharris@ + access@
 - [Claude helps, never limits (11-30)](feedback_claude_helps_not_limits_1130.md): no "don't reply from Gmail"-style rules for people; describe options, Hub checks are the safeguard
+- [Files for Charlotte in BLC, not docs (11-30)](feedback_files_for_charlotte_in_blc_not_docs.md): BLC/docs is a symlink to blc-setup; uploads/deliverables go in a named folder in BLC itself
+- [CRM cash paid still pending (11-30)](project_crm_cash_paid_pending_1130.md): hub_crm_money empty, she's asked Serafim; build cash/CAC/ROAS reporting once rows arrive
+- [Design groups are visual (11-30)](feedback_design_groups_are_visual.md): group by picture/template only, never same words or script; 4 word-based suggestions were wrong
+- [IH trust page + live dashboard (11-30)](project_ih_trust_page_dashboard_1130.md): "Inside InstallrHub" password page at installrhub.com/inside, premium + branded, preset-card safeguards in a Hub back-end, monthly review is her own task; Hub work OK for IH
+- [Meta sectors from districts (11-30)](reference_meta_sectors_from_districts.md): UK zips = sectors only, build via adgeolocationmeta; bulk lists are unreadable clusters; area changes show in edge_logs
+- [Hydra = "our main test", not Thunderdome (11-30)](feedback_hydra_is_main_test_not_thunderdome.md): reports and chat; Meta ad set names unchanged
+- [Remind ad switch-offs at session end (11-30)](feedback_remind_ad_switch_offs_at_session_end.md): first thing at /session-end and /handoff, checked live on Meta, off only on her yes
+- [Existing clients booking demos are fine (11-30)](feedback_existing_clients_booking_demos_ok.md): marketplace clients booking an IH demo = retainer upsell, wanted; show who, keep out of costs, never an alarm

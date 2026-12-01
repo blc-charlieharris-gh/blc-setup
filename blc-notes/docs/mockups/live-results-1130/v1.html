@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live results · InstallrHub (mock-up)</title>
+<style>
+:root{
+  --bg:#07090d;--panel:#111722;--panel2:#161d2b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
+  --fg:#fff;--fg2:rgba(255,255,255,.74);--fg3:rgba(255,255,255,.5);
+  --green:#4a9e4f;--green-hi:#7dd87f;--gold:#fbbf24;--blue:#7cb7ff;--red:#ff8a7a;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--ease:cubic-bezier(.16,.84,.24,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;color:var(--fg);font:14px/1.5 Inter,"Segoe UI",system-ui,sans-serif;
+  background:var(--bg) radial-gradient(55% 45% at 12% 0%,rgba(52,74,104,.55) 0%,rgba(7,11,18,0) 70%) no-repeat;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1360px;margin:0 auto;padding:20px 24px 56px;display:grid;gap:22px}
+
+.mock{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;
+  background:rgba(251,191,36,.08);box-shadow:inset 0 0 0 1px rgba(251,191,36,.3);color:#ffe39a;border-radius:12px;padding:9px 14px;font-size:12.5px;font-weight:600}
+.mock .seg{display:inline-flex;gap:4px}
+.mock .seg button{border:0;background:rgba(255,255,255,.08);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;color:#fff}
+.mock .seg button[aria-pressed=true]{background:#fbbf24;color:#111}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.02em}.logo em{font-style:normal;color:var(--green-hi)}
+.status{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--fg2);font-weight:600;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green-hi);
+  background:rgba(125,216,127,.1);box-shadow:inset 0 0 0 1px rgba(125,216,127,.35);padding:5px 11px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(125,216,127,.7)}70%{box-shadow:0 0 0 9px rgba(125,216,127,0)}100%{box-shadow:0 0 0 0 rgba(125,216,127,0)}}
+.clock{font-family:var(--mono);color:#fff;font-size:15px}
+
+.hero{display:grid;gap:8px}
+.hero h1{font-weight:800;letter-spacing:-.035em;line-height:1.04;font-size:clamp(28px,4vw,50px)}
+.hero h1 em{font-style:normal;color:var(--green-hi)}
+.hero p{color:var(--fg2);max-width:70ch;font-size:15px}
+
+.counters{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.ctr{background:var(--panel);border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);padding:14px 16px;position:relative;overflow:hidden}
+.ctr b{display:block;font-size:clamp(26px,3vw,38px);font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.05}
+.ctr span{font-size:12px;color:var(--fg3);font-weight:600;line-height:1.3;display:block}
+.ctr small{display:block;font-size:11px;color:var(--fg3);margin-top:6px}
+.ctr.bump{animation:bump .9s var(--ease)}
+@keyframes bump{0%{box-shadow:inset 0 0 0 1px var(--line)}20%{box-shadow:inset 0 0 0 2px var(--green-hi),0 0 28px rgba(125,216,127,.25)}100%{box-shadow:inset 0 0 0 1px var(--line)}}
+.ctr.gold b{color:var(--gold)}.ctr.green b{color:var(--green-hi)}
+
+.main{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}
+.panel{background:var(--panel);border-radius:20px;box-shadow:inset 0 0 0 1px var(--line);padding:18px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.ph h2{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.ph span{font-size:12px;color:var(--fg3);font-weight:600}
+
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:6px;height:560px;overflow:hidden;position:relative;
+  mask-image:linear-gradient(#000 80%,transparent)}
+.ev{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:9px 12px;border-radius:12px;background:var(--panel2);
+  box-shadow:inset 0 0 0 1px var(--line);animation:slide .6s var(--ease)}
+.ev.new{box-shadow:inset 0 0 0 1px rgba(125,216,127,.45)}
+@keyframes slide{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px}
+.ico.call{background:rgba(124,183,255,.14);color:var(--blue)}
+.ico.text{background:rgba(255,255,255,.08);color:#fff}
+.ico.reply{background:rgba(125,216,127,.14);color:var(--green-hi)}
+.ico.book{background:rgba(251,191,36,.18);color:var(--gold)}
+.ico.cb{background:rgba(185,140,255,.16);color:#c9a7ff}
+.ico.miss{background:rgba(255,138,122,.12);color:var(--red)}
+.ev b{display:block;font-size:13.5px;font-weight:700}
+.ev .meta{font-size:12px;color:var(--fg3);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tg{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:999px}
+.tg.hp{background:rgba(125,216,127,.12);color:var(--green-hi)}.tg.sol{background:rgba(251,191,36,.14);color:var(--gold)}
+.ago{font-family:var(--mono);font-size:12px;color:var(--fg3);white-space:nowrap}
+.ev.booked{background:linear-gradient(90deg,rgba(251,191,36,.16),var(--panel2) 60%);box-shadow:inset 0 0 0 1px rgba(251,191,36,.45)}
+
+.side{display:grid;gap:18px}
+.story{display:grid;gap:0;margin-top:4px}
+.step{display:grid;grid-template-columns:70px 18px 1fr;gap:10px;align-items:start}
+.step .t{font-family:var(--mono);font-size:12px;color:var(--fg3);padding-top:1px;text-align:right}
+.step .rail{position:relative;height:100%;min-height:42px}
+.step .rail::before{content:"";position:absolute;left:8px;top:4px;bottom:-4px;width:2px;background:var(--line2)}
+.step:last-child .rail::before{display:none}
+.step .rail i{position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--green-hi);box-shadow:0 0 0 4px rgba(125,216,127,.15)}
+.step.gold .rail i{background:var(--gold);box-shadow:0 0 0 4px rgba(251,191,36,.18)}
+.step b{font-size:13.5px}.step p{font-size:12px;color:var(--fg3);margin-bottom:10px}
+.bigline{display:flex;align-items:baseline;gap:10px;margin:2px 0 14px;flex-wrap:wrap}
+.bigline b{font-size:40px;font-weight:900;letter-spacing:-.05em;color:var(--gold);line-height:1}
+.bigline span{color:var(--fg2);font-size:13px}
+
+.bars{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:6px}
+.bars div{flex:1;display:grid;gap:4px;justify-items:center;align-content:end;height:100%}
+.bars i{width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#7dd87f,#3a7d3e);transition:height .8s var(--ease)}
+.bars i.now{background:repeating-linear-gradient(45deg,rgba(125,216,127,.85) 0 5px,rgba(125,216,127,.45) 5px 10px)}
+.bars span{font-size:11px;color:var(--fg3);font-family:var(--mono)}
+
+.week{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-top:1px solid var(--line);margin-top:4px}
+.week div{padding:12px 12px 0 0}.week div+div{padding-left:14px;border-left:1px solid var(--line)}
+.week b{display:block;font-size:24px;font-weight:900;letter-spacing:-.03em;color:var(--green-hi);font-variant-numeric:tabular-nums}
+.week span{font-size:12px;color:var(--fg3);line-height:1.3;display:block}
+
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.src{background:var(--panel);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);padding:14px}
+.src b{display:block;font-size:13.5px;margin-bottom:2px}.src p{font-size:12px;color:var(--fg3)}
+.src .k{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green-hi);margin-bottom:6px;display:block}
+
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.res{background:radial-gradient(120% 90% at 100% 0%,#243349 0%,#161d2b 50%,#0d121b 100%);border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);padding:16px}
+.res .k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+.res b{display:block;font-size:40px;font-weight:900;letter-spacing:-.05em;line-height:1;margin:6px 0 2px}
+.res p{font-size:12px;color:var(--fg2)}
+.foot{font-size:12px;color:var(--fg3);line-height:1.6}
+.note{font-size:11.5px;color:var(--fg3);margin-top:10px}
+
+@media (max-width:1050px){.main{grid-template-columns:1fr}.counters{grid-template-columns:repeat(3,1fr)}.proof{grid-template-columns:repeat(2,1fr)}.week{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.counters{grid-template-columns:repeat(2,1fr)}.results{grid-template-columns:1fr}.proof{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="mock">
+    <span>Mock-up: replaying Friday 27 Nov, 9am to 2pm. Every line below is a real event from our systems, in its real order and timing.</span>
+    <span class="seg" role="group" aria-label="Replay speed">Speed
+      <button data-s="1" aria-pressed="true">Real time</button>
+      <button data-s="5" aria-pressed="false">5x</button>
+      <button data-s="20" aria-pressed="false">20x</button>
+    </span>
+  </div>
+
+  <div class="top">
+    <div class="logo">Installr<em>hub</em>.</div>
+    <div class="status">
+      <span class="live"><span class="dot"></span>Live</span>
+      <span>Our UK team is working now</span>
+      <span class="clock" id="clock">09:30:00</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>Watch us turn enquiries into <em>booked surveys</em>, right now.</h1>
+    <p>Every call, text and booking our team makes for installers appears here the moment it happens. Nothing is typed in by hand. No names, numbers or messages are shown, only the postcode area and the trade.</p>
+  </div>
+
+  <div class="counters" id="counters">
+    <div class="ctr" id="c-calls"><b>0</b><span>Calls made today</span><small id="c-talk">0 min on the phone</small></div>
+    <div class="ctr" id="c-spoke"><b>0</b><span>Homeowners spoken to</span><small>calls over 20 seconds</small></div>
+    <div class="ctr" id="c-texts"><b>0</b><span>Texts sent</span><small>confirms, reminders, follow-ups</small></div>
+    <div class="ctr green" id="c-replies"><b>0</b><span>Homeowners replied</span><small>by text</small></div>
+    <div class="ctr" id="c-cb"><b>0</b><span>Callbacks due</span><small>when the homeowner asked</small></div>
+    <div class="ctr gold" id="c-booked"><b>0</b><span>Surveys booked</span><small id="c-enq">from 0 new enquiries</small></div>
+  </div>
+
+  <div class="main">
+    <section class="panel">
+      <div class="ph"><h2>Happening now</h2><span>Newest at the top · UK time</span></div>
+      <ul class="feed" id="feed"></ul>
+    </section>
+
+    <div class="side">
+      <section class="panel">
+        <div class="ph"><h2>Latest booking, step by step</h2><span id="story-when">Fri 27 Nov</span></div>
+        <div class="bigline"><b>5m 15s</b><span>from their enquiry to a booked survey</span></div>
+        <div class="story">
+          <div class="step"><span class="t">11:24:11</span><span class="rail"><i></i></span><div><b>New solar enquiry, Shrewsbury (SY)</b><p>Came in from one of our client's ads</p></div></div>
+          <div class="step"><span class="t">11:24:15</span><span class="rail"><i></i></span><div><b>We called them, 4 seconds later</b><p>Spoke for 5m 19s</p></div></div>
+          <div class="step gold"><span class="t">11:29:26</span><span class="rail"><i></i></span><div><b>Survey booked</b><p>Straight into the installer's diary</p></div></div>
+          <div class="step"><span class="t">11:29:26</span><span class="rail"><i></i></span><div><b>Confirmation text to the homeowner</b><p>Date, time and who's coming</p></div></div>
+          <div class="step"><span class="t">11:29:30</span><span class="rail"><i></i></span><div><b>Installer told by text</b><p>Then reminders 24 hours before and on the day</p></div></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="ph"><h2>Today, hour by hour</h2><span>calls, texts and bookings</span></div>
+        <div class="bars" id="bars"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="ph"><h2>The last 7 days</h2><span>Mon 23 to Sun 29 Nov</span></div>
+    <div class="week">
+      <div><b>2,127</b><span>calls made</span></div>
+      <div><b>1,316</b><span>minutes on the phone with homeowners</span></div>
+      <div><b>1,375</b><span>texts sent</span></div>
+      <div><b>92</b><span>callbacks at the time the homeowner asked</span></div>
+      <div><b>188</b><span>new enquiries</span></div>
+      <div><b>67</b><span>surveys booked</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="ph"><h2>Where every number comes from</h2><span>so you don't have to take our word for it</span></div>
+    <div class="proof">
+      <div class="src"><span class="k">Calls</span><b>Our phone system</b><p>Every call is logged by the phone line itself, with its start time and length. We count a homeowner as spoken to after 20 seconds.</p></div>
+      <div class="src"><span class="k">Texts</span><b>Our text system</b><p>Logged when the message is delivered to the phone network, never when it is written.</p></div>
+      <div class="src"><span class="k">Enquiries</span><b>Our ad and website forms</b><p>Each enquiry is saved the moment the form is sent, with its own ID and the time it arrived.</p></div>
+      <div class="src"><span class="k">Bookings</span><b>The installer's diary</b><p>A survey counts once it has a date and time in the installer's diary, and cancellations show here too.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="ph"><h2>What it costs our clients</h2><span>last 30 days · updated 06:00 every morning</span></div>
+    <div class="results">
+      <div class="res"><span class="k">Best client · heat pumps</span><b style="color:var(--green-hi)">£61</b><p>per booked survey · 18% of enquiries booked</p></div>
+      <div class="res"><span class="k">Average · settled clients</span><b>£94</b><p>per booked survey · 26% of enquiries booked</p></div>
+      <div class="res"><span class="k">Worst client · solar</span><b style="color:var(--gold)">£152</b><p>per booked survey · 30% of enquiries booked</p></div>
+    </div>
+    <p class="note">We show our worst client as well as our best. Settled clients are past their first month.</p>
+  </section>
+
+  <p class="foot">Shown: postcode area and trade only. Never a homeowner's name, number, address or the words of any message. Cancellations and calls with no answer are shown as they happen, alongside the bookings.</p>
+</div>
+
+<script>
+// Real events, Fri 27 Nov 2026, 9am to 2pm UK. time|kind|seconds|postcode area|trade (H heat pump, S solar).
+// Repeated installer texts for one booking are shown once.
+const RAW=`09:00:00|cb||HD|S;09:00:00|cb||CV|S;09:00:00|cb||DL|S;09:00:07|mc||B|S;09:00:07|r24||WA|S;09:00:08|r24||PO|S;09:00:09|r24||DL|S;09:00:15|e||RH|H;09:00:20|c|18|RH|H;09:01:01|r||WA|S;09:01:31|c|44|CV|S;09:03:42|c|41|CR|S;09:04:29|cr||CR|S;09:04:49|cr||LU|H;09:05:05|cr||GU|H;09:05:28|c|233|WA|S;09:08:24|fu||WA|S;09:09:05|r||SO|H;09:10:18|c|23|PO|H;09:11:08|c|41|DA|H;09:11:58|cr||DA|H;09:12:09|c|45|CM|H;09:14:13|c|241|SO|H;09:17:29|c|17||H;09:17:48|e|||H;09:18:26|c|77|CM|H;09:20:41|x||CM|H;09:21:18|n||NP|S;09:22:07|c|2|CF|S;09:22:37|c|5|OX|S;09:23:18|n||GL|S;09:24:02|mc||GL|S;09:24:13|n||BS|S;09:24:43|mc||BS|S;09:25:02|c|40|GL|S;09:25:50|mc||GL|S;09:26:03|c|2|NP|S;09:26:35|c|1|BS|S;09:26:58|mc||BS|S;09:27:06|c|2|CF|S;09:27:36|mc||CF|S;09:27:46|c|1|CF|S;09:28:12|mc||CF|S;09:28:24|c|1|SA|H;09:28:51|mc||SA|H;09:29:02|n||NP|S;09:29:40|mc||NP|S;09:29:50|c|2|CF|S;09:29:59|mc||CF|S;09:30:27|c|3|IP|H;09:30:51|cr||IP|H;09:31:03|c|2|BB|H;09:31:21|cr||BB|H;09:31:59|c|2|DL|S;09:32:26|mc||DL|S;09:32:54|c|5|HD|S;09:33:37|cr||SO|H;09:33:48|c|120|IP|H;09:36:04|rs||IP|H;09:36:26|c|19|GL|H;09:36:58|c|1|PO|S;09:37:24|cr||PO|S;09:37:41|c|17|DY|S;09:38:13|c|18|PR|H;09:39:05|c|16|DL|S;09:39:42|c|33|NE|S;09:40:51|c|54|FY|H;09:42:17|rs||FY|H;09:42:39|c|23|HU|S;09:43:18|c|17|CT|S;09:43:56|c|2|DN|S;09:44:20|cr||DN|S;09:44:41|cr||DT|S;09:44:56|c|4|WF|S;09:45:35|cr||WF|S;09:46:15|c|2|SK|H;09:47:02|c|3|CF|H;09:48:20|c|2|RH|H;09:49:47|ar|||;09:50:19|ar|||;09:50:47|r||PO|S;09:51:43|n||GU|H;09:52:06|c|6|CF|H;09:52:25|mc||GU|H;09:52:35|c|21|CF|H;09:53:18|fu||CF|H;09:54:58|c|17|BN|H;09:56:05|c|2|IP|H;09:56:37|c|29|OL|H;09:57:35|e||ME|H;09:57:39|c|53|ME|H;09:58:50|c|15|ME|H;09:59:14|mc||ME|H;09:59:28|c|37|SP|H;10:00:00|cb||IP|H;10:00:00|cb||SP|H;10:00:15|mc||SP|H;10:00:26|c|3|SA|S;10:01:01|rd||CH|H;10:01:02|rd||S|S;10:01:41|c|58|SE|H;10:03:29|c|2|WA|;10:04:03|c|3|S|H;10:04:16|c|43|SA|H;10:05:38|c|43|NG|H;10:06:58|ar|||;10:07:26|e||RM|H;10:07:38|c|44|RM|H;10:09:55|c|2|CW|H;10:11:49|c|2|WA|S;10:12:21|n||PE|HS;10:12:58|ar|||;10:13:10|e||DN|H;10:13:24|c|2|LS|S;10:14:07|c|5|DN|H;10:14:48|c|5|TR|H;10:15:00|cb||RH|H;10:15:07|n||PE|HS;10:15:28|c|13|TR|H;10:15:52|c|9|PO|H;10:16:11|c|2|NE|S;10:16:50|c|6|GU|H;10:17:07|c|89|GU|H;10:17:34|e||SL|H;10:17:41|c|471|SL|H;10:19:23|c|2|PE|H;10:19:37|r||BB|H;10:20:01|c|3|BN|H;10:20:45|ar||BB|H;10:20:57|c|77|HD|H;10:22:24|c|563|M|H;10:25:40|e||M|H;10:27:46|n||DE|H;10:27:58|c|4|WA|S;10:28:32|mc||TR|H;10:28:34|n||DE|H;10:28:57|c|2|RH|H;10:29:27|mc||RH|H;10:30:08|b||M|H;10:30:49|c|3|HX|H;10:32:12|c|61|LE|H;10:35:20|c|3|S|S;10:35:40|bc||M|H;10:35:45|it||M|H;10:35:58|c|272|NP|H;10:36:01|n||NP|S;10:37:15|c|30|RH|S;10:38:43|c|5|LS|H;10:39:05|n||OL|H;10:39:30|e||EN|S;10:39:44|c|49|EN|S;10:41:06|c|2|DE|H;10:41:42|c|27|WA|S;10:42:12|c|2|LL|H;10:42:55|c|4|YO|S;10:43:50|c|91|YO|S;10:44:28|c|4|CA|H;10:45:11|c|7|DA|H;10:45:51|c|5|CV|S;10:46:06|c|2|SK|H;10:46:31|c|4|PO|S;10:46:35|c|26|TS|S;10:47:01|n||DE|H;10:47:24|n||NP|H;10:47:30|c|3|M|S;10:47:32|c|6|DE|H;10:47:48|c|4|GL|H;10:48:05|c|1|TR|S;10:48:05|c|2|BN|H;10:48:36|c|5|SP|H;10:48:47|c|2|WS|S;10:49:08|c|2|WN|H;10:49:43|c|2|BA|H;10:49:55|n||CO|H;10:50:57|c|47|NE|S;10:52:31|c|5|CO|H;10:52:38|c|80|DL|S;10:54:26|c|38|CM|H;10:55:14|c|4|GU|H;10:55:17|c|4|LN|S;10:55:42|c|2|DL|S;10:55:50|mc||LN|S;10:56:02|c|4|WF|S;10:56:27|c|3|SN|H;10:56:27|n||PR|H;10:57:05|c|3|HU|H;10:57:15|c|4|LE|S;10:57:39|c|3|CO|H;10:57:55|c|2|BH|S;10:58:23|c|2|YO|S;10:58:58|c|41|L|H;10:59:07|c|84|DL|S;11:00:00|cb|||H;11:00:00|cb||L|H;11:00:00|cb||NE|S;11:00:00|cb||NE|S;11:00:00|cb|||H;11:01:00|c|5|PO|S;11:01:50|c|2|CV|H;11:01:56|c|40|DN|H;11:02:53|c|40|TS|S;11:04:19|c|3|SK|H;11:04:50|c|29|NE|S;11:05:03|c|3|NE|S;11:05:18|mc||NE|S;11:05:32|c|5||H;11:06:25|c|34|DN|S;11:07:40|x||DN|S;11:07:59|c|6|WF|S;11:09:40|c|4|NG|S;11:10:36|r||IP|H;11:11:38|c|36|CF|S;11:13:20|c|5|OX|S;11:13:49|mc||OX|S;11:14:00|n||GL|S;11:14:58|n||BS|S;11:17:07|c|42|GL|S;11:17:52|c|3||H;11:18:21|mc|||H;11:19:51|c|4|NP|S;11:20:30|ar|||;11:20:44|c|2|BS|S;11:20:46|c|37|IP|H;11:21:22|c|2|CF|S;11:21:51|c|3|CF|S;11:22:23|c|2|SA|H;11:22:33|c|187|CB|H;11:22:58|n||NP|S;11:24:03|c|3|CF|S;11:24:11|e||SY|S;11:24:15|c|319|SY|S;11:29:17|c|9|CM|H;11:29:26|b||SY|S;11:29:26|bc||SY|S;11:29:30|it||SY|S;11:30:49|c|34|GU|H;11:31:20|n||CH|H;11:31:52|c|23|CH|H;11:33:07|c|3|N|H;11:33:43|c|3|NR|H;11:34:21|c|6|KT|H;11:35:01|n||LL|S;11:35:48|n||CH|H;11:35:55|r||IP|H;11:36:20|c|5|CH|H;11:36:48|r||CF|S;11:37:03|c|2|NW|H;11:38:13|c|4|GU|H;11:39:48|n||CH|H;11:40:00|cb||GU|H;11:40:40|ar||CH|H;11:40:43|n||CH|H;11:41:13|r||CH|H;11:41:20|c|11|CH|H;11:41:31|ar||IP|H;11:42:16|r||IP|H;11:46:39|c|24|GU|H;11:49:29|c|2|PR|H;11:49:43|e|||H;11:49:45|n||LN|H;11:51:10|c|4||H;11:51:58|c|4|WR|H;11:52:27|c|170|CH|H;11:54:21|n||NE|S;11:54:51|c|6|NE|S;11:58:33|fu||CH|H;12:00:08|r24||SN|S;12:00:10|rd||SE|H;12:00:11|rd||SP|H;12:02:22|n||NN|S;12:04:23|ar||GU|H;12:05:56|c|7||H;12:06:05|e|||H;12:07:31|c|4|SN|S;12:08:16|r||SN|S;12:08:33|c|3|B|S;12:08:49|c|4|CV|S;12:09:09|c|6|SP|S;12:10:58|ar|||;12:13:19|ar||SN|S;12:15:09|n||CH|H;12:15:47|c|806|BN|H;12:20:07|n|||;12:20:39|c|25||H;12:21:07|e|||H;12:30:00|cb||SA|S;12:32:38|e||BN|H;12:32:40|b||BN|H;12:32:40|bc||BN|H;12:32:44|it||BN|H;12:33:31|io||BN|H;12:38:41|ar||OL|HS;12:38:45|r||SO|H;12:40:49|c|39|SA|S;12:47:55|ar|||;12:50:56|e||GU|H;12:52:16|c|3|GU|H;12:52:47|mc||GU|H;12:53:00|c|26|TW|H;12:53:40|n||RH|H;12:54:13|c|3|RH|H;12:54:29|r||RH|H;12:55:51|c|891|RH|H;13:00:00|cb||NG|S;13:00:09|rd||OX|S;13:00:11|rd||OL|S;13:00:12|rd||CW|H;13:05:00|cb||NP|S;13:05:11|r||BN|H;13:12:02|b||RH|H;13:12:02|bc||RH|H;13:12:07|it||RH|H;13:13:13|n||NN|S;13:13:49|c|33|NN|S;13:15:23|c|75|SA|S;13:16:31|r||SK|H;13:18:11|c|8|NP|S;13:18:45|mc||NP|S;13:19:26|n||CH|S;13:21:20|r||SE|H;13:21:41|mc||SK|H;13:23:24|ar||SE|H;13:25:13|cr||BN|H;13:25:26|cr||IG|H;13:25:37|cr||RH|H;13:25:39|e||SA|S;13:26:26|c|263|SA|S;13:26:31|r||RH|H;13:32:22|c|2|CF|S;13:33:34|ar||CF|S;13:34:12|ar||RH|H;13:36:34|ar||BN|H;13:38:53|x||BN|H;13:43:18|c|88|ME|H;13:45:04|n||ME|H;13:46:43|c|4|SP|H;13:47:46|c|3|BR|H;13:48:27|c|20|LN|S;13:49:43|c|102|DH|S;13:52:01|c|3|PO|S;13:52:18|c|3|BN|H;13:53:37|ar|||;13:54:39|e||PO|H;13:54:44|c|2|PO|H;13:55:29|mc||PO|H;13:55:38|c|2|SP|H;13:56:14|c|2|BN|H;13:56:32|c|4|DE|S;13:57:01|c|6|DE|S;13:57:33|c|4|IP|H;13:57:58|r||PO|H;13:59:11|c|687|PO|H;14:00:00|cb||DL|S`;
+
+const TOWN={B:"Birmingham",BA:"Bath",BB:"Blackburn",BH:"Bournemouth",BN:"Brighton",BR:"Bromley",BS:"Bristol",CA:"Carlisle",CB:"Cambridge",CF:"Cardiff",CH:"Chester",CM:"Chelmsford",CO:"Colchester",CR:"Croydon",CT:"Canterbury",CV:"Coventry",CW:"Crewe",DA:"Dartford",DE:"Derby",DH:"Durham",DL:"Darlington",DN:"Doncaster",DT:"Dorchester",DY:"Dudley",EN:"Enfield",FY:"Blackpool",GL:"Gloucester",GU:"Guildford",HD:"Huddersfield",HU:"Hull",HX:"Halifax",IG:"Ilford",IP:"Ipswich",KT:"Kingston",L:"Liverpool",LE:"Leicester",LL:"North Wales",LN:"Lincoln",LS:"Leeds",LU:"Luton",M:"Manchester",ME:"Medway",N:"North London",NE:"Newcastle",NG:"Nottingham",NN:"Northampton",NP:"Newport",NR:"Norwich",NW:"North West London",OL:"Oldham",OX:"Oxford",PE:"Peterborough",PO:"Portsmouth",PR:"Preston",RH:"Redhill",RM:"Romford",S:"Sheffield",SA:"Swansea",SE:"South East London",SK:"Stockport",SL:"Slough",SN:"Swindon",SO:"Southampton",SP:"Salisbury",SY:"Shrewsbury",TR:"Truro",TS:"Teesside",TW:"Twickenham",WA:"Warrington",WF:"Wakefield",WN:"Wigan",WR:"Worcester",WS:"Walsall",YO:"York"};
+
+function dur(s){s=+s;const m=Math.floor(s/60),r=s%60;return m?`${m}m ${String(r).padStart(2,"0")}s`:`${r}s`}
+function label(k,d){
+  switch(k){
+    case"c":return +d>=20?["call","📞",`Spoke to a homeowner · ${dur(d)}`]:["call","📞","Called a homeowner"];
+    case"n":return["miss","↺","No answer, we'll try again"];
+    case"mc":return["text","✉","Missed-call text sent"];
+    case"r":return["reply","↩","Homeowner replied"];
+    case"ar":return["text","✉","Team replied to a homeowner"];
+    case"cr":return["text","✓","Asked them to confirm their survey"];
+    case"r24":return["text","⏰","Survey reminder, 24 hours before"];
+    case"rd":return["text","⏰","Survey day reminder sent"];
+    case"fu":return["text","✉","Follow-up text sent"];
+    case"cb":return["cb","☎","Callback due, at the time they asked"];
+    case"e":return["reply","＋","New enquiry"];
+    case"b":return["book","★","Survey booked"];
+    case"bc":return["text","✓","Booking confirmation sent to homeowner"];
+    case"it":return["text","✉","Installer told about their new survey"];
+    case"io":return["text","✉","Survey offered to local installers"];
+    case"x":return["miss","✕","Homeowner cancelled, installer told"];
+    case"rs":return["text","↻","Survey moved to a new date, installer told"];
+  }
+  return["text","•",k];
+}
+const EV=RAW.split(";").map(s=>{const[t,k,d,a,tr]=s.split("|");const[h,m,sec]=t.split(":").map(Number);return{t,sec:h*3600+m*60+sec,k,d,a,tr}});
+
+const feed=document.getElementById("feed"),clock=document.getElementById("clock");
+const C={calls:0,talk:0,spoke:0,texts:0,replies:0,cb:0,booked:0,enq:0};
+const HOURS=[9,10,11,12,13];const byHour={9:0,10:0,11:0,12:0,13:0};
+const TEXTK=new Set(["mc","ar","cr","r24","rd","fu","bc","it","io","x","rs"]);
+let idx=0,now=11*3600+35*60,speed=1;
+
+function count(e,anim){
+  const bump=id=>{if(!anim)return;const el=document.getElementById(id);el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")};
+  if(e.k==="c"||e.k==="n"){C.calls++;C.talk+=+e.d||0;bump("c-calls");if(+e.d>=20){C.spoke++;bump("c-spoke")}}
+  if(TEXTK.has(e.k)){C.texts++;bump("c-texts")}
+  if(e.k==="r"){C.replies++;bump("c-replies")}
+  if(e.k==="cb"){C.cb++;bump("c-cb")}
+  if(e.k==="b"){C.booked++;bump("c-booked")}
+  if(e.k==="e"){C.enq++}
+  const h=Math.floor(e.sec/3600);if(byHour[h]!==undefined)byHour[h]++;
+}
+function paintCounters(){
+  const s=(id,v)=>document.querySelector(`#${id} b`).textContent=v.toLocaleString("en-GB");
+  s("c-calls",C.calls);s("c-spoke",C.spoke);s("c-texts",C.texts);s("c-replies",C.replies);s("c-cb",C.cb);s("c-booked",C.booked);
+  document.getElementById("c-talk").textContent=`${Math.round(C.talk/60)} min on the phone`;
+  document.getElementById("c-enq").textContent=`from ${C.enq} new enquiries`;
+}
+function paintBars(){
+  const max=Math.max(110,...Object.values(byHour));const cur=Math.floor(now/3600);
+  document.getElementById("bars").innerHTML=HOURS.map(h=>`<div><i class="${h===cur?"now":""}" style="height:${Math.max(3,byHour[h]/max*86)}px"></i><span>${h}:00</span></div>`).join("");
+}
+function row(e,fresh){
+  const[cls,ico,txt]=label(e.k,e.d);
+  const town=e.a?(TOWN[e.a]||"")+` (${e.a})`:"";
+  const tg=e.tr==="H"?'<span class="tg hp">Heat pump</span>':e.tr==="S"?'<span class="tg sol">Solar</span>':e.tr==="HS"?'<span class="tg hp">Heat pump + solar</span>':"";
+  const li=document.createElement("li");
+  li.className="ev"+(e.k==="b"?" booked":"")+(fresh?" new":"");li.dataset.sec=e.sec;
+  li.innerHTML=`<span class="ico ${cls}">${ico}</span><div><b>${txt}</b><div class="meta">${town?`<span>${town}</span>`:""}${tg}</div></div><span class="ago"></span>`;
+  feed.prepend(li);
+  if(fresh)setTimeout(()=>li.classList.remove("new"),2500);
+  while(feed.children.length>40)feed.lastChild.remove();
+}
+function ago(){
+  for(const li of feed.children){const s=Math.max(0,Math.round(now-li.dataset.sec));
+    li.querySelector(".ago").textContent=s<10?"just now":s<60?`${s}s ago`:s<3600?`${Math.floor(s/60)} min ago`:`${Math.floor(s/3600)}h ago`}
+}
+function hhmmss(s){s=Math.floor(s);return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,"0")).join(":")}
+
+// Start at 11:35 with the morning so far already on the page.
+while(idx<EV.length&&EV[idx].sec<=now){count(EV[idx],false);row(EV[idx],false);idx++}
+paintCounters();paintBars();ago();clock.textContent=hhmmss(now);
+
+let last=performance.now();
+function tick(t){
+  now+= (t-last)/1000*speed;last=t;
+  if(idx>=EV.length&&now>14*3600+60){ // loop the replay
+    idx=0;now=9*3600;for(const k in C)C[k]=0;for(const h in byHour)byHour[h]=0;feed.innerHTML="";
+  }
+  let added=false;
+  while(idx<EV.length&&EV[idx].sec<=now){count(EV[idx],true);row(EV[idx],true);idx++;added=true}
+  if(added){paintCounters();paintBars()}
+  clock.textContent=hhmmss(now);ago();
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+document.querySelectorAll(".mock .seg button").forEach(b=>b.onclick=()=>{
+  speed=+b.dataset.s;document.querySelectorAll(".mock .seg button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+</script>
+</body>
+</html>

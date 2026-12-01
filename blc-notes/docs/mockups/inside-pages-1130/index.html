@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inside InstallrHub (mock-up)</title>
+<link rel="stylesheet" href="inside.css">
+<style>
+.hero{padding:40px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
+.hero .welcome{font-size:13.5px;color:var(--fg3);text-align:right}
+.hero .welcome b{display:block;color:var(--fg);font-size:15px}
+
+/* big live card */
+.livecard{margin-top:34px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:400px}
+.livecard .txt{padding:36px;display:flex;flex-direction:column;gap:16px;position:relative;z-index:1}
+.livecard h2{font-size:34px;font-weight:900;letter-spacing:-.035em;line-height:1.05}
+.livecard p{color:var(--fg2);font-size:15.5px;max-width:420px}
+.livecard .txt .btn{align-self:flex-start;margin-top:auto}
+.livecard .txt .live{align-self:flex-start}
+.livecard .vis{position:relative;padding:26px 26px 26px 0;display:grid;gap:12px;align-content:start}
+.livecard::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 20%,rgba(74,158,79,.22),transparent 70%);pointer-events:none}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mini div{background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:14px}
+.mini small{font-size:11.5px;font-weight:700;color:var(--fg3);display:block}
+.mini b{display:block;font-size:34px;font-weight:900;letter-spacing:-.045em;line-height:1.1;transition:color .4s}
+.mini b.bump{color:var(--g)}
+.mini em{font-style:normal;font-size:11px;color:var(--fg3)}
+.tick{list-style:none;margin:0;padding:0;display:grid;gap:7px;height:236px;overflow:hidden;mask-image:linear-gradient(#000 70%,transparent)}
+.tick li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 11px;border-radius:11px;background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px var(--line);font-size:13px}
+.tick li.new{animation:slide .55s var(--ease);box-shadow:inset 0 0 0 1px rgba(125,216,127,.5)}
+.tick li.book{background:linear-gradient(90deg,rgba(251,191,36,.16),rgba(255,255,255,.02) 70%);box-shadow:inset 0 0 0 1px rgba(251,191,36,.45)}
+.tick .i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:13px}
+.i.call{background:rgba(124,183,255,.14);color:var(--blue)}.i.text{background:rgba(255,255,255,.07)}.i.book{background:rgba(251,191,36,.18);color:var(--gold)}.i.enq{background:rgba(125,216,127,.14);color:var(--g)}
+.tick time{font-family:var(--mono);font-size:11.5px;color:var(--fg3)}
+.tick span small{color:var(--fg3);margin-left:6px}
+@keyframes slide{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+
+/* section cards */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.tile{padding:26px;display:flex;flex-direction:column;gap:10px;min-height:280px}
+.tile h3{font-size:22px;font-weight:850;letter-spacing:-.025em;line-height:1.15}
+.tile p{color:var(--fg2);font-size:14.5px}
+.tile .go{margin-top:auto}
+.tile .k{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3)}
+.t-res{grid-column:span 7;background:radial-gradient(90% 70% at 100% 0%,rgba(251,191,36,.14),transparent 65%),linear-gradient(180deg,var(--panel2),var(--panel))}
+.t-sto{grid-column:span 5;padding:0}
+.t-spk{grid-column:span 5}
+.t-fc{grid-column:span 7;background:radial-gradient(90% 80% at 0% 100%,rgba(124,183,255,.14),transparent 65%),linear-gradient(180deg,var(--panel2),var(--panel))}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 4px}
+.stats div{border-radius:13px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line);padding:13px}
+.stats b{display:block;font-size:26px;font-weight:900;letter-spacing:-.04em;line-height:1.1}
+.stats small{font-size:12px;color:var(--fg3);line-height:1.35;display:block;margin-top:3px}
+.sto-img{position:relative;height:180px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px}
+.sto-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.sto-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,var(--panel2))}
+.t-sto .body{padding:6px 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.faces{display:flex;margin:4px 0}
+.faces img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--panel2);margin-left:-10px}
+.faces img:first-child{margin-left:0}
+.fc-row{display:flex;gap:18px;align-items:flex-end;margin:6px 0}
+.fc-row b{font-size:44px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.fc-row small{color:var(--fg3);font-size:12.5px;max-width:220px}
+
+/* logos */
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:18px;justify-items:center}
+.lg{width:112px;height:112px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 0 4px rgba(255,255,255,.04);transition:transform .35s var(--ease)}
+.lg:hover{transform:translateY(-3px) scale(1.04)}
+.lg img{width:100%;height:100%;object-fit:cover}
+.lg img.pad{width:70%;height:70%;object-fit:contain}
+.lg.wide{background:#2b2b2b}.lg.wide img{width:84%;height:auto;object-fit:contain}
+/* how we work strip */
+.promise{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.promise div{padding:22px 24px;border-left:1px solid var(--line)}
+.promise div:first-child{border-left:0}
+.promise b{display:block;font-size:15px;margin-bottom:4px}
+.promise p{font-size:13.5px;color:var(--fg3)}
+
+@media (max-width:980px){
+  .livecard{grid-template-columns:1fr}.livecard .vis{padding:0 22px 24px}.livecard .txt{padding:26px 22px 18px}
+  .t-res,.t-sto,.t-spk,.t-fc{grid-column:span 12}
+  .promise{grid-template-columns:1fr 1fr}.promise div:nth-child(3){border-left:0}.promise div{border-top:1px solid var(--line)}
+}
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr;padding-top:22px}.hero .welcome{text-align:left}
+  .livecard h2{font-size:28px}
+  .mini b{font-size:26px}.mini div{padding:11px}
+  .tick{height:200px}
+  .stats{grid-template-columns:1fr 1fr 1fr}.stats b{font-size:21px}
+  .promise{grid-template-columns:1fr}.promise div{border-left:0}
+  .logos{grid-template-columns:repeat(4,1fr);gap:10px}.lg{width:72px;height:72px}
+  .tile{padding:22px;min-height:0}
+}
+
+/* video cards */
+.thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.v{text-decoration:none;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel2),var(--panel));border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line),0 12px 30px rgba(0,0,0,.25);color:inherit;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.v:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(125,216,127,.35),0 18px 44px rgba(0,0,0,.4)}
+.v:hover .thumb img{transform:scale(1.03)}
+.v .thumb .play i{width:46px;height:46px}.v .thumb .play i::after{border-width:7px 0 7px 12px}
+.v .b{padding:13px 15px 15px;display:grid;gap:5px}
+.v b{font-size:14.5px;line-height:1.3;letter-spacing:-.01em}
+.v small{color:var(--fg3);font-size:12.5px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.rail .v{flex:0 0 250px;scroll-snap-align:start}
+.rail::-webkit-scrollbar{height:6px}.rail::-webkit-scrollbar-thumb{background:var(--line2);border-radius:9px}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(3,5,8,.86);backdrop-filter:blur(8px);display:none;place-items:center;padding:24px}
+.modal.on{display:grid}
+.modal .box{width:min(1100px,100%);aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.modal .box.tall{width:auto;height:min(86vh,900px);aspect-ratio:9/16}
+.modal iframe,.modal video{width:100%;height:100%;border:0;display:block}
+.modal .x{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}
+@media (max-width:980px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.vgrid{grid-template-columns:minmax(0,1fr)}.rail .v{flex-basis:78%}}
+</style>
+</head>
+<body>
+<div class="mock">Mock-up: Inside InstallrHub pages
+  <a href="login.html">Password</a><a href="index.html" class="on">Inside (main)</a><a href="live.html">Live dashboard</a><a href="results.html">Results</a><a href="interviews.html">Interviews</a><a href="forecast.html">Forecast</a><a href="speak.html">Speak to an installer</a>
+  <span style="margin-left:auto;opacity:.8">Live numbers here are sample; the real page reads the dashboard's live feed</span></div>
+
+<header class="bar">
+  <a class="logo" href="index.html"><img class="ic" src="img/ih-icon-white.svg" alt=""><img class="wm" src="img/ih-wordmark-white.svg" alt="InstallrHub"></a>
+  <span class="crumb"><b>Inside</b></span>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Private to installers we're speaking to</span>
+      <h1 class="big">Inside <em>InstallrHub</em></h1>
+      <p class="lede">Don't take our word for it. Watch our team work live, see what our installers are winning, and speak to them yourself.</p>
+    </div>
+    <div class="welcome"><b id="hello">Good afternoon</b>UK time <span class="mono" id="clock">14:32</span></div>
+  </section>
+
+  <a class="card livecard" href="live.html">
+    <div class="txt">
+      <span class="live"><span class="dot"></span>Live now</span>
+      <h2>Live operations</h2>
+      <p>Every call, text and booking our team makes today, as it happens. Plus live client results, top ads and how fast we reach every enquiry.</p>
+      <span class="btn pri">Open the live dashboard</span>
+    </div>
+    <div class="vis">
+      <div class="mini">
+        <div><small>Calls made</small><b class="num" id="m1">432</b><em>today so far</em></div>
+        <div><small>Homeowners spoken to</small><b class="num" id="m2">113</b><em>today so far</em></div>
+        <div><small>Surveys booked</small><b class="num" id="m3">9</b><em>today so far</em></div>
+      </div>
+      <ul class="tick" id="tick">
+        <li class="book"><span class="i book">★</span><span>Survey booked<small>Heat pump · NR</small></span><time>14:31</time></li>
+        <li><span class="i call">☎</span><span>Spoke to a homeowner<small>4m 12s · SA</small></span><time>14:30</time></li>
+        <li><span class="i text">✉</span><span>Survey reminder sent</span><time>14:29</time></li>
+        <li><span class="i enq">+</span><span>New enquiry<small>Solar · EX</small></span><time>14:29</time></li>
+        <li><span class="i call">☎</span><span>Spoke to a homeowner<small>1m 48s · LS</small></span><time>14:27</time></li>
+        <li><span class="i text">✉</span><span>Missed-call text sent<small>in 36 s</small></span><time>14:26</time></li>
+      </ul>
+    </div>
+  </a>
+
+  <div class="secrow"><h2 class="sec">See it for yourself</h2><p>Real installers, real figures, checked against our system.</p></div>
+  <div class="grid">
+    <a class="card tile t-res" href="results.html">
+      <span class="k">Client results</span>
+      <h3>What our installers are winning</h3>
+      <p>Three case studies: a small heat pump installer, a growing solar business and two large installers moving from ECO4 into private work.</p>
+      <div class="stats">
+        <div><b>700+</b><small>installs for SmartWay Energy in 18 months</small></div>
+        <div><b>50</b><small>installs for Impact Energy in 2 to 3 months</small></div>
+        <div><b>2+ yrs</b><small>working with both</small></div>
+      </div>
+      <span class="go">Read the case studies</span>
+    </a>
+    <a class="card tile t-sto" href="interviews.html">
+      <div class="sto-img"><img src="img/blqT48N5jxk.webp" alt=""><img src="img/j36Qz9rXIfQ.webp" alt=""><img src="img/GbLUGb2Jrak.webp" alt=""></div>
+      <div class="body">
+        <span class="k">Interviews</span>
+        <h3>Sit in on our conversations with installers</h3>
+        <p>Brad talks to installers who've scaled: where they started, what changed and what they'd do again.</p>
+        <span class="go">Watch the interviews</span>
+      </div>
+    </a>
+    <a class="card tile t-spk" href="speak.html">
+      <span class="k">References</span>
+      <h3>Speak to one of our installers</h3>
+      <p>Ask us and we'll put you in touch with an installer like you, so you can hear how it's going straight from them.</p>
+      <div class="faces"><img src="img/installer-ljp-sophie.webp" alt=""><img src="img/installer-12.webp" alt=""><img src="img/installer-13.webp" alt=""><img src="img/installer-18.webp" alt=""></div>
+      <span class="go">Ask for a reference call</span>
+    </a>
+    <a class="card tile t-fc" href="forecast.html">
+      <span class="k">Your forecast</span>
+      <h3>What this could look like for you</h3>
+      <p>Tell us what you install, how many installs a month you want and your profit per install. We'll show what it could add up to for your business.</p>
+      <span class="go">Get your forecast</span>
+    </a>
+  </div>
+
+  <div class="secrow" id="faq"><h2 class="sec">Your questions, answered</h2><p>Short answers to what installers ask us most.</p></div>
+  <div class="rail" id="faqrail"></div>
+
+  <div class="secrow" id="playbook"><h2 class="sec">The playbook</h2><p>How our best installers win more of the work they quote.</p></div>
+  <div class="vgrid" id="playgrid"></div>
+
+  <div class="secrow"><h2 class="sec">Working with installers across the UK</h2><p>Heat pump and solar installers, from local firms to national names.</p></div>
+  <div class="logos"><span class="lg"><img src="img/logos/harvard-renewables.png" alt="Harvard Heating & Renewables" loading="lazy"></span><span class="lg wide"><img src="img/logos/jones-and-baker-ltd.png" alt="Jones & Baker" loading="lazy"></span><span class="lg"><img src="img/logos/infused-solar-energy-ltd.png" alt="Infused Solar Energy" loading="lazy"></span><span class="lg"><img src="img/logos/hhe-energy-ltd.png" alt="HHE Energy" loading="lazy"></span><span class="lg"><img src="img/logos/everflow-renewables-ltd.png" alt="Everflow Renewables" loading="lazy"></span><span class="lg"><img src="img/logos/hea-wise.png" alt="Heat Wise Innovations" loading="lazy"></span><span class="lg"><img src="img/logos/ecoheat-plumbing-heating-renewables-ltd.png" alt="EcoHeat" loading="lazy"></span><span class="lg"><img src="img/logos/castle-eco-solutions.png" alt="Castle Eco Solutions" loading="lazy"></span><span class="lg"><img src="img/logos/core-electrics-ltd.png" alt="Core Electrics" loading="lazy"></span><span class="lg"><img src="img/logos/energe-limited.png" alt="Energe" loading="lazy"></span><span class="lg"><img src="img/logos/helix-power-ltd.png" alt="Helix-Power" loading="lazy"></span><span class="lg"><img src="img/logos/renewable-energy-service.png" alt="Renewable Energy Service" loading="lazy"></span><span class="lg"><img src="img/a-greener-alt.webp" alt="A Greener Alternative" class="pad"></span><span class="lg"><img src="img/ubs.webp" alt="UBS Renewables" class="pad"></span><span class="lg"><img src="img/oxleys.webp" alt="Oxleys" class="pad"></span></div>
+
+  <div class="card promise" style="margin-top:16px">
+    <div><b>Hyper-targeted local ads</b><p>Homeowners in your postcodes, looking now.</p></div>
+    <div><b>Called within minutes</b><p>8 in 10 enquiries called within 5 minutes.</p></div>
+    <div><b>Price-qualified surveys</b><p>Booked into your diary, confirmed until the surveyor knocks.</p></div>
+    <div><b>Guaranteed in writing</b><p>12+ qualified surveys a month, or we refund it.</p></div>
+  </div>
+</main>
+
+<footer class="foot"><span>© InstallrHub</span><span class="r">Figures checked against our own system. <a href="#">How we count</a></span></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video player"><button class="x" aria-label="Close">×</button><div class="box" id="box"></div></div>
+<script>
+(function(){
+const inline=/localhost|installrhub\.com/.test(location.hostname);
+function card(id,t,sub,ext){const a=document.createElement('a');a.className='v';a.dataset.v=id;a.href='https://www.youtube.com/watch?v='+id;a.target='_blank';a.rel='noopener';a.innerHTML=`<span class="thumb"><img src="img/${id}.${ext||'webp'}" alt="" loading="lazy"><span class="play"><i></i></span></span><span class="b"><b>${t}</b><small>${sub}</small></span>`;return a}
+window.fillVideos=function(el,list,sub){list.forEach(([id,t,ext])=>el.append(card(id,t,sub,ext)))};
+const m=document.getElementById('modal'),box=document.getElementById('box');
+function close(){m.classList.remove('on');box.innerHTML='';box.className='box'}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-clip]');
+  if(c){e.preventDefault();box.className='box tall';box.innerHTML=`<video src="${c.dataset.clip}" controls autoplay playsinline></video>`;m.classList.add('on');return}
+  const t=e.target.closest('[data-v]');
+  if(t&&inline){e.preventDefault();box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${t.dataset.v}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video"></iframe>`;m.classList.add('on');return}
+  if(e.target===m||e.target.closest('.x'))close();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+})();
+</script>
+<script>fillVideos(document.getElementById('faqrail'),[['tr7Q8fdz9YY','Watch before your call'],['o68Y6EfqiWk','How long until I get results?'],['fzbFVsN7UZc','How do you get and qualify the leads?'],['3BhT9mbIouo','How is this different to what I tried?'],['cs56OMz5t6U','I’ve been burned before'],['PV0WpVJGBMQ','What happens if it doesn’t work?'],['W-i4Qm1ZeJM','What is the price?']],'FAQ');fillVideos(document.getElementById('playgrid'),[['SGs0ICuLBxg','Our lead quality framework'],['9b-no7CdIjE','The #1 question that spots a good lead'],['-kyuZCDILzA','Getting your sales reps closing 35%+'],['MtlojaJVTik','Handling sales objections: a 6-step framework'],['xTcZnjl_YZA','Solar leads that actually convert'],['mF8O773C544','How many leads should it take to sell a system?'],['fOUofnbeE_Q','The real reason your business stopped growing'],['5IdZPRXzCc4','4 traits of installers who scale'],['P5ofkzyVvU0','5 lead generation myths killing your revenue','jpg']],'Playbook');</script>
+
+<script>
+// sample motion only: the real page reads the live feed
+const tick=document.getElementById('tick');
+const evs=[['call','☎','Spoke to a homeowner','2m 05s · BS'],['text','✉','Confirmation text sent',''],['enq','+','New enquiry','Heat pump · CB'],['call','☎','On a call now','Norwich'],['text','✉','Missed-call text sent','in 31 s'],['book','★','Survey booked','Solar · CF']];
+let n=0;
+function clock(){const t=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());const h=+t.slice(0,2);document.getElementById('clock').textContent=t;document.getElementById('hello').textContent=h<12?'Good morning':h<18?'Good afternoon':'Good evening';return t}
+function add(){const e=evs[n++%evs.length];const li=document.createElement('li');li.className='new'+(e[0]==='book'?' book':'');li.innerHTML=`<span class="i ${e[0]}">${e[1]}</span><span>${e[2]}${e[3]?`<small>${e[3]}</small>`:''}</span><time>${clock()}</time>`;tick.prepend(li);while(tick.children.length>7)tick.lastElementChild.remove();
+  const id=e[0]==='book'?'m3':e[0]==='call'?(e[2].startsWith('Spoke')?'m2':'m1'):null;if(id){const b=document.getElementById(id);b.textContent=+b.textContent+1;b.classList.add('bump');setTimeout(()=>b.classList.remove('bump'),900)}
+  if(e[0]==='call'){const b=document.getElementById('m1');b.textContent=+b.textContent+1}}
+clock();setInterval(add,3200);
+</script>
+</body>
+</html>

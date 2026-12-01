@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live operations · Inside InstallrHub (mock-up)</title>
+<style>
+:root{
+  --bg:#06080c;--side:#0a0e15;--panel:#0f141d;--panel2:#141b27;--panel3:#1a2332;
+  --line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.13);
+  --fg:#f4f7fb;--fg2:rgba(244,247,251,.72);--fg3:rgba(244,247,251,.46);
+  --green:#4a9e4f;--g:#7dd87f;--gold:#fbbf24;--blue:#7cb7ff;--violet:#b99cff;--red:#ff8a7a;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--ease:cubic-bezier(.16,.84,.24,1);
+  --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--fg);font:13.5px/1.45 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+
+/* mock-up bar (not part of the page) */
+.mock{position:sticky;top:0;z-index:50;display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;justify-content:space-between;
+  background:#2a2108;border-bottom:1px solid rgba(251,191,36,.35);color:#ffe39a;padding:7px 16px;font-size:12px;font-weight:600}
+.mock .grp{display:inline-flex;gap:4px;align-items:center}
+.mock button{background:rgba(255,255,255,.1);border-radius:7px;padding:4px 9px;font-size:11.5px;font-weight:700;color:#fff}
+.mock button[aria-pressed=true]{background:#fbbf24;color:#111}
+
+/* shell */
+.app{display:grid;grid-template-columns:1fr;min-height:calc(100vh - 34px)}
+.side{background:var(--side);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:22px;position:sticky;top:34px;height:calc(100vh - 34px)}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.02em;padding:0 8px}.brand em{font-style:normal;color:var(--g)}
+.nav{display:grid;gap:2px}
+.nav a{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:10px;color:var(--fg2);text-decoration:none;font-weight:600;font-size:13px}
+.nav a svg{width:17px;height:17px;flex:none;opacity:.8}
+.nav a.on{background:linear-gradient(90deg,rgba(125,216,127,.16),rgba(125,216,127,.03));color:#fff;box-shadow:inset 2px 0 0 var(--g)}
+.nav a:hover{background:rgba(255,255,255,.04)}
+.nav .cnt{margin-left:auto;font-size:11px;font-family:var(--mono);color:var(--g)}
+.side .sec{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3);padding:0 10px;margin-bottom:6px}
+.side .team{margin-top:auto;background:var(--panel);border-radius:12px;padding:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.side .team b{display:block;font-size:12.5px}.side .team p{font-size:11.5px;color:var(--fg3)}
+.avs{display:flex;margin-top:8px}.avs i{width:24px;height:24px;border-radius:50%;border:2px solid var(--panel);margin-left:-6px;display:grid;place-items:center;font-size:10px;font-style:normal;font-weight:800;color:#0b0f15}
+.avs i:first-child{margin-left:0}
+
+.main{min-width:0;max-width:1480px;width:100%;margin:0 auto;padding:16px 22px 40px;display:grid;gap:16px;align-content:start;
+  background:radial-gradient(60% 40% at 30% 0%,rgba(52,74,104,.32),transparent 70%)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.top .sub{color:var(--fg3);font-size:12.5px}
+.top .right{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--g);
+  background:rgba(125,216,127,.1);box-shadow:inset 0 0 0 1px rgba(125,216,127,.35);padding:5px 11px;border-radius:999px}
+.live.quiet{color:var(--fg2);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line2)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 1.8s infinite}
+.live.quiet .dot{animation:none;opacity:.6}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(125,216,127,.7)}70%{box-shadow:0 0 0 8px rgba(125,216,127,0)}100%{box-shadow:0 0 0 0 rgba(125,216,127,0)}}
+.chip{font-size:12px;font-weight:600;color:var(--fg2);background:var(--panel);box-shadow:inset 0 0 0 1px var(--line2);padding:6px 11px;border-radius:9px;white-space:nowrap}
+.clock{font-family:var(--mono);font-size:14px;color:#fff}
+
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line),0 10px 30px rgba(0,0,0,.25);padding:16px;min-width:0;position:relative}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.ch h2{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.ch .hint{font-size:11.5px;color:var(--fg3);font-weight:600}
+.ch .r{margin-left:auto}
+.tag{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.tag.hp{background:rgba(125,216,127,.12);color:var(--g)}.tag.sol{background:rgba(251,191,36,.13);color:var(--gold)}
+.tag.own{background:rgba(124,183,255,.13);color:var(--blue)}.tag.ok{background:rgba(125,216,127,.12);color:var(--g)}
+
+/* KPI row */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kpi{padding:14px 14px 10px;overflow:hidden}
+.kpi .l{font-size:11.5px;font-weight:700;color:var(--fg3);display:flex;align-items:center;gap:6px}
+.kpi .l i{width:8px;height:8px;border-radius:3px;display:inline-block}
+.kpi b{display:block;font-size:30px;font-weight:900;letter-spacing:-.045em;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi small{font-size:11px;color:var(--fg3);display:block;min-height:16px}
+.kpi .spk{display:flex;align-items:flex-end;gap:3px;height:26px;margin-top:8px}
+.kpi .spk span{flex:1;border-radius:3px 3px 1px 1px;background:currentColor;opacity:.55;transition:height .7s var(--ease)}
+.kpi .spk span.now{opacity:1}
+.kpi.bump{animation:bump .9s var(--ease)}
+@keyframes bump{20%{box-shadow:inset 0 0 0 1.5px var(--g),0 0 26px rgba(125,216,127,.22)}}
+.kpi.hero{background:radial-gradient(120% 120% at 100% 0%,rgba(251,191,36,.18),transparent 60%),linear-gradient(180deg,var(--panel2),var(--panel))}
+
+/* grid */
+.g1{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,.8fr);gap:16px;align-items:stretch}
+.g2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+
+/* map */
+.mapwrap{position:relative;height:470px}
+.mapwrap svg{width:100%;height:100%;display:block;overflow:visible}
+.land{fill:rgba(170,195,230,.20);transition:fill .6s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
+.busy{position:absolute;right:0;top:0;display:grid;gap:5px;min-width:150px}.busy .bt{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}.busy div{display:flex;justify-content:space-between;gap:10px;font-size:12px;background:rgba(10,14,21,.6);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px var(--line);border-radius:8px;padding:5px 9px}.busy b{font-family:var(--mono);color:var(--g);font-weight:700}
+.land.hot{fill:rgba(125,216,127,.42)}
+.ping{fill:none;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ping 2.4s var(--ease) forwards}
+@keyframes ping{from{r:2;opacity:1}to{r:26;opacity:0}}
+.core{animation:core 2.4s ease-out forwards}
+@keyframes core{0%{opacity:1}80%{opacity:.9}100%{opacity:0}}
+.maplab{position:absolute;pointer-events:none;font-size:11px;font-weight:700;background:rgba(10,14,21,.92);box-shadow:inset 0 0 0 1px var(--line2);
+  padding:4px 8px;border-radius:7px;white-space:nowrap;transform:translate(-50%,-140%);animation:lab 3.2s var(--ease) forwards}
+.maplab.gold{color:var(--gold);box-shadow:inset 0 0 0 1px rgba(251,191,36,.5)}
+@keyframes lab{0%{opacity:0;margin-top:6px}12%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0}}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--fg3);font-weight:600}
+.c-map .legend{flex-wrap:nowrap;white-space:nowrap;gap:9px;font-size:10.5px}
+@media (max-width:720px){.c-map .legend{flex-wrap:wrap}}
+.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:8px;height:8px;border-radius:50%}
+.mapstat{position:absolute;left:0;bottom:0;display:grid;gap:2px}
+.mapstat b{font-size:22px;font-weight:900;letter-spacing:-.03em}.mapstat span{font-size:11px;color:var(--fg3)}
+
+/* feed */
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:5px;height:470px;overflow:hidden;mask-image:linear-gradient(#000 82%,transparent)}
+.ev{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px var(--line)}
+.ev.new{box-shadow:inset 0 0 0 1px rgba(125,216,127,.5);background:rgba(125,216,127,.05);animation:slide .55s var(--ease)}
+.ev.booked{background:linear-gradient(90deg,rgba(251,191,36,.16),rgba(255,255,255,.02) 70%);box-shadow:inset 0 0 0 1px rgba(251,191,36,.45)}
+@keyframes slide{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+.ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center}
+.ico svg{width:15px;height:15px}
+.ico.call{background:rgba(124,183,255,.14);color:var(--blue)}.ico.text{background:rgba(255,255,255,.07);color:#dfe6f0}
+.ico.reply{background:rgba(125,216,127,.14);color:var(--g)}.ico.book{background:rgba(251,191,36,.18);color:var(--gold)}
+.ico.cb{background:rgba(185,156,255,.16);color:var(--violet)}.ico.miss{background:rgba(255,255,255,.05);color:var(--fg3)}
+.ev b{display:block;font-size:12.8px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev .meta{font-size:11.5px;color:var(--fg3);display:flex;gap:7px;align-items:center;white-space:nowrap;overflow:hidden}
+.ago{font-family:var(--mono);font-size:11px;color:var(--fg3);white-space:nowrap}
+
+/* right column */
+.stack{display:grid;gap:16px;align-content:start}
+.speed b{font-size:44px;font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--g)}
+.speed p{font-size:12px;color:var(--fg2);margin-top:4px}
+.ring{display:flex;gap:14px;align-items:center}
+.ring svg{width:84px;height:84px;flex:none}
+.story{display:grid}
+.step{display:grid;grid-template-columns:54px 14px 1fr;gap:8px}
+.step .t{font-family:var(--mono);font-size:11px;color:var(--fg3);text-align:right;padding-top:1px}
+.step .rl{position:relative}
+.step .rl::before{content:"";position:absolute;left:6px;top:4px;bottom:-2px;width:2px;background:var(--line2)}
+.step:last-child .rl::before{display:none}
+.step .rl i{position:absolute;left:2px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--g)}
+.step.gold .rl i{background:var(--gold);box-shadow:0 0 0 4px rgba(251,191,36,.18)}
+.step b{font-size:12.5px;display:block}.step p{font-size:11.5px;color:var(--fg3);margin-bottom:9px}
+.big5{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.big5 b{font-size:32px;font-weight:900;letter-spacing:-.05em;color:var(--gold);line-height:1}.big5 span{font-size:12px;color:var(--fg2)}
+
+/* clients table */
+.tbl{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:12.8px}
+.tbl th{font-size:10.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--fg3);text-align:left;padding:0 10px 2px;white-space:nowrap}
+.tbl td{background:rgba(255,255,255,.025);padding:10px;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tbl td:first-child{border-left:1px solid var(--line);border-radius:11px 0 0 11px}.tbl td:last-child{border-right:1px solid var(--line);border-radius:0 11px 11px 0}
+.tbl tr.avg td{background:rgba(124,183,255,.06)}
+.tbl .who b{display:block;font-size:13px}.tbl .who span{font-size:11px;color:var(--fg3)}
+.cost{display:flex;align-items:center;gap:10px;min-width:190px}
+.cost b{font-size:15px;font-weight:900;width:44px;font-variant-numeric:tabular-nums}
+.bar{position:relative;flex:1;height:8px;border-radius:5px;background:rgba(255,255,255,.07)}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,#3a7d3e,#7dd87f)}
+.bar i.w{background:linear-gradient(90deg,#a86d00,#fbbf24)}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;opacity:.55;border-radius:2px}
+.trend svg{width:86px;height:26px;display:block}
+.pct{font-weight:800}
+
+/* weekly chart */
+.wk{display:flex;align-items:flex-end;gap:8px;height:170px;padding-top:18px}
+.wk div{flex:1;display:grid;justify-items:center;gap:6px;align-content:end;height:100%}
+.wk i{width:100%;max-width:40px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#7dd87f,#2f6a33);position:relative}
+.wk i em{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:800;color:var(--fg2);font-family:var(--mono)}
+.wk span{font-size:10.5px;color:var(--fg3);font-family:var(--mono)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:14px;border-top:1px solid var(--line)}
+.sum div{padding:10px 10px 0 0}.sum div+div{padding-left:12px;border-left:1px solid var(--line)}
+.sum b{display:block;font-size:22px;font-weight:900;letter-spacing:-.03em;color:var(--g)}.sum span{font-size:11.5px;color:var(--fg3)}
+
+.pes{display:grid;grid-template-columns:1fr 1fr;gap:0}.pe{padding:12px 12px 12px 0;border-top:1px solid var(--line)}.pe:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}.pe:nth-child(-n+2){border-top:0;padding-top:4px}.pe b{display:block;font-size:24px;font-weight:900;letter-spacing:-.03em;color:var(--g)}.pe span{font-size:11.5px;color:var(--fg3)}
+.draw{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.6s var(--ease) .2s forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.ctx{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.cx{border-radius:13px;padding:13px 14px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line)}.cx.best{box-shadow:inset 3px 0 0 #7dd87f,inset 0 0 0 1px var(--line)}.cx.hard{box-shadow:inset 3px 0 0 #fbbf24,inset 0 0 0 1px var(--line)}.cx .k{display:block;margin-bottom:4px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3)}.cx b{font-size:30px;font-weight:900;letter-spacing:-.04em;margin-right:6px}.cx.best b{color:#7dd87f}.cx.hard b{color:#fbbf24}.cx .u{font-size:12px;color:var(--fg3)}.cx p{font-size:12.3px;color:var(--fg2);margin-top:4px}.cx strong{color:#fff}
+.res3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.r3{border-radius:18px;padding:18px;position:relative;overflow:hidden;background:radial-gradient(120% 90% at 100% 0%,#243349 0%,#161d2b 50%,#0d121b 100%);box-shadow:inset 0 0 0 1px var(--line)}.r3 .k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}.r3 .who{font-size:13px;font-weight:700;margin-top:3px}.r3 .who span{color:var(--fg3);font-weight:600}.r3 b{display:block;font-size:52px;font-weight:900;letter-spacing:-.06em;line-height:1;margin:12px 0 2px}.r3 .u{font-size:12.5px;color:var(--fg2)}.r3 .rate{font-size:12.5px;color:var(--fg2);margin-top:8px}.r3 .rate strong{color:#fff;font-size:15px}.aim{position:relative;height:8px;border-radius:5px;background:linear-gradient(90deg,rgba(125,216,127,.25),rgba(251,191,36,.25) 70%,rgba(255,138,122,.25));margin:14px 0 4px}.aim i{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 3px #0d121b}.aim u{position:absolute;top:-5px;bottom:-5px;width:2px;background:#fff;opacity:.6}.aiml{display:flex;justify-content:space-between;font-size:10.5px;color:var(--fg3);font-family:var(--mono)}.r3 p{font-size:12.3px;color:var(--fg2);margin-top:10px}
+@media (max-width:720px){.ctx,.res3{grid-template-columns:1fr}.r3 b{font-size:44px}}
+.ads{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.adc{display:grid;gap:8px}
+.vid{position:relative;aspect-ratio:1/1;border-radius:13px;overflow:hidden;background:#000;box-shadow:inset 0 0 0 1px var(--line2)}
+.vid video,.vid img{width:100%;height:100%;object-fit:cover;display:block}
+.ads2 strong{color:#fff}
+.vid .tag{position:absolute;left:8px;top:8px;backdrop-filter:blur(8px);background:rgba(10,14,21,.7)}
+.adm{display:flex;align-items:baseline;gap:7px}.adm b{font-size:26px;font-weight:900;letter-spacing:-.04em;color:var(--gold)}.adm span{font-size:12px;color:var(--fg2)}
+.ads2{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--fg3);flex-wrap:wrap}
+.pes6{display:grid;grid-template-columns:repeat(6,1fr)}.pes6 .pe span{text-wrap:balance;display:block}.pes6 .pe{border-top:0;padding:4px 14px 2px;border-left:1px solid var(--line)}.pes6 .pe:first-child{border-left:0;padding-left:0}
+.g1 .stack{display:flex;flex-direction:column}.g1 .stack .grow{flex:1}
+.ev.oncall{background:linear-gradient(90deg,rgba(124,183,255,.14),rgba(255,255,255,.02) 75%);box-shadow:inset 0 0 0 1px rgba(124,183,255,.45)}
+.ev.oncall .ico{animation:ring 1.4s infinite}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(124,183,255,.5)}50%{box-shadow:0 0 0 6px rgba(124,183,255,0)}}
+.livepill{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);background:rgba(124,183,255,.14);padding:2px 6px;border-radius:999px;margin-left:6px;vertical-align:1px}
+@media (max-width:1000px){.pes6{grid-template-columns:repeat(3,1fr)}.pes6 .pe:nth-child(4){border-left:0;padding-left:0}.pes6 .pe:nth-child(n+4){padding-top:14px}}
+@media (max-width:720px){.pes6{grid-template-columns:1fr 1fr}.pes6 .pe{padding:10px 0 10px 12px!important;border-top:1px solid var(--line)}.pes6 .pe:nth-child(odd){border-left:0;padding-left:0!important}.pes6 .pe:nth-child(-n+2){border-top:0}.pes6 .pe:nth-child(n+3){border-top:1px solid var(--line)}.pes6 .pe:nth-child(even){border-left:1px solid var(--line)}}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 20px;border-radius:20px;
+  background:radial-gradient(80% 140% at 0% 0%,rgba(125,216,127,.16),transparent 55%),radial-gradient(60% 120% at 100% 0%,rgba(124,183,255,.12),transparent 60%),linear-gradient(180deg,#111826,#0c1119);
+  box-shadow:inset 0 0 0 1px var(--line2),0 20px 50px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.hdr::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(125,216,127,.6),transparent)}
+.hdr-l{display:flex;align-items:center;gap:14px;min-width:0}
+.mark{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#1b2433,#0e131c);box-shadow:inset 0 0 0 1px var(--line2),0 8px 22px rgba(0,164,98,.25)}.mark img{width:30px;height:30px}
+.eyebrow .wm{height:15px;width:auto;display:block}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--fg2);display:flex;gap:8px;align-items:center}
+.eyebrow em{font-style:normal;color:var(--g)}.eyebrow span{opacity:.4}
+.hdr h1{font-size:clamp(19px,2vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-top:3px}
+.hdr h1 em{font-style:normal;background:linear-gradient(90deg,#9be89d,#7cb7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hdr-r{display:flex;align-items:center;gap:14px}
+.when{display:grid;justify-items:end;line-height:1.15}.when .clock{font-size:22px;font-weight:700;letter-spacing:-.02em}.when span:last-child{font-size:11.5px;color:var(--fg3);font-weight:600}
+.seg2{display:inline-flex;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line2);border-radius:9px;padding:2px}
+.seg2 button{font-size:11.5px;font-weight:700;color:var(--fg2);padding:4px 10px;border-radius:7px}.seg2 button[aria-pressed=true]{background:rgba(125,216,127,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(125,216,127,.4)}
+.chsvg{width:100%;height:auto;display:block}
+.ctip{position:fixed;z-index:60;pointer-events:none;opacity:0;transition:opacity .12s;background:rgba(10,14,21,.96);box-shadow:inset 0 0 0 1px var(--line2),0 10px 30px rgba(0,0,0,.5);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.45;color:var(--fg2)}
+.ctip strong{color:#fff}.ctip span{color:var(--fg3);font-size:11px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sp{border-radius:14px;padding:12px 12px 6px;background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px var(--line)}
+.sph{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);display:flex;align-items:center;gap:6px}.sph i{width:8px;height:8px;border-radius:50%}
+.spn{display:flex;align-items:baseline;gap:7px;margin-top:4px}.spn b{font-size:28px;font-weight:900;letter-spacing:-.04em}.spn span{font-size:12px;color:var(--fg3)}
+.sps{font-size:11.5px;color:var(--fg2);margin:2px 0 6px}
+@media (max-width:720px){.split{grid-template-columns:1fr}.hdr{padding:14px}.hdr h1{font-size:18px}.mark{width:42px;height:42px}.mark img{width:24px;height:24px}.hdr-r{width:100%;justify-content:space-between}.when{justify-items:start}}
+.cstats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.cst{padding:12px 14px;border-radius:13px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line)}
+.cst-k{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg2);display:flex;align-items:center;gap:6px}.cst-k i{width:8px;height:8px;border-radius:50%}.cst-k span{color:var(--fg3);font-weight:700;letter-spacing:.04em;text-transform:none}
+.cst-v{display:flex;align-items:baseline;gap:7px;margin-top:4px;flex-wrap:wrap}.cst-v b{font-size:30px;font-weight:900;letter-spacing:-.04em;line-height:1}.cst-v b.ex{font-size:20px;color:var(--fg)}.cst-v span{font-size:11.5px;color:var(--fg3)}.cst-v em{font-style:normal;color:var(--fg3);font-size:16px}
+.cnote{font-size:11px;color:var(--fg3);margin-top:8px}
+@media (max-width:720px){.cstats{grid-template-columns:1fr}}
+.cstats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.c3{padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line)}
+.c3 span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3)}.c3 b{display:block;font-size:28px;font-weight:900;letter-spacing:-.04em;line-height:1.1;margin-top:3px}.c3 em{font-style:normal;font-size:11.5px;color:var(--fg3)}
+@media (max-width:720px){.cstats3{grid-template-columns:1fr 1fr 1fr;gap:6px}.c3{padding:9px}.c3 b{font-size:20px}.c3 em{display:none}}
+.spend .big{display:block;font-size:44px;font-weight:900;letter-spacing:-.05em;line-height:1;background:linear-gradient(90deg,#9be89d,#7cb7ff);-webkit-background-clip:text;background-clip:text;color:transparent}.spend .u{font-size:12px;color:var(--fg2)}
+.heads{margin-top:14px;display:grid;gap:7px}.heads .bt{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+.hl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;border-radius:11px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line)}
+.hl q{font-size:13px;font-weight:700;color:#fff;quotes:"\201C" "\201D"}.hl span{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:11.5px;color:var(--fg3)}.hl i{font-style:normal}.hl b{color:var(--gold);font-size:14px}
+@media (max-width:720px){.hl{flex-direction:column;align-items:flex-start;gap:5px}}
+.sp4{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;border-top:1px solid var(--line)}.sp4 div{padding-top:10px}.sp4 div+div{padding-left:10px;border-left:1px solid var(--line)}.sp4 b{display:block;font-size:19px;font-weight:900;letter-spacing:-.03em}.sp4 span{font-size:11px;color:var(--fg3)}
+.sp3{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border-top:1px solid var(--line)}.sp3 div{padding-top:10px}.sp3 div+div{padding-left:12px;border-left:1px solid var(--line)}.sp3 b{display:block;font-size:20px;font-weight:900;letter-spacing:-.03em}.sp3 span{font-size:11.5px;color:var(--fg3)}
+.g1>.card{display:flex;flex-direction:column}.g1 .feed{flex:1 1 0;height:0;min-height:470px}.g1 .mapwrap{flex:1 1 0;height:0;min-height:470px}
+@media (max-width:720px){.g1 .feed{min-height:0;height:400px;flex:none}.g1 .mapwrap{min-height:0;flex:none}}
+.nows{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+.nowc{padding:12px 14px;border-radius:13px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 10%,transparent),rgba(255,255,255,.02) 60%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent)}
+.nk{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg2);display:flex;align-items:center;gap:7px}.nk em{font-style:normal;color:var(--fg3);letter-spacing:.04em;text-transform:none;font-weight:700}
+.pd{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 var(--c);animation:pd 2s infinite}@keyframes pd{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.nv{display:flex;align-items:baseline;gap:8px;margin-top:4px}.nv b{font-size:32px;font-weight:900;letter-spacing:-.045em;color:var(--c);line-height:1}.nv span{font-size:12px;color:var(--fg3)}
+.nm{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:11.5px;color:var(--fg3)}.nm .pill{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);padding:2px 8px;border-radius:999px}
+@media (max-width:720px){.nows{grid-template-columns:1fr}}
+aside.drawer{width:min(1000px,100%)}
+.ptbl{overflow-x:auto;margin-top:6px}
+.ptbl table{width:100%;border-collapse:collapse;font-size:12px;min-width:760px}
+.ptbl th{text-align:left;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);padding:8px 10px;border-bottom:1px solid var(--line2);position:sticky;top:0;background:#0b1018}
+.ptbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--fg2);line-height:1.4}
+.ptbl td:first-child b{display:block;color:#fff;font-size:12.5px}.ptbl td:first-child span{font-size:11px;color:var(--fg3)}
+.ptbl td span{display:block;font-size:11px;color:var(--fg3);margin-top:3px}.ptbl td.lv1 span{color:var(--g)}.ptbl td.lv1 b{display:block;color:#fff}.ptbl td.lv1{color:#fff;background:rgba(125,216,127,.07);box-shadow:inset 2px 0 0 var(--g)}
+.ptbl td.td b{display:block;color:var(--g)}.ptbl b.pre{color:var(--gold);font-weight:700}.ptbl td.td .ok{display:inline-block;margin-top:3px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g);background:rgba(125,216,127,.12);padding:2px 7px;border-radius:999px}
+.ptbl td.td em{display:block;font-style:normal;font-size:11px;color:var(--gold);margin-top:4px}
+.prules{margin-top:16px;font-size:12px;color:var(--fg2)}.prules b{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}.prules ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+body:not(.presets) .pre-c{display:none!important}body.presets .nrm{display:none!important}
+.pbadge{display:inline-block;font-size:9.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#1a1204;background:var(--gold);padding:2px 7px;border-radius:999px;margin-bottom:6px}
+.r3 .pbadge,.kpi .pbadge,.card>.pbadge{position:absolute;top:10px;right:10px;margin:0}
+.pb-abs{position:absolute;right:8px;top:8px}.pbline{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:11.5px;color:var(--fg3)}.pbline .pbadge{margin:0}
+.srcs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.src{padding:13px}.src .k{font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--g)}
+.src b{display:block;font-size:13px;margin:3px 0 2px}.src p{font-size:11.5px;color:var(--fg3)}
+.foot{font-size:11.5px;color:var(--fg3);line-height:1.6}
+
+/* quiet mode */
+.quietbar{display:none;align-items:center;gap:12px;background:rgba(185,156,255,.08);box-shadow:inset 0 0 0 1px rgba(185,156,255,.3);border-radius:12px;padding:10px 14px;font-size:12.5px;color:#e3d8ff}
+body.quiet .quietbar{display:flex}
+
+/* staff drawer */
+.drawer{position:fixed;top:34px;right:0;bottom:0;width:min(420px,100%);background:#0b1018;border-left:1px solid var(--line2);z-index:40;transform:translateX(102%);transition:transform .45s var(--ease);overflow:auto;padding:18px}
+body.staff .drawer{transform:none;box-shadow:-30px 0 60px rgba(0,0,0,.5)}
+.drawer h3{font-size:15px;font-weight:800;margin-bottom:4px}.drawer>p{font-size:12px;color:var(--fg3);margin-bottom:14px}
+.rule{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.rule .ok{width:20px;height:20px;border-radius:6px;background:rgba(125,216,127,.15);color:var(--g);display:grid;place-items:center;font-size:12px;font-weight:900}
+.rule b{font-size:12.8px;display:block}.rule p{font-size:11.8px;color:var(--fg2)}.rule em{font-style:normal;color:var(--gold);font-size:11.5px;font-weight:700;display:block;margin-top:3px}
+
+/* mobile tab bar */
+.tabbar{display:none}
+
+@media (max-width:1280px){.kpi b{font-size:26px}.g1{grid-template-columns:1fr 1fr}.g1 .stack{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.g1 .stack{grid-template-columns:1fr}}
+@media (max-width:980px){.app{grid-template-columns:1fr}.side{display:none}.g2{grid-template-columns:1fr}.srcs{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){
+  body{font-size:13px}
+  .main{padding:12px 12px 40px;gap:12px}
+  .top h1{font-size:17px}.top .sub{display:none}.top .right{margin-left:0;width:100%;justify-content:space-between}
+  .top .chip.hide-m{display:none}
+  .kpis{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -12px;padding:2px 12px 6px;scrollbar-width:none}
+  .kpis::-webkit-scrollbar{display:none}
+  .kpi{flex:0 0 44%;scroll-snap-align:start}.kpi.hero{flex-basis:62%}
+  .g1{grid-template-columns:1fr}.g1 .stack{grid-template-columns:1fr}
+  .mapwrap{height:auto}.mapwrap svg{height:340px}.feed{height:400px}
+  .c-feed{order:-1}.mapstat{position:static;margin-top:6px}.mapstat b{font-size:18px}
+  .tbl thead{display:none}.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:6px 10px}
+  .tbl tr.avg{background:rgba(124,183,255,.07)}
+  .tbl td{background:none!important;border:0!important;padding:0;border-radius:0!important;white-space:normal}
+  .tbl td.c-who{grid-column:1/2}.tbl td.c-trend{grid-column:2/3;grid-row:1/3;align-self:center}
+  .tbl td.c-cost{grid-column:1/-1}.tbl td.c-m{display:none}
+  .tbl td.c-stat{font-size:11.5px;color:var(--fg3)}
+  .tbl td.c-stat::before{content:attr(data-l) " ";color:var(--fg3)}
+  .tbl td.c-stat{display:inline}
+  .tbl tr .stats{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap}
+  .tbl tr .stats td{width:auto}
+  .mock{position:static}
+  .srcs{grid-template-columns:1fr}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(10,14,21,.94);backdrop-filter:blur(14px);
+    border-top:1px solid var(--line2);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+  .tabbar a{display:grid;justify-items:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--fg3);text-decoration:none}
+  .tabbar a svg{width:20px;height:20px}.tabbar a.on{color:var(--g)}
+  .drawer{top:auto;height:82vh;width:100%;border-left:0;border-top:1px solid var(--line2);border-radius:18px 18px 0 0;transform:translateY(102%)}
+  .mock{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="mock">
+  <a href="index.html" style="color:#fff;background:rgba(255,255,255,.12);border-radius:7px;padding:4px 10px;text-decoration:none;font-weight:700">← Inside</a>
+  <span>Mock-up round 28 · today&#39;s real events up to 13:58 (a snapshot: the live page streams them as they happen)</span>
+  <span class="grp">Speed
+    <button data-s="1" aria-pressed="true">Real</button><button data-s="5" aria-pressed="false">5x</button><button data-s="20" aria-pressed="false">20x</button>
+  </span>
+  <span class="grp"><button id="b-quiet" aria-pressed="false">Show 8pm (quiet hours)</button><button id="b-pre" aria-pressed="false">Show preset cards</button><button id="b-staff" aria-pressed="false">Show parameters</button></span>
+</div>
+
+<div class="app">
+
+  <main class="main" id="top">
+    <header class="hdr">
+      <div class="hdr-l">
+        <div class="mark"><img src="img/ih-icon-white.svg" alt="InstallrHub"></div>
+        <div>
+          <div class="eyebrow"><img class="wm" src="img/ih-wordmark-white.svg" alt="InstallrHub"><span>·</span>Live operations</div>
+          <h1>Our booking team, <em>working for installers</em> right now</h1>
+        </div>
+      </div>
+      <div class="hdr-r">
+        <span class="live" id="live"><span class="dot"></span><span id="live-t">Live</span></span>
+        <div class="when"><span class="clock" id="clock">13:58:32</span><span id="day-chip">Monday 30 Nov · UK</span></div>
+      </div>
+    </header>
+
+    <div class="quietbar"><b>Our team is off the phones.</b> Back at 9:00 tomorrow. Showing today's activity with its real times. Texts and enquiries still arrive overnight and are answered first thing.</div>
+
+    <section id="results">
+      <div class="ch"><h2>Live client results</h2><span class="hint">last 30 days · settled clients only · names hidden · checked 06:00 this morning</span></div>
+      <div class="res3">
+        <div class="r3 nrm"><span class="k" style="color:#7dd87f">Best client</span><div class="who">Heat pump installer <span>· month 3</span></div><b style="color:#7dd87f">£61</b><span class="u">per booked survey</span><div class="aim"><u style="left:46.9%"></u><i style="left:19.1%;background:#7dd87f"></i></div><div class="aiml"><span>£0</span><span>£150 aim</span><span>£320+</span></div><div class="rate"><strong>18%</strong> of enquiries booked</div><p>What&#39;s working: offers finance and well past the first month.</p></div>
+        <div class="r3 pre-c"><span class="pbadge">Preset</span><span class="k" style="color:#7dd87f">Best client this quarter</span><div class="who">Heat pump installer</div><b style="color:#7dd87f">£61</b><span class="u">per booked survey</span><div class="aim"><u style="left:46.9%"></u><i style="left:19.1%;background:#7dd87f"></i></div><div class="aiml"><span>£0</span><span>£150 aim</span><span>£320+</span></div><p>Our strongest result this quarter.</p></div>
+        <div class="r3 nrm"><span class="k" style="color:#7cb7ff">Average</span><div class="who">Our settled clients</div><b>£94</b><span class="u">per booked survey</span><div class="aim"><u style="left:46.9%"></u><i style="left:29.4%;background:#7cb7ff"></i></div><div class="aiml"><span>£0</span><span>£150 aim</span><span>£320+</span></div><div class="rate"><strong>25%</strong> of enquiries booked</div><p>£56 under our £150 aim, the cost we aim for once a campaign has settled in.</p></div>
+        <div class="r3 pre-c"><span class="pbadge">Preset</span><span class="k" style="color:#7cb7ff">Typical client by week 8</span><div class="who">Once the ads have learned</div><b>~£114</b><span class="u">per booked survey</span><div class="aim"><u style="left:46.9%"></u><i style="left:35.6%;background:#7cb7ff"></i></div><div class="aiml"><span>£0</span><span>£150 aim</span><span>£320+</span></div><p>Under our £150 aim by week 8 of ads.</p></div>
+        <div class="r3 nrm"><span class="k" style="color:#fbbf24">Hardest client</span><div class="who">Solar installer <span>· month 2</span></div><b style="color:#fbbf24">£152</b><span class="u">per booked survey</span><div class="aim"><u style="left:46.9%"></u><i style="left:47.5%;background:#fbbf24"></i></div><div class="aiml"><span>£0</span><span>£150 aim</span><span>£320+</span></div><div class="rate"><strong>30%</strong> of enquiries booked</div><p>Still in the learning phase.</p></div>
+        <div class="r3 pre-c"><span class="pbadge">Preset</span><span class="k" style="color:#fbbf24">In the learning phase</span><div class="who">First 6 weeks of ads</div><b style="color:#fbbf24">~£144</b><span class="u">per booked survey</span><div class="aim"><u style="left:46.9%"></u><i style="left:45.0%;background:#fbbf24"></i></div><div class="aiml"><span>£0</span><span>£150 aim</span><span>£320+</span></div><p>Costs are highest while the ads learn, then come down.</p></div>
+      </div>
+    </section>
+
+    <section class="kpis" id="kpis">
+      <div class="card kpi nrm" id="k-calls" style="color:var(--blue)"><div class="l"><i style="background:var(--blue)"></i>Calls made</div><b>0</b><small id="k-talk">0 min on the phone</small></div>
+      <div class="card kpi pre-c" style="color:var(--blue)"><span class="pbadge">Preset</span><div class="l"><i style="background:var(--blue)"></i>Calls a week</div><b>1,400+</b><small>on average</small></div>
+      <div class="card kpi nrm" id="k-spoke" style="color:var(--blue)"><div class="l"><i style="background:var(--blue)"></i>Homeowners spoken to</div><b>0</b><small>calls over 20 seconds</small></div>
+      <div class="card kpi pre-c" style="color:var(--blue)"><span class="pbadge">Preset</span><div class="l"><i style="background:var(--blue)"></i>Spoken to a week</div><b>480+</b><small>homeowners</small></div>
+      <div class="card kpi nrm" id="k-texts" style="color:#dfe6f0"><div class="l"><i style="background:#dfe6f0"></i>Survey reminders sent</div><b>0</b><small>today</small></div>
+      <div class="card kpi pre-c" style="color:#dfe6f0"><span class="pbadge">Preset</span><div class="l"><i style="background:#dfe6f0"></i>Reminders a week</div><b>180+</b><small>confirmations and survey reminders</small></div>
+      <div class="card kpi nrm" id="k-replies" style="color:var(--g)"><div class="l"><i style="background:var(--g)"></i>Time on the phone</div><b>0m</b><small>with homeowners today</small></div>
+      <div class="card kpi pre-c" style="color:var(--g)"><span class="pbadge">Preset</span><div class="l"><i style="background:var(--g)"></i>On the phone</div><b>20+ hrs</b><small>a week with homeowners</small></div>
+      <div class="card kpi nrm" id="k-cb" style="color:var(--violet)"><div class="l"><i style="background:var(--violet)"></i>Callbacks today</div><b>100%</b><small>called back on time</small></div>
+      <div class="card kpi pre-c" style="color:var(--violet)"><span class="pbadge">Preset</span><div class="l"><i style="background:var(--violet)"></i>Contacted in 24 hours</div><b>9 in 10</b><small>enquiries</small></div>
+    </section>
+
+    <section class="g1" id="activity">
+      <div class="card c-map">
+        <div class="ch"><h2>Across the UK</h2><span class="hint">Our team is working across the UK right now</span></div>
+        <div class="mapwrap" id="mapwrap">
+          <svg id="map" viewBox="0 0 300 525" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="busy" id="busy"></div>
+          <div class="mapstat"><b class="num" id="areas-today">0</b><span id="areas-l">postcode areas active today</span></div>
+        </div>
+        <div class="legend"><span><i style="background:var(--blue)"></i>Call</span><span><i style="background:#dfe6f0"></i>Text</span><span><i style="background:var(--g)"></i>Reply or enquiry</span><span><i style="background:var(--violet)"></i>Callback</span><span><i style="background:var(--gold)"></i>Survey booked</span><span><i style="background:#ff6fb5"></i>Ad activity</span></div>
+      </div>
+
+      <div class="card c-feed">
+        <div class="ch"><h2>Activity</h2><span class="hint">newest first · UK time</span><span class="r tag ok" id="feed-state">Streaming</span></div>
+        <ul class="feed" id="feed"></ul>
+      </div>
+
+      <div class="stack">
+        <div class="card speed nrm">
+          <div class="ch"><h2>Speed to lead</h2><span class="hint">last 30 days</span></div>
+          <div class="ring">
+            <svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="16" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/><circle cx="21" cy="21" r="16" fill="none" stroke="#7dd87f" stroke-width="5" stroke-linecap="round" stroke-dasharray="79.4 100.5" transform="rotate(-90 21 21)"/><text x="21" y="24.5" text-anchor="middle" font-size="6.4" font-weight="900" fill="#fff">4 in 5</text></svg>
+            <div><b>6 sec</b><p>Our typical speed to lead: the time from a homeowner&#39;s enquiry to our first call. 4 in 5 are called within the minute, evenings and weekends included.</p></div>
+          </div>
+        </div>
+        <div class="card speed pre-c"><span class="pbadge">Preset</span>
+          <div class="ch"><h2>Speed to lead</h2><span class="hint">last 90 days</span></div>
+          <div class="ring">
+            <svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="16" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/><circle cx="21" cy="21" r="16" fill="none" stroke="#7dd87f" stroke-width="5" stroke-linecap="round" stroke-dasharray="83.4 100.5" transform="rotate(-90 21 21)"/><text x="21" y="24.5" text-anchor="middle" font-size="6.4" font-weight="900" fill="#fff">8 in 10</text></svg>
+            <div><b>5 min</b><p>8 in 10 enquiries are called within 5 minutes, evenings and weekends included.</p></div>
+          </div>
+        </div>
+        <div class="card nrm">
+          <div class="ch"><h2>Latest booking</h2><span class="hint">step by step</span></div>
+          <div class="big5"><b>4 sec</b><span>from enquiry to our call</span></div>
+          <div class="story">
+            <div class="step"><span class="t">12:10:51</span><span class="rl"><i></i></span><div><b>Solar enquiry, Swansea</b><p>From one of our client&#39;s ads</p></div></div>
+            <div class="step"><span class="t">12:10:55</span><span class="rl"><i></i></span><div><b>Called 4 seconds later</b><p>Booked on that first call</p></div></div>
+            <div class="step gold"><span class="t">12:19:44</span><span class="rl"><i></i></span><div><b>Survey booked</b><p>Into the installer&#39;s diary</p></div></div>
+            <div class="step"><span class="t">12:19:49</span><span class="rl"><i></i></span><div><b>Homeowner and installer texted</b><p>Then reminders the day before and on the day</p></div></div>
+          </div>
+        </div>
+        <div class="card pre-c"><span class="pbadge">Preset</span>
+          <div class="ch"><h2>Fastest booking this week</h2><span class="hint">step by step</span></div>
+          <div class="big5"><b>4 sec</b><span>from enquiry to our call</span></div>
+          <div class="story">
+            <div class="step"><span class="t">Fri 11:24</span><span class="rl"><i></i></span><div><b>Solar enquiry, Shrewsbury</b><p>From one of our client&#39;s ads</p></div></div>
+            <div class="step"><span class="t">11:24:15</span><span class="rl"><i></i></span><div><b>Called 4 seconds later</b><p>Booked on that first call</p></div></div>
+            <div class="step gold"><span class="t">11:29:26</span><span class="rl"><i></i></span><div><b>Survey booked</b><p>Into the installer&#39;s diary</p></div></div>
+            <div class="step"><span class="t">11:29:30</span><span class="rl"><i></i></span><div><b>Homeowner and installer texted</b><p>Then reminders the day before and on the day</p></div></div>
+          </div>
+        </div>
+        <div class="card spend">
+          <div class="ch"><h2><span class="nrm">Ad spend this quarter</span><span class="pre-c">Ad spend last quarter</span></h2></div>
+          <b class="big">£45k</b>
+          <div class="pre-c pbline"><span class="pbadge">Preset</span><span>Jul to Sep, across every account we run</span></div><div class="sp4 nrm" style="grid-template-columns:1fr 1fr"><div><b>1,616</b><span>enquiries</span></div><div><b>384</b><span>surveys booked</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="g2" id="weeks">
+      <div class="card">
+        <div class="ch"><h2><span class="nrm">Our best and hardest installer, right now</span><span class="pre-c">How a typical client&#39;s cost comes down</span></h2><span class="hint">cost per booked survey · names hidden · updated 06:00 today</span><span class="r live nrm" style="font-size:10px;padding:3px 9px"><span class="dot"></span>Live</span></div>
+        <div class="cum nrm" id="cum"></div>
+        <div class="pre-c"><span class="pbadge">Preset</span><div class="cum" id="cum2"></div></div>
+      </div>
+      <div class="card">
+        <div class="ch"><h2>Top ads</h2><span class="hint">best booking rate per trade, last 4 weeks or this quarter</span></div>
+        <div class="ads">
+          <div class="adc"><div class="vid"><video src="live/ad-hp11.mp4" poster="live/ad-hp3-poster.jpg" muted loop playsinline autoplay preload="auto"></video><span class="tag hp">Heat pumps</span></div>
+            <div class="adm"><b>60%</b><span>of enquiries booked a survey</span></div><div class="ads2"><span><strong>£50</strong> average cost per booked survey</span><span>This quarter · video</span></div></div>
+          <div class="adc"><div class="vid"><img src="live/ad-sol2.png" alt="Solar and battery starter pack ad"><span class="tag sol">Solar</span></div>
+            <div class="adm"><b>44%</b><span>of enquiries booked a survey</span></div><div class="ads2"><span><strong>£106</strong> average cost per booked survey</span><span>Last 4 weeks · image</span></div></div>
+        </div>
+        <div class="heads">
+          <span class="bt">Top headlines</span>
+          <div class="hl"><q>Why are so many homeowners replacing their gas boilers?</q><span><i class="tag hp">Heat pumps</i><b>50%</b> booked</span></div>
+          <div class="hl"><q>The Solar + Battery Starter Pack</q><span><i class="tag sol">Solar</i><b>44%</b> booked</span></div>
+          <div class="hl"><q>Major update: grant updated from £7,500 to £9,000 for UK homeowners!</q><span><i class="tag hp">Heat pumps</i><b>33%</b> booked</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="perenq">
+        <div class="ch"><h2>For every enquiry</h2><span class="hint"><span class="nrm">last 30 days</span><span class="pre-c">last 90 days</span></span><span class="pre-c" style="margin-left:6px"><span class="pbadge">Preset</span></span></div>
+        <div class="pes6 pre-c"><div class="pe"><b>2 in 3</b><span>surveys booked the day they enquire</span></div><div class="pe"><b>3 calls</b><span>on average to book a survey</span></div><div class="pe"><b>8 in 10</b><span>homeowners reached by our team</span></div><div class="pe"><b>36 sec</b><span>to text anyone who misses our call</span></div><div class="pe"><b>1 in 2</b><span>calls over a minute end in a booking</span></div><div class="pe"><b style="color:var(--gold)">37%</b><span>call to survey booking rate</span></div></div>
+        <div class="pes6 nrm"><div class="pe"><b>7 in 10</b><span>surveys booked the day they enquire</span></div><div class="pe"><b>3 calls</b><span>on average to book a survey</span></div><div class="pe"><b>8 in 10</b><span>homeowners reached by our team</span></div><div class="pe"><b>36 sec</b><span>to text anyone who misses our call</span></div><div class="pe"><b>1 in 2</b><span>calls over a minute end in a booking</span></div><div class="pe"><b style="color:var(--gold)">35%</b><span>call to survey booking rate</span></div></div>
+    </section>
+
+    <section id="how">
+      <div class="ch"><h2>How we count</h2><span class="hint">nothing on this page is typed in by hand</span></div>
+      <div class="srcs">
+        <div class="card src"><span class="k">Calls</span><b>Our phone system</b><p>Logged by the phone line itself with start time and length. "Spoken to" means over 20 seconds.</p></div>
+        <div class="card src"><span class="k">Texts</span><b>Our text system</b><p>Logged when the network takes the message, never when it's written.</p></div>
+        <div class="card src"><span class="k">Enquiries</span><b>Ad and website forms</b><p>Saved the moment the form is sent, with its own ID and arrival time.</p></div>
+        <div class="card src"><span class="k">Bookings</span><b>The installer's diary</b><p>Counts once a survey has a date and time in the installer's diary.</p></div>
+      </div>
+      <p class="foot" style="margin-top:12px">We show postcode area and trade only: never a homeowner's name, number, address or the words of a message. Client names are hidden unless the client has agreed.</p>
+    </section>
+  </main>
+</div>
+
+
+<aside class="drawer" aria-label="Parameters">
+  <h3>Parameters</h3>
+  <p>Every card has one line. If it drops under at any point, it swaps to a preset card. Today at 13:58, every card is strong.</p>
+  <div class="ptbl"><table>
+    <thead><tr><th>Card</th><th>Shows</th><th>Swaps out when</th><th>Swaps to (preset)</th><th>Today</th></tr></thead>
+    <tbody><tr><td><b>Best client</b></td><td class="lv1"><b>Cheapest settled client, 30 days</b></td><td>£100 or more a booked survey</td><td><b class="pre">Best client this quarter: £61 a booked survey</b></td><td class="td"><b>£61 (strong)</b></td></tr><tr><td><b>Average</b></td><td class="lv1"><b>Settled clients&#x27; average, 30 days</b></td><td>£120 or more</td><td><b class="pre">Typical client by week 8: ~£114 a booked survey</b></td><td class="td"><b>£94 (strong)</b></td></tr><tr><td><b>Hardest client</b></td><td class="lv1"><b>Dearest settled client, still learning</b></td><td>Over £160, or past month 2</td><td><b class="pre">Learning phase: ~£144 in the first 6 weeks, coming down after</b></td><td class="td"><b>£152, month 2 (strong)</b></td></tr><tr><td><b>Calls made</b></td><td class="lv1"><b>Calls today</b></td><td>Under 70% of the same time last week</td><td><b class="pre">1,400+ calls a week</b></td><td class="td"><b>432, 122% (strong)</b></td></tr><tr><td><b>Homeowners spoken to</b></td><td class="lv1"><b>Spoken to today</b></td><td>Under 70% of the same time last week</td><td><b class="pre">480+ homeowners spoken to a week</b></td><td class="td"><b>113, 113% (strong)</b></td></tr><tr><td><b>Survey reminders sent</b></td><td class="lv1"><b>Reminders sent today</b></td><td>Under 70% of the same time last week</td><td><b class="pre">180+ reminders a week</b></td><td class="td"><b>37, 168% (strong)</b></td></tr><tr><td><b>Time on the phone</b></td><td class="lv1"><b>Hours on the phone today</b></td><td>Under 70% of the same time last week</td><td><b class="pre">20+ hours a week on the phone with homeowners</b></td><td class="td"><b>3h 15m, 83% (strong)</b></td></tr><tr><td><b>Callbacks today</b></td><td class="lv1"><b>% called back on time today</b></td><td>Under 95%</td><td><b class="pre">9 in 10 enquiries contacted within 24 hours</b></td><td class="td"><b>100% (strong)</b></td></tr><tr><td><b>Speed to lead</b></td><td class="lv1"><b>Typical first call + share within a minute, 30 days</b></td><td>Typical over 5 minutes, or under 75% within a minute</td><td><b class="pre">8 in 10 enquiries called within 5 minutes</b></td><td class="td"><b>6 sec, 79% (strong)</b></td></tr><tr><td><b>Latest booking</b></td><td class="lv1"><b>Latest booking today with first call within 5 minutes (quickest wins if several in the last hour)</b></td><td>No booking today passes</td><td><b class="pre">This week&#x27;s fastest booking</b></td><td class="td"><b>Swansea, 4 sec (strong)</b></td></tr><tr><td><b>Ad spend this quarter</b></td><td class="lv1"><b>Quarter&#x27;s ad spend managed</b></td><td>Under £30k (early in a quarter)</td><td><b class="pre">Last quarter&#x27;s ad spend managed</b></td><td class="td"><b>£45k (strong)</b></td></tr><tr><td><b>Best and hardest installer</b></td><td class="lv1"><b>Both journeys with expected paths</b></td><td>Hardest&#x27;s expected path isn&#x27;t lower than today</td><td><b class="pre">Typical client: ~£144 first 6 weeks, ~£114 by week 8, ~£85 by week 16</b></td><td class="td"><b>Strong</b></td></tr><tr><td><b>Top ads</b></td><td class="lv1"><b>Best booking rate per trade, the better of last 4 weeks and this quarter, 5+ surveys</b></td><td>Under 30%</td><td><b class="pre">The other trade&#39;s next best ad</b></td><td class="td"><b>50% and 44% (strong)</b></td></tr><tr><td><b>Top headlines</b></td><td class="lv1"><b>Best booking rates, the better of last 4 weeks and this quarter, 5+ surveys</b></td><td>Under 30%</td><td><b class="pre">Show fewer (at least 1)</b></td><td class="td"><b>3 shown (strong)</b></td></tr><tr><td><b>For every enquiry</b></td><td class="lv1"><b>Six figures, 30 days</b></td><td>Any one figure under its line</td><td><b class="pre">The same six figures from the last 90 days</b></td><td class="td"><b>All strong</b></td></tr></tbody>
+  </table></div>
+  <div class="prules"><b>Never swaps</b><ul><li>Live badge: Live in working hours, Out of hours otherwise.</li><li>Across the UK map, busiest areas, survey pins and ad activity.</li><li>The activity feed.</li></ul></div>
+  <div class="prules"><b>Always</b><ul><li>Each card has one line. If it drops under at any point in the day, the card swaps to its preset. Nothing hides and nothing chains.</li><li>Presets are set once a month from 90-day figures, and only used if they&#x27;re strong. They&#x27;re the same every day until the next monthly check.</li><li>A preset never repeats something already on the page.</li><li>Client names never shown; spend never shown for one client.</li><li>Pause switch: freezes the whole page on its last good copy.</li></ul></div>
+</aside>
+
+<script>
+window.RAW=`09:00:00|cb||HD|S;09:00:00|cb||CV|S;09:00:00|cb||DL|S;09:00:07|mc||B|S;09:00:07|r24||WA|S;09:00:08|r24||PO|S;09:00:09|r24||DL|S;09:00:15|e||RH|H;09:00:20|c|18|RH|H;09:01:01|r||WA|S;09:01:31|c|44|CV|S;09:03:42|c|41|CR|S;09:04:29|cr||CR|S;09:04:49|cr||LU|H;09:05:05|cr||GU|H;09:05:28|c|233|WA|S;09:08:24|fu||WA|S;09:09:05|r||SO|H;09:10:18|c|23|PO|H;09:11:08|c|41|DA|H;09:11:58|cr||DA|H;09:12:09|c|45|CM|H;09:14:13|c|241|SO|H;09:17:29|c|17||H;09:17:48|e|||H;09:18:26|c|77|CM|H;09:20:41|x||CM|H;09:21:18|n||NP|S;09:22:07|c|2|CF|S;09:22:37|c|5|OX|S;09:23:18|n||GL|S;09:24:02|mc||GL|S;09:24:13|n||BS|S;09:24:43|mc||BS|S;09:25:02|c|40|GL|S;09:25:50|mc||GL|S;09:26:03|c|2|NP|S;09:26:35|c|1|BS|S;09:26:58|mc||BS|S;09:27:06|c|2|CF|S;09:27:36|mc||CF|S;09:27:46|c|1|CF|S;09:28:12|mc||CF|S;09:28:24|c|1|SA|H;09:28:51|mc||SA|H;09:29:02|n||NP|S;09:29:40|mc||NP|S;09:29:50|c|2|CF|S;09:29:59|mc||CF|S;09:30:27|c|3|IP|H;09:30:51|cr||IP|H;09:31:03|c|2|BB|H;09:31:21|cr||BB|H;09:31:59|c|2|DL|S;09:32:26|mc||DL|S;09:32:54|c|5|HD|S;09:33:37|cr||SO|H;09:33:48|c|120|IP|H;09:36:04|rs||IP|H;09:36:26|c|19|GL|H;09:36:58|c|1|PO|S;09:37:24|cr||PO|S;09:37:41|c|17|DY|S;09:38:13|c|18|PR|H;09:39:05|c|16|DL|S;09:39:42|c|33|NE|S;09:40:51|c|54|FY|H;09:42:17|rs||FY|H;09:42:39|c|23|HU|S;09:43:18|c|17|CT|S;09:43:56|c|2|DN|S;09:44:20|cr||DN|S;09:44:41|cr||DT|S;09:44:56|c|4|WF|S;09:45:35|cr||WF|S;09:46:15|c|2|SK|H;09:47:02|c|3|CF|H;09:48:20|c|2|RH|H;09:49:47|ar|||;09:50:19|ar|||;09:50:47|r||PO|S;09:51:43|n||GU|H;09:52:06|c|6|CF|H;09:52:25|mc||GU|H;09:52:35|c|21|CF|H;09:53:18|fu||CF|H;09:54:58|c|17|BN|H;09:56:05|c|2|IP|H;09:56:37|c|29|OL|H;09:57:35|e||ME|H;09:57:39|c|53|ME|H;09:58:50|c|15|ME|H;09:59:14|mc||ME|H;09:59:28|c|37|SP|H;10:00:00|cb||IP|H;10:00:00|cb||SP|H;10:00:15|mc||SP|H;10:00:26|c|3|SA|S;10:01:01|rd||CH|H;10:01:02|rd||S|S;10:01:41|c|58|SE|H;10:03:29|c|2|WA|;10:04:03|c|3|S|H;10:04:16|c|43|SA|H;10:05:38|c|43|NG|H;10:06:58|ar|||;10:07:26|e||RM|H;10:07:38|c|44|RM|H;10:09:55|c|2|CW|H;10:11:49|c|2|WA|S;10:12:21|n||PE|HS;10:12:58|ar|||;10:13:10|e||DN|H;10:13:24|c|2|LS|S;10:14:07|c|5|DN|H;10:14:48|c|5|TR|H;10:15:00|cb||RH|H;10:15:07|n||PE|HS;10:15:28|c|13|TR|H;10:15:52|c|9|PO|H;10:16:11|c|2|NE|S;10:16:50|c|6|GU|H;10:17:07|c|89|GU|H;10:17:34|e||SL|H;10:17:41|c|471|SL|H;10:19:23|c|2|PE|H;10:19:37|r||BB|H;10:20:01|c|3|BN|H;10:20:45|ar||BB|H;10:20:57|c|77|HD|H;10:22:24|c|563|M|H;10:25:40|e||M|H;10:27:46|n||DE|H;10:27:58|c|4|WA|S;10:28:32|mc||TR|H;10:28:34|n||DE|H;10:28:57|c|2|RH|H;10:29:27|mc||RH|H;10:30:08|b||M|H;10:30:49|c|3|HX|H;10:32:12|c|61|LE|H;10:35:20|c|3|S|S;10:35:40|bc||M|H;10:35:45|it||M|H;10:35:58|c|272|NP|H;10:36:01|n||NP|S;10:37:15|c|30|RH|S;10:38:43|c|5|LS|H;10:39:05|n||OL|H;10:39:30|e||EN|S;10:39:44|c|49|EN|S;10:41:06|c|2|DE|H;10:41:42|c|27|WA|S;10:42:12|c|2|LL|H;10:42:55|c|4|YO|S;10:43:50|c|91|YO|S;10:44:28|c|4|CA|H;10:45:11|c|7|DA|H;10:45:51|c|5|CV|S;10:46:06|c|2|SK|H;10:46:31|c|4|PO|S;10:46:35|c|26|TS|S;10:47:01|n||DE|H;10:47:24|n||NP|H;10:47:30|c|3|M|S;10:47:32|c|6|DE|H;10:47:48|c|4|GL|H;10:48:05|c|1|TR|S;10:48:05|c|2|BN|H;10:48:36|c|5|SP|H;10:48:47|c|2|WS|S;10:49:08|c|2|WN|H;10:49:43|c|2|BA|H;10:49:55|n||CO|H;10:50:57|c|47|NE|S;10:52:31|c|5|CO|H;10:52:38|c|80|DL|S;10:54:26|c|38|CM|H;10:55:14|c|4|GU|H;10:55:17|c|4|LN|S;10:55:42|c|2|DL|S;10:55:50|mc||LN|S;10:56:02|c|4|WF|S;10:56:27|c|3|SN|H;10:56:27|n||PR|H;10:57:05|c|3|HU|H;10:57:15|c|4|LE|S;10:57:39|c|3|CO|H;10:57:55|c|2|BH|S;10:58:23|c|2|YO|S;10:58:58|c|41|L|H;10:59:07|c|84|DL|S;11:00:00|cb|||H;11:00:00|cb||L|H;11:00:00|cb||NE|S;11:00:00|cb||NE|S;11:00:00|cb|||H;11:01:00|c|5|PO|S;11:01:50|c|2|CV|H;11:01:56|c|40|DN|H;11:02:53|c|40|TS|S;11:04:19|c|3|SK|H;11:04:50|c|29|NE|S;11:05:03|c|3|NE|S;11:05:18|mc||NE|S;11:05:32|c|5||H;11:06:25|c|34|DN|S;11:07:40|x||DN|S;11:07:59|c|6|WF|S;11:09:40|c|4|NG|S;11:10:36|r||IP|H;11:11:38|c|36|CF|S;11:13:20|c|5|OX|S;11:13:49|mc||OX|S;11:14:00|n||GL|S;11:14:58|n||BS|S;11:17:07|c|42|GL|S;11:17:52|c|3||H;11:18:21|mc|||H;11:19:51|c|4|NP|S;11:20:30|ar|||;11:20:44|c|2|BS|S;11:20:46|c|37|IP|H;11:21:22|c|2|CF|S;11:21:51|c|3|CF|S;11:22:23|c|2|SA|H;11:22:33|c|187|CB|H;11:22:58|n||NP|S;11:24:03|c|3|CF|S;11:24:11|e||SY|S;11:24:15|c|319|SY|S;11:29:17|c|9|CM|H;11:29:26|b||SY|S;11:29:26|bc||SY|S;11:29:30|it||SY|S;11:30:49|c|34|GU|H;11:31:20|n||CH|H;11:31:52|c|23|CH|H;11:33:07|c|3|N|H;11:33:43|c|3|NR|H;11:34:21|c|6|KT|H;11:35:01|n||LL|S;11:35:48|n||CH|H;11:35:55|r||IP|H;11:36:20|c|5|CH|H;11:36:48|r||CF|S;11:37:03|c|2|NW|H;11:38:13|c|4|GU|H;11:39:48|n||CH|H;11:40:00|cb||GU|H;11:40:40|ar||CH|H;11:40:43|n||CH|H;11:41:13|r||CH|H;11:41:20|c|11|CH|H;11:41:31|ar||IP|H;11:42:16|r||IP|H;11:46:39|c|24|GU|H;11:49:29|c|2|PR|H;11:49:43|e|||H;11:49:45|n||LN|H;11:51:10|c|4||H;11:51:58|c|4|WR|H;11:52:27|c|170|CH|H;11:54:21|n||NE|S;11:54:51|c|6|NE|S;11:58:33|fu||CH|H;12:00:08|r24||SN|S;12:00:10|rd||SE|H;12:00:11|rd||SP|H;12:02:22|n||NN|S;12:04:23|ar||GU|H;12:05:56|c|7||H;12:06:05|e|||H;12:07:31|c|4|SN|S;12:08:16|r||SN|S;12:08:33|c|3|B|S;12:08:49|c|4|CV|S;12:09:09|c|6|SP|S;12:10:58|ar|||;12:13:19|ar||SN|S;12:15:09|n||CH|H;12:15:47|c|806|BN|H;12:20:07|n|||;12:20:39|c|25||H;12:21:07|e|||H;12:30:00|cb||SA|S;12:32:38|e||BN|H;12:32:40|b||BN|H;12:32:40|bc||BN|H;12:32:44|it||BN|H;12:33:31|io||BN|H;12:38:41|ar||OL|HS;12:38:45|r||SO|H;12:40:49|c|39|SA|S;12:47:55|ar|||;12:50:56|e||GU|H;12:52:16|c|3|GU|H;12:52:47|mc||GU|H;12:53:00|c|26|TW|H;12:53:40|n||RH|H;12:54:13|c|3|RH|H;12:54:29|r||RH|H;12:55:51|c|891|RH|H;13:00:00|cb||NG|S;13:00:09|rd||OX|S;13:00:11|rd||OL|S;13:00:12|rd||CW|H;13:05:00|cb||NP|S;13:05:11|r||BN|H;13:12:02|b||RH|H;13:12:02|bc||RH|H;13:12:07|it||RH|H;13:13:13|n||NN|S;13:13:49|c|33|NN|S;13:15:23|c|75|SA|S;13:16:31|r||SK|H;13:18:11|c|8|NP|S;13:18:45|mc||NP|S;13:19:26|n||CH|S;13:21:20|r||SE|H;13:21:41|mc||SK|H;13:23:24|ar||SE|H;13:25:13|cr||BN|H;13:25:26|cr||IG|H;13:25:37|cr||RH|H;13:25:39|e||SA|S;13:26:26|c|263|SA|S;13:26:31|r||RH|H;13:32:22|c|2|CF|S;13:33:34|ar||CF|S;13:34:12|ar||RH|H;13:36:34|ar||BN|H;13:38:53|x||BN|H;13:43:18|c|88|ME|H;13:45:04|n||ME|H;13:46:43|c|4|SP|H;13:47:46|c|3|BR|H;13:48:27|c|20|LN|S;13:49:43|c|102|DH|S;13:52:01|c|3|PO|S;13:52:18|c|3|BN|H;13:53:37|ar|||;13:54:39|e||PO|H;13:54:44|c|2|PO|H;13:55:29|mc||PO|H;13:55:38|c|2|SP|H;13:56:14|c|2|BN|H;13:56:32|c|4|DE|S;13:57:01|c|6|DE|S;13:57:33|c|4|IP|H;13:57:58|r||PO|H;13:59:11|c|687|PO|H;14:00:00|cb||DL|S`;
+window.TOWN={B:"Birmingham",BA:"Bath",BB:"Blackburn",BH:"Bournemouth",BN:"Brighton",BR:"Bromley",BS:"Bristol",CA:"Carlisle",CB:"Cambridge",CF:"Cardiff",CH:"Chester",CM:"Chelmsford",CO:"Colchester",CR:"Croydon",CT:"Canterbury",CV:"Coventry",CW:"Crewe",DA:"Dartford",DE:"Derby",DH:"Durham",DL:"Darlington",DN:"Doncaster",DT:"Dorchester",DY:"Dudley",EN:"Enfield",FY:"Blackpool",GL:"Gloucester",GU:"Guildford",HD:"Huddersfield",HU:"Hull",HX:"Halifax",IG:"Ilford",IP:"Ipswich",KT:"Kingston",L:"Liverpool",LE:"Leicester",LL:"North Wales",LN:"Lincoln",LS:"Leeds",LU:"Luton",M:"Manchester",ME:"Medway",N:"North London",NE:"Newcastle",NG:"Nottingham",NN:"Northampton",NP:"Newport",NR:"Norwich",NW:"North West London",OL:"Oldham",OX:"Oxford",PE:"Peterborough",PO:"Portsmouth",PR:"Preston",RH:"Redhill",RM:"Romford",S:"Sheffield",SA:"Swansea",SE:"South East London",SK:"Stockport",SL:"Slough",SN:"Swindon",SO:"Southampton",SP:"Salisbury",SY:"Shrewsbury",TR:"Truro",TS:"Teesside",TW:"Twickenham",WA:"Warrington",WF:"Wakefield",WN:"Wigan",WR:"Worcester",WS:"Walsall",YO:"York"};
+
+</script>
+<script>
+window.UKDOTS=[[192.6,4.0],[194.9,8.0],[199.5,8.0],[197.2,12.0],[201.8,12.0],[190.3,16.0],[194.9,16.0],[199.5,16.0],[192.6,19.9],[197.2,19.9],[199.5,23.9],[197.2,27.9],[151.2,59.8],[162.7,63.8],[144.3,71.7],[148.9,71.7],[146.6,75.7],[151.2,75.7],[144.3,79.7],[151.2,83.7],[98.3,95.6],[102.9,95.6],[121.3,95.6],[125.9,95.6],[130.5,95.6],[135.1,95.6],[139.7,95.6],[144.3,95.6],[148.9,95.6],[63.8,99.6],[100.6,99.6],[105.2,99.6],[109.8,99.6],[114.4,99.6],[119.0,99.6],[123.6,99.6],[128.2,99.6],[132.8,99.6],[137.4,99.6],[142.0,99.6],[146.6,99.6],[61.5,103.6],[66.1,103.6],[98.3,103.6],[102.9,103.6],[107.5,103.6],[112.1,103.6],[116.7,103.6],[121.3,103.6],[125.9,103.6],[130.5,103.6],[135.1,103.6],[139.7,103.6],[144.3,103.6],[54.6,107.6],[59.2,107.6],[63.8,107.6],[100.6,107.6],[105.2,107.6],[109.8,107.6],[114.4,107.6],[119.0,107.6],[123.6,107.6],[128.2,107.6],[132.8,107.6],[137.4,107.6],[142.0,107.6],[52.3,111.6],[56.9,111.6],[61.5,111.6],[89.1,111.6],[93.7,111.6],[98.3,111.6],[102.9,111.6],[107.5,111.6],[112.1,111.6],[116.7,111.6],[121.3,111.6],[125.9,111.6],[130.5,111.6],[135.1,111.6],[45.4,115.5],[50.0,115.5],[54.6,115.5],[59.2,115.5],[91.4,115.5],[96.0,115.5],[100.6,115.5],[105.2,115.5],[109.8,115.5],[114.4,115.5],[119.0,115.5],[123.6,115.5],[128.2,115.5],[132.8,115.5],[47.7,119.5],[52.3,119.5],[56.9,119.5],[89.1,119.5],[93.7,119.5],[98.3,119.5],[102.9,119.5],[107.5,119.5],[112.1,119.5],[116.7,119.5],[121.3,119.5],[125.9,119.5],[50.0,123.5],[54.6,123.5],[91.4,123.5],[96.0,123.5],[100.6,123.5],[105.2,123.5],[109.8,123.5],[114.4,123.5],[119.0,123.5],[123.6,123.5],[47.7,127.5],[84.5,127.5],[89.1,127.5],[93.7,127.5],[98.3,127.5],[102.9,127.5],[107.5,127.5],[112.1,127.5],[116.7,127.5],[121.3,127.5],[45.4,131.5],[82.2,131.5],[86.8,131.5],[91.4,131.5],[96.0,131.5],[100.6,131.5],[105.2,131.5],[109.8,131.5],[114.4,131.5],[119.0,131.5],[123.6,131.5],[79.9,135.5],[84.5,135.5],[89.1,135.5],[93.7,135.5],[98.3,135.5],[102.9,135.5],[107.5,135.5],[112.1,135.5],[116.7,135.5],[121.3,135.5],[144.3,135.5],[31.6,139.4],[36.2,139.4],[40.8,139.4],[63.8,139.4],[82.2,139.4],[86.8,139.4],[91.4,139.4],[96.0,139.4],[100.6,139.4],[105.2,139.4],[109.8,139.4],[114.4,139.4],[119.0,139.4],[132.8,139.4],[137.4,139.4],[142.0,139.4],[146.6,139.4],[151.2,139.4],[155.8,139.4],[160.4,139.4],[165.0,139.4],[169.6,139.4],[174.2,139.4],[178.8,139.4],[56.9,143.4],[61.5,143.4],[66.1,143.4],[84.5,143.4],[89.1,143.4],[93.7,143.4],[98.3,143.4],[102.9,143.4],[107.5,143.4],[112.1,143.4],[116.7,143.4],[121.3,143.4],[125.9,143.4],[130.5,143.4],[135.1,143.4],[139.7,143.4],[144.3,143.4],[148.9,143.4],[153.5,143.4],[158.1,143.4],[162.7,143.4],[167.3,143.4],[171.9,143.4],[176.5,143.4],[181.1,143.4],[54.6,147.4],[59.2,147.4],[63.8,147.4],[77.6,147.4],[82.2,147.4],[86.8,147.4],[91.4,147.4],[96.0,147.4],[100.6,147.4],[105.2,147.4],[109.8,147.4],[114.4,147.4],[119.0,147.4],[123.6,147.4],[128.2,147.4],[132.8,147.4],[137.4,147.4],[142.0,147.4],[146.6,147.4],[151.2,147.4],[155.8,147.4],[160.4,147.4],[165.0,147.4],[169.6,147.4],[174.2,147.4],[178.8,147.4],[33.9,151.4],[56.9,151.4],[61.5,151.4],[66.1,151.4],[79.9,151.4],[84.5,151.4],[89.1,151.4],[93.7,151.4],[98.3,151.4],[102.9,151.4],[107.5,151.4],[112.1,151.4],[116.7,151.4],[121.3,151.4],[125.9,151.4],[130.5,151.4],[135.1,151.4],[139.7,151.4],[144.3,151.4],[148.9,151.4],[153.5,151.4],[158.1,151.4],[162.7,151.4],[167.3,151.4],[171.9,151.4],[176.5,151.4],[36.2,155.4],[63.8,155.4],[68.4,155.4],[82.2,155.4],[86.8,155.4],[91.4,155.4],[96.0,155.4],[100.6,155.4],[105.2,155.4],[109.8,155.4],[114.4,155.4],[119.0,155.4],[123.6,155.4],[128.2,155.4],[132.8,155.4],[137.4,155.4],[142.0,155.4],[146.6,155.4],[151.2,155.4],[155.8,155.4],[160.4,155.4],[165.0,155.4],[169.6,155.4],[174.2,155.4],[33.9,159.4],[66.1,159.4],[70.7,159.4],[75.3,159.4],[84.5,159.4],[89.1,159.4],[93.7,159.4],[98.3,159.4],[102.9,159.4],[107.5,159.4],[112.1,159.4],[116.7,159.4],[121.3,159.4],[125.9,159.4],[130.5,159.4],[135.1,159.4],[139.7,159.4],[144.3,159.4],[148.9,159.4],[153.5,159.4],[158.1,159.4],[162.7,159.4],[167.3,159.4],[171.9,159.4],[176.5,159.4],[73.0,163.3],[86.8,163.3],[91.4,163.3],[96.0,163.3],[100.6,163.3],[105.2,163.3],[109.8,163.3],[114.4,163.3],[119.0,163.3],[123.6,163.3],[128.2,163.3],[132.8,163.3],[137.4,163.3],[142.0,163.3],[146.6,163.3],[151.2,163.3],[155.8,163.3],[160.4,163.3],[165.0,163.3],[169.6,163.3],[174.2,163.3],[61.5,167.3],[84.5,167.3],[89.1,167.3],[93.7,167.3],[98.3,167.3],[102.9,167.3],[107.5,167.3],[112.1,167.3],[116.7,167.3],[121.3,167.3],[125.9,167.3],[130.5,167.3],[135.1,167.3],[139.7,167.3],[144.3,167.3],[148.9,167.3],[153.5,167.3],[158.1,167.3],[162.7,167.3],[167.3,167.3],[171.9,167.3],[77.6,171.3],[82.2,171.3],[86.8,171.3],[91.4,171.3],[96.0,171.3],[100.6,171.3],[105.2,171.3],[109.8,171.3],[114.4,171.3],[119.0,171.3],[123.6,171.3],[128.2,171.3],[132.8,171.3],[137.4,171.3],[142.0,171.3],[146.6,171.3],[151.2,171.3],[155.8,171.3],[160.4,171.3],[165.0,171.3],[169.6,171.3],[79.9,175.3],[84.5,175.3],[89.1,175.3],[93.7,175.3],[98.3,175.3],[102.9,175.3],[107.5,175.3],[112.1,175.3],[116.7,175.3],[121.3,175.3],[125.9,175.3],[130.5,175.3],[135.1,175.3],[139.7,175.3],[144.3,175.3],[148.9,175.3],[153.5,175.3],[158.1,175.3],[162.7,175.3],[167.3,175.3],[73.0,179.3],[77.6,179.3],[82.2,179.3],[86.8,179.3],[91.4,179.3],[96.0,179.3],[100.6,179.3],[105.2,179.3],[109.8,179.3],[114.4,179.3],[119.0,179.3],[123.6,179.3],[128.2,179.3],[132.8,179.3],[137.4,179.3],[142.0,179.3],[146.6,179.3],[151.2,179.3],[155.8,179.3],[160.4,179.3],[165.0,179.3],[75.3,183.3],[79.9,183.3],[84.5,183.3],[93.7,183.3],[98.3,183.3],[102.9,183.3],[107.5,183.3],[112.1,183.3],[116.7,183.3],[121.3,183.3],[125.9,183.3],[130.5,183.3],[135.1,183.3],[139.7,183.3],[144.3,183.3],[148.9,183.3],[153.5,183.3],[158.1,183.3],[162.7,183.3],[54.6,187.2],[63.8,187.2],[68.4,187.2],[77.6,187.2],[82.2,187.2],[91.4,187.2],[96.0,187.2],[100.6,187.2],[105.2,187.2],[109.8,187.2],[114.4,187.2],[119.0,187.2],[123.6,187.2],[128.2,187.2],[132.8,187.2],[137.4,187.2],[142.0,187.2],[146.6,187.2],[151.2,187.2],[155.8,187.2],[160.4,187.2],[70.7,191.2],[75.3,191.2],[89.1,191.2],[93.7,191.2],[98.3,191.2],[102.9,191.2],[107.5,191.2],[112.1,191.2],[116.7,191.2],[121.3,191.2],[125.9,191.2],[130.5,191.2],[135.1,191.2],[139.7,191.2],[144.3,191.2],[148.9,191.2],[153.5,191.2],[158.1,191.2],[68.4,195.2],[73.0,195.2],[86.8,195.2],[91.4,195.2],[96.0,195.2],[100.6,195.2],[105.2,195.2],[109.8,195.2],[114.4,195.2],[119.0,195.2],[123.6,195.2],[128.2,195.2],[132.8,195.2],[137.4,195.2],[142.0,195.2],[146.6,195.2],[66.1,199.2],[70.7,199.2],[89.1,199.2],[93.7,199.2],[98.3,199.2],[102.9,199.2],[107.5,199.2],[112.1,199.2],[116.7,199.2],[121.3,199.2],[125.9,199.2],[130.5,199.2],[135.1,199.2],[139.7,199.2],[144.3,199.2],[148.9,199.2],[153.5,199.2],[158.1,199.2],[86.8,203.2],[91.4,203.2],[96.0,203.2],[100.6,203.2],[105.2,203.2],[109.8,203.2],[114.4,203.2],[119.0,203.2],[123.6,203.2],[128.2,203.2],[132.8,203.2],[137.4,203.2],[142.0,203.2],[146.6,203.2],[151.2,203.2],[155.8,203.2],[84.5,207.2],[89.1,207.2],[93.7,207.2],[98.3,207.2],[102.9,207.2],[107.5,207.2],[112.1,207.2],[116.7,207.2],[121.3,207.2],[125.9,207.2],[130.5,207.2],[135.1,207.2],[139.7,207.2],[144.3,207.2],[148.9,207.2],[77.6,211.1],[82.2,211.1],[86.8,211.1],[96.0,211.1],[100.6,211.1],[105.2,211.1],[109.8,211.1],[114.4,211.1],[119.0,211.1],[123.6,211.1],[128.2,211.1],[132.8,211.1],[137.4,211.1],[142.0,211.1],[75.3,215.1],[84.5,215.1],[93.7,215.1],[107.5,215.1],[112.1,215.1],[116.7,215.1],[121.3,215.1],[125.9,215.1],[130.5,215.1],[135.1,215.1],[139.7,215.1],[153.5,215.1],[158.1,215.1],[162.7,215.1],[73.0,219.1],[82.2,219.1],[86.8,219.1],[105.2,219.1],[109.8,219.1],[114.4,219.1],[119.0,219.1],[123.6,219.1],[128.2,219.1],[132.8,219.1],[137.4,219.1],[142.0,219.1],[146.6,219.1],[151.2,219.1],[155.8,219.1],[160.4,219.1],[165.0,219.1],[169.6,219.1],[174.2,219.1],[61.5,223.1],[66.1,223.1],[70.7,223.1],[84.5,223.1],[102.9,223.1],[107.5,223.1],[112.1,223.1],[116.7,223.1],[121.3,223.1],[125.9,223.1],[130.5,223.1],[135.1,223.1],[139.7,223.1],[144.3,223.1],[148.9,223.1],[153.5,223.1],[158.1,223.1],[162.7,223.1],[167.3,223.1],[171.9,223.1],[176.5,223.1],[59.2,227.1],[63.8,227.1],[68.4,227.1],[86.8,227.1],[105.2,227.1],[109.8,227.1],[114.4,227.1],[119.0,227.1],[123.6,227.1],[128.2,227.1],[132.8,227.1],[137.4,227.1],[142.0,227.1],[146.6,227.1],[151.2,227.1],[155.8,227.1],[160.4,227.1],[165.0,227.1],[169.6,227.1],[174.2,227.1],[178.8,227.1],[66.1,231.1],[84.5,231.1],[89.1,231.1],[93.7,231.1],[107.5,231.1],[112.1,231.1],[116.7,231.1],[121.3,231.1],[125.9,231.1],[130.5,231.1],[135.1,231.1],[139.7,231.1],[144.3,231.1],[148.9,231.1],[153.5,231.1],[158.1,231.1],[162.7,231.1],[167.3,231.1],[171.9,231.1],[176.5,231.1],[181.1,231.1],[82.2,235.0],[91.4,235.0],[109.8,235.0],[114.4,235.0],[119.0,235.0],[123.6,235.0],[128.2,235.0],[132.8,235.0],[137.4,235.0],[142.0,235.0],[146.6,235.0],[151.2,235.0],[155.8,235.0],[160.4,235.0],[165.0,235.0],[169.6,235.0],[174.2,235.0],[178.8,235.0],[183.4,235.0],[79.9,239.0],[93.7,239.0],[107.5,239.0],[112.1,239.0],[116.7,239.0],[121.3,239.0],[125.9,239.0],[130.5,239.0],[135.1,239.0],[139.7,239.0],[144.3,239.0],[148.9,239.0],[153.5,239.0],[158.1,239.0],[162.7,239.0],[167.3,239.0],[171.9,239.0],[176.5,239.0],[181.1,239.0],[185.7,239.0],[77.6,243.0],[82.2,243.0],[105.2,243.0],[109.8,243.0],[114.4,243.0],[119.0,243.0],[123.6,243.0],[128.2,243.0],[132.8,243.0],[137.4,243.0],[142.0,243.0],[146.6,243.0],[151.2,243.0],[155.8,243.0],[160.4,243.0],[165.0,243.0],[169.6,243.0],[174.2,243.0],[178.8,243.0],[183.4,243.0],[188.0,243.0],[102.9,247.0],[107.5,247.0],[112.1,247.0],[116.7,247.0],[121.3,247.0],[125.9,247.0],[130.5,247.0],[135.1,247.0],[139.7,247.0],[144.3,247.0],[148.9,247.0],[153.5,247.0],[158.1,247.0],[162.7,247.0],[167.3,247.0],[171.9,247.0],[176.5,247.0],[181.1,247.0],[185.7,247.0],[190.3,247.0],[59.2,251.0],[63.8,251.0],[100.6,251.0],[105.2,251.0],[109.8,251.0],[114.4,251.0],[119.0,251.0],[123.6,251.0],[128.2,251.0],[132.8,251.0],[137.4,251.0],[142.0,251.0],[146.6,251.0],[151.2,251.0],[155.8,251.0],[160.4,251.0],[165.0,251.0],[169.6,251.0],[174.2,251.0],[178.8,251.0],[183.4,251.0],[188.0,251.0],[47.7,255.0],[52.3,255.0],[56.9,255.0],[61.5,255.0],[66.1,255.0],[102.9,255.0],[107.5,255.0],[112.1,255.0],[116.7,255.0],[121.3,255.0],[125.9,255.0],[130.5,255.0],[135.1,255.0],[139.7,255.0],[144.3,255.0],[148.9,255.0],[153.5,255.0],[158.1,255.0],[162.7,255.0],[167.3,255.0],[171.9,255.0],[176.5,255.0],[181.1,255.0],[185.7,255.0],[190.3,255.0],[36.2,259.0],[40.8,259.0],[45.4,259.0],[50.0,259.0],[54.6,259.0],[59.2,259.0],[63.8,259.0],[68.4,259.0],[100.6,259.0],[105.2,259.0],[109.8,259.0],[114.4,259.0],[119.0,259.0],[123.6,259.0],[128.2,259.0],[132.8,259.0],[137.4,259.0],[142.0,259.0],[146.6,259.0],[151.2,259.0],[155.8,259.0],[160.4,259.0],[165.0,259.0],[169.6,259.0],[174.2,259.0],[178.8,259.0],[183.4,259.0],[188.0,259.0],[192.6,259.0],[33.9,262.9],[38.5,262.9],[43.1,262.9],[47.7,262.9],[52.3,262.9],[56.9,262.9],[61.5,262.9],[66.1,262.9],[70.7,262.9],[93.7,262.9],[98.3,262.9],[102.9,262.9],[107.5,262.9],[112.1,262.9],[116.7,262.9],[121.3,262.9],[125.9,262.9],[130.5,262.9],[135.1,262.9],[153.5,262.9],[158.1,262.9],[162.7,262.9],[167.3,262.9],[171.9,262.9],[176.5,262.9],[181.1,262.9],[185.7,262.9],[190.3,262.9],[36.2,266.9],[40.8,266.9],[45.4,266.9],[50.0,266.9],[54.6,266.9],[59.2,266.9],[63.8,266.9],[68.4,266.9],[73.0,266.9],[96.0,266.9],[100.6,266.9],[105.2,266.9],[109.8,266.9],[114.4,266.9],[119.0,266.9],[123.6,266.9],[128.2,266.9],[146.6,266.9],[151.2,266.9],[155.8,266.9],[160.4,266.9],[165.0,266.9],[169.6,266.9],[174.2,266.9],[178.8,266.9],[183.4,266.9],[188.0,266.9],[192.6,266.9],[33.9,270.9],[38.5,270.9],[43.1,270.9],[47.7,270.9],[52.3,270.9],[56.9,270.9],[61.5,270.9],[66.1,270.9],[70.7,270.9],[75.3,270.9],[98.3,270.9],[112.1,270.9],[121.3,270.9],[125.9,270.9],[139.7,270.9],[144.3,270.9],[148.9,270.9],[153.5,270.9],[158.1,270.9],[162.7,270.9],[167.3,270.9],[171.9,270.9],[176.5,270.9],[181.1,270.9],[185.7,270.9],[190.3,270.9],[194.9,270.9],[22.4,274.9],[27.0,274.9],[31.6,274.9],[36.2,274.9],[40.8,274.9],[45.4,274.9],[50.0,274.9],[54.6,274.9],[59.2,274.9],[63.8,274.9],[68.4,274.9],[73.0,274.9],[142.0,274.9],[146.6,274.9],[151.2,274.9],[155.8,274.9],[160.4,274.9],[165.0,274.9],[169.6,274.9],[174.2,274.9],[178.8,274.9],[183.4,274.9],[188.0,274.9],[192.6,274.9],[197.2,274.9],[24.7,278.9],[29.3,278.9],[33.9,278.9],[38.5,278.9],[43.1,278.9],[47.7,278.9],[52.3,278.9],[56.9,278.9],[61.5,278.9],[66.1,278.9],[70.7,278.9],[75.3,278.9],[79.9,278.9],[139.7,278.9],[144.3,278.9],[148.9,278.9],[153.5,278.9],[158.1,278.9],[162.7,278.9],[167.3,278.9],[171.9,278.9],[176.5,278.9],[181.1,278.9],[185.7,278.9],[190.3,278.9],[194.9,278.9],[199.5,278.9],[204.1,278.9],[22.4,282.9],[27.0,282.9],[31.6,282.9],[36.2,282.9],[40.8,282.9],[45.4,282.9],[50.0,282.9],[54.6,282.9],[59.2,282.9],[63.8,282.9],[68.4,282.9],[73.0,282.9],[77.6,282.9],[82.2,282.9],[137.4,282.9],[142.0,282.9],[146.6,282.9],[151.2,282.9],[155.8,282.9],[160.4,282.9],[165.0,282.9],[169.6,282.9],[174.2,282.9],[178.8,282.9],[183.4,282.9],[188.0,282.9],[192.6,282.9],[197.2,282.9],[201.8,282.9],[206.4,282.9],[211.0,282.9],[15.5,286.8],[20.1,286.8],[24.7,286.8],[29.3,286.8],[33.9,286.8],[38.5,286.8],[43.1,286.8],[47.7,286.8],[52.3,286.8],[56.9,286.8],[61.5,286.8],[66.1,286.8],[70.7,286.8],[75.3,286.8],[79.9,286.8],[139.7,286.8],[144.3,286.8],[148.9,286.8],[153.5,286.8],[158.1,286.8],[162.7,286.8],[167.3,286.8],[171.9,286.8],[176.5,286.8],[181.1,286.8],[185.7,286.8],[190.3,286.8],[194.9,286.8],[199.5,286.8],[204.1,286.8],[208.7,286.8],[213.3,286.8],[17.8,290.8],[22.4,290.8],[27.0,290.8],[31.6,290.8],[36.2,290.8],[40.8,290.8],[50.0,290.8],[54.6,290.8],[59.2,290.8],[63.8,290.8],[68.4,290.8],[73.0,290.8],[77.6,290.8],[82.2,290.8],[142.0,290.8],[146.6,290.8],[151.2,290.8],[155.8,290.8],[160.4,290.8],[165.0,290.8],[169.6,290.8],[174.2,290.8],[178.8,290.8],[183.4,290.8],[188.0,290.8],[192.6,290.8],[197.2,290.8],[201.8,290.8],[206.4,290.8],[211.0,290.8],[215.6,290.8],[24.7,294.8],[29.3,294.8],[33.9,294.8],[38.5,294.8],[52.3,294.8],[56.9,294.8],[61.5,294.8],[66.1,294.8],[70.7,294.8],[75.3,294.8],[79.9,294.8],[144.3,294.8],[148.9,294.8],[153.5,294.8],[158.1,294.8],[162.7,294.8],[167.3,294.8],[171.9,294.8],[176.5,294.8],[181.1,294.8],[185.7,294.8],[190.3,294.8],[194.9,294.8],[199.5,294.8],[204.1,294.8],[208.7,294.8],[213.3,294.8],[217.9,294.8],[27.0,298.8],[31.6,298.8],[36.2,298.8],[54.6,298.8],[59.2,298.8],[63.8,298.8],[68.4,298.8],[73.0,298.8],[146.6,298.8],[151.2,298.8],[155.8,298.8],[160.4,298.8],[165.0,298.8],[169.6,298.8],[174.2,298.8],[178.8,298.8],[183.4,298.8],[188.0,298.8],[192.6,298.8],[197.2,298.8],[201.8,298.8],[206.4,298.8],[211.0,298.8],[215.6,298.8],[220.2,298.8],[224.8,298.8],[56.9,302.8],[61.5,302.8],[66.1,302.8],[70.7,302.8],[158.1,302.8],[162.7,302.8],[167.3,302.8],[171.9,302.8],[176.5,302.8],[181.1,302.8],[185.7,302.8],[190.3,302.8],[194.9,302.8],[199.5,302.8],[204.1,302.8],[208.7,302.8],[213.3,302.8],[217.9,302.8],[222.5,302.8],[227.1,302.8],[155.8,306.8],[160.4,306.8],[165.0,306.8],[169.6,306.8],[174.2,306.8],[178.8,306.8],[183.4,306.8],[188.0,306.8],[192.6,306.8],[197.2,306.8],[201.8,306.8],[206.4,306.8],[211.0,306.8],[215.6,306.8],[220.2,306.8],[224.8,306.8],[153.5,310.7],[158.1,310.7],[162.7,310.7],[167.3,310.7],[171.9,310.7],[176.5,310.7],[181.1,310.7],[185.7,310.7],[190.3,310.7],[194.9,310.7],[199.5,310.7],[204.1,310.7],[208.7,310.7],[213.3,310.7],[217.9,310.7],[222.5,310.7],[227.1,310.7],[151.2,314.7],[155.8,314.7],[160.4,314.7],[165.0,314.7],[169.6,314.7],[174.2,314.7],[178.8,314.7],[183.4,314.7],[188.0,314.7],[192.6,314.7],[197.2,314.7],[201.8,314.7],[206.4,314.7],[211.0,314.7],[215.6,314.7],[220.2,314.7],[224.8,314.7],[153.5,318.7],[158.1,318.7],[162.7,318.7],[167.3,318.7],[171.9,318.7],[176.5,318.7],[181.1,318.7],[185.7,318.7],[190.3,318.7],[194.9,318.7],[199.5,318.7],[204.1,318.7],[208.7,318.7],[213.3,318.7],[217.9,318.7],[222.5,318.7],[227.1,318.7],[155.8,322.7],[160.4,322.7],[165.0,322.7],[169.6,322.7],[174.2,322.7],[178.8,322.7],[183.4,322.7],[188.0,322.7],[192.6,322.7],[197.2,322.7],[201.8,322.7],[206.4,322.7],[211.0,322.7],[215.6,322.7],[220.2,322.7],[229.4,322.7],[153.5,326.7],[158.1,326.7],[162.7,326.7],[167.3,326.7],[171.9,326.7],[176.5,326.7],[181.1,326.7],[185.7,326.7],[190.3,326.7],[194.9,326.7],[199.5,326.7],[204.1,326.7],[208.7,326.7],[213.3,326.7],[217.9,326.7],[222.5,326.7],[227.1,326.7],[151.2,330.7],[155.8,330.7],[160.4,330.7],[165.0,330.7],[169.6,330.7],[174.2,330.7],[178.8,330.7],[183.4,330.7],[188.0,330.7],[192.6,330.7],[197.2,330.7],[201.8,330.7],[206.4,330.7],[211.0,330.7],[215.6,330.7],[220.2,330.7],[224.8,330.7],[229.4,330.7],[153.5,334.6],[158.1,334.6],[162.7,334.6],[167.3,334.6],[171.9,334.6],[176.5,334.6],[181.1,334.6],[185.7,334.6],[190.3,334.6],[194.9,334.6],[199.5,334.6],[204.1,334.6],[208.7,334.6],[213.3,334.6],[217.9,334.6],[222.5,334.6],[227.1,334.6],[231.7,334.6],[236.3,334.6],[114.4,338.6],[119.0,338.6],[142.0,338.6],[151.2,338.6],[155.8,338.6],[160.4,338.6],[165.0,338.6],[169.6,338.6],[174.2,338.6],[178.8,338.6],[183.4,338.6],[188.0,338.6],[192.6,338.6],[197.2,338.6],[201.8,338.6],[206.4,338.6],[211.0,338.6],[215.6,338.6],[220.2,338.6],[224.8,338.6],[229.4,338.6],[234.0,338.6],[238.6,338.6],[112.1,342.6],[116.7,342.6],[121.3,342.6],[125.9,342.6],[130.5,342.6],[135.1,342.6],[139.7,342.6],[144.3,342.6],[148.9,342.6],[153.5,342.6],[158.1,342.6],[162.7,342.6],[167.3,342.6],[171.9,342.6],[176.5,342.6],[181.1,342.6],[185.7,342.6],[190.3,342.6],[194.9,342.6],[199.5,342.6],[204.1,342.6],[208.7,342.6],[213.3,342.6],[217.9,342.6],[222.5,342.6],[227.1,342.6],[231.7,342.6],[236.3,342.6],[114.4,346.6],[119.0,346.6],[123.6,346.6],[128.2,346.6],[132.8,346.6],[137.4,346.6],[142.0,346.6],[146.6,346.6],[151.2,346.6],[155.8,346.6],[160.4,346.6],[165.0,346.6],[169.6,346.6],[174.2,346.6],[178.8,346.6],[183.4,346.6],[188.0,346.6],[192.6,346.6],[197.2,346.6],[201.8,346.6],[206.4,346.6],[211.0,346.6],[215.6,346.6],[220.2,346.6],[224.8,346.6],[229.4,346.6],[234.0,346.6],[238.6,346.6],[116.7,350.6],[121.3,350.6],[125.9,350.6],[130.5,350.6],[135.1,350.6],[139.7,350.6],[144.3,350.6],[148.9,350.6],[153.5,350.6],[158.1,350.6],[162.7,350.6],[167.3,350.6],[171.9,350.6],[176.5,350.6],[181.1,350.6],[185.7,350.6],[190.3,350.6],[194.9,350.6],[199.5,350.6],[204.1,350.6],[208.7,350.6],[213.3,350.6],[217.9,350.6],[222.5,350.6],[227.1,350.6],[231.7,350.6],[236.3,350.6],[114.4,354.6],[119.0,354.6],[123.6,354.6],[128.2,354.6],[132.8,354.6],[137.4,354.6],[142.0,354.6],[146.6,354.6],[151.2,354.6],[155.8,354.6],[160.4,354.6],[165.0,354.6],[169.6,354.6],[174.2,354.6],[178.8,354.6],[183.4,354.6],[188.0,354.6],[192.6,354.6],[197.2,354.6],[201.8,354.6],[206.4,354.6],[211.0,354.6],[215.6,354.6],[220.2,354.6],[224.8,354.6],[229.4,354.6],[234.0,354.6],[112.1,358.5],[116.7,358.5],[125.9,358.5],[130.5,358.5],[135.1,358.5],[139.7,358.5],[144.3,358.5],[148.9,358.5],[153.5,358.5],[158.1,358.5],[162.7,358.5],[167.3,358.5],[171.9,358.5],[176.5,358.5],[181.1,358.5],[185.7,358.5],[190.3,358.5],[194.9,358.5],[199.5,358.5],[204.1,358.5],[208.7,358.5],[213.3,358.5],[217.9,358.5],[222.5,358.5],[227.1,358.5],[231.7,358.5],[245.5,358.5],[250.1,358.5],[254.7,358.5],[259.3,358.5],[263.9,358.5],[123.6,362.5],[128.2,362.5],[132.8,362.5],[137.4,362.5],[142.0,362.5],[146.6,362.5],[151.2,362.5],[155.8,362.5],[160.4,362.5],[165.0,362.5],[169.6,362.5],[174.2,362.5],[178.8,362.5],[183.4,362.5],[188.0,362.5],[192.6,362.5],[197.2,362.5],[201.8,362.5],[206.4,362.5],[211.0,362.5],[215.6,362.5],[220.2,362.5],[224.8,362.5],[229.4,362.5],[234.0,362.5],[243.2,362.5],[247.8,362.5],[252.4,362.5],[257.0,362.5],[261.6,362.5],[266.2,362.5],[270.8,362.5],[125.9,366.5],[130.5,366.5],[135.1,366.5],[139.7,366.5],[144.3,366.5],[148.9,366.5],[153.5,366.5],[158.1,366.5],[162.7,366.5],[167.3,366.5],[171.9,366.5],[176.5,366.5],[181.1,366.5],[185.7,366.5],[190.3,366.5],[194.9,366.5],[199.5,366.5],[204.1,366.5],[208.7,366.5],[213.3,366.5],[217.9,366.5],[222.5,366.5],[227.1,366.5],[231.7,366.5],[236.3,366.5],[240.9,366.5],[245.5,366.5],[250.1,366.5],[254.7,366.5],[259.3,366.5],[263.9,366.5],[268.5,366.5],[273.1,366.5],[123.6,370.5],[128.2,370.5],[132.8,370.5],[137.4,370.5],[142.0,370.5],[146.6,370.5],[151.2,370.5],[155.8,370.5],[160.4,370.5],[165.0,370.5],[169.6,370.5],[174.2,370.5],[178.8,370.5],[183.4,370.5],[188.0,370.5],[192.6,370.5],[197.2,370.5],[201.8,370.5],[206.4,370.5],[211.0,370.5],[215.6,370.5],[220.2,370.5],[224.8,370.5],[229.4,370.5],[234.0,370.5],[238.6,370.5],[243.2,370.5],[247.8,370.5],[252.4,370.5],[257.0,370.5],[261.6,370.5],[266.2,370.5],[270.8,370.5],[275.4,370.5],[125.9,374.5],[130.5,374.5],[135.1,374.5],[139.7,374.5],[144.3,374.5],[148.9,374.5],[153.5,374.5],[158.1,374.5],[162.7,374.5],[167.3,374.5],[171.9,374.5],[176.5,374.5],[181.1,374.5],[185.7,374.5],[190.3,374.5],[194.9,374.5],[199.5,374.5],[204.1,374.5],[208.7,374.5],[213.3,374.5],[217.9,374.5],[222.5,374.5],[227.1,374.5],[231.7,374.5],[236.3,374.5],[240.9,374.5],[245.5,374.5],[250.1,374.5],[254.7,374.5],[259.3,374.5],[263.9,374.5],[268.5,374.5],[273.1,374.5],[277.7,374.5],[123.6,378.5],[128.2,378.5],[132.8,378.5],[137.4,378.5],[142.0,378.5],[146.6,378.5],[151.2,378.5],[155.8,378.5],[160.4,378.5],[165.0,378.5],[169.6,378.5],[174.2,378.5],[178.8,378.5],[183.4,378.5],[188.0,378.5],[192.6,378.5],[197.2,378.5],[201.8,378.5],[206.4,378.5],[211.0,378.5],[215.6,378.5],[220.2,378.5],[224.8,378.5],[229.4,378.5],[234.0,378.5],[238.6,378.5],[243.2,378.5],[247.8,378.5],[252.4,378.5],[257.0,378.5],[261.6,378.5],[266.2,378.5],[270.8,378.5],[275.4,378.5],[125.9,382.4],[130.5,382.4],[135.1,382.4],[139.7,382.4],[144.3,382.4],[148.9,382.4],[153.5,382.4],[158.1,382.4],[162.7,382.4],[167.3,382.4],[171.9,382.4],[176.5,382.4],[181.1,382.4],[185.7,382.4],[190.3,382.4],[194.9,382.4],[199.5,382.4],[204.1,382.4],[208.7,382.4],[213.3,382.4],[217.9,382.4],[222.5,382.4],[227.1,382.4],[231.7,382.4],[236.3,382.4],[240.9,382.4],[245.5,382.4],[250.1,382.4],[254.7,382.4],[259.3,382.4],[263.9,382.4],[268.5,382.4],[273.1,382.4],[123.6,386.4],[128.2,386.4],[132.8,386.4],[137.4,386.4],[142.0,386.4],[146.6,386.4],[151.2,386.4],[155.8,386.4],[160.4,386.4],[165.0,386.4],[169.6,386.4],[174.2,386.4],[178.8,386.4],[183.4,386.4],[188.0,386.4],[192.6,386.4],[197.2,386.4],[201.8,386.4],[206.4,386.4],[211.0,386.4],[215.6,386.4],[220.2,386.4],[224.8,386.4],[229.4,386.4],[234.0,386.4],[238.6,386.4],[243.2,386.4],[247.8,386.4],[252.4,386.4],[257.0,386.4],[261.6,386.4],[266.2,386.4],[270.8,386.4],[275.4,386.4],[116.7,390.4],[121.3,390.4],[125.9,390.4],[130.5,390.4],[135.1,390.4],[139.7,390.4],[144.3,390.4],[148.9,390.4],[153.5,390.4],[158.1,390.4],[162.7,390.4],[167.3,390.4],[171.9,390.4],[176.5,390.4],[181.1,390.4],[185.7,390.4],[190.3,390.4],[194.9,390.4],[199.5,390.4],[204.1,390.4],[208.7,390.4],[213.3,390.4],[217.9,390.4],[222.5,390.4],[227.1,390.4],[231.7,390.4],[236.3,390.4],[240.9,390.4],[245.5,390.4],[250.1,390.4],[254.7,390.4],[259.3,390.4],[263.9,390.4],[268.5,390.4],[273.1,390.4],[109.8,394.4],[114.4,394.4],[119.0,394.4],[123.6,394.4],[128.2,394.4],[132.8,394.4],[137.4,394.4],[142.0,394.4],[146.6,394.4],[151.2,394.4],[155.8,394.4],[160.4,394.4],[165.0,394.4],[169.6,394.4],[174.2,394.4],[178.8,394.4],[183.4,394.4],[188.0,394.4],[192.6,394.4],[197.2,394.4],[201.8,394.4],[206.4,394.4],[211.0,394.4],[215.6,394.4],[220.2,394.4],[224.8,394.4],[229.4,394.4],[234.0,394.4],[238.6,394.4],[243.2,394.4],[247.8,394.4],[252.4,394.4],[257.0,394.4],[261.6,394.4],[266.2,394.4],[270.8,394.4],[102.9,398.4],[107.5,398.4],[112.1,398.4],[116.7,398.4],[121.3,398.4],[125.9,398.4],[130.5,398.4],[135.1,398.4],[139.7,398.4],[144.3,398.4],[148.9,398.4],[153.5,398.4],[158.1,398.4],[162.7,398.4],[167.3,398.4],[171.9,398.4],[176.5,398.4],[181.1,398.4],[185.7,398.4],[190.3,398.4],[194.9,398.4],[199.5,398.4],[204.1,398.4],[208.7,398.4],[213.3,398.4],[217.9,398.4],[222.5,398.4],[227.1,398.4],[231.7,398.4],[236.3,398.4],[240.9,398.4],[245.5,398.4],[250.1,398.4],[254.7,398.4],[259.3,398.4],[263.9,398.4],[268.5,398.4],[96.0,402.4],[100.6,402.4],[105.2,402.4],[109.8,402.4],[114.4,402.4],[119.0,402.4],[123.6,402.4],[128.2,402.4],[132.8,402.4],[137.4,402.4],[142.0,402.4],[146.6,402.4],[151.2,402.4],[155.8,402.4],[160.4,402.4],[165.0,402.4],[169.6,402.4],[174.2,402.4],[178.8,402.4],[183.4,402.4],[188.0,402.4],[192.6,402.4],[197.2,402.4],[201.8,402.4],[206.4,402.4],[211.0,402.4],[215.6,402.4],[220.2,402.4],[224.8,402.4],[229.4,402.4],[234.0,402.4],[238.6,402.4],[243.2,402.4],[247.8,402.4],[252.4,402.4],[257.0,402.4],[261.6,402.4],[93.7,406.3],[98.3,406.3],[102.9,406.3],[107.5,406.3],[112.1,406.3],[116.7,406.3],[121.3,406.3],[125.9,406.3],[130.5,406.3],[135.1,406.3],[139.7,406.3],[144.3,406.3],[148.9,406.3],[153.5,406.3],[158.1,406.3],[162.7,406.3],[167.3,406.3],[171.9,406.3],[176.5,406.3],[181.1,406.3],[185.7,406.3],[190.3,406.3],[194.9,406.3],[199.5,406.3],[204.1,406.3],[208.7,406.3],[213.3,406.3],[217.9,406.3],[222.5,406.3],[227.1,406.3],[231.7,406.3],[236.3,406.3],[240.9,406.3],[245.5,406.3],[250.1,406.3],[254.7,406.3],[259.3,406.3],[263.9,406.3],[96.0,410.3],[100.6,410.3],[105.2,410.3],[109.8,410.3],[114.4,410.3],[119.0,410.3],[123.6,410.3],[128.2,410.3],[132.8,410.3],[137.4,410.3],[142.0,410.3],[146.6,410.3],[151.2,410.3],[155.8,410.3],[160.4,410.3],[165.0,410.3],[169.6,410.3],[174.2,410.3],[178.8,410.3],[183.4,410.3],[188.0,410.3],[192.6,410.3],[197.2,410.3],[201.8,410.3],[206.4,410.3],[211.0,410.3],[215.6,410.3],[220.2,410.3],[224.8,410.3],[229.4,410.3],[234.0,410.3],[238.6,410.3],[243.2,410.3],[247.8,410.3],[252.4,410.3],[261.6,410.3],[98.3,414.3],[102.9,414.3],[116.7,414.3],[121.3,414.3],[125.9,414.3],[130.5,414.3],[135.1,414.3],[139.7,414.3],[144.3,414.3],[148.9,414.3],[153.5,414.3],[158.1,414.3],[162.7,414.3],[167.3,414.3],[171.9,414.3],[176.5,414.3],[181.1,414.3],[185.7,414.3],[190.3,414.3],[194.9,414.3],[199.5,414.3],[204.1,414.3],[208.7,414.3],[213.3,414.3],[217.9,414.3],[222.5,414.3],[227.1,414.3],[231.7,414.3],[236.3,414.3],[240.9,414.3],[245.5,414.3],[250.1,414.3],[123.6,418.3],[128.2,418.3],[132.8,418.3],[137.4,418.3],[142.0,418.3],[146.6,418.3],[151.2,418.3],[155.8,418.3],[165.0,418.3],[169.6,418.3],[174.2,418.3],[178.8,418.3],[183.4,418.3],[188.0,418.3],[192.6,418.3],[197.2,418.3],[201.8,418.3],[206.4,418.3],[211.0,418.3],[215.6,418.3],[220.2,418.3],[224.8,418.3],[229.4,418.3],[234.0,418.3],[238.6,418.3],[243.2,418.3],[247.8,418.3],[252.4,418.3],[135.1,422.3],[139.7,422.3],[144.3,422.3],[148.9,422.3],[162.7,422.3],[167.3,422.3],[171.9,422.3],[176.5,422.3],[181.1,422.3],[185.7,422.3],[190.3,422.3],[194.9,422.3],[199.5,422.3],[204.1,422.3],[208.7,422.3],[213.3,422.3],[217.9,422.3],[222.5,422.3],[227.1,422.3],[231.7,422.3],[236.3,422.3],[240.9,422.3],[245.5,422.3],[250.1,422.3],[137.4,426.3],[142.0,426.3],[146.6,426.3],[160.4,426.3],[165.0,426.3],[169.6,426.3],[174.2,426.3],[178.8,426.3],[183.4,426.3],[188.0,426.3],[192.6,426.3],[197.2,426.3],[201.8,426.3],[206.4,426.3],[211.0,426.3],[215.6,426.3],[220.2,426.3],[224.8,426.3],[229.4,426.3],[234.0,426.3],[238.6,426.3],[243.2,426.3],[247.8,426.3],[153.5,430.2],[158.1,430.2],[162.7,430.2],[167.3,430.2],[171.9,430.2],[176.5,430.2],[181.1,430.2],[185.7,430.2],[190.3,430.2],[194.9,430.2],[199.5,430.2],[204.1,430.2],[208.7,430.2],[213.3,430.2],[217.9,430.2],[222.5,430.2],[227.1,430.2],[231.7,430.2],[236.3,430.2],[240.9,430.2],[245.5,430.2],[250.1,430.2],[254.7,430.2],[263.9,430.2],[268.5,430.2],[151.2,434.2],[155.8,434.2],[160.4,434.2],[165.0,434.2],[169.6,434.2],[174.2,434.2],[178.8,434.2],[183.4,434.2],[188.0,434.2],[192.6,434.2],[197.2,434.2],[201.8,434.2],[206.4,434.2],[211.0,434.2],[215.6,434.2],[220.2,434.2],[224.8,434.2],[229.4,434.2],[234.0,434.2],[238.6,434.2],[243.2,434.2],[247.8,434.2],[252.4,434.2],[257.0,434.2],[261.6,434.2],[266.2,434.2],[121.3,438.2],[125.9,438.2],[130.5,438.2],[135.1,438.2],[139.7,438.2],[144.3,438.2],[148.9,438.2],[153.5,438.2],[158.1,438.2],[162.7,438.2],[167.3,438.2],[171.9,438.2],[176.5,438.2],[181.1,438.2],[185.7,438.2],[190.3,438.2],[194.9,438.2],[199.5,438.2],[204.1,438.2],[208.7,438.2],[213.3,438.2],[217.9,438.2],[222.5,438.2],[227.1,438.2],[231.7,438.2],[236.3,438.2],[240.9,438.2],[245.5,438.2],[250.1,438.2],[254.7,438.2],[259.3,438.2],[263.9,438.2],[268.5,438.2],[119.0,442.2],[123.6,442.2],[128.2,442.2],[132.8,442.2],[137.4,442.2],[142.0,442.2],[146.6,442.2],[151.2,442.2],[155.8,442.2],[160.4,442.2],[165.0,442.2],[169.6,442.2],[174.2,442.2],[178.8,442.2],[183.4,442.2],[188.0,442.2],[192.6,442.2],[197.2,442.2],[201.8,442.2],[206.4,442.2],[211.0,442.2],[215.6,442.2],[220.2,442.2],[224.8,442.2],[229.4,442.2],[234.0,442.2],[238.6,442.2],[243.2,442.2],[247.8,442.2],[252.4,442.2],[257.0,442.2],[261.6,442.2],[116.7,446.2],[121.3,446.2],[125.9,446.2],[130.5,446.2],[135.1,446.2],[139.7,446.2],[144.3,446.2],[148.9,446.2],[153.5,446.2],[158.1,446.2],[162.7,446.2],[167.3,446.2],[171.9,446.2],[176.5,446.2],[181.1,446.2],[185.7,446.2],[190.3,446.2],[194.9,446.2],[199.5,446.2],[204.1,446.2],[208.7,446.2],[213.3,446.2],[217.9,446.2],[222.5,446.2],[227.1,446.2],[231.7,446.2],[236.3,446.2],[240.9,446.2],[245.5,446.2],[250.1,446.2],[254.7,446.2],[114.4,450.2],[119.0,450.2],[123.6,450.2],[128.2,450.2],[132.8,450.2],[137.4,450.2],[142.0,450.2],[146.6,450.2],[151.2,450.2],[155.8,450.2],[160.4,450.2],[165.0,450.2],[169.6,450.2],[174.2,450.2],[178.8,450.2],[183.4,450.2],[188.0,450.2],[192.6,450.2],[197.2,450.2],[201.8,450.2],[206.4,450.2],[211.0,450.2],[215.6,450.2],[220.2,450.2],[224.8,450.2],[229.4,450.2],[234.0,450.2],[238.6,450.2],[243.2,450.2],[247.8,450.2],[252.4,450.2],[257.0,450.2],[112.1,454.1],[116.7,454.1],[121.3,454.1],[125.9,454.1],[130.5,454.1],[135.1,454.1],[139.7,454.1],[144.3,454.1],[148.9,454.1],[153.5,454.1],[158.1,454.1],[162.7,454.1],[167.3,454.1],[171.9,454.1],[176.5,454.1],[181.1,454.1],[185.7,454.1],[190.3,454.1],[194.9,454.1],[204.1,454.1],[208.7,454.1],[213.3,454.1],[217.9,454.1],[222.5,454.1],[227.1,454.1],[231.7,454.1],[236.3,454.1],[240.9,454.1],[109.8,458.1],[114.4,458.1],[119.0,458.1],[123.6,458.1],[128.2,458.1],[132.8,458.1],[137.4,458.1],[142.0,458.1],[146.6,458.1],[151.2,458.1],[155.8,458.1],[160.4,458.1],[165.0,458.1],[169.6,458.1],[174.2,458.1],[178.8,458.1],[183.4,458.1],[188.0,458.1],[197.2,458.1],[107.5,462.1],[112.1,462.1],[116.7,462.1],[121.3,462.1],[125.9,462.1],[130.5,462.1],[135.1,462.1],[139.7,462.1],[144.3,462.1],[162.7,462.1],[167.3,462.1],[171.9,462.1],[176.5,462.1],[190.3,462.1],[194.9,462.1],[199.5,462.1],[105.2,466.1],[109.8,466.1],[114.4,466.1],[119.0,466.1],[123.6,466.1],[128.2,466.1],[132.8,466.1],[137.4,466.1],[197.2,466.1],[102.9,470.1],[107.5,470.1],[112.1,470.1],[116.7,470.1],[121.3,470.1],[125.9,470.1],[130.5,470.1],[135.1,470.1],[96.0,474.1],[100.6,474.1],[105.2,474.1],[109.8,474.1],[114.4,474.1],[119.0,474.1],[123.6,474.1],[128.2,474.1],[132.8,474.1],[93.7,478.0],[98.3,478.0],[102.9,478.0],[107.5,478.0],[125.9,478.0],[130.5,478.0],[135.1,478.0],[91.4,482.0],[96.0,482.0],[100.6,482.0],[132.8,482.0],[84.5,486.0],[89.1,486.0],[93.7,486.0],[82.2,490.0],[91.4,490.0]];
+window.UKPATH="M160.3 418.2 L158.4 420.1 L152.0 422.0 L149.3 424.1 L144.5 428.6 L143.7 429.0 L136.5 427.8 L131.1 422.0 L127.7 419.6 L126.3 419.3 L124.8 420.0 L121.7 420.7 L118.5 420.7 L120.1 417.9 L122.3 416.4 L117.4 415.3 L116.0 414.5 L114.5 412.7 L110.6 412.3 L108.8 412.8 L105.6 415.3 L100.7 418.0 L94.8 414.3 L93.6 412.7 L93.6 409.5 L92.7 407.0 L91.1 406.2 L93.2 403.0 L95.7 400.8 L101.3 398.6 L109.8 393.6 L114.5 391.4 L119.0 387.7 L120.8 385.5 L122.1 382.3 L123.4 378.5 L125.3 375.4 L123.5 374.6 L122.6 372.3 L122.9 370.0 L123.7 367.9 L123.0 365.2 L121.7 362.5 L121.8 360.4 L122.0 358.0 L118.7 358.2 L115.2 358.9 L112.1 360.5 L109.2 362.7 L106.6 363.1 L106.6 361.3 L107.7 359.1 L110.7 356.1 L114.0 353.5 L115.1 351.5 L116.0 349.2 L117.6 347.4 L121.9 343.9 L129.8 340.0 L131.1 339.8 L134.2 340.3 L137.3 339.7 L140.0 338.2 L142.8 337.9 L148.9 342.0 L147.0 335.7 L149.7 334.3 L153.7 339.9 L155.1 340.5 L158.2 339.7 L156.9 338.7 L155.6 338.6 L153.8 337.8 L152.3 336.0 L149.7 330.2 L149.9 326.9 L151.5 323.3 L153.5 320.0 L151.9 319.4 L150.6 318.1 L150.3 314.8 L150.8 312.0 L154.1 309.4 L155.1 305.5 L155.6 301.3 L155.0 299.3 L151.6 299.7 L150.0 300.5 L148.6 301.8 L147.0 301.7 L142.9 296.9 L140.5 293.4 L136.3 285.9 L135.7 281.3 L139.1 271.6 L144.3 265.4 L150.5 263.2 L149.3 262.8 L139.9 262.8 L136.7 263.6 L133.9 266.1 L132.2 266.9 L130.6 267.1 L129.0 268.4 L127.5 270.2 L125.9 271.3 L122.7 271.0 L121.2 271.4 L120.1 270.4 L119.3 268.7 L118.0 268.3 L116.7 268.7 L113.9 271.0 L111.0 272.4 L107.5 270.9 L102.9 268.3 L102.1 269.2 L101.0 271.7 L100.4 275.5 L97.3 272.2 L94.5 267.7 L93.5 264.9 L93.5 261.8 L94.9 260.5 L96.6 261.6 L99.0 254.1 L103.8 244.4 L105.5 241.5 L106.7 237.8 L106.5 235.3 L105.4 233.3 L101.0 228.6 L101.0 224.7 L101.5 220.5 L102.7 217.9 L103.2 217.4 L109.2 217.5 L106.9 216.1 L102.2 212.2 L102.3 210.9 L103.4 207.2 L102.9 207.6 L102.0 209.2 L100.0 213.3 L98.9 214.2 L95.6 215.2 L95.0 217.2 L94.5 217.7 L92.8 217.9 L92.4 219.7 L92.0 219.9 L91.5 217.9 L91.5 214.6 L92.2 211.5 L93.4 209.2 L98.1 203.8 L95.8 205.4 L90.5 210.5 L87.8 213.7 L87.2 214.8 L86.9 215.8 L86.9 216.8 L88.1 222.6 L87.7 225.3 L83.2 243.0 L82.4 244.8 L81.6 245.6 L80.8 245.9 L78.6 245.6 L77.6 244.2 L77.6 242.7 L78.0 240.5 L79.9 232.1 L80.7 229.7 L82.0 227.6 L84.6 223.8 L84.6 223.5 L82.7 224.3 L82.0 224.0 L81.5 223.3 L81.8 212.1 L83.2 208.4 L83.8 202.9 L85.0 198.3 L86.5 195.0 L87.6 190.7 L89.3 188.7 L89.8 185.8 L91.6 182.7 L93.0 179.4 L92.3 179.7 L83.0 188.3 L80.6 189.9 L77.5 189.5 L75.0 188.5 L73.0 186.4 L72.2 182.5 L69.9 182.4 L67.8 181.7 L67.8 181.2 L70.4 179.1 L74.7 178.3 L78.6 174.9 L75.1 172.6 L75.3 171.9 L78.4 169.9 L82.3 163.3 L83.1 157.3 L81.2 154.4 L80.5 152.6 L76.9 150.5 L76.2 147.8 L76.7 146.4 L77.8 144.9 L79.7 143.8 L82.5 142.6 L80.0 141.5 L79.0 140.1 L78.2 138.2 L78.2 137.0 L79.6 131.9 L80.3 129.8 L81.9 127.1 L88.8 127.3 L89.6 126.1 L90.3 126.0 L93.9 127.1 L93.3 125.9 L87.5 119.6 L87.1 118.3 L88.7 115.0 L88.8 113.4 L88.6 111.7 L89.1 110.5 L90.9 109.9 L96.5 110.0 L97.8 109.4 L97.3 107.7 L95.9 105.5 L95.7 103.7 L96.0 102.1 L96.1 98.8 L96.3 97.4 L97.6 95.3 L98.7 94.6 L100.1 94.2 L103.2 94.9 L104.4 95.8 L105.7 97.9 L106.7 97.7 L110.5 95.5 L111.7 95.2 L113.2 97.8 L119.7 95.7 L128.5 94.8 L133.8 93.4 L139.3 92.9 L144.5 91.4 L150.0 92.1 L150.2 93.0 L149.9 94.2 L148.6 97.6 L148.8 101.4 L148.5 102.6 L147.8 104.0 L145.8 106.6 L140.5 110.4 L130.8 119.2 L125.0 123.5 L124.3 125.6 L123.9 128.5 L127.2 129.1 L128.6 130.1 L127.8 131.5 L122.7 136.6 L121.2 141.3 L125.1 141.1 L128.3 140.2 L134.7 137.3 L140.7 135.1 L143.6 135.1 L149.2 136.8 L150.5 136.8 L152.9 136.0 L155.3 135.9 L171.6 136.4 L176.1 135.5 L179.2 136.7 L181.7 139.7 L184.1 145.1 L184.0 146.0 L182.6 148.5 L179.9 151.7 L177.6 156.0 L176.9 158.4 L176.5 161.0 L175.8 163.3 L171.2 174.5 L166.7 180.6 L164.8 185.0 L162.3 188.5 L160.0 190.7 L157.5 192.1 L150.2 193.7 L148.2 194.8 L145.8 196.7 L143.2 197.7 L146.2 197.5 L149.1 196.5 L154.5 196.1 L160.8 199.8 L160.2 202.8 L157.7 205.2 L152.0 205.6 L146.7 210.9 L144.3 212.5 L141.8 213.3 L138.7 213.0 L132.9 211.7 L130.4 210.2 L132.7 212.6 L135.2 213.8 L150.2 216.8 L151.1 216.5 L155.8 213.4 L162.1 213.4 L174.2 219.1 L177.7 223.5 L182.7 229.8 L185.4 232.3 L187.4 234.6 L188.5 237.9 L190.9 249.0 L193.5 259.9 L197.1 271.6 L198.6 274.9 L200.7 277.1 L211.3 282.5 L213.6 284.2 L217.7 289.2 L221.7 294.6 L225.3 298.8 L229.3 302.1 L227.4 303.9 L226.0 306.6 L227.1 310.3 L228.6 313.9 L231.8 319.6 L234.7 325.8 L233.6 324.8 L232.5 324.4 L231.0 324.4 L229.6 324.2 L226.9 322.3 L224.3 319.8 L219.2 320.8 L216.4 320.4 L213.9 320.4 L218.6 321.8 L223.7 321.9 L234.9 332.3 L238.8 338.5 L241.0 346.6 L239.5 350.3 L237.1 352.7 L234.9 355.4 L232.7 358.5 L239.0 363.0 L240.3 362.9 L241.8 362.2 L243.0 360.7 L245.3 357.0 L246.5 355.7 L250.3 355.2 L253.6 355.4 L256.9 356.2 L259.7 356.0 L265.5 357.6 L268.4 359.1 L275.8 365.5 L277.3 369.1 L278.1 373.7 L278.2 378.8 L276.9 383.4 L275.5 387.6 L274.6 393.1 L274.1 395.1 L273.2 396.5 L269.3 400.9 L266.7 402.6 L265.6 401.9 L264.4 401.9 L264.3 403.0 L265.5 405.2 L265.6 407.8 L263.3 409.8 L260.9 410.6 L257.0 409.5 L251.6 413.2 L255.5 415.0 L256.3 417.0 L255.3 420.5 L252.9 422.1 L250.1 422.8 L247.3 422.9 L245.0 423.8 L242.8 425.4 L245.6 424.5 L247.5 425.3 L248.8 428.2 L249.8 429.1 L255.3 430.3 L258.6 430.3 L265.1 429.6 L268.2 429.7 L269.3 430.2 L269.3 432.6 L268.9 438.7 L268.0 439.9 L259.4 444.9 L257.6 448.4 L257.1 450.5 L252.1 450.2 L249.8 452.4 L245.7 453.9 L242.6 455.5 L239.6 457.6 L237.0 458.1 L226.1 455.7 L219.5 455.9 L210.5 458.0 L208.2 457.6 L204.9 455.7 L201.3 454.3 L197.3 453.8 L193.7 451.9 L195.9 455.5 L191.0 458.8 L188.8 459.5 L186.5 459.4 L181.7 460.4 L177.3 459.9 L178.0 462.3 L179.1 464.4 L178.3 465.3 L177.2 465.5 L168.8 463.9 L167.6 464.3 L166.6 465.7 L163.6 465.0 L160.6 462.5 L157.4 460.8 L154.1 460.0 L151.4 460.3 L140.7 464.2 L138.5 468.1 L137.4 473.7 L135.9 478.6 L133.3 482.4 L130.3 483.0 L127.4 480.3 L122.0 477.4 L120.1 475.4 L119.5 475.3 L119.0 476.0 L116.9 476.9 L114.6 476.9 L111.3 477.7 L105.3 480.1 L102.9 481.7 L97.8 486.1 L96.8 487.3 L94.9 491.8 L92.1 492.6 L89.5 489.8 L86.5 488.7 L83.4 489.8 L81.5 491.2 L80.6 490.0 L80.5 487.5 L82.8 484.4 L89.0 482.2 L94.3 476.2 L97.0 472.6 L97.9 470.5 L99.3 469.3 L100.9 468.8 L101.8 466.5 L109.2 457.5 L109.8 455.5 L110.2 451.7 L110.8 448.2 L116.9 445.8 L119.7 438.3 L120.5 437.8 L129.0 436.4 L135.2 436.5 L141.5 437.9 L144.6 438.1 L147.8 437.5 L150.3 435.5 L154.6 428.2 L157.0 425.0 L159.8 422.1 L162.4 418.8 L166.6 412.7 L163.7 414.8 L160.3 418.2Z M119.5 339.1 L120.6 340.0 L123.5 339.9 L122.5 341.8 L119.4 344.0 L117.3 346.1 L114.8 347.8 L113.6 345.8 L112.1 345.9 L110.0 342.0 L109.6 336.1 L112.4 334.6 L116.4 334.7 L119.5 339.1Z M163.5 64.3 L160.5 64.4 L162.0 61.7 L163.8 61.0 L167.3 61.3 L166.7 62.5 L163.5 64.3Z M203.7 4.7 L203.0 5.3 L200.5 0.5 L202.4 -4.9 L204.7 -4.8 L205.1 -3.3 L204.9 -2.0 L203.6 -1.9 L203.5 -1.4 L203.9 1.1 L203.9 4.0 L203.7 4.7Z M196.6 3.6 L197.2 6.9 L198.5 6.1 L200.6 9.2 L201.7 9.2 L203.4 7.9 L203.0 10.8 L201.3 19.0 L200.7 20.3 L200.5 22.9 L200.1 23.3 L199.5 28.3 L198.3 30.0 L197.3 33.8 L196.9 34.2 L195.4 32.7 L196.9 26.7 L197.5 23.3 L197.1 21.5 L196.2 19.9 L193.9 19.8 L192.0 20.5 L191.6 19.5 L191.5 18.2 L191.0 17.8 L188.4 17.9 L187.8 17.6 L187.2 16.4 L187.1 15.4 L189.5 14.7 L191.6 15.0 L194.9 13.1 L192.9 6.8 L190.2 6.2 L189.6 5.6 L190.1 4.5 L191.5 4.0 L193.8 0.7 L195.2 0.2 L196.8 0.3 L196.6 3.6Z M210.8 -9.2 L210.8 -8.6 L209.5 -4.7 L209.5 -3.2 L207.3 -3.4 L206.9 -3.8 L206.5 -6.0 L206.8 -8.5 L207.1 -9.1 L207.8 -9.4 L208.4 -8.9 L209.6 -10.1 L210.2 -10.1 L210.8 -9.2Z M147.0 84.7 L145.5 85.3 L144.0 85.3 L141.6 82.6 L140.8 80.6 L141.0 79.3 L141.9 78.9 L144.2 79.5 L145.4 81.8 L145.5 83.2 L145.8 83.8 L147.2 84.4 L147.0 84.7Z M153.4 87.1 L153.1 87.3 L152.1 86.4 L150.5 83.3 L153.1 82.7 L154.2 83.2 L153.8 84.4 L153.4 87.1Z M149.9 73.7 L149.6 74.8 L151.6 74.8 L154.5 75.8 L156.3 76.0 L157.8 77.2 L157.0 79.4 L156.1 80.1 L155.1 80.2 L151.6 77.9 L147.0 78.9 L146.1 78.6 L145.5 78.0 L145.3 77.2 L145.3 75.6 L145.0 75.1 L143.4 76.6 L142.6 76.5 L142.2 75.7 L142.0 74.2 L142.2 72.1 L143.2 69.0 L144.8 68.4 L147.3 68.8 L150.1 70.5 L151.0 71.5 L151.0 72.4 L149.9 73.7Z M158.7 66.4 L156.3 67.6 L155.4 66.6 L155.2 63.6 L152.4 62.3 L151.1 61.5 L150.1 60.1 L150.3 59.6 L152.1 58.9 L155.2 61.7 L156.4 63.9 L158.7 64.6 L158.9 64.9 L158.7 66.4Z M55.2 187.4 L53.6 187.7 L53.5 187.0 L56.2 183.8 L57.9 183.3 L58.4 183.7 L57.3 185.4 L55.2 187.4Z M95.2 240.2 L91.9 240.2 L90.7 239.8 L89.3 238.7 L87.6 232.3 L88.2 230.1 L88.9 229.0 L89.6 228.1 L91.4 227.7 L93.1 228.9 L93.8 230.1 L95.2 234.4 L95.5 238.1 L95.2 240.2Z M77.4 198.6 L66.7 201.2 L63.0 200.9 L62.7 199.6 L63.4 198.8 L66.4 198.0 L67.7 191.8 L63.1 188.9 L62.9 188.1 L63.2 186.7 L63.7 186.2 L66.5 184.7 L67.7 184.4 L68.6 184.5 L70.6 186.2 L72.8 189.7 L75.7 190.3 L77.7 191.8 L77.4 198.6Z M67.9 217.8 L68.9 223.8 L69.9 227.5 L69.9 228.8 L69.0 230.6 L64.7 232.9 L63.2 232.9 L63.2 232.3 L64.2 229.9 L63.3 227.2 L63.7 225.1 L63.3 224.8 L62.5 225.1 L59.3 228.4 L58.2 228.7 L58.1 228.1 L58.9 225.3 L59.0 223.5 L59.5 222.4 L60.4 221.4 L61.4 220.5 L62.2 220.5 L63.0 221.3 L65.6 219.0 L67.9 217.8Z M72.2 223.2 L71.6 223.7 L70.3 223.6 L69.8 222.8 L69.5 221.7 L69.5 219.6 L70.3 218.0 L73.7 215.8 L72.2 215.0 L72.1 214.4 L73.0 212.5 L76.8 209.6 L77.7 209.0 L78.7 209.1 L76.8 214.3 L72.2 223.2Z M66.1 104.7 L62.7 112.8 L61.4 113.0 L60.2 115.0 L56.6 117.3 L59.8 117.3 L60.6 118.1 L60.6 119.6 L60.1 120.6 L55.9 124.3 L53.1 125.8 L50.2 129.6 L48.6 129.6 L47.1 132.2 L45.8 133.2 L45.2 133.2 L44.3 132.7 L42.5 130.3 L45.8 127.9 L46.2 126.6 L48.5 125.1 L48.3 124.7 L44.6 122.8 L43.2 121.4 L43.3 120.8 L45.1 119.2 L44.2 119.1 L43.6 118.3 L42.7 117.9 L42.3 117.1 L42.2 115.2 L42.4 113.1 L43.5 112.2 L43.9 111.2 L44.4 111.0 L46.0 111.5 L47.8 113.1 L49.7 112.5 L52.0 112.8 L52.1 112.4 L50.4 108.4 L50.6 107.6 L51.6 106.6 L56.9 103.8 L63.4 99.0 L65.1 98.2 L65.5 98.9 L66.2 101.4 L66.1 104.7Z M63.9 169.8 L63.1 170.3 L62.2 170.3 L61.1 169.4 L59.9 167.3 L62.8 165.7 L64.0 166.6 L64.4 167.7 L64.4 168.8 L63.9 169.8Z M67.6 144.6 L67.5 146.7 L67.0 149.1 L67.7 151.7 L67.8 153.5 L68.9 154.1 L69.6 154.9 L74.6 155.9 L79.3 155.6 L80.1 156.4 L80.2 157.6 L79.5 158.9 L76.9 161.3 L73.7 165.2 L72.7 166.0 L71.7 166.1 L71.0 165.7 L70.4 158.7 L67.1 159.6 L64.3 159.5 L62.8 158.7 L61.7 157.1 L59.6 152.9 L53.3 151.2 L51.6 148.9 L51.0 147.5 L51.3 146.8 L52.6 145.1 L54.2 145.6 L55.3 145.3 L55.8 144.5 L55.8 143.9 L55.0 142.4 L55.0 141.9 L61.3 140.1 L61.8 137.1 L63.2 136.8 L64.8 137.8 L67.0 140.9 L67.6 144.6Z M39.2 136.3 L42.2 138.9 L39.8 143.3 L36.1 143.3 L31.0 140.1 L31.0 139.5 L31.3 138.5 L32.1 137.7 L33.0 137.6 L34.2 138.1 L36.0 137.2 L37.5 137.6 L39.2 136.3Z M38.1 162.7 L36.9 163.0 L35.5 162.7 L34.5 162.0 L33.6 159.2 L33.4 157.4 L33.8 154.2 L33.7 150.4 L36.8 150.2 L37.6 150.8 L38.1 162.3 L38.1 162.7Z M33.5 169.7 L31.2 170.3 L30.4 170.0 L30.2 169.4 L30.8 167.8 L32.6 167.2 L33.8 168.1 L34.0 168.9 L33.5 169.7Z M65.5 303.4 L63.3 303.2 L61.7 304.0 L60.6 304.7 L59.7 304.7 L56.8 304.9 L54.0 304.9 L53.6 303.7 L54.1 300.0 L53.5 299.0 L50.9 298.5 L50.0 297.6 L48.4 295.1 L48.2 293.9 L48.0 292.3 L46.4 290.2 L44.5 288.7 L43.3 288.6 L41.1 291.1 L39.3 293.6 L40.0 294.8 L40.6 296.4 L39.5 297.6 L36.5 300.4 L36.0 301.4 L35.2 302.0 L33.7 301.2 L30.2 301.3 L28.5 300.9 L26.6 298.9 L21.9 297.6 L21.1 294.4 L20.2 293.8 L14.8 288.4 L14.1 286.5 L14.8 285.4 L16.8 283.8 L23.6 281.0 L24.6 280.0 L24.8 279.0 L22.8 277.9 L21.1 276.6 L20.5 275.8 L20.4 275.1 L21.4 274.2 L23.5 274.1 L25.0 274.5 L26.2 273.7 L28.5 272.9 L30.0 271.9 L31.3 269.2 L32.7 266.8 L32.8 265.5 L34.0 260.9 L34.6 259.8 L38.8 256.8 L39.9 258.5 L42.0 258.9 L43.9 257.4 L46.1 252.6 L47.7 252.3 L49.4 252.7 L52.8 252.1 L58.7 249.9 L61.4 249.8 L65.2 251.0 L67.9 251.0 L70.4 254.4 L71.8 259.7 L74.9 265.0 L79.0 269.6 L79.1 272.4 L77.6 273.9 L74.6 275.8 L74.7 277.8 L76.6 276.7 L78.3 276.3 L82.5 276.7 L84.0 278.8 L85.0 281.8 L85.5 284.3 L85.1 287.1 L84.1 286.2 L82.9 283.8 L81.7 282.6 L80.1 282.1 L80.8 285.4 L80.5 289.9 L81.2 290.3 L83.2 290.4 L81.9 294.9 L79.2 296.2 L76.0 296.7 L75.2 298.3 L74.7 300.4 L73.0 303.4 L70.9 305.2 L68.2 304.9 L65.5 303.4Z M203.1 461.5 L200.8 463.1 L200.2 465.0 L199.6 465.7 L198.1 466.2 L196.7 466.3 L191.1 462.5 L189.8 462.6 L191.0 460.9 L194.6 459.5 L196.5 457.6 L201.0 459.4 L203.1 461.5Z";
+
+</script>
+<script>
+// Today's real events, Mon 30 Nov 2026, midnight to 13:58:32 UK (calls, texts, enquiries, bookings, callbacks), postcode area + trade only.
+window.RAW=`06:02:43|r||RG|H;07:30:07|rd||CF|S;08:00:12|n|0|NN|H;08:00:31|c|95|RG|H;08:01:07|rd||CR|S;08:01:08|rd||CM|H;08:01:09|rd||PR|H;08:01:09|rd||HU|S;08:02:19|fu||RG|H;08:02:50|e||BH|H;08:02:56|c|39|BH|H;08:04:33|ar|||;08:04:41|e||M|H;08:04:48|n|0|M|H;08:05:48|mc||M|H;08:05:49|e||HA|H;08:05:51|c|53|HA|H;08:06:55|n|0|HA|H;08:07:56|ar||HA|H;08:08:22|e||DL|S;08:08:27|c|6|DL|S;08:08:41|mc||DL|S;08:08:47|e||DA|H;08:09:00|c|635|DA|H;08:15:07|rd||NE|S;08:19:25|b||DA|H;08:19:26|bc||DA|H;08:19:30|it||DA|H;08:19:53|e||SN|H;08:19:55|e||BB|H;08:20:03|c|482|BB|H;08:28:38|b||BB|H;08:28:38|bc||BB|H;08:28:44|it||BB|H;08:29:20|e||SE|H;08:29:26|e||DN|S;08:29:40|c|4|DN|S;08:29:57|r||CR|S;08:30:06|rd||DY|S;08:30:07|r24||NP|S;08:30:13|mc||DN|S;08:30:38|c|68|CR|S;08:30:47|fu||CR|S;08:31:05|fu||CR|S;08:34:23|c|44|CR|S;08:35:12|c|37|CR|S;08:36:58|c|39|CR|S;08:38:01|ar||CR|S;08:38:16|e||GL|H;08:38:22|e||IP|H;08:38:27|n|0|IP|H;08:39:21|mc||IP|H;08:40:27|e||SA|S;08:40:33|c|39|SA|S;08:41:46|e||BA|H;08:41:56|c|2|BA|H;08:42:24|mc||BA|H;08:42:26|e||SN|S;08:42:32|c|3|SN|S;08:43:11|mc||SN|S;08:43:13|c|21|BA|H;08:43:19|n|0|SN|H;08:44:07|mc||SN|H;08:44:13|c|55|BA|H;08:45:18|c|57|BA|H;08:47:05|c|2|SE|H;08:47:21|mc||SE|H;08:47:29|n|0|GL|H;08:47:56|mc||GL|H;08:48:01|e||CF|S;08:48:07|c|268|CF|S;08:52:59|e||TE|H;08:53:26|e||DL|S;08:53:31|c|2|DL|S;08:54:03|mc||DL|S;08:54:08|e||SA|S;08:54:12|c|2|SA|S;08:54:40|mc||SA|S;08:54:42|e||CF|S;08:54:47|c|40|CF|S;08:55:34|mc||CF|S;08:55:50|c|56|IP|H;08:56:55|c|13|IP|H;08:57:39|e||CO|H;08:57:43|c|52|CO|H;08:58:56|c|144|CO|H;09:00:00|cb||TN|H;09:00:08|r24||BN|H;09:00:09|r24||HR|H;09:01:46|mc||CO|H;09:02:32|e||LN|S;09:02:38|c|48|LN|S;09:04:23|ar|||;09:04:34|e||DL|S;09:04:39|c|25|DL|S;09:05:50|n|0|GU|H;09:06:30|mc||GU|H;09:06:38|e||PO|H;09:06:42|c|16|PO|H;09:07:05|mc||PO|H;09:07:07|e||GL|S;09:07:11|c|2|GL|S;09:07:37|mc||GL|S;09:07:51|c|47|WD|H;09:09:21|c|2|TN|H;09:09:59|c|47|SA|S;09:11:29|c|2|BN|H;09:11:52|cr||BN|H;09:11:59|c|21|NR|H;09:12:46|c|3|HR|H;09:13:14|cr||HR|H;09:13:21|c|3|RH|H;09:13:32|cr||RH|H;09:13:40|c|20|NP|S;09:14:32|c|4|SA|S;09:14:49|mc||SA|S;09:15:03|mc||E|H;09:15:19|c|60|SN|S;09:17:00|c|2|PO|S;09:17:21|r||GL|S;09:17:37|cr||PO|S;09:17:46|c|40|DL|S;09:19:37|ar||GL|S;09:20:05|c|2|IP|H;09:21:04|n|0|GU|H;09:21:58|cr||GU|H;09:21:59|n|0|OX|S;09:22:50|c|4|SR|S;09:23:26|cr||SR|S;09:23:49|cr||OX|S;09:24:09|r||IP|H;09:26:24|c|54|NP|S;09:27:55|ar||IP|H;09:28:45|n|0|GL|S;09:29:41|c|4|OX|S;09:30:14|n|0|CF|S;09:30:22|mc||CF|S;09:30:31|n|0|BS|S;09:31:03|mc||BS|S;09:31:11|c|32|M|H;09:32:20|x||M|H;09:32:37|c|4|IP|H;09:32:59|cr||FY|H;09:33:08|cr||IP|H;09:33:17|c|3|BS|H;09:33:45|c|39|OL|HS;09:34:41|r||IP|H;09:34:53|n|0|BS|H;09:35:07|c|4|BS|H;09:35:34|mc||BS|H;09:35:42|c|17|PE|H;09:36:50|ar||IP|H;09:36:54|n|0|E|H;09:37:25|c|5|BN|H;09:37:39|c|19|BN|H;09:37:58|c|19|BN|H;09:38:49|c|33|SO|H;09:40:16|e||LE|H;09:40:19|c|571|IP|H;09:49:57|b||IP|H;09:49:57|r||SR|S;09:49:58|bc||IP|H;09:50:04|it||IP|H;09:51:50|ar||SR|S;09:52:14|c|2|LE|H;09:52:23|mc||LE|H;09:52:34|c|27|TS|S;09:53:19|c|3|HR|H;09:53:55|c|3|HR|H;09:54:53|ar||HR|H;09:55:08|n|0|S|H;09:55:40|c|25|BA|H;09:56:37|c|28|GU|H;09:56:59|c|6|E|H;09:58:05|c|39|DL|S;09:59:20|c|5|WR|S;09:59:39|c|21|GU|HS;10:00:00|cb||GU|H;10:00:00|cb||WR|S;10:00:00|cb||DL|S;10:00:00|cb||GU|H;10:00:51|c|18|GU|H;10:01:38|e||IP|H;10:01:44|c|38|IP|H;10:02:28|mc||IP|H;10:02:36|c|33|DE|H;10:03:33|e||DN|H;10:03:38|c|2|DN|H;10:04:07|mc||DN|H;10:04:18|n|0|E|H;10:04:24|n|0|DL|S;10:04:50|c|55|IG|H;10:04:59|c|7|DL|S;10:05:00|cb||DE|H;10:06:22|c|180|DL|S;10:07:40|e||DL|S;10:08:17|c|4|M|H;10:08:49|mc||M|H;10:09:11|n|0|IP|H;10:09:11|n|0|WF|S;10:10:29|ar||WF|S;10:11:32|b||DL|S;10:11:33|bc||DL|S;10:11:41|it||DL|S;10:12:28|c|2|TS|S;10:13:07|c|476|PO|H;10:16:29|c|4|CV|H;10:17:29|n|0||H;10:19:34|c|3|WA|;10:19:45|e||TW|H;10:21:07|b||PO|H;10:21:08|bc||PO|H;10:21:15|it||PO|H;10:22:18|n|0|TW|H;10:22:19|ar|||;10:22:32|c|575|TW|H;10:22:40|c|4|HX|H;10:23:30|mc||HX|H;10:23:37|c|2|WN|H;10:24:00|mc||WN|H;10:24:09|c|2|BA|H;10:24:36|mc||BA|H;10:24:42|c|37|CO|H;10:25:34|c|2|SN|H;10:26:04|mc||SN|H;10:26:16|c|50|IP|H;10:27:44|ar|||;10:27:55|c|2|HU|H;10:28:24|mc||HU|H;10:28:32|c|2|CV|H;10:29:06|c|30|NW|H;10:29:40|mc||NW|H;10:29:47|c|3||H;10:30:28|c|2|SP|S;10:30:55|n|0|CH|H;10:31:37|mc||CH|H;10:31:44|c|2|SP|H;10:32:13|mc||SP|H;10:32:19|c|2|BN|H;10:32:32|b||TW|H;10:32:32|bc||TW|H;10:32:36|it||TW|H;10:32:46|c|2|DE|S;10:33:16|mc||DE|S;10:33:38|c|2|DE|H;10:34:02|r||TW|H;10:34:15|c|4|WF|S;10:34:30|c|2|CO|H;10:36:42|c|28|N|H;10:37:55|e||RH|H;10:38:01|c|24|RH|H;10:38:02|c|4|RH|H;10:38:18|mc||RH|H;10:38:37|c|3|NR|H;10:38:46|mc||NR|H;10:38:53|c|3|KT|H;10:39:05|c|2|IP|H;10:39:27|mc||IP|H;10:39:28|c|63|LL|S;10:39:32|c|2|IP|H;10:39:57|mc||IP|H;10:40:10|c|2||H;10:40:39|c|3|NE|S;10:41:03|mc||NE|S;10:41:15|c|3|FY|S;10:41:44|mc||FY|S;10:42:01|n|0|WR|H;10:43:26|n|0|KT|H;10:44:03|c|2|SL|H;10:44:28|mc||SL|H;10:44:34|c|404|CB|H;10:51:12|ar||LL|S;10:51:57|c|2|UB|H;10:52:12|c|2|PR|H;10:52:24|mc||UB|H;10:52:34|c|34|CH|S;10:52:35|n|0|LN|H;10:53:09|c|2|WR|H;10:53:30|c|4|B|S;10:53:44|mc||B|S;10:54:03|c|38|GU|H;10:54:47|mc||GU|H;10:54:56|c|6|CV|S;10:54:56|c|2|TN|H;10:55:28|c|2|TS|S;10:55:35|mc||TS|S;10:55:45|c|2|GU|S;10:55:46|n|0|ME|H;10:56:11|mc||GU|S;10:56:28|c|2|SP|H;10:56:30|c|2|NN|S;10:56:39|mc||NN|S;10:56:43|c|2|BR|H;10:56:45|c|4|IP|H;10:57:19|mc||IP|H;10:57:19|c|15|ME|H;10:57:29|c|2|SR|S;10:57:38|c|2|PO|S;10:57:50|c|3|BN|H;10:57:59|mc||SR|S;10:58:07|c|3|BN|H;10:58:45|mc||BN|H;10:58:54|c|3|RH|H;10:59:31|mc||RH|H;10:59:37|c|3|CT|H;10:59:47|c|3|DE|S;10:59:50|mc||CT|H;10:59:56|c|40|MK|H;11:00:00|cb||NG|H;11:00:00|cb||BN|H;11:00:00|cb||EN|S;11:00:00|cb||NP|H;11:00:08|rd||WF|S;11:00:09|rd||CT|S;11:00:12|c|44|NG|H;11:00:50|c|3|EN|S;11:01:14|mc||EN|S;11:01:26|c|2|BN|H;11:01:50|c|83|EN|H;11:02:01|n|0|NP|H;11:02:41|n|0|ME|H;11:03:12|c|3|IP|H;11:03:21|mc||IP|H;11:03:27|c|3|DE|H;11:03:59|mc||DE|H;11:04:06|c|40|NE|S;11:04:54|c|47||H;11:04:58|c|484|M|H;11:06:21|r||HR|S;11:12:16|c|5|NG|S;11:13:06|b||M|H;11:13:07|bc||M|H;11:13:11|it||M|H;11:13:29|c|3|HA|H;11:13:30|c|41|CV|H;11:14:12|n|0|DL|S;11:14:30|c|2|SO|H;11:14:36|ar||HR|S;11:14:40|mc||CV|H;11:14:51|c|2|LS|S;11:14:57|c|4|CH|S;11:15:21|r||HR|S;11:15:22|mc||LS|S;11:15:33|c|1|BA|H;11:15:39|c|6|NW|S;11:16:07|mc||BA|H;11:16:14|c|38|EN|H;11:16:57|mc||EN|H;11:17:04|c|2|CF|H;11:17:37|mc||CF|H;11:17:59|fu||HR|S;11:18:06|c|1|DL|S;11:18:22|ar||HR|S;11:18:37|c|1|NE|S;11:19:07|mc||NE|S;11:19:15|c|3|SR|S;11:19:26|c|3|HU|S;11:19:54|ar|||;11:20:09|n|0|SR|S;11:20:09|mc||HU|S;11:20:21|c|2|SP|H;11:20:21|c|9|SR|S;11:20:43|mc||SP|H;11:20:50|c|1|BN|H;11:21:17|mc||BN|H;11:21:22|c|2|PE|H;11:21:54|r||PE|H;11:21:56|mc||PE|H;11:22:04|c|14|LE|H;11:23:03|c|2|BB|S;11:23:30|mc||BB|S;11:23:37|c|3|S|S;11:24:06|mc||S|S;11:24:22|c|2|LL|H;11:24:55|c|4|CV|S;11:25:06|mc||CV|S;11:25:11|c|2|WS|S;11:25:19|mc||WS|S;11:25:25|c|2|LN|S;11:25:47|c|48|SK|H;11:25:57|c|5|HR|H;11:26:31|c|11|HA|H;11:27:01|x||SK|H;11:27:29|c|1|IP|H;11:27:58|n|0|WA|H;11:28:04|c|2|GU|H;11:28:34|c|41|SO|H;11:28:38|c|2|PO|H;11:29:05|c|707|NG|H;11:29:32|c|3|PO|H;11:29:38|r||BN|H;11:29:50|c|72|GU|H;11:29:51|r||PO|H;11:30:00|cb||DL|S;11:30:06|r24||SO|H;11:30:07|rd||DH|S;11:30:08|rd||SY|S;11:30:57|rs||GU|H;11:32:35|c|18|SO|H;11:33:18|c|2|DL|S;11:33:44|mc||DL|S;11:33:51|c|2|SR|S;11:34:00|mc||SR|S;11:34:14|c|2|DN|S;11:34:55|c|63|IP|H;11:36:33|n|0|IP|H;11:37:27|c|49|IP|H;11:38:44|c|40|IP|H;11:39:53|c|36|IP|H;11:41:13|c|151|IP|H;11:41:57|b||NG|H;11:41:57|bc||NG|H;11:42:01|it||NG|H;11:42:06|e||NG|H;11:42:08|b||NG|H;11:42:08|bc||NG|H;11:42:11|it||NG|H;11:43:46|c|2|SN|S;11:44:01|c|4|IP|H;11:45:24|n|0|IP|H;11:46:10|ar|||;11:46:33|ar|||;11:46:52|c|30|SN|H;11:47:53|c|3|SA|S;11:48:15|c|2|CW|H;11:48:37|c|2|SY|S;11:48:51|c|4|TS|H;11:49:00|c|3|SA|H;11:49:29|c|2|DN|H;11:49:47|c|2|CF|S;11:50:09|c|39|LE|H;11:50:56|c|3|WN|H;11:51:35|c|27|B|H;11:52:10|c|2|BS|S;11:52:35|n|0|PE|H;11:53:10|c|2|NP|S;11:53:19|c|32|LL|H;11:54:04|c|41|GL|S;11:54:56|c|2|L|H;11:55:30|c|2|LE|S;11:56:02|n|0|EX|S;11:56:26|c|29|HU|S;11:56:59|c|5|CF|H;11:57:06|c|2|LS|S;11:57:37|e||IP|H;11:57:38|c|2|LN|H;11:57:48|c|2|IP|H;11:58:19|c|1|OL|S;11:58:45|c|2|NE|S;11:59:21|n|0|NE|S;11:59:24|n|0|IP|H;11:59:51|c|2|SE|H;11:59:57|c|11|IP|H;11:59:58|n|0|BD|S;12:00:00|cb||WF|S;12:00:00|cb||RM|H;12:00:00|cb||IP|H;12:00:09|r24||NG|S;12:00:27|c|1|NN|H;12:00:43|c|2|IP|H;12:00:47|c|2|EN|S;12:01:11|c|2|RM|H;12:01:22|c|3|NG|S;12:01:31|mc||RM|H;12:01:38|c|3|IP|H;12:01:52|cr||NG|S;12:02:14|mc||IP|H;12:02:29|c|22|TS|S;12:03:30|n|0|SA|S;12:03:56|c|1|GL|S;12:04:24|c|27|S|S;12:05:07|c|2|SA|S;12:05:41|c|43|CF|S;12:05:50|c|46|IP|H;12:06:45|c|3|DL|S;12:07:22|c|43|PO|H;12:08:04|n|0|GL|H;12:08:34|c|58|EN|S;12:09:01|c|2|WA|H;12:09:31|c|2|TN|H;12:09:45|c|57|EN|S;12:10:04|c|7|EX|H;12:10:38|c|2|HA|H;12:10:51|e||SA|S;12:10:55|c|562|SA|S;12:11:10|c|3|BH|S;12:11:45|n|0|SL|H;12:12:26|c|3|WN|H;12:13:04|c|23|GU|H;12:14:47|c|3|CT|H;12:15:10|c|12|SA|S;12:15:59|c|192|GU|H;12:19:32|mc||GU|H;12:19:44|b||SA|S;12:19:44|bc||SA|S;12:19:49|it||SA|S;12:20:09|n|0|L|S;12:20:42|c|1|DL|S;12:21:13|c|2|S|H;12:21:14|c|2|BB|H;12:21:27|c|3|CW|H;12:21:48|c|1|SO|H;12:21:51|n|0|PE|HS;12:22:24|c|35|PO|S;12:22:52|c|2|NE|S;12:23:27|c|53|CW|H;12:23:30|c|1|DE|S;12:23:59|c|5|GU|H;12:24:14|c|1|PE|H;12:24:44|c|1|BN|H;12:25:06|c|3|SL|H;12:25:14|c|3|LS|H;12:25:21|n|0|GL|H;12:25:29|c|21|OL|H;12:25:52|c|11|GL|H;12:26:05|c|41|LN|H;12:26:26|c|1|SK|H;12:26:54|c|4|NP|H;12:26:55|mc||LN|H;12:27:03|c|3|WR|H;12:27:21|c|2|BN|H;12:27:33|c|2|SP|H;12:27:41|c|3|GU|H;12:28:17|n|0|CM|H;12:28:29|c|2|GU|H;12:28:31|c|22|SP|H;12:28:56|c|2|DL|S;12:29:27|c|3|NE|S;12:29:28|c|3|PR|H;12:29:42|c|2|LE|S;12:29:49|c|2|RH|S;12:30:09|n|0|SR|S;12:30:23|c|3|DL|S;12:30:43|n|0|BH|S;12:30:54|c|2|YO|S;12:30:58|c|40|PO|H;12:31:28|n|0|PO|S;12:31:59|r||GU|H;12:32:11|c|3|DA|H;12:33:08|c|2|BN|S;12:33:08|c|348|GL|H;12:33:49|n|0|BS|S;12:34:38|n|0|GL|S;12:35:03|ar||GU|H;12:35:11|c|2|OX|S;12:35:41|n|0|CF|S;12:35:57|c|3|BS|H;12:36:25|c|76|SP|H;12:37:56|bc||SP|H;12:37:57|it||SP|H;12:39:12|c|549|GL|H;12:42:19|c|25|NG|H;12:43:20|c|2|SO|H;12:49:16|ar||GL|H;12:51:30|c|3|NE|S;12:52:05|c|2|GL|H;12:52:39|c|47|CW|H;12:55:34|n|0|FY|S;12:57:15|c|55|S|H;12:58:38|c|42|S|H;13:00:00|cb||N|H;13:00:06|c|3|N|H;13:00:07|r24||CR|H;13:00:08|r24||IP|H;13:00:09|r24||IG|H;13:00:10|r24||OL|H;13:00:11|r24||LE|S;13:00:39|cr||SS|H;13:00:53|c|86|OL|H;13:00:58|c|2|GL|H;13:01:20|c|4|WR|S;13:01:33|c|26|GU|HS;13:02:37|c|51|CR|H;13:03:01|ar||GU|HS;13:03:20|cr||CR|H;13:03:27|c|4|DN|H;13:03:46|c|12|PO|H;13:03:48|n|0|RG|H;13:04:07|n|0|RG|H;13:04:20|mc||PO|H;13:04:27|c|3|YO|S;13:04:54|c|4|CA|H;13:05:19|x||RG|H;13:05:29|c|16|BS|H;13:05:36|c|29|TR|S;13:06:06|c|117|CT|H;13:08:08|n|0|RG|H;13:08:52|c|4|IG|H;13:09:21|r||GL|H;13:09:32|cr||IG|H;13:09:39|c|2|LE|S;13:10:18|cr||LE|S;13:10:27|c|5|IP|H;13:11:03|cr||IP|H;13:11:06|c|68|GL|H;13:12:52|n|0|E|H;13:13:09|c|8|DE|H;13:14:54|n|0|RG|H;13:15:38|c|2|LE|H;13:16:10|c|2|TS|S;13:16:43|r||LE|H;13:16:44|c|2|M|H;13:17:29|c|2|M|H;13:18:04|c|2|TS|S;13:19:10|c|5|CV|H;13:19:45|n|0||H;13:21:07|c|4|SO|S;13:21:29|n|0|PE|H;13:24:48|c|28|HX|H;13:25:14|c|31|SK|S;13:25:36|c|3|WN|H;13:26:11|c|3|BA|H;13:26:49|c|1|L|H;13:27:18|c|2|PR|H;13:27:21|c|1|S|H;13:27:47|c|30|BN|H;13:27:51|c|4|TF|H;13:28:39|c|6|CF|S;13:30:11|r24||PO|H;13:30:50|c|4|CF|S;13:30:59|n|0|S|H;13:31:23|n|0|NP|S;13:31:30|c|5|S|H;13:32:29|c|6||S;13:33:53|c|28|WA|H;13:34:45|n|0|NR|H;13:36:11|c|1|S|H;13:36:26|c|5||H;13:36:50|n|0|NR|H;13:37:32|c|3|SP|S;13:38:07|c|2|DE|S;13:38:14|c|5|BL|H;13:38:41|c|2|DE|H;13:39:11|c|3|WF|S;13:39:22|mc||WF|S;13:39:24|c|21|PO|H;13:39:58|c|2|CV|H;13:40:00|c|5|NE|S;13:40:34|c|2|FY|S;13:40:38|c|6|CO|H;13:40:46|c|3|NE|S;13:41:11|mc||CO|H;13:41:19|c|2||H;13:42:27|c|4|FY|S;13:42:28|c|45||S;13:44:19|c|5|M|H;13:44:39|c|4|NE|S;13:44:50|c|1|M|H;13:45:06|mc||NE|S;13:45:14|n|0|KT|H;13:46:22|c|2|SL|H;13:46:31|c|3|TN|H;13:47:01|mc||TN|H;13:47:07|n|0|HU|S;13:47:40|c|3|PO|S;13:48:17|c|3|YO|S;13:48:30|c|4|IP|H;13:48:50|n|0|CH|H;13:49:30|c|2|BN|H;13:49:51|mc||BN|H;13:50:13|c|4|L|H;13:50:46|mc||L|H;13:51:43|c|6|SN|H;13:52:30|c|26|NW|H;13:53:58|r||GU|H;13:54:22|n|0|CH|H;13:55:03|ar||GU|H;13:55:08|c|6|SP|H;13:55:13|c|3|M|H;13:55:26|mc||M|H;13:55:56|c|2|WR|H;13:56:07|c|39|GU|H;13:56:07|c|4|BN|H;13:56:55|c|24|SP|H;13:57:03|c|2|CO|H;13:57:28|c|2|NR|H;13:57:45|c|38|SP|H;13:57:45|c|7|KT|H`;
+window.NOW_UK="13:58:32";
+window.DAY_LABEL="Monday 30 Nov";
+Object.assign(window.TOWN,{HA:"Harrow",E:"East London",SR:"Sunderland",SS:"Southend",UB:"Uxbridge",MK:"Milton Keynes",TF:"Telford",BL:"Bolton",BD:"Bradford",EX:"Exeter",RG:"Reading",TN:"Tonbridge",WD:"Watford",HR:"Hereford",DH:"Durham",DY:"Dudley",CM:"Chelmsford",RM:"Romford"});
+
+</script>
+<script>
+/* ---------- postcode area centres (approx.) ---------- */
+const PC={AB:[57.15,-2.1],DD:[56.46,-2.97],DG:[55.07,-3.6],EH:[55.95,-3.19],FK:[56,-3.78],G:[55.86,-4.25],IV:[57.48,-4.22],KA:[55.6,-4.5],KW:[58.6,-3.5],KY:[56.2,-3.15],ML:[55.78,-3.98],PA:[55.85,-4.9],PH:[56.4,-3.43],TD:[55.6,-2.8],BT:[54.6,-5.93],
+B:[52.48,-1.89],BA:[51.38,-2.36],BB:[53.75,-2.48],BD:[53.8,-1.75],BH:[50.72,-1.88],BL:[53.58,-2.43],BN:[50.83,-.14],BR:[51.4,.02],BS:[51.45,-2.59],CA:[54.89,-2.93],CB:[52.2,.12],CF:[51.48,-3.18],CH:[53.19,-2.89],CM:[51.73,.47],CO:[51.89,.9],CR:[51.37,-.1],CT:[51.28,1.08],CV:[52.41,-1.51],CW:[53.1,-2.44],DA:[51.44,.21],DE:[52.92,-1.48],DH:[54.78,-1.57],DL:[54.52,-1.55],DN:[53.52,-1.13],DT:[50.71,-2.44],DY:[52.51,-2.09],E:[51.53,-.05],EN:[51.65,-.08],EX:[50.72,-3.53],FY:[53.82,-3.05],GL:[51.86,-2.24],GU:[51.24,-.57],HA:[51.58,-.34],HD:[53.65,-1.78],HG:[54,-1.54],HP:[51.75,-.75],HR:[52.06,-2.72],HU:[53.74,-.33],HX:[53.72,-1.86],IG:[51.56,.07],IP:[52.06,1.15],KT:[51.41,-.3],L:[53.41,-2.98],LA:[54.05,-2.8],LD:[52.24,-3.38],LE:[52.64,-1.13],LL:[53.1,-3.8],LN:[53.23,-.54],LS:[53.8,-1.55],LU:[51.88,-.42],M:[53.48,-2.24],ME:[51.38,.52],MK:[52.04,-.76],N:[51.57,-.11],NE:[54.97,-1.61],NG:[52.95,-1.15],NN:[52.24,-.9],NP:[51.59,-3],NR:[52.63,1.3],NW:[51.55,-.18],OL:[53.54,-2.12],OX:[51.75,-1.26],PE:[52.57,-.24],PL:[50.38,-4.14],PO:[50.8,-1.09],PR:[53.76,-2.7],RG:[51.45,-.97],RH:[51.24,-.17],RM:[51.58,.18],S:[53.38,-1.47],SA:[51.62,-3.94],SE:[51.47,-.06],SG:[51.9,-.2],SK:[53.41,-2.15],SL:[51.51,-.59],SM:[51.36,-.19],SN:[51.56,-1.78],SO:[50.9,-1.4],SP:[51.07,-1.8],SR:[54.9,-1.38],SS:[51.54,.71],ST:[53,-2.18],SW:[51.46,-.17],SY:[52.71,-2.75],TA:[51.02,-3.1],TF:[52.68,-2.45],TN:[51.13,.26],TQ:[50.46,-3.53],TR:[50.26,-5.05],TS:[54.57,-1.23],TW:[51.45,-.34],UB:[51.53,-.45],W:[51.51,-.2],WA:[53.39,-2.59],WD:[51.66,-.4],WF:[53.68,-1.5],WN:[53.55,-2.63],WR:[52.19,-2.22],WS:[52.58,-1.98],WV:[52.59,-2.13],YO:[53.96,-1.08]};
+/* extra land points so the outline reads as the UK */
+const EXTRA=[[50.1,-5.5],[50.4,-4.8],[51.1,-4.1],[50.6,-3.2],[51.8,-5],[52.1,-4.6],[52.4,-4.1],[52.9,-4.4],[53.3,-4.4],[53,-3.3],[52.6,-3.6],[51.9,-3.4],[52.9,1],[52.8,.4],[53.3,.2],[54.1,-.3],[54.4,-.7],[55.4,-1.7],[55.75,-2.1],[54.5,-3.1],[54.3,-2.5],[56.5,-5.4],[57.1,-5.5],[57.6,-5.6],[58.2,-5],[58.4,-4.2],[57.5,-3],[57.6,-1.9],[56.8,-2.4],[57.1,-4],[56.9,-4.5],[56.1,-5.3],[55.3,-5.6],[55,-4.9],[54.85,-4.4],[54.4,-6.6],[55,-7.2],[54.6,-7.6],[54.3,-5.6],[54.9,-6.2],[50.9,-.9],[51.15,.9],[51.7,1.1],[52.4,1.6],[50.7,-2.9],[50.8,-4.3],[51.25,-3.5],[53.6,-.1],[52.3,-1.5],[52.6,-.7],[53.9,-2.2],[54.6,-2],[55.2,-2.4],[55.2,-3.2],[56.3,-4.3],[57.3,-2.5]];
+
+function proj([lat,lng]){return[10+(lng+8.3)*.574*46.5,10+(60.4-lat)*46.5]}
+
+/* ---------- build map ---------- */
+const svg=document.getElementById("map"),NS="http://www.w3.org/2000/svg";
+// Dot grid from the real UK coastline (Natural Earth 1:50m via world-atlas, map-uk.js), same projection as proj().
+const defsM=document.createElementNS(NS,"defs");defsM.innerHTML=`<radialGradient id="mvig" cx="50%" cy="62%" r="42%"><stop offset="0" stop-color="#7dd87f" stop-opacity=".10"/><stop offset="1" stop-color="#7dd87f" stop-opacity="0"/></radialGradient><filter id="mblur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>`;svg.appendChild(defsM);
+const glowP=document.createElementNS(NS,"path");glowP.setAttribute("d",UKPATH);glowP.setAttribute("fill","rgba(125,216,127,.10)");glowP.setAttribute("filter","url(#mblur)");svg.appendChild(glowP);
+const vig=document.createElementNS(NS,"rect");vig.setAttribute("width","300");vig.setAttribute("height","525");vig.setAttribute("fill","url(#mvig)");svg.appendChild(vig);
+const edge=document.createElementNS(NS,"path");edge.setAttribute("d",UKPATH);edge.setAttribute("fill","none");edge.setAttribute("stroke","rgba(160,190,230,.16)");edge.setAttribute("stroke-width",".6");svg.appendChild(edge);
+const cells=[];
+for(const[x,y]of UKDOTS){const r=document.createElementNS(NS,"circle");r.setAttribute("cx",x);r.setAttribute("cy",y);r.setAttribute("r",1.55);r.setAttribute("class","land");svg.appendChild(r);cells.push({x,y,el:r,n:0})}
+const COL={call:"#7cb7ff",text:"#dfe6f0",reply:"#7dd87f",book:"#fbbf24",cb:"#b99cff",miss:"rgba(255,255,255,.45)"};
+const trailLayer=document.createElementNS(NS,"g");svg.appendChild(trailLayer);
+const pingLayer=document.createElementNS(NS,"g");svg.appendChild(pingLayer);
+const trails=[];const TRAIL=3600;
+const pinLayer=document.createElementNS(NS,"g");
+svg.appendChild(pinLayer);
+function pin(area){const p=PC[area];if(!p)return;const[x,y]=proj(p);const g=document.createElementNS(NS,"g");g.innerHTML=`<circle cx="${x}" cy="${y}" r="9" fill="#fbbf24" opacity=".18"><animate attributeName="r" values="6;11;6" dur="2.6s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${y}" r="4.2" fill="#fbbf24" style="filter:drop-shadow(0 0 5px #fbbf24)"/>`;pinLayer.appendChild(g)}
+function trail(area,cls,sec){const p=PC[area];if(!p)return;const[x,y]=proj(p);const c=document.createElementNS(NS,"circle");c.setAttribute("cx",x+(Math.random()-.5)*6);c.setAttribute("cy",y+(Math.random()-.5)*6);c.setAttribute("r",cls==="book"?6:4.2);c.setAttribute("fill",COL[cls]||"#fff");c.style.filter=`drop-shadow(0 0 5px ${COL[cls]||"#fff"})`;trailLayer.appendChild(c);trails.push({el:c,sec})}
+function fade(){for(let i=trails.length-1;i>=0;i--){const a=1-(now-trails[i].sec)/TRAIL;if(a<=0){trails[i].el.remove();trails.splice(i,1)}else trails[i].el.setAttribute("opacity",(.25+.75*a).toFixed(2))}}
+const wrap=document.getElementById("mapwrap");
+/* Ad activity: today's Meta ad views and clicks per installer (ads_insights_daily, synced 14:15), shown as soft pulses
+   in the postcode areas each campaign targets. Meta gives no click location, so the spot within those areas is random. */
+const AD=[
+ {v:996,c:27,a:["B","M","LS","NG","LE","S","CV","DE","MK","NN","PE","LN","HU","YO","WF"]},
+ {v:1416,c:25,a:["DH","DL","NE","SR","TS"]},
+ {v:654,c:17,a:["BB","BL","CH","CW","L","M","OL","PR","SK","ST","WA","WN"]},
+ {v:429,c:15,a:["CF","NP","SA"]},
+ {v:432,c:15,a:["BS","CF","GL","NP","OX","SA","SN"]},
+ {v:413,c:13,a:["LN"]},
+ {v:818,c:9,a:["CO","IP"]},
+ {v:334,c:8,a:["B","CV","CW","DE","DY","GL","HR","LD","LE","NN","NP","OX","ST","SY","TF","WR","WS","WV"]},
+ {v:525,c:8,a:["BH","GU","PO","RG","SO","SP"]},
+];
+const ADC="#ff6fb5",adLayer=document.createElementNS(NS,"g");svg.insertBefore(adLayer,trailLayer);
+function adPulse(click){const tot=AD.reduce((a,x)=>a+(click?x.c:x.v),0);let r=Math.random()*tot,cl=AD[0];for(const x of AD){r-=click?x.c:x.v;if(r<=0){cl=x;break}}
+  const area=cl.a[Math.floor(Math.random()*cl.a.length)],p=PC[area];if(!p)return;const[x,y]=proj(p),jx=x+(Math.random()-.5)*14,jy=y+(Math.random()-.5)*14;
+  const g=document.createElementNS(NS,"g");g.innerHTML=`<circle cx="${jx}" cy="${jy}" r="${click?2.6:1.6}" fill="${ADC}" opacity="${click?.95:.6}" style="filter:drop-shadow(0 0 ${click?6:3}px ${ADC})"><animate attributeName="opacity" values="0;${click?.95:.7};${click?.6:.35};0" keyTimes="0;.04;.5;1" dur="${click?120:45}s" fill="freeze"/></circle>`+(click?`<circle cx="${jx}" cy="${jy}" r="3" fill="none" stroke="${ADC}" stroke-width="1.2"><animate attributeName="r" values="3;16" dur="2.2s" fill="freeze"/><animate attributeName="opacity" values=".9;0" dur="2.2s" fill="freeze"/></circle>`:"");
+  adLayer.appendChild(g);setTimeout(()=>g.remove(),click?121000:46000)}
+// today's daytime rate: about 6,200 views and 140 clicks since early morning, so a view every few seconds and a click every couple of minutes
+let adT=0,adC=0;setInterval(()=>{if(quiet)return;const sp=typeof speed==="number"?speed:1;adT+=0.5*sp;adC+=0.5*sp;while(adT>=4){adT-=4;adPulse(false)}while(adC>=150){adC-=150;adPulse(true)}},500);
+for(let i=0;i<11;i++)setTimeout(()=>adPulse(false),i*250);setTimeout(()=>adPulse(true),800);setTimeout(()=>adPulse(true),1600);
+
+function heat(x,y){for(const c of cells){const d=(c.x-x)**2+(c.y-y)**2;if(d<12**2){c.n+=d<6**2?2:1;if(c.n>4&&!c.tw){c.tw=1;c.el.style.animation=`tw ${2+Math.random()*3}s ${Math.random()*3}s infinite`}c.el.style.fill=`rgba(125,216,127,${Math.min(.95,.28+.09*c.n).toFixed(2)})`;c.el.setAttribute("r",c.n>6?2:1.75)}}}
+function ping(area,cls,label){
+  const p=PC[area];if(!p)return;const[x,y]=proj(p);const col=COL[cls]||"#fff";
+  const big=cls==="book";
+  const ring=document.createElementNS(NS,"circle");ring.setAttribute("cx",x);ring.setAttribute("cy",y);ring.setAttribute("class","ping");ring.setAttribute("stroke",col);if(big)ring.style.animationDuration="3.2s";
+  const core=document.createElementNS(NS,"circle");core.setAttribute("cx",x);core.setAttribute("cy",y);core.setAttribute("r",big?4.5:3);core.setAttribute("fill",col);core.setAttribute("class","core");
+  pingLayer.append(ring,core);setTimeout(()=>{ring.remove();core.remove()},3300);
+  heat(x,y);
+  if(label){const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,s=Math.min(r.width/vb.width,r.height/vb.height);
+    const offX=(r.width-vb.width*s)/2,offY=(r.height-vb.height*s)/2;
+    const d=document.createElement("div");d.className="maplab"+(big?" gold":"");d.textContent=label;
+    d.style.left=(offX+x*s)+"px";d.style.top=(offY+y*s)+"px";wrap.appendChild(d);setTimeout(()=>d.remove(),3300)}
+}
+
+/* ---------- best / middle / hardest settled client: cost per booked survey by month since they started.
+   Source hub_results_snapshot 30 Nov: complete months, last point = last 30 days. Middle = client nearest the £94 average. ---------- */
+/* Best (NIBE) and hardest (Madola) installer, on a calendar, both lined up on today. Each point = cost per booked survey over
+   that installer's last 4 weeks of ads, at the end of each week (Hub ad_report). NIBE's ads were paused 5 Oct to 1 Nov (gap).
+   Dotted = expected, from how our other clients moved: best ~£60 in 3 weeks, ~£58 in 6; hardest ~£132 in 3 weeks, ~£123 in 7. */
+const DAY=86400000,TODAY=Date.UTC(2026,10,30);
+const d=(m,day)=>Date.UTC(2026,m-1,day);
+const LINES=[
+  {k:"Best installer",t:"Heat pumps",c:"#8ef09a",segs:[[[d(9,21),115],[d(9,27),115],[d(10,4),58],[d(11,8),92],[d(11,15),79],[d(11,22),57],[TODAY,62]]],exp:[[TODAY+21*DAY,60],[TODAY+42*DAY,58]],wk:6,note:"Settled",start:d(9,21)},
+  {k:"Hardest installer",t:"Solar",c:"#ffc24a",segs:[[[d(10,26),174],[d(11,8),174],[d(11,15),161],[d(11,22),157],[TODAY,140]]],exp:[[TODAY+21*DAY,132],[TODAY+49*DAY,123]],wk:5,note:"Still learning",start:d(10,26)},
+];
+const T0=d(9,20),T1=TODAY+52*DAY,AIM="#ff6b6b",MX=200;
+const tip=document.createElement("div");tip.className="ctip";document.body.appendChild(tip);
+function smooth(P){if(P.length<3)return P.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
+  let s=`M${P[0][0]} ${P[0][1]}`;for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;
+  const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+  s+=` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}return s}
+const fmt=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+function drawChart(){const sm=innerWidth<720,el=document.getElementById("cum");
+  const W=sm?340:660,Hh=sm?240:290,pl=12,pr=sm?40:50,pt=24,pb=28;
+  const X=t=>pl+(t-T0)/(T1-T0)*(W-pl-pr),Y=v=>pt+(1-v/MX)*(Hh-pt-pb);
+  const F='font-family="Inter,system-ui,sans-serif"';const T=(x,y,t,o="")=>`<text x="${x}" y="${y}" ${F} ${o}>${t}</text>`;
+  const tx=X(TODAY);
+  let g=`<rect x="${tx}" y="${pt-14}" width="${W-pr-tx}" height="${Y(0)-pt+14}" fill="rgba(255,255,255,.022)"/>`;
+  for(const v of [50,100])g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.05)"/>`+T(W-pr+8,Y(v)+3.5,"£"+v,'font-size="10" fill="rgba(244,247,251,.3)"');
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(255,255,255,.12)"/>`;
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(150)}" y2="${Y(150)}" stroke="${AIM}" stroke-width="1.2" stroke-dasharray="5 4"/>`+T(W-pr+8,Y(150)+3.5,"£150",`font-size="10.5" font-weight="800" fill="${AIM}"`)+T(pl+2,Y(150)-6,"OUR AIM",`font-size="9.5" font-weight="800" letter-spacing="1.2" fill="${AIM}"`);
+  // month labels + today line
+  for(const [m,lab] of [[10,"Oct"],[11,"Nov"],[12,"Dec"],[13,"Jan"]]){const t=m===13?Date.UTC(2027,0,1):d(m,1);const x=X(t);if(Math.abs(x-tx)<26)continue;g+=`<line x1="${x}" x2="${x}" y1="${Y(0)}" y2="${Y(0)+4}" stroke="rgba(255,255,255,.2)"/>`+T(x,Hh-8,lab,'text-anchor="middle" font-size="10.5" font-weight="600" fill="rgba(244,247,251,.42)"')}
+  g+=`<line x1="${tx}" x2="${tx}" y1="${pt-14}" y2="${Y(0)}" stroke="rgba(255,255,255,.45)" stroke-width="1"/>`;
+  g+=`<rect x="${tx-26}" y="${pt-24}" width="52" height="18" rx="9" fill="#f4f7fb"/>`+T(tx,pt-11,"TODAY",'text-anchor="middle" font-size="9.5" font-weight="900" letter-spacing="1" fill="#0b0f15"');
+  g+=T(tx+8,Y(0)-8,"expected →",'font-size="10" font-weight="600" fill="rgba(244,247,251,.35)"');
+  LINES.forEach((L,j)=>{
+    const segs=L.segs.map(s=>s.map(([t,v])=>[X(t),Y(v)]));
+    if(segs.length>1){const a=segs[0][segs[0].length-1],b=segs[1][0];g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${L.c}" stroke-width="1" stroke-dasharray="1 4" opacity=".45"/>`+(sm?"":T((a[0]+b[0])/2,Math.min(a[1],b[1])-6,"ads paused",'text-anchor="middle" font-size="9.5" fill="rgba(244,247,251,.35)"'))}
+    segs.forEach(P=>{g+=`<path d="${smooth(P)}" fill="none" stroke="${L.c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;P.slice(0,-1).forEach(([x,y])=>g+=`<circle cx="${x}" cy="${y}" r="2.2" fill="${L.c}" opacity=".75"/>`)});
+    const first=segs[0][0],sx=X(L.start);if(sx<first[0]-2)g+=`<line x1="${sx}" y1="${first[1]}" x2="${first[0]}" y2="${first[1]}" stroke="${L.c}" stroke-width="1.2" stroke-dasharray="1.5 4" stroke-linecap="round" opacity=".6"/><circle cx="${sx}" cy="${first[1]}" r="3" fill="#0f141d" stroke="${L.c}" stroke-width="1.4"/>`;
+    const lx0=Math.min(sx,first[0]);g+=``+T(Math.max(lx0,pl+2),first[1]-10,"Started "+fmt(L.start),`text-anchor="${lx0<pl+50?"start":"middle"}" font-size="9.5" font-weight="700" fill="${L.c}" opacity=".8"`);
+    const last=segs[segs.length-1].slice(-1)[0];const E=[last,...L.exp.map(([t,v])=>[X(t),Y(v)])];
+    g+=`<path d="${smooth(E)}" fill="none" stroke="${L.c}" stroke-width="1.3" stroke-dasharray="1.5 4" stroke-linecap="round" opacity=".7"/>`;
+    E.slice(1).forEach(([x,y],i)=>g+=`<circle cx="${x}" cy="${y}" r="2.6" fill="#0f141d" stroke="${L.c}" stroke-width="1.1" opacity=".8"/>`);
+    const [ex,ey]=E[E.length-1];g+=T(ex,ey+(j?-9:15),`~£${L.exp[L.exp.length-1][1]}`,`text-anchor="middle" font-size="10.5" font-weight="700" fill="${L.c}" opacity=".8"`);
+    g+=`<circle cx="${last[0]}" cy="${last[1]}" r="9" fill="${L.c}" opacity=".2"><animate attributeName="r" values="6;12;6" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".3;.05;.3" dur="2.2s" repeatCount="indefinite"/></circle><circle cx="${last[0]}" cy="${last[1]}" r="4.4" fill="${L.c}" stroke="#0f141d" stroke-width="1.5"/>`;
+    const txt=`£${L.segs.slice(-1)[0].slice(-1)[0][1]} today`,w=txt.length*6.6+18,cx=last[0]-w/2-10,yy=last[1]-10;
+    g+=`<rect x="${cx-w/2}" y="${yy}" width="${w}" height="20" rx="10" fill="${L.c}"/>`+T(cx,yy+14,txt,`text-anchor="middle" font-size="11" font-weight="800" fill="#0b0f15"`);
+  });
+  const cards=LINES.map(L=>{const now=L.segs.slice(-1)[0].slice(-1)[0][1];return`<div class="nowc" style="--c:${L.c}"><div class="nk"><span class="pd"></span>${L.k} <em>· ${L.t}</em></div><div class="nv"><b>£${now}</b><span>a booked survey today</span></div><div class="nm"><span>Week ${L.wk} of ads · expected ~£${L.exp[L.exp.length-1][1]}</span><span class="pill">${L.note}</span></div></div>`}).join("");
+  el.innerHTML=`<div class="nows">${cards}</div><svg viewBox="0 0 ${W} ${Hh}" class="chsvg">${g}</svg><div class="legend" style="margin-top:6px"><span>Solid: their journey so far</span><span>Dotted: where we expect them to go</span></div>`;
+}
+drawChart();
+(function(){
+/* Typical client's cost per booked survey from their first week of ads: first 6 weeks average ~£144, week 8 ~£114,
+   week 16 ~£85 (median of settled clients, rolling 4-week cost; week 16 from our 2 longest-running clients). */
+const MS2=[{w:1,v:144,end:6,l:"First 6 weeks",s:"while the ads learn"},{w:8,v:114,l:"Week 8",s:"under our aim"},{w:16,v:85,l:"Week 16",s:"settled"}];
+const AIM="#ff6b6b",NW=16,MX=200,LC="#8ef09a";
+function drawGlide(){const sm=innerWidth<720,el=document.getElementById("cum2");
+  const W=sm?340:660,Hh=sm?230:250,pl=12,pr=sm?44:56,pt=26,pb=28;
+  const X=w=>pl+(w-1)*(W-pl-pr)/(NW-1),Y=v=>pt+(1-v/MX)*(Hh-pt-pb);
+  const F='font-family="Inter,system-ui,sans-serif"';const T=(x,y,t,o="")=>`<text x="${x}" y="${y}" ${F} ${o}>${t}</text>`;
+  // path: flat through the learning weeks, then easing down through week 8 to week 16
+  const p0=[X(1),Y(144)],p1=[X(6),Y(144)],p2=[X(8),Y(114)],p3=[X(16),Y(85)];
+  const d=`M${p0[0]} ${p0[1]} L${p1[0]} ${p1[1]} C${X(7)} ${Y(144)} ${X(7)} ${Y(118)} ${p2[0]} ${p2[1]} C${X(11)} ${Y(104)} ${X(13)} ${Y(88)} ${p3[0]} ${p3[1]}`;
+  let g=`<defs><linearGradient id="gp" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${LC}" stop-opacity=".28"/><stop offset="1" stop-color="${LC}" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gl" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#ffc24a"/><stop offset=".38" stop-color="#ffc24a"/><stop offset=".5" stop-color="${LC}"/><stop offset="1" stop-color="${LC}"/></linearGradient>
+    <filter id="lgw" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>`;
+  for(const v of [50,100])g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.05)"/>`+T(W-pr+8,Y(v)+3.5,"£"+v,'font-size="10" fill="rgba(244,247,251,.3)"');
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(255,255,255,.12)"/>`;
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(150)}" y2="${Y(150)}" stroke="${AIM}" stroke-width="1.2" stroke-dasharray="5 4"/>`+T(W-pr+8,Y(150)+3.5,"£150",`font-size="10.5" font-weight="800" fill="${AIM}"`)+T(W-pr-4,Y(150)-7,"OUR AIM",`text-anchor="end" font-size="9.5" font-weight="800" letter-spacing="1.2" fill="${AIM}"`);
+  g+=`<path d="${d} L${p3[0]} ${Y(0)} L${p0[0]} ${Y(0)} Z" fill="url(#gp)"/>`;
+  g+=`<path d="${d}" fill="none" stroke="url(#gl)" stroke-width="6" opacity=".25" filter="url(#lgw)"/><path d="${d}" fill="none" stroke="url(#gl)" stroke-width="2.2" stroke-linecap="round"/>`;
+  // learning bracket
+  g+=`<line x1="${p0[0]}" x2="${p1[0]}" y1="${Y(144)+18}" y2="${Y(144)+18}" stroke="rgba(255,194,74,.5)" stroke-width="1"/><line x1="${p0[0]}" x2="${p0[0]}" y1="${Y(144)+14}" y2="${Y(144)+22}" stroke="rgba(255,194,74,.5)"/><line x1="${p1[0]}" x2="${p1[0]}" y1="${Y(144)+14}" y2="${Y(144)+22}" stroke="rgba(255,194,74,.5)"/>`+T((p0[0]+p1[0])/2,Y(144)+34,"Learning",'text-anchor="middle" font-size="10" font-weight="700" fill="rgba(255,194,74,.75)"');
+  const mk=(x,y,v,col,lab,up)=>`<circle cx="${x}" cy="${y}" r="10" fill="${col}" opacity=".15"/><circle cx="${x}" cy="${y}" r="4.5" fill="${col}" stroke="#0f141d" stroke-width="1.5"/>`+T(x,up?y-14:y-14,`£${v}`,`text-anchor="${lab}" font-size="13" font-weight="900" fill="#f4f7fb"`);
+  g+=mk((p0[0]+p1[0])/2,Y(144),144,"#ffc24a","middle",1)+mk(p2[0],p2[1],114,LC,"middle",1)+mk(p3[0],p3[1],85,LC,"end",1);
+  for(const w of [1,4,8,12,16])g+=T(X(w),Hh-8,"Week "+w,`text-anchor="${w===1?"start":w===NW?"end":"middle"}" font-size="10.5" font-weight="600" fill="rgba(244,247,251,.42)"`);
+  el.innerHTML=`<div class="cstats3">${MS2.map((m,i)=>`<div class="c3"><span>${m.l}</span><b style="color:${i?LC:"#ffc24a"}">~£${m.v}</b><em>${m.s}</em></div>`).join("")}</div><svg viewBox="0 0 ${W} ${Hh}" class="chsvg">${g}</svg>`;
+}
+drawGlide();
+
+})();
+/* ---------- live feed (replays real events) ---------- */
+const IC={
+ call:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+ text:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg>',
+ reply:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>',
+ cb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ miss:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg>'};
+function dur(s){s=+s;const m=Math.floor(s/60),r=s%60;return m?`${m}m ${String(r).padStart(2,"0")}s`:`${r}s`}
+function label(k,d){switch(k){
+ case"c":return +d>=20?["call","call",`Spoke to a homeowner · ${dur(d)}`]:null;
+ case"n":return["cb","cb","Follow-up call booked"];
+ case"mc":return["text","text","Missed-call text sent"];
+ case"r":return["reply","reply","Homeowner replied"];
+ case"ar":return["text","text","Team replied to a homeowner"];
+ case"cr":return["text","check","Asked them to confirm their survey"];
+ case"r24":return["text","cb","Reminder sent, survey tomorrow"];
+ case"rd":return["text","cb","Reminder sent, survey today"];
+ case"fu":return["text","text","Follow-up text sent"];
+ case"cb":return["cb","cb","Callback due, at the time they asked"];
+ case"e":return["reply","plus","New enquiry"];
+ case"b":return["book","book","Survey booked"];
+ case"bc":return["text","check","Booking confirmed to the homeowner"];
+ case"it":return["text","text","Installer told about their new survey"];
+ case"io":return["text","text","Survey offered to local installers"];
+ case"rs":return["text","cb","Survey moved to a new date"];}
+ return null}
+// Safeguard: cancellations count in totals but are not shown in the feed.
+const EV=RAW.split(";").map(s=>{const[t,k,d,a,tr]=s.split("|");const[h,m,sec]=t.split(":").map(Number);return{t,sec:h*3600+m*60+sec,k,d,a,tr}}).filter(e=>e.k!=="x");
+
+const feed=document.getElementById("feed"),clock=document.getElementById("clock");
+const C={calls:0,talk:0,spoke:0,texts:0,replies:0,cb:0,booked:0,enq:0};
+const TEXTK=new Set(["mc","ar","cr","r24","rd","fu","bc","it","io","rs"]);
+const HRS=[8,9,10,11,12,13];const H={};for(const k of["calls","spoke","texts","replies","cb","booked"])H[k]={8:0,9:0,10:0,11:0,12:0,13:0};
+const areas=new Set();let total=0;const AC={};
+let idx=0,now=11*3600+35*60,speed=1,quiet=false;
+
+function bump(id,anim){if(!anim)return;const el=document.getElementById(id);el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}
+function count(e,anim){
+  const h=Math.floor(e.sec/3600);const inc=k=>{if(H[k][h]!==undefined)H[k][h]++};
+  if(e.k==="c"||e.k==="n"){C.calls++;inc("calls");C.talk+=+e.d||0;bump("k-calls",anim);if(+e.d>=20){C.spoke++;inc("spoke");bump("k-spoke",anim)}}
+  if(e.k==="cr"||e.k==="r24"||e.k==="rd"){C.texts++;inc("texts");bump("k-texts",anim)}if(e.k==="bc")C.conf=(C.conf||0)+1;
+  if(e.k==="r"){C.replies++;inc("replies");bump("k-replies",anim)}
+  if(e.k==="cb"){C.cb++;inc("cb")}
+  if(e.k==="b"){C.booked++;inc("booked");if(e.a)pin(e.a)}
+  if(e.k==="e")C.enq++;
+  if(e.a){areas.add(e.a);AC[e.a]=(AC[e.a]||0)+1}total++;
+}
+function paint(){
+  const s=(id,v)=>document.querySelector(`#${id} b`).textContent=v.toLocaleString("en-GB");
+  s("k-calls",C.calls);s("k-spoke",C.spoke);s("k-texts",C.texts);document.querySelector("#k-replies b").textContent=`${Math.floor(C.talk/3600)}h ${Math.round(C.talk%3600/60)}m`;
+  document.getElementById("k-talk").textContent="today";
+  document.getElementById("areas-today").textContent=areas.size;
+  document.getElementById("busy").innerHTML=`<span class="bt">Busiest areas today</span>`+Object.entries(AC).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([a],i)=>`<div><span>${i+1}. ${TOWN[a]||a}</span></div>`).join("");
+}
+function row(e,fresh){
+  const L=label(e.k,e.d);
+  if(!L){if(e.a&&e.sec>now-TRAIL)trail(e.a,"call",e.sec);if(fresh&&e.a)ping(e.a,"call",null);return}
+  const[cls,ico,txt]=L;
+  const town=e.a?`${TOWN[e.a]||e.a}`:"";
+  const tg=e.tr==="H"?'<span class="tag hp">Heat pump</span>':e.tr==="S"?'<span class="tag sol">Solar</span>':e.tr==="HS"?'<span class="tag hp">HP + solar</span>':"";
+  const li=document.createElement("li");li.className="ev"+(e.k==="b"?" booked":"")+(fresh?" new":"");li.dataset.sec=e.sec;if(e.k==="c"&&+e.d>=20)li.dataset.end=e.sec+(+e.d);
+  li.innerHTML=`<span class="ico ${cls}">${IC[ico]}</span><div style="min-width:0"><b>${txt}</b><div class="meta">${town?`<span>${town}${e.a?` (${e.a})`:""}</span>`:""}${tg}</div></div><span class="ago"></span>`;
+  feed.prepend(li);if(fresh)setTimeout(()=>li.classList.remove("new"),2400);
+  while(feed.children.length>36)feed.lastChild.remove();
+  if(e.a&&e.sec>now-TRAIL)trail(e.a,cls,e.sec);
+  if(fresh&&e.a){const lab=e.k==="b"?`Survey booked · ${TOWN[e.a]||e.a}`:(e.k==="e"?`New enquiry · ${TOWN[e.a]||e.a}`:null);ping(e.a,cls,lab)}
+}
+function ago(){for(const li of feed.children){
+  if(li.dataset.end){const end=+li.dataset.end,b=li.querySelector("b");
+    if(!quiet&&now<end){const t=Math.max(0,Math.floor(now-li.dataset.sec));const h=`On a call now<span class="livepill">Live</span> · ${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`;if(b.innerHTML!==h)b.innerHTML=h;li.classList.add("oncall")}
+    else if(li.classList.contains("oncall")||!li.dataset.done){b.textContent=`Spoke to a homeowner · ${dur(end-li.dataset.sec)}`;li.classList.remove("oncall");li.dataset.done=1}}
+  if(quiet){const s=+li.dataset.sec;li.querySelector(".ago").textContent=`${String(Math.floor(s/3600)).padStart(2,"0")}:${String(Math.floor(s%3600/60)).padStart(2,"0")}`;continue}
+  const s=Math.max(0,Math.round(now-li.dataset.sec));li.querySelector(".ago").textContent=s<10?"just now":s<60?`${s}s ago`:s<3600?`${Math.floor(s/60)}m ago`:`${Math.floor(s/3600)}h ago`}}
+function hms(s){s=Math.floor(s);return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,"0")).join(":")}
+function reset(to){idx=0;now=to;for(const k in C)C[k]=0;for(const k in H)for(const h in H[k])H[k][h]=0;areas.clear();total=0;for(const k in AC)delete AC[k];feed.innerHTML="";pinLayer.innerHTML="";trails.splice(0).forEach(t=>t.el.remove());
+  cells.forEach(c=>{c.n=0;c.tw=0;c.el.style.animation="";c.el.style.fill="";c.el.setAttribute("r",1.55)});
+  while(idx<EV.length&&EV[idx].sec<=now){count(EV[idx],false);row(EV[idx],false);const p=PC[EV[idx].a];if(p){const[x,y]=proj(p);heat(x,y)}idx++}
+  paint();ago();fade();clock.textContent=hms(now)}
+const NOW0=(()=>{const[h,m,x]=(window.NOW_UK||"13:58:32").split(":").map(Number);return h*3600+m*60+x})();
+reset(NOW0);
+
+let last=performance.now();
+function tick(t){
+  const dt=(t-last)/1000;last=t;
+  if(!quiet){
+    now+=dt*speed;
+    let added=false;while(idx<EV.length&&EV[idx].sec<=now){count(EV[idx],true);row(EV[idx],true);idx++;added=true}
+    if(added)paint();clock.textContent=hms(now);ago();fade();
+  }
+  requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+/* ---------- mock-up controls ---------- */
+document.querySelectorAll(".mock [data-s]").forEach(b=>b.onclick=()=>{speed=+b.dataset.s;document.querySelectorAll(".mock [data-s]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+document.getElementById("b-pre").onclick=e=>{const on=document.body.classList.toggle("presets");e.currentTarget.setAttribute("aria-pressed",on)};
+document.getElementById("b-staff").onclick=e=>{const on=document.body.classList.toggle("staff");e.currentTarget.setAttribute("aria-pressed",on)};
+document.getElementById("b-quiet").onclick=e=>{
+  quiet=!quiet;document.body.classList.toggle("quiet",quiet);e.currentTarget.setAttribute("aria-pressed",quiet);
+  const lv=document.getElementById("live");lv.classList.toggle("quiet",quiet);
+  document.getElementById("live-t").textContent=quiet?"Team back at 9:00":"Live";document.getElementById("day-chip").textContent=quiet?"Monday 30 Nov · showing today":"Monday 30 Nov · UK";
+  document.getElementById("areas-l").textContent=quiet?"postcode areas active today":"postcode areas active today";
+  document.getElementById("feed-state").textContent=quiet?"Today's activity":"Streaming";
+  if(quiet){reset(NOW0);clock.textContent="20:00:00"}else{reset(NOW0)}
+};
+</script>
+</body>
+</html>
