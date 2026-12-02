@@ -127,3 +127,4 @@
 - [Package surveys = £200; RSS left at 8 (12-02)](project_package_surveys_valued_200_1202.md): unknown survey price counts £200 each in profit; RSS 20 bought, Brad's 8 stays
 - [Strategy-call landing page (12-02)](project_strategy_call_landing_1202.md): live; ?h= keys per ad, own form + Lead on form fill, case studies, Brad's video until a VSL
 - [Build task comes back; pause card per fill-up (12-02)](reference_hub_build_task_comes_back_1202.md): job in build + builder remakes a deleted task, move the job; pause/Live cards now carry the fill-up round (#3820)
+- [plpgsql IF needs brackets round CASE (12-02)](feedback_plpgsql_if_case_brackets.md): IF stops at the CASE's THEN; run SQL before merging pages that depend on it

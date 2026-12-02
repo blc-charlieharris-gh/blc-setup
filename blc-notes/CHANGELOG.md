@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-02 evening (trust links open, latest ads, Elect approvals)
+
+### Hub
+- Inside pages: no password; personal links still track who (#3849, #3850). Assets has no password box (#3851).
+- Our latest ads: 12 heat pump + 12 solar, mixed styles, no results, ads shown whole, fixed list with hide/pin; no 6am refresh (#3847, #3848, #3851, #3852).
+- No ads with a finance price on Our latest ads or the live dashboard (#3845).
+- Get a link search finds people by CRM email and mobile (#3846).
+- Email client: no "Website: ready to go live" once a hosted site is live; what's new types fixed (#3852).
+
+### Ads
+- Elect: Heat pump 94 to 104 approved on Al's portal from his email.
+
 ## 2026-12-02 (access gate, pause cards, Green Tide top-ups on, reporting, GHL wording out)
 
 ### Hub
