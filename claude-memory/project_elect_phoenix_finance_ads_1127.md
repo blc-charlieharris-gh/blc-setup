@@ -1,6 +1,6 @@
 ---
 name: project_elect_phoenix_finance_ads_1127
-description: Elect finance ads must carry the Phoenix banner; banned words; 11 Elect-only 4:5 ads sent for approval 27 Nov
+description: Elect finance ads must carry the Phoenix banner; banned words; V3 (2 Dec) in Library as Heat pump 94-104, tagged no figure on purpose
 metadata:
   node_type: memory
   type: project
@@ -14,3 +14,6 @@ Elect Building & Maintenance (Phoenix Financial Consultants IAR) can only run fi
 
 **Why:** Phoenix rejected the 24 Nov version (APR outside banner, "flexible").
 **How to apply:** On approval Charlotte uploads `final/` to the portal as Elect-only ads (4:5 goes in the square slot; Stories/Reels/Search get Hub auto-made sizes, she said 9:16 versions not needed), SQL marks them approved, Erin told they're Elect-only. Still open: asked Phoenix for a banner without the "Click here" calculator panel (calculator link will go on Elect's website); swap it in when it arrives. Hub headlines/post texts not yet checked for banned words. Related: [[project_ideal4finance_hub_gaps_1127]].
+
+**2 Dec update (V3, final):** Phoenix sent a plain banner (no calculator) and banned any APR outside it, so ad 4's yellow bubble went and ad 3's bar now reads "Pay monthly". Finals in `final-v4/`, build `build/compose_v4.py` + `make_v4.py`, banner `banner/plain-no-calculator.png`, PDF `ELECT/Elect - V3.pdf` sent to Al (cc Erin, not Brad). Saved to the Library as Elect-only Heat pump 94 to 104, then retagged finance_tag 'simple' (no figure) ON PURPOSE: a 'specific' tag makes the launch add a mandatory representative example with "4.6% APR", which breaks Phoenix's rule. Never retag them specific. The Hub doesn't check Phoenix's banned words in post text (it treats "flexible" as fine), so Erin's task spells them out; Charlotte declined a Hub check (12-02). Erin task 124b3f5b launches a first test of 2 to 5 once Al approves.
+Approval: Elect approves every ad, so the launch needs Al's portal Approve; staff can't mark it (no button, no Claude tool). 2 Dec the 11 went on his portal (Library > Send for approval) and Charlotte sent the Hub "Ads to approve" email to Al only. The Library hides them under the default "Their approval: Approved" filter until he does.

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-02 (access gate, pause cards, Green Tide top-ups on, reporting, GHL wording out)
+
+### Hub
+- Facebook and Google jobs stay in Awaiting access until the card's tick is on; moves refuse without it (Core Electrics).
+- Pause / back-to-Live cards come back on each fill-up of an order (#3820, Infused).
+- Erin's Claude: checks access first, moves tasks like the board, big files via hub-upload.mjs, keep-on-top items in my_day (#3814 and follow-up).
+- Reporting fixes (Status, Dashboard, Performance, Marketing), faster Dashboard marketplace table (#3825), webinar replay follow-up (#3826), GHL wording removed (#3836, #3840), trust pages, Elect Library save fix (#3844).
+
+### Clients
+- Green Tide Solar Wales (Madola) and Green Tide Solar LMG switched on; Solar 59/94 (rejected) off, Solar 93/74 added with the general finance line.
+- Greentide AS05 Solar 75 off. Infused paused (had their 10). RSS top-up of 8 recorded (7 left).
+- Core Electrics social job back to Awaiting access. Reuvolt contacts on the portal. Gas Worx November care report. Elect finance ads on Al's portal.
+
 ## 2026-12-01 (Hydra 7 video, Hydra 8 built, trust pages, CPM fixes, telesales fix)
 
 ### InstallrHub

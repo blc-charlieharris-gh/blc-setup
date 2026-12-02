@@ -50,3 +50,11 @@ Every video line, static and caption must use only these. If you need a fact tha
 
 ## Style
 Strongest honest framing, not timid. Plain UK English, no jargon.
+
+## Added 2 Dec 2026 (strategy-call landing page, installrhub.com/strategy-call, live; Hub checked 2 Dec)
+- Payback on ad spend (our fee left out), ad spend to date: LJP "£13 back for every £1 they spend" (£67.2k won with grants added back, on £5,145; no new wins since 9 Nov, so this keeps falling). GasWorx "£11 back for every £1 they spend" (£74.9k won from 5 jobs, latest 25 Nov, on £6,757). These replace the 22 Nov £14 / £10 lines. Counting spend only up to each client's last win gives about £16 (LJP) and £11.7 (GasWorx); the page uses the lower, to-date figures.
+- Madola Energy: "£12k: Madola Energy's first job with us, signed on the spot at the survey" (Charlotte's wording, 2 Dec). The Hub shows it is their only won job (14 Nov), so "first job" = first win; never "first survey" (they had surveys from 2 Nov).
+- SWH Electrical (solar), from Brad on the 4 Nov webinar: "from two or three solar surveys a week to two or three a day" after a new website, SEO and Meta ads (with us about four months then). Used on the landing page as Brad's words, attributed to him.
+- HQ Group: "700+ installs from InstallrHub" (the words on their video). Never "doubled" on its own: out of context it doesn't make sense (Charlotte 2 Dec).
+- Harvard Renewables quote as a headline: "These have been the best leads since we started the business."
+- One figure per client per page still applies: on the landing page LJP and GasWorx show £ back per £1 in the strip, so their case study cards use surveys a week instead.

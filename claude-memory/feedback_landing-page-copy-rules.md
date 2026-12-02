@@ -16,4 +16,6 @@ metadata:
 
 **Why:** she rejected versions that broke each of these (2026-11-24 and 2026-11-25).
 
+- **2 Dec update (Charlotte):** on the simple /strategy-call ad page the button is "Get your free demo" and opens the form as a pop-up, like her example (unorthodox.digital/getyourads). Her newer wording wins over the 25 Nov call rule there.
+
 **How to apply:** check any IH landing or ad page copy against this list before showing it. Related: [[reference_hub-crew-checklists]].

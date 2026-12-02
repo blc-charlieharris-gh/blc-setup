@@ -87,7 +87,7 @@
 - [Ideal4Finance Hub gaps (11-27)](project_ideal4finance_hub_gaps_1127.md): Infused is an Ideal4Finance IAR; broker example now sets the maths (#3739); no example = strict APR maths
 - [Add a task leaves board in Done (11-27)](reference_add_a_task_leaves_board_done_1127.md): finished website reopened but Manage Clients reads notes.website; SQL sets it
 - [IH has no Instagram account (11-27)](project_ih_no_instagram_account_1127.md): IG id in scripts is the Page-backed ad identity; no IG audiences or IG to-dos
-- [Elect Phoenix finance ads (11-27)](project_elect_phoenix_finance_ads_1127.md): banner on every finance ad, banned words, APR only next to banner; v3 PDF sent, finals in elect-rejected-1124/final, awaiting approval + banner without calculator
+- [Elect Phoenix finance ads (11-27, 12-02)](project_elect_phoenix_finance_ads_1127.md): banner on every finance ad, no APR outside it; V3 sent 2 Dec, Library HP94-104 tagged no figure ON PURPOSE (specific adds an APR example), Erin tests once Al approves
 - [Mock-ups via localhost:8794, not file:// (11-27)](feedback_mockups_via_localhost_not_file.md): docs is a symlink outside the project, file tabs show grey images
 - [Client texts UK hours + internal note tick (11-27)](project_client_texts_uk_hours_internal_note_1127.md): Erin on Japan time, every SMS path checks UK hours server-side; Internal, from us = builds only, sales manual
 - [Per-ad costs within one ad set (11-27)](feedback_per_ad_costs_within_one_adset.md): never sum an ad's spend across ad sets; 79 "£214" was really £170 in Hydra 3
@@ -122,3 +122,8 @@
 - [Client claims: let them confirm (12-01)](feedback_client_claims_let_them_confirm.md): never remove badges/numbers or edit old blog posts off my own register checks; SWH SafeContractor/Quality Mark
 - [Card added, ads keep payment error (12-01)](reference_meta_card_added_ads_keep_payment_error.md): check each ad's issues_info, not just the account; off/on clears 1487220
 - [Hydra 8 plan, run 2 Dec on her yes (12-01)](project_hydra8_plan_1201.md): pause H6, H5 £80, H8 £50 x 21 days, total £330; hydra8_1201.py golive
+- [Never hard-block Erin on task moves (12-02)](feedback_never_hard_block_erin_task_moves.md): check, then override_reason; only hard stop = card access tick
+- [Explain clearly, not stunted (12-02)](feedback_explain_clearly_not_stunted_1202.md): whole sentences, what's wrong, why it matters, what the fix changes
+- [Package surveys = £200; RSS left at 8 (12-02)](project_package_surveys_valued_200_1202.md): unknown survey price counts £200 each in profit; RSS 20 bought, Brad's 8 stays
+- [Strategy-call landing page (12-02)](project_strategy_call_landing_1202.md): live; ?h= keys per ad, own form + Lead on form fill, case studies, Brad's video until a VSL
+- [Build task comes back; pause card per fill-up (12-02)](reference_hub_build_task_comes_back_1202.md): job in build + builder remakes a deleted task, move the job; pause/Live cards now carry the fill-up round (#3820)
