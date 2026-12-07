@@ -115,7 +115,7 @@
 - [Hub focus reload jammed telesales (12-01)](feedback_hub_focus_reload_jammed_telesales_1201.md): useClientOnboarding x8 mounts x 20 tables per focus; sharedRead fix #3783; correlated not proven, split logs by referer
 - [Videos to Hub Library: call upload_file directly (12-01)](reference_hub_upload_big_files_direct.md): script posts to media-mcp URL, ~12MB edge limit, shrink to ~10MB
 - [CRM top-ups don't reach the Hub (12-01)](project_crm_topups_dont_reach_hub_1201.md): no deal_won for top-ups; Serafim asked; SQL order meanwhile; two Hub fixes after
-- [Brad's copy as given (12-01)](feedback_brad_case_studies_as_given.md): case studies AND emails go in as written, never flag his claims; fix only mechanics (links, I-not-Brad); Inside pages are password-locked, no mass-email links
+- [Brad's words as given (12-01, 12-07)](feedback_brad_case_studies_as_given.md): case studies, emails AND his filmed ad lines stay as he said them, never flag; FACTS.md only for our added words
 - [Client how-to videos (12-01)](project_client_howto_videos_1201.md): all in portal Help (helpVideos); make more only as needed; sources in BLC/access-videos-src; say Installer Hub
 - [Is it done? Yes/no first (12-01)](feedback_is_it_done_answer_yes_no_first.md): N of M in, tick list, no version talk; Brad's pre-call emails asked ~10 times
 - [Vercel DNS: give the recommended records (12-01)](feedback_vercel_recommended_dns_records.md): add domain to project, read /v6/domains/<d>/config rank 1 (2 A + project CNAME), never generic; no client logins
@@ -128,3 +128,14 @@
 - [Strategy-call landing page (12-02)](project_strategy_call_landing_1202.md): live; ?h= keys per ad, own form + Lead on form fill, case studies, Brad's video until a VSL
 - [Build task comes back; pause card per fill-up (12-02)](reference_hub_build_task_comes_back_1202.md): job in build + builder remakes a deleted task, move the job; pause/Live cards now carry the fill-up round (#3820)
 - [plpgsql IF needs brackets round CASE (12-02)](feedback_plpgsql_if_case_brackets.md): IF stops at the CASE's THEN; run SQL before merging pages that depend on it
+- [Merge-to-run LIVE (12-03)](project_merge_to_run_pending_1203.md): PR adds supabase/on-merge/<date>.txt (sql/deploy lines), her merge runs it; phone route for SQL; edge fn deploy not yet tried live
+- [IH ads plan with Jeremy AI (12-07)](project_ih_ads_plan_1207.md): Hydra 7 £65, H8 verdict Fri 11 Dec then stack test in its slot, videos deferred, Friday 3 numbers
+- [Hub emails = client-sent only (12-07)](project_hub_emails_client_sent_only_1207.md): #3868, Action cards never email, Every client too off; applies to Erin
+- [Supabase down 12-07: Hub reload flood](feedback_supabase_down_hub_reload_flood_1207.md): one tab fresh-loaded ~1/min x ~750 req (per-file logo signs), restart fixed; fix/hub-reload-flood-1207 = batch signing + read limiter + reload guard; reload cause unproven
+- [My mistake = SQL, not a code change (12-07)](feedback_my_mistake_fix_data_not_code_1207.md): Email client keeps "Ads to approve" ticked with your own message; I unticked it and then wrongly built a Hub fix
+- [Hub build runs lint (12-07)](feedback_hub_build_runs_lint.md): one eslint error, tests too, fails the Vercel deploy; eslint changed files before push
+- [IH demo reminder texts exist (12-07)](project_ih_demo_reminder_texts_exist_1207.md): we DO text before demos; no-shows need other fixes
+- [IH sales guy Michael (12-07)](reference_ih_salesperson_michael.md): staff aren't in lead data; ask before calling a name wrong
+- [Steady music bed under talking heads (12-07)](feedback_music_steady_bed_under_talking_head.md): duck_mix too loud/pumps; steady ~20dB under, lift end card; Lyria synth-only prompt, Gemini vocal check
+- [IH update: shown demos, plain names, positive (12-07)](feedback_ih_update_shown_demos_positive_1207.md): cost per demo shown + no-shows, never bare ad numbers, lead with wins
+- [Open for telesales for Paused (12-07)](project_open_for_telesales_paused_1207.md): Paused + tick = bookable, Hub shows Paused; Onboarding tick unproven for real booking

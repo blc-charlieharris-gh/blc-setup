@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-07 (bookings off GHL, Hub emails, marketplace areas, Ezeco, Elect)
+
+### Hub
+- Launches show "This has run for <client> before" with spend, leads and surveys; Library Ran for <client>.
+- Booking sources from the Hub's own records, not GHL; "Booked a call" matches CRM bookings by id, email or mobile (#3863, #3864, #3867).
+- Hub emails only when a client sends something plus the 4 alert ticks; Action cards don't email; Monday reports email stopped (#3868, #3871).
+- Monthly care box folded on live hosted site jobs, false padlock warning fixed (#3874).
+- Marketplace profit In hand / Earned / At the end (#3878); Day 4 cards only to raise budget (#3880); Open in Ads Manager on the test ad step (#3881); long Meta location lists read, no finance ad set for non-finance clients (#3891).
+- Task comments newest first, Open for telesales works for Paused clients, Infused blog live (16 posts).
+
+### Ads
+- Kept 1 Dec changes: Everflow cost per lead £169 to £52, Jones and Baker £47 to £25.
+- AS04 Cozy on, AS02 Plumb Guys on, AS07 Infused + Southernsolar only, AS05 RSSS only, AS01 set to Renewable energy service's areas (off). Scripts: meta-access chore/as05-as07-areas-1207.
+- Elect: 11 no-banner Warm Homes Loan ads (HP 107 to 117) sent to Al. Ezeco: new Facebook page, campaign checked, not switched on.
+
 ## 2026-12-02 evening (trust links open, latest ads, Elect approvals)
 
 ### Hub
