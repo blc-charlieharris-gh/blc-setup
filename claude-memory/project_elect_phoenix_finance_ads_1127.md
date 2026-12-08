@@ -1,12 +1,14 @@
 ---
 name: project_elect_phoenix_finance_ads_1127
-description: Elect finance ads must carry the Phoenix banner; banned words; V3 (2 Dec) in Library as Heat pump 94-104, tagged no figure on purpose
+description: 8 Dec REVERSED - Phoenix banner ads caused Meta rejections, HP 94-104 archived; no-banner HP 107-117 with Al; banned words still apply
 metadata:
   node_type: memory
   type: project
   originSessionId: 3bd91c20-546e-4a5b-a51b-893e09a35778
   modified: 2026-11-27T13:18:42.564Z
 ---
+
+**8 Dec 2026 (overrides the banner rule below):** the Phoenix-banner ads were causing Meta rejections, so Charlotte had Heat pump 94 to 104 archived (creative_assets.status='archived', SQL she ran). They are off the Library and the portal (hub_ad_previews_public skips archived; client page shows only the latest round, 2dfaffcd = HP 107-117). Never test or relaunch banner versions. The no-banner remakes HP 107 to 117 (general designs, no Elect logo) went to Al on 7 Dec; test those once he approves. Erin's branded static ad 3 also used the banner: don't save it with one. Phoenix's banned words in copy still apply.
 
 Elect Building & Maintenance (Phoenix Financial Consultants IAR) can only run finance ads with Phoenix's Finance Banner on the picture. Phoenix guide pages 5-7 ban: flexible, low/affordable, "check your eligibility", "from £X a month" outside the banner, "we offer finance", etc. A % rate (4.6% APR) may sit on the picture only with the banner directly above/below it (guide p5). Monthly amounts were dropped entirely.
 

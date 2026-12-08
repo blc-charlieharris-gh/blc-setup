@@ -87,7 +87,7 @@
 - [Ideal4Finance Hub gaps (11-27)](project_ideal4finance_hub_gaps_1127.md): Infused is an Ideal4Finance IAR; broker example now sets the maths (#3739); no example = strict APR maths
 - [Add a task leaves board in Done (11-27)](reference_add_a_task_leaves_board_done_1127.md): finished website reopened but Manage Clients reads notes.website; SQL sets it
 - [IH has no Instagram account (11-27)](project_ih_no_instagram_account_1127.md): IG id in scripts is the Page-backed ad identity; no IG audiences or IG to-dos
-- [Elect Phoenix finance ads (11-27, 12-02)](project_elect_phoenix_finance_ads_1127.md): banner on every finance ad, no APR outside it; V3 sent 2 Dec, Library HP94-104 tagged no figure ON PURPOSE (specific adds an APR example), Erin tests once Al approves
+- [Elect Phoenix finance ads (11-27, 12-08)](project_elect_phoenix_finance_ads_1127.md): 8 Dec banner ads caused Meta rejections, HP 94-104 archived; no-banner HP 107-117 with Al; banned words still apply
 - [Mock-ups via localhost:8794, not file:// (11-27)](feedback_mockups_via_localhost_not_file.md): docs is a symlink outside the project, file tabs show grey images
 - [Client texts UK hours + internal note tick (11-27)](project_client_texts_uk_hours_internal_note_1127.md): Erin on Japan time, every SMS path checks UK hours server-side; Internal, from us = builds only, sales manual
 - [Per-ad costs within one ad set (11-27)](feedback_per_ad_costs_within_one_adset.md): never sum an ad's spend across ad sets; 79 "£214" was really £170 in Hydra 3
@@ -136,6 +136,6 @@
 - [Hub build runs lint (12-07)](feedback_hub_build_runs_lint.md): one eslint error, tests too, fails the Vercel deploy; eslint changed files before push
 - [IH demo reminder texts exist (12-07)](project_ih_demo_reminder_texts_exist_1207.md): we DO text before demos; no-shows need other fixes
 - [IH sales guy Michael (12-07)](reference_ih_salesperson_michael.md): staff aren't in lead data; ask before calling a name wrong
-- [Steady music bed under talking heads (12-07)](feedback_music_steady_bed_under_talking_head.md): duck_mix too loud/pumps; steady ~20dB under, lift end card; Lyria synth-only prompt, Gemini vocal check
+- [Steady music bed under talking heads (12-07)](feedback_music_steady_bed_under_talking_head.md): no sidechain, steady ~24dB under, lift end card; back-camera ad no music; Gemini vocal check
 - [IH update: shown demos, plain names, positive (12-07)](feedback_ih_update_shown_demos_positive_1207.md): cost per demo shown + no-shows, never bare ad numbers, lead with wins
 - [Open for telesales for Paused (12-07)](project_open_for_telesales_paused_1207.md): Paused + tick = bookable, Hub shows Paused; Onboarding tick unproven for real booking
