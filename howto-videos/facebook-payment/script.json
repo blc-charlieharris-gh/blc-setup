@@ -1,0 +1,47 @@
+[
+ {
+  "shot": 1,
+  "text": "Here's how to add a payment card to your Facebook ad account, so your ads can run.",
+  "spoken": "Here's how to add a payment card to your Facebook ad account, so your ads can run."
+ },
+ {
+  "shot": 2,
+  "text": "Go to business dot facebook dot com, and log in. Hover over the icons on the left, so the menu opens. Then click All tools.",
+  "spoken": "Go to business dot facebook dot com, and log in. Hover over the icons on the left, so the menu opens. Then click All tools."
+ },
+ {
+  "shot": 3,
+  "text": "Under Manage, click Billing and payments.",
+  "spoken": "Under Manage, click Billing and payments."
+ },
+ {
+  "shot": 4,
+  "text": "On the left, click Payment methods.",
+  "spoken": "On the left, click Payment methods."
+ },
+ {
+  "shot": 5,
+  "text": "Don't use the top box. That's for your business, not your ad account. Scroll down to the second box, Payment methods by account. Check your ad account is picked, then click Add payment method.",
+  "spoken": "Don't use the top box. That's for your business, not your ad account. Scroll down to the second box, Payment methods by account. Check your ad account is picked, then click Add payment method."
+ },
+ {
+  "shot": 6,
+  "text": "Choose Debit or credit card, and click Next.",
+  "spoken": "Choose Debit or credit card, and click Next."
+ },
+ {
+  "shot": 7,
+  "text": "Enter your card details, and click Save.",
+  "spoken": "Enter your card details, and click Save."
+ },
+ {
+  "shot": 8,
+  "text": "Your card now shows under Payment methods by account, on your ad account.",
+  "spoken": "Your card now shows under Payment methods by account, on your ad account."
+ },
+ {
+  "shot": 9,
+  "text": "That's it, your ads can run. If you get stuck, message us from the Help tab in your portal.",
+  "spoken": "That's it, your ads can run. If you get stuck, message us from the Help tab in your portal."
+ }
+]

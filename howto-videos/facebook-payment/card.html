@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;background:radial-gradient(1200px 700px at 30% 20%,#243349,#161d2b 60%,#0d121b);font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;overflow:hidden}
+img{height:84px}.k{font-size:30px;color:#7dd87f;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:96px;font-weight:800;letter-spacing:-.02em;text-align:center;line-height:1.05}
+.e{font-size:54px;font-weight:700;background:#fff;color:#161d2b;padding:22px 44px;border-radius:18px}
+.s{font-size:30px;color:#c9d2de}
+</style></head><body><div id="a"></div><script>
+const s=new URLSearchParams(location.search).get('s');
+document.getElementById('a').outerHTML = s==='intro'
+ ? `<img src="../../shared/installrhub-logo-white.svg"><div class="k">Get your ads running</div><h1>Add a payment card<br>to your ad account</h1>`
+ : `<img src="../../shared/installrhub-logo-white.svg"><h1 style="font-size:72px">That's it: your ads can run</h1><div class="s">Stuck? Message us from the Help tab in your portal</div>`;
+</script></body></html>
