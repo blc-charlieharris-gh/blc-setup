@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-10 (Hydra 10, video funnels live, nurture wording, marketplace cards, Elect FCA)
+
+### Hub
+- Actions lead-error card and email leave out paused or churned clients' own campaigns (#3922); onboarding-call card live (#3905).
+- Marketplace cards: dashboard profit (#3926), one card per client (#3927), right ad set named (#3928), no false "Closed but not on card" (#3929). Stellar duplicate cleaned up.
+- Brad's signed-off wording live on all 25 nurture emails (#3930); post-demo emails stay off (replaced).
+
+### Ads
+- Hydra 10 Winners live (£230); Hydra 3, 7, 9 off; TOF and MOF video funnels live (£30 each); DTO videos 156 and 157 live in Hydra 10 Cold (meta-access #55). January LP test built, off.
+- Marketplace: AS02 and AS03 on at £30, AS04 and AS07 paused, Southernsolar to AS03.
+- Elect: Heat pump 116 and 117 rejected "Verification required", so Elect can start Meta's FCA verification.
+
+### Site and emails
+- Demo calendar books up to 72 hours ahead (site #314). Christmas email sent to 8 clients. Website redesign mock-up shared.
+- 5 new IH skills from Jeremy AI (blc-setup #3, #4).
+
 ## 2026-12-08 and 09 (SWH live, Hydra 9, video funnels, post-demo emails, Elect FCA)
 
 ### Hub

@@ -146,3 +146,7 @@
 - [Never change ad copy on a build (12-09)](feedback_never_change_ad_copy_on_build.md): reused creatives go over exactly as they run; flag a claim once, never cut it
 - [Nothing runs from this Mac (12-09)](feedback_nothing_runs_from_this_mac_1209.md): no local scheduled tasks/cron; timed sends by hand or server-side, ask first
 - [Check Hub "Sent to them" too (12-08)](feedback_check_hub_sent_before_saying_not_sent.md): Hub emails leave no Gmail copy; check both before saying not sent
+- [IH Hydra 10 go-live (12-10)](project_ih_hydra10_golive_1210.md): Hydra 10 replaced H3/7/9, TOF+MOF on, 3-sec rule, 25% watchers, read Mon 14 Dec
+- [Jeremy AI know-how into skills (12-10)](project_jeremy_ai_knowledge_skills_1210.md): membership ending; email skill done; social, ads, strategy, landing pages, funnels next, then one pack for the team
+- [Jeremy AI = extract knowledge, not strategy (12-10)](feedback_jeremy_extract_knowledge_not_strategy_1210.md): reusable formulas/templates/examples; dated figures in a separate note
+- [Skills: no stale data, team checks own numbers (12-10)](feedback_skills_no_stale_data_team_checks_own_1210.md): rules only, say where to look up live; never 'check with Charlotte'
