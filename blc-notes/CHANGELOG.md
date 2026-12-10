@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-08 and 09 (SWH live, Hydra 9, video funnels, post-demo emails, Elect FCA)
+
+### Hub
+- Library design groups hide other clients' versions (#3893); no To build card until paid (#3894); help video "partial to full access" (#3895); build task notes one comment per update (#3896).
+- "Legal statement only" finance option (#3898, #3899); one starting price per client everywhere (#3920).
+- Ads Manager on/off switches flagged hourly as Actions cards (#3900); Read their site reads All in One SEO sitemaps (#3915).
+- Post-demo emails, trust links and case study clips (#3901 to #3921, emails off); Claude emails use Email client formatting (#3914).
+
+### Ads
+- Hydra 9 live at £75 with InstallrHub 155 (154 paused). IH TOF and MOF video funnels built, paused. Scripts on meta-access branch scripts-hydra9-swap-video-funnels-1209.
+- Elect banner ads (HP 94 to 104) archived; Meta FCA verification escalated. Outlook billing fixed and ads restarted.
+
+### Clients
+- SWH on its own domain (www.swh-electrical.co.uk); Castle 375 redirects; Energe redirects; NIBE finance details asked.
+
 ## 2026-12-07 (bookings off GHL, Hub emails, marketplace areas, Ezeco, Elect)
 
 ### Hub

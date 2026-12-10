@@ -1,0 +1,12 @@
+[
+ {"shot": 1, "text": "If you've given InstallrHub partial access to your business portfolio, here's how to change it to full access, so we can set up your ads and manage your campaign.", "spoken": "If you've given Installer Hub partial access to your business portfolio, here's how to change it to full access, so we can set up your ads and manage your campaign."},
+ {"shot": 2, "text": "Go to business.facebook.com, and log in. Check your business is picked in the drop-down at the top left.", "spoken": "Go to business dot facebook dot com, and log in. Check your business is picked in the drop-down at the top left."},
+ {"shot": 3, "text": "At the bottom left, click Settings. Then click Business settings.", "spoken": "At the bottom left, click Settings. Then click Business settings."},
+ {"shot": 4, "text": "On the left, under Users, click People.", "spoken": "On the left, under Users, click People."},
+ {"shot": 5, "text": "Find access@installrhub.com. Its row says Partial access, Basic. Click the three dots at the end of that row.", "spoken": "Find access at Installer Hub dot com. Its row says Partial access, Basic. Click the three dots at the end of that row."},
+ {"shot": 6, "text": "Click Edit business portfolio permissions.", "spoken": "Click Edit business portfolio permissions."},
+ {"shot": 7, "text": "Under Full access, turn on Manage. Leave Basic as it is.", "spoken": "Under Full access, turn on Manage. Leave Basic as it is."},
+ {"shot": 8, "text": "Click Save. Facebook may ask for your passkey or a login code first.", "spoken": "Click Save. Facebook may ask for your passkey or a login code first."},
+ {"shot": 9, "text": "The row now says Full access, Everything.", "spoken": "The row now says Full access, Everything."},
+ {"shot": 10, "text": "That's it, we'll take it from here. If you get stuck, message us from the Help tab in your portal.", "spoken": "That's it, we'll take it from here. If you get stuck, message us from the Help tab in your portal."}
+]

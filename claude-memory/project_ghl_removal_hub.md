@@ -58,3 +58,5 @@ says. Everything is in ONE note for his Claude, cross_agent_notes ref hub-handov
 Supabase has all leads, CRM a copy of installer leads, what we need from the CRM). Charlotte prefers one note to his
 Claude over docs/pages for Serafim.
 
+
+**12-09 (calendars):** only two GHL calendars still take bookings: Brad catch-up 6ggFBGtzBNRH7ctKmw1l (also the onboarding form's kickoff call) and Access Call - Charlie zmZLaMrgLn9ywp9w5gdA; old Onboarding o3IPDucRtZtsioEQDiNB unused since 11-10. GHL sends those clients' confirmation/reminders; Hub booked-call sequences cover CRM discovery/demo only. Charlotte: Hub will add catch-up/access/onboarding booked-call sequences (reuse bookedCalls.js joins), but WAIT for Serafim's word on how his replacement calendar passes bookings across. Explain calendars to her simply, no build/code lists.

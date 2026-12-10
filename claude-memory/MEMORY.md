@@ -116,7 +116,7 @@
 - [Videos to Hub Library: call upload_file directly (12-01)](reference_hub_upload_big_files_direct.md): script posts to media-mcp URL, ~12MB edge limit, shrink to ~10MB
 - [CRM top-ups don't reach the Hub (12-01)](project_crm_topups_dont_reach_hub_1201.md): no deal_won for top-ups; Serafim asked; SQL order meanwhile; two Hub fixes after
 - [Brad's words as given (12-01, 12-07)](feedback_brad_case_studies_as_given.md): case studies, emails AND his filmed ad lines stay as he said them, never flag; FACTS.md only for our added words
-- [Client how-to videos (12-01)](project_client_howto_videos_1201.md): all in portal Help (helpVideos); make more only as needed; sources in BLC/access-videos-src; say Installer Hub
+- [Client how-to videos (12-01, 12-08)](project_client_howto_videos_1201.md): send the Loom link or portal Help; every new video goes on portal AND Loom
 - [Is it done? Yes/no first (12-01)](feedback_is_it_done_answer_yes_no_first.md): N of M in, tick list, no version talk; Brad's pre-call emails asked ~10 times
 - [Vercel DNS: give the recommended records (12-01)](feedback_vercel_recommended_dns_records.md): add domain to project, read /v6/domains/<d>/config rank 1 (2 A + project CNAME), never generic; no client logins
 - [Client claims: let them confirm (12-01)](feedback_client_claims_let_them_confirm.md): never remove badges/numbers or edit old blog posts off my own register checks; SWH SafeContractor/Quality Mark
@@ -139,3 +139,9 @@
 - [Steady music bed under talking heads (12-07)](feedback_music_steady_bed_under_talking_head.md): no sidechain, steady ~24dB under, lift end card; back-camera ad no music; Gemini vocal check
 - [IH update: shown demos, plain names, positive (12-07)](feedback_ih_update_shown_demos_positive_1207.md): cost per demo shown + no-shows, never bare ad numbers, lead with wins
 - [Open for telesales for Paused (12-07)](project_open_for_telesales_paused_1207.md): Paused + tick = bookable, Hub shows Paused; Onboarding tick unproven for real booking
+- [make_copy timeout: use job_status (12-08)](reference_make_copy_timeout_job_status.md): finished + charged anyway; FACTS.md and hydra9 copy file missing
+- [Help videos on Loom (12-08)](reference_help_videos_on_loom.md): 6 public links in BLC/help-videos/loom-links.md; Loom auto-renames, re-check
+- [Clear my own false reminders (12-08)](feedback_clear_own_false_reminders.md): my wrong keep_on_top alarms I clear myself, real issues still need her word
+- [No new tasks on her board (12-09)](feedback_no_new_tasks_on_her_board.md): never add_task unasked; follow-ups go to keep_on_top / session notes for /prime-project
+- [Never change ad copy on a build (12-09)](feedback_never_change_ad_copy_on_build.md): reused creatives go over exactly as they run; flag a claim once, never cut it
+- [Nothing runs from this Mac (12-09)](feedback_nothing_runs_from_this_mac_1209.md): no local scheduled tasks/cron; timed sends by hand or server-side, ask first
