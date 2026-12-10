@@ -1,0 +1,46 @@
+[
+ {
+  "key": "no-booked-call",
+  "label": "Filled in a form, no call booked",
+  "who": "sent after a lead form, stop when they book",
+  "cur": "../examples/no-booked-call-now.txt",
+  "jer": "../examples/no-booked-call-jeremy.txt",
+  "notes": [
+   "<b>Email 1:</b> takes out \"Right now we're generating hundreds of qualified surveys every week\" (Jeremy: a claim, not a proof). \"One of the team will give you a ring\" moves to the end. It stays, because the team rings everyone who fills in a form.",
+   "<b>Email 3:</b> takes out the Q Smart and Spruce paragraph. Jeremy would save that for the call.",
+   "<b>Email 6:</b> takes out \"waiting for the market to settle\" and \"the referrals-only model was capping them\".",
+   "<b>Subject lines:</b> all go lowercase.",
+   "<b>Jeremy asked</b> whether the emails stop the moment someone books. They do: the Hub checks for a booking before every send."
+  ]
+ },
+ {
+  "key": "pre-call",
+  "label": "Pre-call (booked a demo)",
+  "who": "sent between booking a demo and the call",
+  "cur": "../examples/pre-call-now.txt",
+  "jer": "../examples/pre-call-jeremy.txt",
+  "notes": [
+   "<b>Email 4:</b> takes out \"even if it was entirely their fault, you signed the deal, so the review is yours to own\". Jeremy thinks it reads as blaming someone who's been burned.",
+   "<b>Email 7:</b> takes out the \"if you genuinely couldn't close one in fourteen\" paragraph, because email 9 makes the same point.",
+   "<b>Email 9:</b> new subject, \"what happens if this doesn't work\". \"You keep the website, reviews, training and database\" is now said once, at the end.",
+   "<b>Subject lines:</b> all go lowercase, and emails 4 and 7 get shorter subjects."
+  ]
+ },
+ {
+  "key": "post-demo",
+  "label": "Post-demo (after the demo)",
+  "who": "sent after a demo, stop when they sign or say no",
+  "cur": "../examples/post-demo-now.txt",
+  "jer": "../examples/post-demo-jeremy.txt",
+  "notes": [
+   "<b>Email 6 (the money email, switched off now):</b> Jeremy says switch it on. Money is the one worry that grows with time, and the email explains how payment works without giving a price. Brad's call.",
+   "<b>Email 1:</b> takes out \"We're not necessarily saying go with us. You may have spoken to other companies\". Jeremy thinks it reads as unsure.",
+   "<b>Emails 2, 4 and 6:</b> drop the closing \"Everything from the demo is on your page\" line, because emails 1 and 9 already link the page.",
+   "<b>Email 5:</b> the website and sales paragraphs become one.",
+   "<b>Email 7:</b> no change. Jeremy suggested splitting a paragraph, but his version is word for word the same as today's.",
+   "<b>Email 8:</b> loses \"Worth 20 minutes if you're still on the fence\". Jeremy says every figure is kept, but that one goes.",
+   "<b>Subject lines:</b> all go lowercase.",
+   "<b>Jeremy asked</b> whether the emails stop the moment someone signs. They do: the Hub checks before every send."
+  ]
+ }
+]

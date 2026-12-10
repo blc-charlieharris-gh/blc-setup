@@ -1,0 +1,153 @@
+JEREMY HAYNES AI: INSTALLRHUB META ADS PLAYBOOK (10 Dec 2026, his words as given, answer to question batch 1)
+Kept for the record. The rules the team follows are in ../SKILL.md, checked against our own figures and rules.
+
+INSTALLRHUB META ADS PLAYBOOK
+Rules for the team, written the way Jeremy runs accounts. General rules are marked, and anything specific to B2B or to selling to tradespeople is marked too.
+
+FIRST, YOUR NUMBERS DON'T RECONCILE
+
+Before any of this, fix the math. You said £190 per lead and £140 per booked demo with 4 in 10 leads booking. Those three numbers cannot all be true. If a lead costs £190 and 4 in 10 book, your cost per booked demo off lead campaigns is roughly £475, not £140. Either the £140 is coming from a different campaign or event, or someone is counting demo bookings that did not come from these leads. This is a data problem, not a performance problem, and it is the first task. Get real counts for every step: spend, leads, qualified leads, booked demos, showed demos. Until every step has one number from one source, nobody on the team can judge anything. This rule is general. It applies to every account I have ever looked at.
+
+ONE. JUDGING WHETHER AN AD WORKS, AND WHEN TO SWITCH IT OFF
+
+The rule: no verdict on an ad before 48 to 72 hours of spend, and never judge on day one. The metrics that matter, in order: cost per booked demo against your £160 target, cost per lead against your £80 target, unique link click through rate at 2 percent or better with 1.5 percent as the floor, CPM in range, and frequency under 2 at the ad level. The ultimate judge is cash: what you collect from the demos these leads produce. If cash ROAS holds, the funnel works even when a vanity metric looks ugly.
+
+Kill rules. If an ad has spent roughly 3 times your target cost per lead with zero leads, it is dead. If cost per lead sits at double your target for a full week across decent spend, it is dead. If click through rate is under 1.5 percent with normal CPMs, the hook is dead, kill it and replace the hook, do not touch the body yet. If an ad is profitable, do not touch it. Never cut a profitable action because you got bored of it.
+
+Why it works: the algorithm needs volume to learn, and every edit resets learning. Every early tweak you make is you interrupting your own test.
+
+Done well: an ad runs 5 days, hits £240 per lead for three straight days after a strong start, gets killed and replaced while the winners keep running. Done badly: someone sees no leads after 6 hours, duplicates the ad set, changes the audience and the creative at the same time, and now nobody knows what worked.
+
+General rule. The only B2B twist is volume: with a small UK installer audience, results come slower per day, so lean on the 72 hour side, not the 48 hour side.
+
+TWO. CAMPAIGN AND AD SET STRUCTURE FOR A SMALL B2B AUDIENCE
+
+The rule: with a small audience, consolidate. Fewer ad sets, more ads in each. Your test ad set plus winners ad set structure is basically right, keep it. Run broad UK targeting in one campaign and your 1 percent lookalike in another, and exclude the warm audiences from cold so they never compete. Put 5 to 10 ads in an ad set when the messaging is proven, and 25 to 30 genuinely different creatives when you are hunting a new angle. Expect 1 to 3 ads to take most of the spend. That is normal, not a bug.
+
+Budget: each ad set needs enough spend to exit learning, roughly 50 conversion events a week is the ideal, and with a small audience you will not always get there, so give each ad set at least enough to buy 10 to 15 leads a week at your current costs. In practice that means £150 to £300 a day per ad set at your price points. If you cannot fund that per ad set, you have too many ad sets, merge them.
+
+Scaling: 10 to 30 percent per day while cost per demo holds. Every ad set has its own ceiling. Push budget up, watch cost per demo, and when it blows past £160, pull back to where it lived under target and coast there. Duplicate when a winner saturates, consolidate when two ad sets fight over the same small pool and inflate each other's CPMs.
+
+Why it works: a small audience cannot support an army of ad sets. Ten ad sets at £30 a day each in a pool of maybe 100,000 UK installers just means every ad set shows the same people the same thing at high frequency.
+
+Done well: one broad campaign, one lookalike campaign, one retargeting campaign, 2 to 3 ad sets total, 8 to 12 ads stacked in the winners set. Done badly: nine ad sets at £25 a day, each with one ad, all hitting the same 40,000 people.
+
+Specific to B2B with a small universe. For a broad consumer offer I would tell you the opposite, many small ad sets, Thunderdome style. Your audience size decides which world you are in.
+
+THREE. FAIR CREATIVE TESTING
+
+The rule: change one variable at a time. Test hooks first, because the hook is the biggest lever. Keep the body and the offer constant while you test hooks, then take the winning hook and test bodies against it, then test offers last. An offer test with three different hooks tells you nothing, because you cannot know whether the offer or the hook moved the number.
+
+Setup: new ads go into the test ad set against the current winners, same budget, same audience, same event. Give every new ad enough spend to be judged, roughly 2 to 3 times your target cost per lead before you call it. If an ad gets starved of spend and you want a true read, that is when you break it into its own ad set, one ad per ad set, with a 3 second video view exclusion so people who already saw it do not get counted again. That is the Thunderdome move, and it forces spend onto every creative instead of letting one winner soak up all the distribution.
+
+A winner is an ad that beats the incumbent's cost per booked demo over a fair spend window, not an ad that had one good Tuesday. Winner goes into the winners ad set, loser gets cut without emotion. I do not wanna be right, I wanna make money.
+
+Done well: 6 new hooks launched Monday, read Friday, 2 beat the incumbent on cost per demo, they move to winners, 4 die. Done badly: 6 new ads launched, someone panics on day 2, edits the headline on the best one, and the test is void.
+
+General rule. The B2B twist is patience, small audiences need the full window.
+
+FOUR. HOOKS THAT STOP A TRADESPERSON IN 3 SECONDS
+
+The rule: a tradesperson is scrolling between jobs with dirty hands and zero patience. The first 3 seconds must name them, their trade, or their pain, out loud, immediately. No logos, no intros, no music stings. Speak their condition, not your feature. These are specific to selling to tradespeople.
+
+The trade callout: "If you install heat pumps anywhere in the UK and your diary's got gaps in it, listen up." The cost of inaction: "Every empty slot in your calendar this month is about £2,000 you'll never see again." The envy angle: "Some solar installers are booking 30 survey appointments a month. Others are waiting for the phone to ring. The difference isn't skill." The time claim: "We filled this installer's February in 11 days." The objection flip: "You've been burned by lead gen companies before. Good. Watch this before you spend another pound." The news hook: "The boiler upgrade scheme just changed. Most installers still haven't worked out what it means for their pipeline." The question: "What would 15 extra survey appointments a month do to your business?" The proof first: "£190,000 of extra installs booked last quarter, and we can show you the signed paperwork." The before and after: "Six months ago this installer was doing 4 surveys a week. Here's his calendar now." The us versus them: "Estate agents get leads delivered. Why are you still chasing yours?" The insider secret: "The installers winning right now aren't better at installs. They're better at this one thing." The warning: "If you're buying shared leads at £40 each, you're funding someone else's business." The story open: "An installer rang me in October, furious. By January he'd hired two more engineers." The specific number: "37 booked surveys in 30 days. One installer. Real calendar, I'll show you." The local callout: "This one's for heat pump installers in the North West specifically."
+
+Why it works: callouts and conditions do the qualifying before the click, which is exactly what you want when every lead costs £190. A hook that speaks to everyone buys you junk.
+
+Done well: the trade callout in the first line, name and region visible on screen. Done badly: 4 seconds of drone footage and a logo before anyone speaks.
+
+FIVE. VIDEO SCRIPTS
+
+Founder talking head, 45 to 60 seconds. Zero to 3 seconds, the hook, spoken straight to camera, trade named. 3 to 10 seconds, the pain, stated in their words, gaps in the diary, dead months, leads that never answer. 10 to 25 seconds, the mechanism, how you get price qualified homeowners to raise their hand for a survey, keep this concrete, no jargon. 25 to 40 seconds, one proof point, one installer, one number, signed off. 40 to 60 seconds, the offer and the call to action, book a strategy call, what happens on it, what it costs them, nothing but time.
+
+Client testimonial, 30 to 45 seconds. Zero to 5 seconds, who they are, their trade, their area, on screen and spoken. 5 to 15 seconds, what their pipeline looked like before, the honest version. 15 to 35 seconds, the result, with a real number and a real timeframe. 35 to 45 seconds, why it worked in their words, then the call to action.
+
+What people get wrong: they warm up for 10 seconds before saying anything, they put the logo first, they skip captions so it dies on mute, they hedge the claim until it says nothing, and they run 90 second ads when 45 does the job. Every claim signed off, which you already do, keep that, it is also what lets you say the number with full confidence on camera, and confidence sells.
+
+General rule, the structure works everywhere. Tradespeople specific: shorter, plainer language, captions always, real workshops and vans in the background, not stock offices.
+
+SIX. STATICS
+
+The rule: a static needs one idea, one bold headline under about 10 words, and a native look that does not scream advertisement. Your text heavy statics and news style statics are the right instinct for this market. Layout that works: headline top, one supporting line, one proof element, one clear call to action, your offer or price stamp if you have one. Body text on the image, keep it scannable, 30 words maximum on the graphic, the rest goes in primary text.
+
+When a text heavy static beats video: when CPMs spike and you need cheap reach, when the audience is skeptical and skims, and when the proof is numerical, a number on an image lands faster than 30 seconds of talking. News style statics work for tradespeople because they read trade press and trust anything that looks like a headline over anything that looks like an ad.
+
+Done well: "Heat pump installer books 37 surveys in 30 days" over a screenshot of a real calendar, one line of context, book a call. Done badly: six bullet points, three fonts, and a stock photo of a handshake.
+
+General rule. B2B specific: statics punch above their weight in B2B because the audience is professionally skeptical and reads before it watches.
+
+SEVEN. AD COPY, PRIMARY TEXT AND HEADLINE
+
+The rule: primary text runs callout, pain, mechanism, proof, call to action, in that order, in 3 to 5 short lines. The first 125 characters are the only ones guaranteed visible, so the callout and the pain go there. Headline carries the offer or the number, not the brand name. Total primary text, 60 to 100 words. Longer is fine when it is a story, but the first two lines must work alone.
+
+Proof split: the creative carries the emotional proof, the face, the calendar, the van, the result on screen. The copy carries the logical proof, the number, the timeframe, the offer terms. Do not repeat the video's script in the copy, the copy's job is to catch the skimmers and restate the offer.
+
+Done well: "Heat pump installers: if your diary's quiet this month, read this. We book price qualified homeowners straight into your survey calendar. One installer did 37 in 30 days, paperwork on our site. Book a 20 minute strategy call." Done badly: three paragraphs about your company's mission before anyone learns what you do.
+
+General rule.
+
+EIGHT. PROOF AND CLAIMS WITHOUT HYPE
+
+The rule: understate, specify, and match the result to the angle. A real number with a real timeframe and a real trade beats any adjective. "One of our installers booked 37 surveys in 30 days" beats "amazing results." Never stack three results in one ad, one ad, one result, one angle.
+
+Matching: the cost angle gets the cost result, the speed angle gets the speed result, the quality angle gets the quality result. If your ad is about dead months, the proof is a winter calendar, not a summer one. If the ad is about lead quality, the proof is the price qualification, show the survey showing up with a budget already discussed.
+
+Why it works: installers have been burned by lead gen companies, so their hype detector is set to maximum. Specific, checkable, understated claims are the only ones that survive it. Your signed off claims policy is an asset here, use it on camera: "every number I show you is a signed client result, I'll show you the paperwork on the call."
+
+Done well: one installer, one number, one timeframe, region named. Done badly: "our clients see incredible growth" with no number, or three case studies crammed into one ad so none of them land.
+
+General rule, with a tradespeople specific edge: this audience rewards plain speaking and punishes marketing speak harder than any other B2B niche I work with.
+
+NINE. ANGLES TO RUN FOR SELLING APPOINTMENTS TO INSTALLERS
+
+The rule: run one ad per angle, never blend two angles in one ad, and let the account tell you which pocket of the market each angle opens. Same message in a new format or a new angle equals a new pocket of the ocean, that is how you scale past a ceiling.
+
+Pain: the empty diary. "February's coming. Last year how many survey slots did you actually fill?" Proof: the calendar screenshot with the number on it. Offer: pay per appointment, no retainer, "you only pay when a qualified homeowner is booked in." Mechanism: how the price qualification works, "we don't send you tyre kickers, every homeowner has discussed budget before they reach your calendar." Guarantee: risk reversal, "if the first three appointments aren't genuine homeowners with real budgets, we credit them, in writing." Fear of missing out: competitor motion, "installers in your region are already booking these slots, there's only so many homeowners asking for surveys." Speed: time to first appointment, "first appointment on your calendar within 14 days." Risk of the alternative: the shared lead trap, "you've bought £40 shared leads that don't answer the phone. Here's why that model can't work." Scale and status: "the installers hiring right now are the ones with full calendars. Full calendars come from pipeline, not luck." Objection flip: "you don't need more leads. You need better appointments. There's a difference, and it's worth about £100,000 a year."
+
+Why it works: different angles reach different buyers inside the same small audience. The pain angle catches the struggling installer, the FOMO angle catches the one doing okay who wants more, the mechanism angle catches the skeptic who has been burned.
+
+Done well: 8 to 10 angles live at once, each with its own creative, winners identified per angle. Done badly: one ad trying to be all ten angles, so it speaks to no one.
+
+General framework, the angles themselves are specific to your offer and market.
+
+TEN. LEAD FORMS VERSUS LANDING PAGE, AND JUNK LEADS
+
+The rule: lead forms for volume and speed, a landing page when quality drops and stays down. You are at 4 in 10 leads booking a demo, which is a strong rate, so your forms are working, do not rip them out. The moment that booking rate slides below about 3 in 10 and the leads are real people but wrong people, that is when you test a landing page with a longer qualification step, because friction filters.
+
+Form questions that raise quality without killing volume: how many installs did you do last month, do you install heat pumps, solar, or both, which regions do you cover, how many engineers are on the team, and what is your current cost per appointment. Two to four questions, no more, every question you add costs you completions. The question about current lead cost is the quiet killer, it makes tyre kickers self select out.
+
+On junk leads: here is the uncomfortable one. People lie on forms, including qualified people lying to say no. So contact every lead and treat them as qualified until they clearly are not. The teams that contact everyone crush the teams that only work the "qualified" flags. Filter with the questions and the messaging, not by ignoring humans who filled in your form.
+
+Done well: 3 questions, instant follow up within minutes of the form coming in, every lead called. Done badly: 8 questions, leads sat in a CRM for two days, then someone wonders why the booking rate dropped.
+
+General rule, with a B2B specific note: in B2B the follow up speed matters even more because your lead is a business owner who filled the form between jobs and will forget by tonight.
+
+ELEVEN. CREATIVE FATIGUE
+
+The rule: fatigue is cost per result rising week over week while volume falls, and it keeps getting worse. A one week wobble is not fatigue, that is auction inflation, micro holidays, Q4. Fatigue is a trend, not a blip. Watch frequency at the ad level, above 2 means people are seeing the same ad again without watching 3 seconds, which means the hook is failing that pocket of the audience.
+
+Cadence for you: with a small UK installer audience, plan new creative every 4 to 6 weeks per angle, and sooner the moment the trend line turns. When you refresh, duplicate the ad set, load the new creative, turn the old one off once the new one is approved, and change nothing else. One variable.
+
+Done well: cost per lead creeps from £190 to £240 over three weeks with volume falling, new hooks launch the same week, cost comes back. Done badly: cost creeps, someone rebuilds the whole campaign, changes the audience, the budget and the creative at once, and performance never recovers because nobody knows what broke it.
+
+General rule.
+
+TWELVE. RETARGETING AND WARM AUDIENCES
+
+The rule: build a dedicated retargeting campaign once you have about 150 people in the pool. Your audiences: video viewers 3 seconds plus, site visitors, form openers who did not submit, and leads who did not book. Exclude buyers and booked demos. Low daily budget, high probability ROAS, this is the cheapest money in the account.
+
+What you show them: not the same ads again. Show proof dense content, the testimonial clips, the calendar screenshots, objection handling, how the price qualification works, what happens on the strategy call. They have seen the promise, now they need belief. Frequency here should be high, 15 to 20 at campaign level is fine, because these people are in a decision window and repetition is the point.
+
+Done well: someone watches 75 percent of a testimonial, gets served two more proof ads over the next week, books. Done badly: retargeting shows the same hook they already scrolled past, or worse, nobody built the campaign at all because "the audience is too small." If a slice is under 150 people, widen the window until it is not.
+
+General rule, and it is the most commonly skipped campaign in B2B accounts exactly like yours.
+
+THIRTEEN. THE MOST EXPENSIVE MISTAKES, RANKED BY MONEY BURNED
+
+The rule: know these, audit against them monthly. First, judging and tweaking too early, every premature edit resets learning and burns the test, this wastes more money than everything else combined. Second, changing multiple variables at once, when performance moves you cannot know why, so you cannot repeat or fix it. Third, optimizing for cheap leads instead of qualified demos, a £60 lead that never books is more expensive than a £190 lead that books at 4 in 10, judge everything on cost per booked demo and cash collected. Fourth, no retargeting campaign, leaving the warmest audience in the account empty. Fifth, creative volume too low, two ads cannot beat fatigue in a small audience, you need fresh angles in rotation constantly. Sixth, blaming the platform before checking the offer, the messaging and the follow up speed, the uncomfortable answer is usually that the creative or the follow up is not good enough yet. Seventh, scaling before the offer has earned it, pushing budget into a campaign that has not held cost per demo at its current spend just buys expensive lessons. Eighth, over filtering leads, ignoring the "unqualified" flags and calling everyone will out earn the teams that do not.
+
+General rules, all of them. The B2B specific version of mistake three is the deadliest in your model, because your entire economics live or die on the lead to demo rate, and that rate is made or broken by follow up speed and form questions, not by the ads.
+
+WHERE I WOULD START THIS WEEK
+
+Reconcile the numbers first, one source of truth for leads and demos. Then audit follow up speed on the lead forms, minutes not days. Then get the retargeting campaign live if it is not. Then launch the angle list as separate ads and let the data pick. The ads are the last thing I would touch, because your £140 demo cost against a £160 target says the machine mostly works, and the £190 lead cost says the leak is upstream in messaging or follow up, not in the campaign structure.

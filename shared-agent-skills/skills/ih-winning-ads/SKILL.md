@@ -8,7 +8,8 @@ description: Make new InstallrHub (IH) ads from what is already winning. Pulls t
 The loop: **results -> why it won -> concepts -> our footage -> build -> sign-off -> paused upload
 -> save fresh B-roll**.
 This skill does the first four and hands the build to the `ih-video-ads` skill (videos) or the
-`ih-static-ads` skill (statics). If the person gives a rule that contradicts this file, their words win:
+`ih-static-ads` skill (statics). For hooks, angles, testing and when to switch ads off, follow the
+`ih-meta-ads-strategy` skill. If the person gives a rule that contradicts this file, their words win:
 suggest updating this file.
 
 Plain UK English, **no em dashes** anywhere (scripts, captions, copy, notes, tables).
@@ -43,8 +44,8 @@ How to read it:
 - **hook %** = 3-second views / impressions (videos only). Over 20% is good for us. **CTR** for
   statics and TOF.
 - **cpl_last_14d** much worse than the 90-day CPL = fatigue: make fresh versions of it now.
-- Small numbers lie: 1 demo is not a winner. Call something a winner at 2+ demos, or clearly
-  better CPL on £150+ spend. Say how sure you are, once.
+- Small numbers lie: 1 demo is not a winner. Use the winner rule in `ih-meta-ads-strategy`
+  section 3 (the one rule for every IH ad). Say how sure you are, once.
 - Identity is the **Library design** (InstallrHub 21, 79...), never the Meta ad name. "(not in the
   Library)" rows: report the spend, don't judge them by name.
 - Results end yesterday (UK day), never today.
@@ -79,7 +80,7 @@ Plan as a table first and show it before spending anything:
   hand-write copy; tighten the brief and run again.
 - Facts and numbers only from the team's signed-off facts or live Hub data. Rules:
   `ih-video-ads/references/claims.md`. Never guess one.
-- Every installer ad ends on the **30-minute demo** (/book-demo); webinar ads end on the sign-up.
+- Every installer ad ends on **"Book your free strategy call"** (Charlotte 22 Nov, replaced "Book a 30-minute demo"); webinar ads end on the sign-up.
 
 Wait for the person to pick concepts before Step 4.
 

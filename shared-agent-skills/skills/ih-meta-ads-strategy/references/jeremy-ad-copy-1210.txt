@@ -1,0 +1,590 @@
+JEREMY HAYNES AI: AD COPY PLAYBOOK (10 Dec 2026, his words as given, answer to the final knowledge questions)
+Kept for the record and as a swipe file. The rules the team follows are in ../SKILL.md section 6; check every example line against FACTS.md before using it (section 6 lists the ones that need checking).
+
+InstallrHub Ad Copy Playbook
+
+Built on Jeremy Haynes' direct response frameworks, written for heat pump & solar installer lead gen
+
+For: anyone on the team writing Meta ads for installer clients. Reusable on any future ad, any client, any offer.
+
+
+
+SECTION 1: PRIMARY TEXT Ñ THE FORMULA
+
+The Rule
+
+Every primary text follows the same three-part flow: Hook ? Reasons ? CTA.
+
+
+
+
+
+Hook (line 1): Name the buyer's core care in their words. The first line has one job: stop the scroll and make the right person say "that's me." It names the pain or the payoff, never the product.
+
+
+
+Reasons (middle): One or two big reasons to believe. A quick proof point and the answer to their #1 objection. Never more than two. Ten reasons creates mental load and they bail.
+
+
+
+CTA (end): One specific action. "Tap the button and tell us about your install capacity" beats "learn more" every time. Tie the action to a benefit.
+
+Formatting rules (non-negotiable)
+
+
+
+
+
+One sentence per line, then a line break. This is how the copy reads on mobile.
+
+
+
+5 to 8 lines of primary text maximum for trade buyers. They're busy, they decide fast, they skim.
+
+
+
+Write to the in-market buyer: the installer who already believes more installs = more money and is already looking for lead flow. Don't waste lines convincing them solar works.
+
+
+
+Call out the buyer by trade and situation in the first two lines. "Heat pump installers" beats "business owners."
+
+
+
+No over-the-top income claims. FTC compliance always. "More booked surveys" is safe. "£50k a month guaranteed" is not.
+
+
+
+Speak to a financially well-off operator who wants scale, not a beginner. No "get started with no experience" energy.
+
+10 cold-audience primary text examples (installers)
+
+1. The capacity gap
+You can fit 20 heat pumps a month.
+You're doing 6.
+The problem was never your engineers, it was the calendar.
+We book price-qualified survey appointments straight into your diary.
+Tap the button and tell us your install capacity.
+
+2. The burned-by-agency angle
+If you've been burned by an agency that sent you tyre-kickers, read this.
+We only send surveys qualified to your criteria, including pricing.
+If the customer cancels or the property isn't suitable, we replace the lead.
+That's the difference between buying leads and buying appointments.
+Tap below and see how it works.
+
+3. The referral rollercoaster
+Referrals are great until they're not.
+One good month, then three weeks of nothing while the vans sit still.
+Consistent lead flow is a system, not luck.
+We fill your calendar with confirmed survey appointments every week.
+Tap the button to check availability in your area.
+
+4. The maths angle
+An empty installer day costs you more than a lead ever will.
+Every survey slot that goes unfilled is margin walking out the door.
+We keep your survey calendar full so your teams stay earning.
+10 confirmed appointments, price-qualified before they reach you.
+Tap below to see if your region is covered.
+
+5. The founder-trap angle
+Still quoting every survey yourself because you don't trust the leads?
+That's not a scaling business, that's a job with vans.
+Price-qualified appointments mean you only turn up to quotes that can pay.
+Tap the button and tell us how many installs you want next month.
+
+6. The quality filter
+Most lead sellers sell you a name and a phone number.
+We sell you a confirmed survey with a homeowner who's already discussed budget.
+You quote, you win, you install.
+Tap below and we'll walk you through exactly how each appointment is qualified.
+
+7. The growth ceiling
+You didn't buy more vans to let them sit.
+If your installers have capacity and your calendar doesn't, that's a lead flow problem.
+We fix lead flow with price-qualified survey appointments, booked into your diary.
+Tap the button to see what's available in your patch.
+
+8. The social proof angle
+The installers we work with stopped chasing referrals and started planning rotas.
+Consistent, vetted survey appointments, qualified on price before you drive out.
+If you're doing 6 installs a month and want 20, this is built for you.
+Tap below to check your area.
+
+9. The pain of cheap leads
+Cheap leads are the most expensive thing you'll ever buy.
+Hours on the phone to people who were never going to buy.
+We do the qualifying before the appointment, not after your surveyor's wasted a morning.
+Tap the button and see the difference a price-qualified survey makes.
+
+10. The direct ask
+Heat pump and solar installers: want 10 confirmed survey appointments?
+Price-qualified, vetted to your criteria, booked into your calendar.
+If a lead can't be quoted, we replace it.
+Tap below and tell us your capacity.
+
+3 bad examples (and what's wrong with each)
+
+Bad 1:
+"?? BIG NEWS ?? The renewable energy revolution is here! Solar and heat pumps are the future of UK homes. Join thousands of forward-thinking installers embracing the green transition! Learn more about how the industry is changing. #Solar #HeatPumps #NetZero"
+What's wrong: No hook naming the buyer's pain, no reason to believe, no specific CTA. It's an industry sermon, not a direct response ad. Nobody self-identifies and nobody knows what to do next.
+
+Bad 2:
+"We are a leading provider of innovative lead generation solutions for the renewable heating sector, leveraging cutting-edge omnichannel marketing strategies to deliver exceptional results for our valued partners."
+What's wrong: Written about the company, not the buyer. Zero proof, zero specificity, zero reason to believe. "Leading provider" and "cutting-edge" are words every competitor uses. The installer learns nothing and feels nothing.
+
+Bad 3:
+"GET 100 LEADS FOR £5!! ?????? DM us NOW!!! Limited time!!! Don't miss out!!!"
+What's wrong: Attracts the wrong buyer entirely. Volume language pulls small operators and tyre-kickers, and it trains the pixel on unqualified leads. It also breaks trust with a serious installer in the first line. Quality over quantity, always.
+
+
+
+SECTION 2: HEADLINES AND DESCRIPTIONS
+
+The Rule
+
+The headline sits under the video or image and gets read second, right after the visual. It should restate the hook or the promise in the shortest possible form. Short and punchy, mobile-optimised, roughly 40 characters or fewer so it never truncates. The description (the small text under the headline) is optional reinforcement: one short line, 15 to 30 characters, that adds urgency or specificity.
+
+Lengths
+
+
+
+
+
+Headline: 3 to 10 words. Some 3-4 words, some closer to 10. Let the platform test which resonates.
+
+
+
+Description: one short line or leave it off. Never write a paragraph there.
+
+
+
+Write 10 headline variations per campaign, all optimised for mobile newsfeed width.
+
+10 example headlines for installers
+
+
+
+
+
+Price-Qualified Surveys, Booked In
+
+
+
+Fill Your Survey Calendar
+
+
+
+10 Confirmed Appointments
+
+
+
+Stop Chasing Referrals
+
+
+
+More Installs, Same Team
+
+
+
+Only Pay For Real Surveys
+
+
+
+Your Calendar, Full
+
+
+
+Vetted Homeowners, Ready To Buy
+
+
+
+From 6 Installs To 20
+
+
+
+We Qualify. You Quote.
+
+Descriptions (pair with any headline)
+
+
+
+
+
+UK Coverage, Limited Slots
+
+
+
+Replaced If Not Quotable
+
+
+
+Price-Qualified Before Arrival
+
+
+
+Booked Straight Into Your Diary
+
+
+
+SECTION 3: COLD, WARM AND HOT COPY
+
+The Rule
+
+Same offer, different awareness level, different job for the copy.
+
+
+
+
+
+Cold: They've never heard of you. Lead with the pain, one proof point, one CTA. The ad's job is to frame them well enough to convert on the next step, not to close them.
+
+
+
+Warm: They've watched a video, visited the page or engaged. They know the category and roughly know you. Copy shifts from "here's the problem" to objection handling and proof depth. Answer the reasons they didn't take action the first time.
+
+
+
+Hot: They've booked, opted in or started a form. Copy is short, direct and urgency-led. Price, guarantee, deadline, one CTA. No re-explaining the offer.
+
+Same offer, three temperatures
+
+Offer: 10 price-qualified survey appointments, booked into the installer's calendar.
+
+Cold example:
+You can fit 20 heat pumps a month.
+You're doing 6.
+The problem was never your engineers, it was the calendar.
+We book price-qualified survey appointments straight into your diary.
+Tap the button and tell us your install capacity.
+
+Warm example:
+You watched the walkthrough, so you know how the qualifying works.
+Here's the part most installers ask about next.
+If a survey can't be quoted, the property's not suitable or the customer cancels, we replace the lead. No arguments.
+That's why our installers plan rotas instead of chasing.
+Tap below and book your first batch.
+
+Hot example:
+Your 10 appointments are one tap away.
+Price-qualified, vetted to your criteria, replaced if not quotable.
+Your area has limited slots this month.
+Tap the button and lock yours in.
+
+
+
+SECTION 4: HOW MANY VERSIONS TO TEST, AND HOW TO JUDGE A WINNER
+
+The Rule
+
+
+
+
+
+Write 10 primary text variations and 10 headline variations per campaign. Run the same 5 headlines and 5 primary texts across every video in the ad set so copy stays a constant and creative is the variable you're isolating. If the copy is contextually tied to a specific video, vary it, but know which variable you're testing.
+
+
+
+Expect most creatives to get little or no spend. That's the platform saving you money on losers. If you want to force spend on every creative, that's a one-ad-per-ad-set structure (Thunderdome), not a copy decision.
+
+
+
+Copy and creative are tested together in the live account, not in isolation. The only number that matters is cost per qualified appointment, not CTR, not CPC, not likes. A copy variant with a lower CTR that books cheaper qualified surveys wins.
+
+
+
+Read a new campaign for 48 to 72 hours before cutting anything. Never judge on day one.
+
+
+
+Hit rate reality: roughly 9 or fewer out of every 100 ads tested are winners, and 3 or fewer are scaled winners that absorb serious spend. You might launch 300 before you find your 9. Testing is accumulation, not a single roll of the dice.
+
+
+
+When you cut a loser, move its spend to the winners where they already are. Don't relocate a winner into a new "scaling campaign" and wonder why it dies. A winner is winning where it's winning.
+
+
+
+SECTION 5: TURNING ONE WINNING HOOK INTO NEW COPY
+
+The Rule
+
+A winning hook is an asset. Multiply it three ways:
+
+
+
+
+
+New primary text: Keep the hook's core care, rewrite the reasons and CTA around a different objection (price, trust, timing, effort).
+
+
+
+New headlines: Take the hook's promise and compress it into 5 different headline lengths.
+
+
+
+New angles: The hook names a pain. Each distinct reason an installer would buy (capacity, wasted surveyor time, referral inconsistency, bad past agency) justifies a fully unique ad, not a reworded one.
+
+On video: you can film one body and CTA and swap 10-15 hooks on top, but filming the entire ad fresh around each reason converts better. Swap-the-hook is the efficient version, full refilm is the effective version.
+
+Worked example
+
+Winning hook: "You can fit 20 heat pumps a month. You're doing 6."
+
+New primary text (same hook, new objection: trust in lead quality):
+You can fit 20 heat pumps a month. You're doing 6.
+Before you blame lead flow, ask what your last lead seller actually sent you.
+Names and numbers, or confirmed surveys with budget discussed?
+We only book appointments qualified to your criteria, including price.
+Tap the button and we'll show you a real example appointment.
+
+New headlines from the same hook:
+
+
+
+
+
+The 6 To 20 Installs Gap
+
+
+
+Your Engineers Aren't The Problem
+
+
+
+20 A Month Is Sitting There
+
+
+
+Close Your Capacity Gap
+
+
+
+The Calendar Is The Bottleneck
+
+New angle from the same core care (capacity without calendar):
+Your vans are booked Tuesday. Wednesday is empty.
+Uneven calendars are why installers stay small.
+We smooth the week out with confirmed survey appointments, price-qualified before they reach you.
+Tap below to see your area's availability.
+
+
+
+SECTION 6: META INSTANT FORM TEMPLATE
+
+The Rule
+
+Instant forms are low friction, which means low intent by default. If you let unqualified people through, the whole funnel skews that direction. So you buy back intent with friction in the form: qualifying questions that make tyre-kickers self-select out. Every question should either qualify money, capacity or timeline. Keep it to 4-6 questions total, because conditional logic and long forms push cost per lead past what instant forms can justify.
+
+Template
+
+Intro (form headline + short text):
+Headline: Check Availability In Your Area
+Text: Answer 5 quick questions so we only book surveys that fit your criteria. Takes 60 seconds.
+
+Questions:
+
+
+
+
+
+How many installs does your business complete per month? (dropdown: 0-2 / 3-5 / 6-10 / 11+)
+
+
+
+How many more could you complete if the leads were there? (dropdown: 1-5 / 6-10 / 11-20 / 20+)
+
+
+
+Which do you install? (multi-select: Air source heat pumps / Ground source / Solar PV / Battery storage)
+
+
+
+What's your average install value? (dropdown bands)
+
+
+
+When do you want appointments starting? (This week / Next 2 weeks / Next month / Just researching)
+
+
+
+Best phone number for your triage call (pre-filled)
+
+Thank-you screen:
+Headline: You're Booked In For Triage
+Text: A member of our team will call you within one working day to confirm your criteria and book your first appointments. Check your phone.
+Button: Join our installer community (or link to your webinar / lead magnet)
+
+Why each piece exists: The intro sets the expectation of effort, which filters. Question 1 and 2 qualify capacity, which is your ideal buyer's defining trait. Question 4 qualifies money. Question 5 separates buyers from researchers. The thank-you screen is not dead space: it pre-frames the triage call, tells them exactly what happens next, and offers the next asset so the engaged ones keep consuming.
+
+
+
+SECTION 7: SWIPE FILE Ñ B2B TRADE BUYERS
+
+Opening lines (hooks that stop a trade buyer)
+
+
+
+
+
+You can fit 20 a month. You're doing 6.
+
+
+
+If you've been burned by an agency before, read this one.
+
+
+
+Referrals are great until they're not.
+
+
+
+An empty installer day costs more than a lead ever will.
+
+
+
+Still quoting every survey yourself?
+
+
+
+Most lead sellers sell you a name and a phone number.
+
+
+
+You didn't buy more vans to let them sit.
+
+
+
+Cheap leads are the most expensive thing you'll ever buy.
+
+
+
+Heat pump and solar installers: this is built for you.
+
+
+
+The problem was never your engineers, it was the calendar.
+
+Proof lines (reasons to believe)
+
+
+
+
+
+Price-qualified before they reach you, including budget.
+
+
+
+If a survey can't be quoted, we replace the lead. No arguments.
+
+
+
+Our installers plan rotas instead of chasing.
+
+
+
+Every appointment is vetted to your criteria before it's booked.
+
+
+
+Booked straight into your diary, confirmed before you drive out.
+
+
+
+We do the qualifying before the appointment, not after your surveyor's wasted a morning.
+
+
+
+Four years working only with heat pump and solar installers.
+
+
+
+You quote, you win, you install. That's the whole job we hand you.
+
+
+
+Guaranteed maximum cost per appointment, or the difference comes back to you.
+
+
+
+We fund the ad spend ourselves on pay-per-appointment. We carry the risk, not you.
+
+Calls to action
+
+
+
+
+
+Tap the button and tell us your install capacity.
+
+
+
+Tap below to check availability in your area.
+
+
+
+Tap the button and we'll walk you through a real example appointment.
+
+
+
+Tap below and book your first batch of 10.
+
+
+
+Tap the button to see if your region is covered.
+
+
+
+Tap below and tell us how many installs you want next month.
+
+
+
+Tap the button and lock in this month's slots.
+
+
+
+Tap below for the 60-second eligibility check.
+
+
+
+Tap the button and a real person will call you within one working day.
+
+
+
+Tap below to see exactly how each appointment is qualified.
+
+
+
+SECTION 8: THE REST OF THE SYSTEM
+
+These are the frameworks around the copy that make it work. Each one is a reusable rule.
+
+In-market vs needs-convinced. Rule: always start with the in-market buyer, the one already sold on the category, and max them out before touching needs-convinced traffic. For InstallrHub that means installers who already believe more installs = more money and are actively looking for lead flow, not installers who need convincing that marketing works. Example: an ad saying "you already know your calendar is the bottleneck" speaks to in-market. An ad explaining why lead gen matters speaks to needs-convinced and costs more to convert.
+
+The Hydra. Rule: run a conversion campaign to your page and a lead form campaign in parallel with the same hooks. The platform hunts in both directions while your conversion path stays tight, and you learn which source produces the cheaper qualified appointment. Example: same "capacity gap" hook running as a landing page ad and as an instant form ad, judged side by side on cost per qualified appointment.
+
+Thunderdome. Rule: when you need to force spend onto every creative, run one ad per ad set, cold broad, one campaign, and cut losers fast. Keep copy variation high under each single creative (5 primary texts, 5 headlines) so testing still happens underneath. Example: 15 ad sets, one video each, same 5-and-5 copy in all of them, cut anything over your cost per result after it's had its fair spend, and move that spend to the winners in place.
+
+The 30-60 second rule. Rule: video ads run 30 to 60 seconds, rarely over 2 minutes. Trade buyers decide fast and everything you publish should respect their time. Example: a 45-second founder-to-camera ad: hook in 3 seconds, one proof point, one CTA. Done.
+
+Price disclosure. Rule: disclose price upfront. It builds trust, filters unqualified leads and keeps the sales team's morale high. Hiding price to get more leads buys you quantity you can't close. Example: "10 confirmed appointments, £200 each" on the page beats "contact us for pricing" every time for a serious operator.
+
+The friction-intent spectrum. Rule: low friction brings low intent, high friction brings high intent. Instant forms sit at the low end, paid challenges and applications at the high end. Choose the point on the spectrum that matches what your sales team can close. Example: if triage calls are drowning in researchers, add form friction or move to a landing page application.
+
+Confirmation page due diligence. Rule: the moment someone books, the confirmation page should carry the urgency video first, then what happens next, then a decision-maker add. The gap between booking and the call is where show rates die. Example: "Watch this 2-minute video on what we'll cover on your triage call" above the calendar confirmation, plus a one-click "add your business partner" link.
+
+Hammer Them. Rule: between booking and the call, flood the lead with high-frequency short content that answers every objection before the call. Emails, texts, retargeting ads. Value-dense, not bump-and-forward. Example: day-before email with a real appointment walkthrough video, day-of text with the triage agenda, retargeting ads showing the replacement guarantee.
+
+Offer wall thank-you page. Rule: every thank-you page offers three next steps, not a dead end. Products, content, community, whatever moves them forward. Example: after the eligibility form, offer the installer MOT lead magnet, the latest webinar replay, and the community link, stacked vertically.
+
+One variable at a time. Rule: change one thing per test unless nothing converts or money is burning, in which case rebuild the whole step. Example: new hook, same body, same CTA, same audience. If you change hook, audience and page together, you learn nothing.
+
+If it works, don't touch it. Rule: never cut a profitable action, and never "tweak while scaling." Example: when an ad set is hitting target cost per appointment, scale budget 10-30% a day and change nothing else.
+
+Revenue lags, leading indicators don't. Rule: judge new copy on cost per lead, booked calls and sales team feedback in the first days, not on revenue. Example: a new hook with a higher cost per lead but better-qualified triage calls is winning, even before the first invoice.
+
+The doubles game. Rule: when something's broken, line every funnel stat up against its normal number, find the one furthest below normal, and put all effort there until it's back in range. Fixing an earlier step brings more people through but doesn't raise the rates after it. Example: if show rate on triage calls is the worst offender, fix the confirmation page and Hammer sequence before touching ad copy.
+
+
+
+Every asset in this playbook exists for one reason: put the right installer in front of the right conversation at the lowest qualified cost. If it doesn't drive booked, price-qualified surveys, it doesn't ship.

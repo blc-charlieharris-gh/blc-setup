@@ -2,11 +2,13 @@
 
 Every video line, static and caption must use only these. If you need a fact that isn't here, ask the copy session (it owns this file), don't guess. Sources for every stat: the sign-off page https://claude.ai/artifact/RvB3rCTQJ2fSmpC4wNryFA
 
+**LJP's 56% close rate is OUT (Charlotte 23 Nov: the Hub had 5 won of 13 decided quotes, 38%). No close rate in any ad unless Charlotte re-checks and signs one off.** Lines below that mention 56% are kept for history only.
+
 ## Allowed facts
 - 150+ installers served. Either "2,000+ surveys booked this year" or "10,000+ surveys over the last 4 years" (same thing, pick what reads best).
 - Last 2 weeks (Hub, to 16 Nov): 150 surveys booked across 11 installers, about 7 a week per installer.
 - Payback (team sign-off 17 Nov): on ad spend only, our fee left out. Wording: LJP "£15 back for every £1 they spend" (£67.2k on £4,382 ad spend), GasWorx "£10 back for every £1 they spend" (£58.8k on £5,869). Never add "on ads". The old "£5 to £6 back per £1" wording is retired.
-- LJP Plumbing & Heating: "in the few weeks they've been with us" (never "6 weeks", never a week count), £67k won so far. "LJP win 56% of the jobs they quote" (5 of 9 decided quotes). "6+ surveys booked a week" (13 in the 2 weeks to 16 Nov); never "every week since they started". Hiring more engineers to keep up with demand (Sophie clip: `/Users/charlotteharris/code/BLC/LJP Catchup - Nov 12 2026.mp4`). Lots of oil properties.
+- LJP Plumbing & Heating: "in the few weeks they've been with us" (never "6 weeks", never a week count), £67k won so far. ~~"LJP win 56% of the jobs they quote"~~ OUT since 23 Nov (38% by then, 5 of 13). "6+ surveys booked a week" (13 in the 2 weeks to 16 Nov); never "every week since they started". Hiring more engineers to keep up with demand (Sophie clip: `/Users/charlotteharris/code/BLC/LJP Catchup - Nov 12 2026.mp4`). Lots of oil properties.
 - LJP £14,188 job: enquired 4 Sep from our ad, survey 8 Oct, signed 20 Oct (£5,188 plus the £9,000 grant). Copy says "a few days after the survey" (Charlotte 17 Nov, fine). Actual: 12 days.
 - GasWorx (Stuart): £58k won so far (no timeframe, never "3 months" / "12 weeks"). "Averaging 8 surveys booked a week" (16 in the 2 weeks to 16 Nov) or "10 booked in the last week". Hiring a sales rep "to keep up with demand". Expanding into new locations: Charlotte confirmed 21 Nov (GasWorx told her; not in our footage, so on-screen text or copy only, never as a clip line). Present tense, still a client.
 - NIBE: NEVER named. Always "a national installer we work with". "Averaging 14+ surveys booked a week" (29 in 2 weeks; 19 last week). "£36 per booked survey" (last week, £687 / 19, ad spend only). Shared copy text 1 (17 Nov): "A major national heat pump installer we work with is averaging 14+ price-qualified surveys booked a week, at under £60 a survey" (2 weeks: 29 surveys, £1,610 = £56). Name NIBE only with their written permission.

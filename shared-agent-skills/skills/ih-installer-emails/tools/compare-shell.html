@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email sequences: now vs suggested</title>
+<meta name="claude:search" content="A side-by-side review of email sequences, one tab per sequence: the live wording on the left and a tighter suggested rewrite on the right, with removed words struck through in red and added words in green. Each email shows its send time, word counts and the reason for each cut. A tracked-changes style review page.">
+<style>
+/* VOICE: a calm editor's markup sheet. IDEA: tracked changes on a proof, one tab per sequence. PICTURE: the two columns themselves.
+   COLOUR: white paper, ink, red strike, InstallrHub green for additions and the header band. TYPE: Inter. LAYOUT: tabs, then one email per band, now left, suggested right. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f1,#111412);--paper:light-dark(#fff,#1a1e1b);--ink:light-dark(#18201b,#e7ece8);--mute:light-dark(#5d675f,#9aa69d);--line:light-dark(#dfe3dd,#2b322d);--del:light-dark(#fbe3e1,#4a2321);--delink:light-dark(#9b2a22,#f2a59d);--ins:light-dark(#dcf1df,#1f3d25);--insink:light-dark(#1d6b2c,#9fe0ab);--green:#3f8f46}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.top{background:var(--green);color:#fff;padding:clamp(28px,4vw,52px) max(5vw,16px) 0}
+.top h1{font-size:clamp(28px,4vw,44px);line-height:1.08;margin:0 0 12px;text-wrap:balance}
+.top p{max-width:860px;margin:0 0 10px;font-size:17px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.tb{padding:12px 18px;border-radius:10px 10px 0 0;color:#fff;text-decoration:none;font-weight:600;background:rgba(255,255,255,.14);min-height:44px}
+.tb[aria-current=page]{background:var(--bg);color:var(--ink)}
+.tb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.intro{padding:20px max(5vw,16px) 6px}
+.stats{display:flex;flex-wrap:wrap;gap:28px}.stats b{display:block;font-size:26px;line-height:1.15}.stats span{font-size:14px;color:var(--mute)}
+.nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px max(5vw,16px);background:var(--paper);border-block:1px solid var(--line);margin-top:14px}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:2}}
+.nav button{min-width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+.nav button:hover,.nav button:focus-visible{border-color:var(--green);outline:none}
+.key{margin-left:auto;align-self:center;font-size:14px;color:var(--mute)}
+main{max-width:1240px;margin:0 auto;padding:8px max(3vw,12px) 48px}
+.notes{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:24px 0}
+.notes h2{font-size:18px;margin:0 0 8px}.notes ul{margin:0;padding-left:20px}.notes li{margin:4px 0}
+.email{margin:36px 0}.email header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.email h2{font-size:24px;margin:0}.when,.wc{color:var(--mute);font-size:14px}.wc{margin-left:auto}
+.subj{margin:12px 0 4px;font-weight:600}.k{font-weight:400;color:var(--mute);margin-right:6px}
+.why{color:var(--mute);margin:6px 0 14px;max-width:900px;font-size:15px}.why b{color:var(--ink)}
+.warn{background:var(--del);color:var(--delink);padding:8px 12px;border-radius:8px;font-size:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col h3{font-size:14px;margin:0 0 6px;color:var(--mute);font-weight:600}
+.mail{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 18px;font-size:15px;overflow-wrap:anywhere}
+del{background:var(--del);color:var(--delink);text-decoration:line-through;text-decoration-thickness:1px}
+ins{background:var(--ins);color:var(--insink);text-decoration:none}
+.foot{color:var(--mute);font-size:14px;text-align:center;padding:0 16px 40px}
+</style></head><body>
+<div class="top"><h1>Our email sequences: now vs suggested</h1>
+<p>Each tab is one email sequence. Left is what goes out today, right is a tighter version from Jeremy (our AI copy reviewer). Struck-through red is taken out, green is new.</p>
+<p>His view across all of them: the order and timing are right, but most emails make a point and then repeat it. Every case study, figure and video link stays.</p>
+<nav class="tabs" aria-label="Sequences">@@TABS@@</nav></div>
+@@BODY@@
+<p class="foot">Nothing has changed yet. These go live only once they're agreed. The booking details at the bottom of the pre-call emails (call time and join link) stay as they are and are left off here.</p>
+<script>{
+const tabs=[...document.querySelectorAll('[data-tab]')],links=[...document.querySelectorAll('.tb')];
+const show=()=>{const h=location.hash.slice(1);const k=tabs.some(t=>t.dataset.tab===h)?h:'@@FIRST@@';
+  tabs.forEach(t=>t.hidden=t.dataset.tab!==k);links.forEach(a=>{if(a.dataset.t===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});};
+show();addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)document.getElementById(b.dataset.go)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+}</script></body></html>

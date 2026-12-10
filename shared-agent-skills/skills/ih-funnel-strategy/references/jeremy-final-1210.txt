@@ -1,0 +1,88 @@
+JEREMY HAYNES AI: WHAT WE MISSED, PLUS CHECKLISTS (10 Dec 2026, his words as given, answer to question batch 6)
+Kept for the record. The rules the team follows are in the skills: the ten rules in ../SKILL.md part 3, each checklist in the skill it belongs to.
+
+Brad, good instinct asking this. Most teams collect tactics forever and never step back to ask what's missing. Here are the 10 rules I'd want burned into a team selling to installers, then the checklists.
+
+1. Derive your max cost per demo from cash collected, not from a round target. £160 isn't a target, it's a question: what does cash per sale support? At £4-5k growth packages and £200 per appointment, you have room. But the number comes from the model backwards, and it moves when your offer mix moves. If you can't draw the line from ad spend to cash in the bank, you're guessing.
+
+2. Fix the bottleneck before you scale, because scaling multiplies whatever's broken. Your 4 in 10 leads booking a demo is actually strong, that's not your leak. The leak is £190 per lead against an £80 target. Pouring more spend into a leaking funnel just buys more expensive water. Work the worst stat first, then scale.
+
+3. Your sales team is a multiplier on every pound of ad spend. Record the triage calls, compare your best caller against your worst, and secret shop your own team. A 10% lift in lead-to-demo from better calls is worth more than any creative test you'll run this quarter.
+
+4. Only qualified leads should hit your optimization signal. If every lead, qualified or not, feeds the same pixel or form event, Meta learns to find you more tire-kickers. That's how cost per lead creeps from £80 to £190 while volume looks fine. Gate the signal.
+
+5. It's December. Q4 CPMs run roughly double, and holiday weeks spike further. Don't judge this month's costs against October's, and don't make structural decisions off December data. Read the trend, not the week.
+
+6. Revenue lags, so judge leading indicators weekly and revenue monthly. Cost per lead, booked demos, show rate, those tell you this month's truth before the cash arrives. If you only read revenue you're always driving by the rear-view mirror.
+
+7. Renewals are the business. Your 3 and 6 month packages exist to start the renewal conversation, and a renewal costs nothing to acquire. Delivery is the sales process for the second sale. Treat month five of a six-month retainer as a selling period, not a fulfillment period.
+
+8. Audit the client before you guarantee them anything. Your max cost per appointment guarantee is only as good as their close rate and their sales process. If they can't close, you eat the difference. Qualify installers like they qualify your leads, and put the sales-process support in writing as a condition of the guarantee.
+
+9. Capacity caps the machine before money does. Brad's demo slots and each installer's install capacity are the real ceilings. Hire closers and onboard installers 3 to 4 weeks ahead of the spend, not after the calendars overflow. A full calendar with unbooked leads is money on fire.
+
+10. If it works, don't touch it, and change one variable at a time. Never cut a profitable action because you got bored of it. When a change makes a working funnel worse, go back to the exact last version that worked and test from there. Ego kills more funnels than the algorithm does.
+
+Now the checklists. Copy these straight into your ops docs.
+
+Before an ad goes live:
+1. Hook calls out the installer by situation in the first 3 seconds (capacity to install more, burned by an agency, inconsistent referrals).
+2. One buyer, one outcome per ad. No beginner language, no income promises.
+3. Every claim is a real, signed-off client result and the proof file is linked.
+4. Ad promise matches the form or page it lands on, word for word.
+5. Correct link, correct lead form, UTM or tag set so the CRM attributes it.
+6. Format mix held at roughly 80% video, 20% image across the set.
+7. Launched into the test ad set, never straight into winners.
+8. Hook rate target noted (20%+) and CTR floor noted (1.5% minimum).
+9. Compliance pass: no guaranteed results language, no fabricated scarcity.
+10. 48 to 72 hour no-touch window agreed before anyone judges it.
+
+Before a landing page goes live:
+1. Headline names who it's for and the outcome in their words.
+2. Form above the fold with qualifying questions set.
+3. Signed-off proof placed near the form, not buried below.
+4. Video is 1 to 3 minutes, plays fast, has captions.
+5. Page matches the ad's promise exactly, no message drift.
+6. Core Web Vitals pass, mobile checked first because that's most of your traffic.
+7. Thank-you page sets next steps: what happens now, who calls, when.
+8. Pixel event fires and the CRM source tag is verified with a test submission.
+9. Form drop-off tested end to end on a real phone.
+10. Change log started: one change at a time from here on.
+
+Before an email sequence goes live:
+1. One email, one job. If it does two things, split it.
+2. Subject lines short and lowercase.
+3. Proof over claims, every number signed off by the client.
+4. Value is consumed inside the email itself, not behind a click.
+5. Sending domain warmed and open rate tracked, 40 to 60% is the bar.
+6. Timing mapped to the funnel step it serves (booking to demo gap, post-demo window).
+7. Reads like a person wrote it: plain text feel, real sender name.
+8. Unsubscribe link works and sender details are correct.
+9. Test send checked on mobile.
+10. End state defined: what happens to non-openers and non-clickers after the sequence.
+
+Before a funnel goes live:
+1. Every step has a number you'll track: clicks, leads, demos booked, shows, closes.
+2. CRM is the source of truth and every step is tagged by channel.
+3. Speed to lead under 5 minutes is staffed, not hoped for.
+4. No-show rebooking path and follow-up-by-objection sequences built before launch, not after.
+5. Old-lead reactivation campaign exists for whatever doesn't convert.
+6. Financial model done: max cost per demo derived from cash per sale.
+7. Test budget ring-fenced at 90/10, funded by what works.
+8. Pixel fires only on qualified actions.
+9. Every page congruent with the ad that feeds it.
+10. 48 to 72 hour no-touch window after launch, then first read.
+
+Before a webinar:
+1. Registration page: headline, short form, proof, no friction.
+2. Confirmation page with urgency video and one-click calendar add.
+3. Reminder sequence scheduled: 7 days, 3 days, 1 day, 4 hours, 1 hour, 15 minutes, at start.
+4. Value-dense pre-webinar emails loaded, not just reminders.
+5. Tech check: platform tested, backup platform ready, backup internet, slides saved in two places.
+6. Full rehearsal run with the real deck and real timing.
+7. Replay plan and the 10-email post-webinar sequence loaded and scheduled.
+8. Ads scheduled 3 to 5 days out on a lifetime budget, switched off 1 to 3 hours before start.
+9. Pitch rehearsed, offer stack clear, CTA visible during the pitch block.
+10. Show rate target set (30% live is the bar) and the dashboard ready to read the next morning.
+
+The one thread running through all of this: every checklist exists to protect a number you've already decided matters. If a checklist item doesn't protect a number, cut it. What's the current show rate on Brad's demos, because if that's under 60% the pre-call sequence work you did should be showing up in it by now?
