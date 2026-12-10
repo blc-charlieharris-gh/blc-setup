@@ -10,3 +10,5 @@ Charlotte 12-09: "Nothing should be running from this Mac." I scheduled the 8 Ch
 **Why:** the Mac isn't a server: it sleeps, closes and moves between devices (see switch-devices). Timed work belongs on the Hub's server (pg_cron) or is done by hand.
 
 **How to apply:** never create local scheduled tasks, cron jobs, launchd agents or background loops on her Mac. For "send at 10am", ask: send by hand then, or a server-side/cloud option, and say which before setting anything up. Related: [[project_hub_emails_client_sent_only_1207]].
+
+12-10: all local scheduled tasks switched off on her yes (GHL B1 check, portal questions tidy-up, weekly Claude time report). The time report and portal tidy now run only when she asks.
