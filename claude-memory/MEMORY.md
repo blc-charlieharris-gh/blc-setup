@@ -145,3 +145,4 @@
 - [No new tasks on her board (12-09)](feedback_no_new_tasks_on_her_board.md): never add_task unasked; follow-ups go to keep_on_top / session notes for /prime-project
 - [Never change ad copy on a build (12-09)](feedback_never_change_ad_copy_on_build.md): reused creatives go over exactly as they run; flag a claim once, never cut it
 - [Nothing runs from this Mac (12-09)](feedback_nothing_runs_from_this_mac_1209.md): no local scheduled tasks/cron; timed sends by hand or server-side, ask first
+- [Check Hub "Sent to them" too (12-08)](feedback_check_hub_sent_before_saying_not_sent.md): Hub emails leave no Gmail copy; check both before saying not sent
