@@ -25,6 +25,20 @@ they went live 10 Dec and are the model for new emails. Post-demo email 6 (the m
 switched off: Charlotte's call. Where InstallrHub stands right now (current figures, what's live, ideas not yet decided) is in
 `ih-funnel-strategy/NOW.md`, dated; the rules here don't depend on it.
 
+## How this skill uses Jeremy AI
+
+In Dec 2026 Jeremy Haynes AI (an AI trained on Jeremy Haynes' direct-response methods) reviewed and
+rewrote our three live sequences, email by email, with a reason for every cut, and gave seven lessons.
+His rewrites and reasons are in `examples/*-jeremy.txt`, next to the versions they replaced. We checked
+his work line by line: some of his claims didn't hold (his "30 to 50% shorter" was really 6 to 16%),
+which is why section 8 says how to check any AI rewrite. Brad signed off his versions; this file turns
+what held up into rules.
+
+- **His benchmarks are industry norms**, used as targets to compare against, not proven for InstallrHub.
+- **His examples are illustrations.** Any figure, client or offer detail in them is made up unless it's in `ih-video-ads/FACTS.md`; never copy one into real work as fact. The figures he invented are listed in `ih-funnel-strategy/NOW.md`.
+- **Our rules sit on top of his.** Where they differ, Charlotte's and Brad's rules win and this file says so. Brad's and clients' own words stay as given.
+- **The membership has ended**, so nothing new comes from him. Update this skill from our own results, not from memory of what he might say.
+
 ## 1. The one rule: one email, one job, said once
 
 Jeremy's verdict on all three sequences was the same: structure was never the problem (the order, the

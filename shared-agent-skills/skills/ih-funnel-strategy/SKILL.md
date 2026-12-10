@@ -18,6 +18,20 @@ figure from Jeremy's reference files as fact (his examples are illustrations, se
 `ih-organic-social`. Weekly team report: `ih-ads-update`. Decisions on spend, switch-offs and offers
 are Charlotte's and Brad's.
 
+## How this skill uses Jeremy AI
+
+In Dec 2026 we asked Jeremy Haynes AI (an AI trained on Jeremy Haynes' direct-response and funnel
+methods) about strategy and offer, funnels, and what we'd missed. His answers are kept word for word in
+`references/jeremy-strategy-1210.txt` (benchmarks, speed to lead, no-shows, offer, pricing, webinars,
+budget, weekly numbers, case studies, 90 days), `references/jeremy-funnels-1210.txt` (funnel types,
+lead magnets, retargeting groups, follow-up, old leads, tracking) and `references/jeremy-final-1210.txt`
+(ten team rules and five go-live checklists). This file turns them into rules.
+
+- **His benchmarks are industry norms**, used as targets to compare against, not proven for InstallrHub.
+- **His examples are illustrations.** Any figure, client or offer detail in them is made up unless it's in `ih-video-ads/FACTS.md`; never copy one into real work as fact. The figures he invented are listed in `ih-funnel-strategy/NOW.md`.
+- **Our rules sit on top of his.** Where they differ, Charlotte's and Brad's rules win and this file says so. Brad's and clients' own words stay as given.
+- **The membership has ended**, so nothing new comes from him. Update this skill from our own results, not from memory of what he might say.
+
 ## 1. Measure before you fix
 
 - Count every step from raw data for the last 30 days: link clicks, leads, contacted, demos booked,

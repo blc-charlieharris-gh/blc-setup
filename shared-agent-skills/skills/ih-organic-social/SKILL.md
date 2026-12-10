@@ -18,6 +18,19 @@ Facebook page is `crew:crew-social`; turning engagers into an ad audience and ju
 ad identity), so nothing here plans Instagram for IH. Who posts on LinkedIn, and how often Brad films,
 is Brad's and Charlotte's call; Jeremy's cadence is his advice, not agreed.
 
+## How this skill uses Jeremy AI
+
+In Dec 2026 we asked Jeremy Haynes AI (an AI trained on Jeremy Haynes' methods, including his organic
+content approach) ten questions on organic social. His answer is kept word for word in
+`references/jeremy-social-1210.txt` (what organic is for, platforms and cadence, Brad's weekly plan and
+20 post ideas, repurposing, post writing, organic with paid, client results, comments and DMs, client
+pages, measuring). This file turns it into rules.
+
+- **His benchmarks are industry norms**, used as targets to compare against, not proven for InstallrHub.
+- **His examples are illustrations.** Any figure, client or offer detail in them is made up unless it's in `ih-video-ads/FACTS.md`; never copy one into real work as fact. The figures he invented are listed in `ih-funnel-strategy/NOW.md`.
+- **Our rules sit on top of his.** Where they differ, Charlotte's and Brad's rules win and this file says so. Brad's and clients' own words stay as given.
+- **The membership has ended**, so nothing new comes from him. Update this skill from our own results, not from memory of what he might say.
+
 ## 1. What organic is for
 
 - **Trust and warming, not leads.** It makes paid clicks cheaper and sales calls easier: an installer

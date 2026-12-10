@@ -14,6 +14,20 @@ Plain UK English, **no em dashes**. Where this skill touches others: funnel numb
 first are `ih-funnel-strategy`; ads are `ih-meta-ads-strategy`; emails are `ih-installer-emails`; a
 client's whole website is `crew:crew-website`. Figures only from `ih-video-ads/FACTS.md`.
 
+## How this skill uses Jeremy AI
+
+In Dec 2026 we asked Jeremy Haynes AI (an AI trained on Jeremy Haynes' direct-response and funnel
+methods) eleven questions on landing pages. His answer is kept word for word in
+`references/jeremy-landing-pages-1210.txt` (page order, headline formulas, form questions, proof,
+video, thank-you pages, speed, conversion, testing, homeowner pages, common mistakes). The page
+checklist came from his final answer (`ih-funnel-strategy/references/jeremy-final-1210.txt`). This file
+turns them into rules, under Charlotte's page rules in section 0.
+
+- **His benchmarks are industry norms**, used as targets to compare against, not proven for InstallrHub.
+- **His examples are illustrations.** Any figure, client or offer detail in them is made up unless it's in `ih-video-ads/FACTS.md`; never copy one into real work as fact. The figures he invented are listed in `ih-funnel-strategy/NOW.md`.
+- **Our rules sit on top of his.** Where they differ, Charlotte's and Brad's rules win and this file says so. Brad's and clients' own words stay as given.
+- **The membership has ended**, so nothing new comes from him. Update this skill from our own results, not from memory of what he might say.
+
 ## 0. Charlotte's rules come first
 
 From her feedback (25 Nov, 2 Dec), these win over anything below:

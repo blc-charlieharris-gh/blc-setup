@@ -15,6 +15,20 @@ their words win: suggest updating this file.
 Plain UK English, **no em dashes**. In reports and chat, Hydra is "our main test" (never "Thunderdome";
 Meta ad set names stay as they are).
 
+## How this skill uses Jeremy AI
+
+In Dec 2026 we asked Jeremy Haynes AI (an AI trained on Jeremy Haynes' direct-response ads methods)
+two sets of questions on Meta ads and ad copy. His answers are kept word for word in
+`references/jeremy-ads-playbook-1210.txt` (judging, structure, testing, scaling, hooks, angles,
+retargeting, fatigue, mistakes) and `references/jeremy-ad-copy-1210.txt` (primary text, headlines,
+descriptions, cold/warm/hot copy, copy tests, hook multiplication, lead form template, swipe file).
+This file turns them into rules.
+
+- **His benchmarks are industry norms**, used as targets to compare against, not proven for InstallrHub.
+- **His examples are illustrations.** Any figure, client or offer detail in them is made up unless it's in `ih-video-ads/FACTS.md`; never copy one into real work as fact. The figures he invented are listed in `ih-funnel-strategy/NOW.md`.
+- **Our rules sit on top of his.** Where they differ, Charlotte's and Brad's rules win and this file says so. Brad's and clients' own words stay as given.
+- **The membership has ended**, so nothing new comes from him. Update this skill from our own results, not from memory of what he might say.
+
 ## 0. One set of numbers first
 
 Every step needs one number from one source (spend, leads, qualified leads, booked demos, demos that
