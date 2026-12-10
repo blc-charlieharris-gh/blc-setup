@@ -7,8 +7,7 @@ description: How to judge, structure, test, scale and refresh InstallrHub (IH) M
 
 Rules for running IH's own Meta ads to installers. Learned from Jeremy Haynes AI (Dec 2026) and checked
 against the rules we already had; his full answers, word for word, are in `references/` (ads playbook
-and ad copy playbook). Where InstallrHub stands right now (current costs, what's live, ideas not yet
-decided) is in `ih-funnel-strategy/NOW.md`, dated; the rules here don't depend on it. Where his advice and ours differ, both are written down
+and ad copy playbook). Live numbers (costs, show rate, what's running) are never kept in a skill: look them up fresh each time in the Hub (Performance page or `ad_report`), Meta and the CRM events. Where his advice and ours differ, both are written down
 and Charlotte's word wins. If the person you're working with gives a rule that contradicts this file,
 their words win: suggest updating this file.
 
@@ -25,7 +24,7 @@ descriptions, cold/warm/hot copy, copy tests, hook multiplication, lead form tem
 This file turns them into rules.
 
 - **His benchmarks are industry norms**, used as targets to compare against, not proven for InstallrHub.
-- **His examples are illustrations.** Any figure, client or offer detail in them is made up unless it's in `ih-video-ads/FACTS.md`; never copy one into real work as fact. The figures he invented are listed in `ih-funnel-strategy/NOW.md`.
+- **His examples are illustrations.** Any figure, client or offer detail in them is made up unless it's in `ih-video-ads/FACTS.md`; never copy one into real work as fact. The figures he invented are listed in `ih-funnel-strategy` section 20.
 - **Our rules sit on top of his.** Where they differ, Charlotte's and Brad's rules win and this file says so. Brad's and clients' own words stay as given.
 - **The membership has ended**, so nothing new comes from him. Update this skill from our own results, not from memory of what he might say.
 
@@ -38,25 +37,24 @@ always say which one you mean:
   including people who came in earlier (webinar sign-ups, older leads, sales team bookings).
 - **New leads who booked:** spend ÷ new leads in the dates who have booked so far. This shows whether
   this period's ads are bringing in buyers.
-When you give anyone (a person or an AI) our numbers, give the measure with the number. Current figures:
-`ih-funnel-strategy/NOW.md`.
+When you give anyone (a person or an AI) our numbers, give the measure with the number, and pull them
+fresh for the dates you're judging.
 
 ## 1. Is the ad working? When to switch it off
 
 - **No verdict before 48 to 72 hours of spend, never on day one.** Small UK installer audience, so lean
   to 72 hours. Every edit resets learning: an early tweak interrupts your own test.
-- **What to judge on, in order:** cost per booked demo (target £160), cost per lead (target £80), unique
+- **What to judge on, in order:** cost per booked demo, then cost per lead, each against the current targets (`ad_report` shows them), unique
   link click-through rate (2%+ good, 1.5% floor), hook % for videos (3-second views ÷ impressions,
   over 20% is good for us), CPM in its normal range, frequency under 2 per ad.
   The final judge is cash from the demos those leads produce.
 - **Jeremy's switch-off rules:**
-  - spent about 3 times the target cost per lead (about £240) with no leads: off;
-  - cost per lead at double target (£160+) for a full week on decent spend: off;
+  - spent about 3 times the target cost per lead with no leads: off;
+  - cost per lead at double target for a full week on decent spend: off;
   - click-through under 1.5% with normal CPMs: the hook is dead. Replace the hook, keep the body.
   - profitable: don't touch it, however bored you are of it.
 - **Our own rules sit on top:** switch-offs are shown to Charlotte and done only on her yes, checked
-  live on Meta; they're raised first at /session-end and /handoff. A probation rule she sets wins (for
-  example ad 62 in Hydra 10: off if over £120 a lead after 7 days).
+  live on Meta; they're raised first at /session-end and /handoff. A probation rule set for a specific ad wins.
 - Never count Meta's leads by adding up action types (count `lead` only), and never add one ad's spend
   across ad sets (see memory: Meta lead counting, per-ad costs within one ad set).
 
@@ -71,7 +69,7 @@ When you give anyone (a person or an AI) our numbers, give the measure with the 
 - **Budget:** each ad set should be able to buy 10 to 15 leads a week. Jeremy's figure for that is £150 to
   £300 a day per ad set. On a smaller budget, read it as "if you can't fund an ad set properly, you have too many ad sets, merge them", not as a
   budget to set. Budget changes are Charlotte's call.
-- **Scaling:** up 10 to 30% a day while cost per demo holds. When it passes £160, step back to where it
+- **Scaling:** up 10 to 30% a day while cost per demo holds. When it passes the cost-per-demo target, step back to where it
   was under target and hold. Duplicate when a winner saturates; merge when two ad sets fight over the
   same pool.
 
@@ -80,10 +78,10 @@ When you give anyone (a person or an AI) our numbers, give the measure with the 
 - **One change at a time. Hooks first,** then bodies with the winning hook, then offers last. An offer
   test with three different hooks tells you nothing.
 - New ads go in the test ad set against the current winners: same budget, audience and event.
-- Give each new ad 2 to 3 times target cost per lead (£160 to £240) before calling it.
+- Give each new ad 2 to 3 times the target cost per lead before calling it.
 - **A winner (the one rule for every IH ad, used by ih-winning-ads too):** at least 2 demos, and a
-  better cost per booked demo than the current winner over a fair spend (at least £160, ideally
-  £240), not one good day. Clearly better cost per lead on £150+ spend makes it a "likely winner" to
+  better cost per booked demo than the current winner over a fair spend (at least 2 times the
+  target cost per lead, ideally 3), not one good day. Clearly better cost per lead on a decent spend makes it a "likely winner" to
   keep running, not a proven one. It moves to the winners ad set; losers go without emotion.
 - **A starved ad** (one the winners stop getting spend): give it its own ad set, one ad each, excluding
   people who watched 3 seconds of it. Jeremy calls this Thunderdome; it isn't what our Hydra is.
@@ -248,7 +246,7 @@ as worth a call until they clearly aren't. Check speed to lead before changing a
 - Show them proof, not the same hooks: testimonials, real numbers, objections answered, how price
   qualification works, what happens on the call.
 - Jeremy says frequency of 15 to 20 is fine here. Treat that as his view, untested on our account.
-- Check what's already live (`ih-funnel-strategy/NOW.md`, then Meta) before "adding retargeting".
+- Check what's already live in Meta before "adding retargeting".
 - Group warm people by what they did and never mix a form opener with a demo no-show
   (`ih-funnel-strategy` section 12).
 

@@ -21,9 +21,7 @@ Plain UK English, **no em dashes** (commas, colons or a new sentence).
   green = added, words before and after, and a check for any figure or link that went missing).
 
 **House style:** Brad signed off Jeremy's versions of all three sequences (`examples/*-jeremy.txt`);
-they went live 10 Dec and are the model for new emails. Post-demo email 6 (the money email) is
-switched off: Charlotte's call. Where InstallrHub stands right now (current figures, what's live, ideas not yet decided) is in
-`ih-funnel-strategy/NOW.md`, dated; the rules here don't depend on it.
+they're the model for new emails. Check the Hub's nurture settings for what's live now. Live numbers (costs, show rate, what's running) are never kept in a skill: look them up fresh each time in the Hub (Performance page or `ad_report`), Meta and the CRM events.
 
 ## How this skill uses Jeremy AI
 
@@ -35,7 +33,7 @@ which is why section 8 says how to check any AI rewrite. Brad signed off his ver
 what held up into rules.
 
 - **His benchmarks are industry norms**, used as targets to compare against, not proven for InstallrHub.
-- **His examples are illustrations.** Any figure, client or offer detail in them is made up unless it's in `ih-video-ads/FACTS.md`; never copy one into real work as fact. The figures he invented are listed in `ih-funnel-strategy/NOW.md`.
+- **His examples are illustrations.** Any figure, client or offer detail in them is made up unless it's in `ih-video-ads/FACTS.md`; never copy one into real work as fact. The figures he invented are listed in `ih-funnel-strategy` section 20.
 - **Our rules sit on top of his.** Where they differ, Charlotte's and Brad's rules win and this file says so. Brad's and clients' own words stay as given.
 - **The membership has ended**, so nothing new comes from him. Update this skill from our own results, not from memory of what he might say.
 

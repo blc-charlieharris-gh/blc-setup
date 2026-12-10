@@ -7,13 +7,11 @@ description: How to find and fix the weak step in an installer-facing sales funn
 
 The rules for building and fixing an installer-facing funnel. Learned from Jeremy Haynes AI (Dec 2026)
 and checked against our own rules; his full answers, word for word, are in `references/`.
-**Where InstallrHub stands right now** (this month's figures, what we have and haven't built, ideas
-not yet decided) is in `NOW.md`, dated. Read it for current context; the rules below don't change with
-it. If the person you're working with gives a rule that contradicts this file, their words win: suggest
+Live numbers (costs, show rate, what's running) are never kept in a skill: look them up fresh each time in the Hub (Performance page or `ad_report`), Meta and the CRM events. If the person you're working with gives a rule that contradicts this file, their words win: suggest
 updating it.
 
 Plain UK English, **no em dashes**. Figures in any copy only from `ih-video-ads/FACTS.md`; never use a
-figure from Jeremy's reference files as fact (his examples are illustrations, see `NOW.md`). Ad rules:
+figure from Jeremy's reference files as fact (his examples are illustrations, see section 20). Ad rules:
 `ih-meta-ads-strategy`. Emails: `ih-installer-emails`. Pages: `ih-landing-pages`. Social:
 `ih-organic-social`. Weekly team report: `ih-ads-update`. Decisions on spend, switch-offs and offers
 are Charlotte's and Brad's.
@@ -28,7 +26,7 @@ lead magnets, retargeting groups, follow-up, old leads, tracking) and `reference
 (ten team rules and five go-live checklists). This file turns them into rules.
 
 - **His benchmarks are industry norms**, used as targets to compare against, not proven for InstallrHub.
-- **His examples are illustrations.** Any figure, client or offer detail in them is made up unless it's in `ih-video-ads/FACTS.md`; never copy one into real work as fact. The figures he invented are listed in `ih-funnel-strategy/NOW.md`.
+- **His examples are illustrations.** Any figure, client or offer detail in them is made up unless it's in `ih-video-ads/FACTS.md`; never copy one into real work as fact. The figures he invented are listed in `ih-funnel-strategy` section 20.
 - **Our rules sit on top of his.** Where they differ, Charlotte's and Brad's rules win and this file says so. Brad's and clients' own words stay as given.
 - **The membership has ended**, so nothing new comes from him. Update this skill from our own results, not from memory of what he might say.
 
@@ -74,9 +72,9 @@ registration (best £5 to £10), 20 to 50% of visitors register, 20 to 30% atten
 opt in; under 10% of them ever booking means it attracts the wrong people. These are Jeremy's industry
 norms, targets to compare against, not proven for us.
 
-**Targets that fight:** cost per lead × booking rate must fit the cost-per-demo target. £80 a lead at 4
-in 10 booking is £200 a demo; for £160 you need about £64 a lead or half of leads booking. Say which
-lever you're pulling.
+**Targets that fight:** cost per lead ÷ booking rate must fit the cost-per-demo target. For example, £80
+a lead at 4 in 10 booking is £200 a demo, so a £160 target needs about £64 a lead or half of leads
+booking. Do the sum with the current targets and say which lever you're pulling.
 
 ## 4. Funnel types
 
@@ -260,3 +258,21 @@ don't touch it; one change at a time, and go back to the last version that worke
 8. Ads 3 to 5 days out on a lifetime budget, off 1 to 3 hours before start.
 9. The pitch rehearsed, the offer clear, the call to action on screen during the pitch.
 10. A live attendance target (30%) and the numbers ready to read the next morning.
+
+## 20. Figures Jeremy invented: never use as fact
+
+His examples are illustrations. These came from him, not from us, and are not true for InstallrHub
+unless `ih-video-ads/FACTS.md` says so: "£9,000 a month for 6 customers at £9,000 each", "£55k a
+month", pay-per-appointment "£200" ("£180 bulk"), "£4-5k growth packages", retainers "£6,000 to
+£10,000", "the webinar brings 30% of customers", a "Michael" who calls, a price range "£2,000 to
+£10,000", example clients ("Dave in Leeds", "17 surveys last month", "an installer in Manchester"),
+"6 installs to 20", "four years working only with installers", "limited slots", an "installer
+community", and grant amounts (check the current figure on gov.uk before using one).
+
+## 21. Where live numbers come from
+
+- **Costs, leads and demos:** the Hub Performance page or `ad_report` (it also shows the current
+  targets). Say which cost-per-demo measure you mean (section 1).
+- **Show rate, cancellations, wins:** CRM events in the Hub (`hub_crm_events`, section 1).
+- **What's running:** Meta, live. **What emails are live:** the Hub's nurture settings.
+- **Approved claims for copy:** `ih-video-ads/FACTS.md`, which the team keeps current.
