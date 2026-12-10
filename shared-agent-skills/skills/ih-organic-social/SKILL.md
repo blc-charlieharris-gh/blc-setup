@@ -6,8 +6,7 @@ description: How InstallrHub (IH) does organic social media (unpaid posts) to in
 # InstallrHub organic social
 
 Learned from Jeremy Haynes AI (Dec 2026); his full answer, word for word, is in
-`references/jeremy-social-1210.txt`. Where InstallrHub stands right now (current figures, what's live, ideas not yet decided) is in
-`ih-funnel-strategy/NOW.md`, dated; the rules here don't depend on it. If the person you're working with gives a rule that contradicts
+`references/jeremy-social-1210.txt`. Live numbers (costs, show rate, what's running) are never kept in a skill: look them up fresh each time in the Hub (Performance page or `ad_report`), Meta and the CRM events. If the person you're working with gives a rule that contradicts
 this file, their words win: suggest updating this file.
 
 Plain UK English, **no em dashes**. Where this skill touches others: setting up or auditing a client's
@@ -27,7 +26,7 @@ content approach) ten questions on organic social. His answer is kept word for w
 pages, measuring). This file turns it into rules.
 
 - **His benchmarks are industry norms**, used as targets to compare against, not proven for InstallrHub.
-- **His examples are illustrations.** Any figure, client or offer detail in them is made up unless it's in `ih-video-ads/FACTS.md`; never copy one into real work as fact. The figures he invented are listed in `ih-funnel-strategy/NOW.md`.
+- **His examples are illustrations.** Any figure, client or offer detail in them is made up unless it's in `ih-video-ads/FACTS.md`; never copy one into real work as fact. The figures he invented are listed in `ih-funnel-strategy` section 20.
 - **Our rules sit on top of his.** Where they differ, Charlotte's and Brad's rules win and this file says so. Brad's and clients' own words stay as given.
 - **The membership has ended**, so nothing new comes from him. Update this skill from our own results, not from memory of what he might say.
 
@@ -100,7 +99,7 @@ pages, measuring). This file turns it into rules.
   likes) is a proven hook: turn it into an ad for the test ad set (`ih-meta-ads-strategy`).
 - **Engagers are a warm audience:** everyone who engaged with the page or videos in the last 30 to 90
   days, once there are about 150, shown short proof clips and objection answers. Track that cost per
-  demo apart from cold; it should come in well under £160.
+  demo apart from cold; it should come in well under the cold cost per demo.
 - The ads team and whoever posts must see each other's results.
 
 ## 7. Client results without constant selling

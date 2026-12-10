@@ -6,8 +6,7 @@ description: How to build, review and test InstallrHub (IH) landing pages for in
 # InstallrHub landing pages
 
 Learned from Jeremy Haynes AI (Dec 2026) under Charlotte's page rules; his full answer, word for word, is
-in `references/jeremy-landing-pages-1210.txt`. Where InstallrHub stands right now (current figures, what's live, ideas not yet decided) is in
-`ih-funnel-strategy/NOW.md`, dated; the rules here don't depend on it. If the person you're
+in `references/jeremy-landing-pages-1210.txt`. Live numbers (costs, show rate, what's running) are never kept in a skill: look them up fresh each time in the Hub (Performance page or `ad_report`), Meta and the CRM events. If the person you're
 working with gives a rule that contradicts this file, their words win: suggest updating this file.
 
 Plain UK English, **no em dashes**. Where this skill touches others: funnel numbers and what to fix
@@ -24,7 +23,7 @@ checklist came from his final answer (`ih-funnel-strategy/references/jeremy-fina
 turns them into rules, under Charlotte's page rules in section 0.
 
 - **His benchmarks are industry norms**, used as targets to compare against, not proven for InstallrHub.
-- **His examples are illustrations.** Any figure, client or offer detail in them is made up unless it's in `ih-video-ads/FACTS.md`; never copy one into real work as fact. The figures he invented are listed in `ih-funnel-strategy/NOW.md`.
+- **His examples are illustrations.** Any figure, client or offer detail in them is made up unless it's in `ih-video-ads/FACTS.md`; never copy one into real work as fact. The figures he invented are listed in `ih-funnel-strategy` section 20.
 - **Our rules sit on top of his.** Where they differ, Charlotte's and Brad's rules win and this file says so. Brad's and clients' own words stay as given.
 - **The membership has ended**, so nothing new comes from him. Update this skill from our own results, not from memory of what he might say.
 
@@ -106,7 +105,7 @@ Leads divided by link clicks for the same dates:
 
 For a Meta instant form there's no page: link clicks include form opens and other clicks, so read the
 form's own opens figure; a good form turns 20 to 40% of opens into leads (form template:
-`ih-meta-ads-strategy` section 9). Current figures: `ih-funnel-strategy/NOW.md`.
+`ih-meta-ads-strategy` section 9). Check it live in Meta and the Hub for the dates you're judging.
 
 ## 9. Testing pages
 
