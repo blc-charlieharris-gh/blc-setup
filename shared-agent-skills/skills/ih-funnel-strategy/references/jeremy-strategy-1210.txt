@@ -1,0 +1,155 @@
+JEREMY HAYNES AI: INSTALLRHUB PLAYBOOK, THE 12 ANSWERS (10 Dec 2026, his words as given, answer to question batch 2: strategy, funnel and offer)
+Kept for the record. The rules the team follows are in ../SKILL.md, checked against our own figures and rules.
+
+INSTALLRHUB PLAYBOOK: THE 12 ANSWERS
+Rule, why, a good and a bad example, and the numbers I use for each.
+
+BEFORE QUESTION 1: YOUR NUMBERS DON'T RECONCILE
+
+You gave me £190 per lead, 4 in 10 leads booking a demo, and £140 per demo. If leads really cost £190 and 40 percent of them book, your cost per booked demo is about £475, not £140. One of those three numbers is wrong, or they are measuring different things. Maybe £140 is cost per demo that actually showed, or it is blended across the webinar funnel and LinkedIn. Before you fix anything, pull real counts for the last 30 days at every step: leads, contacts, demos booked, demos shown, sales, cash collected. Recompute every rate from raw counts. That is fix number zero, because you cannot work a bottleneck you cannot see.
+
+Second, the money check. £9,000 a month in spend producing 6 new customers at roughly £9,000 average order is a machine that works. Cash ROAS on that is strong. So this is not a broken funnel, it is an expensive front door. Your own words confirm it: you can take on more clients than you have. The job is buying more leads at the same or better cost, not rebuilding the back end.
+
+QUESTION 1: WHERE YOU LOSE THE MOST MONEY, AND WHAT TO FIX FIRST, SECOND, THIRD
+
+The rule is to line every stat up in funnel order next to its normal number, divide the normal by the actual, and work the biggest gap first. Fixing an earlier step brings more people through, but it does not raise the rates after it, so never skip a broken later stat hoping it fixes itself.
+
+The reason this works is that the stat furthest below normal is the easiest to double, because doubling only brings it back to normal. A stat already sitting at normal cannot realistically double.
+
+A good example looks like this: an agency finds cost per lead at 2.4 times normal while show rate and close rate sit at normal. They put all effort into lead cost for 30 days, get it back in range, then rerun the analysis from the top.
+
+The bad version is the same agency seeing weak sales and rebuilding the demo script, the email sequence and the ads all in one week. Nothing can be attributed, the funnel gets worse, and they have learned nothing.
+
+The numbers: for a lead form to booked call funnel I want link click-through at 2 percent or more with 1.5 percent as the floor, and 3 to 5 percent of link clicks becoming a booked call. Your 40 percent lead-to-demo is actually healthy for a lead form funnel, so the gap is upstream, in what you pay per lead. First fix is lead cost, which is a hook and creative problem. Second is demo show rate, which I would bet is under 60 percent, because you have a pre-call email sequence but no Hammer Them layer. Third is demo-to-sale close rate, which you fix by recording every demo and comparing your best and worst.
+
+QUESTION 2: BENCHMARKS FOR LEAD-TO-DEMO, SHOW-UP AND DEMO-TO-SALE
+
+The rule for a B2B service at your ticket on a one-call close: 3 to 5 percent of link clicks book, about 60 percent of booked demos show, 70 percent is good, and about 25 percent of shows close. If you ever run a two-call close, 65 percent or more of first calls book a second, 80 percent show to the second, and 40 percent of second-call shows close.
+
+These are the numbers I see across my book when the offer, the traffic and the closer are all in range. Compare like with like: on a two-call close, close rate means closes out of second-call shows, not out of everyone who ever booked.
+
+Good example: 100 leads, 40 book, 24 show, 6 buy at £9,000 average order. That is £54,000 of cash from the lead spend, and the model tells you exactly what you can pay per lead.
+
+Bad example: celebrating a 50 percent close rate on 4 demos. That is not a rate, that is a rounding error. No verdict on thin data.
+
+If lead-to-demo is under 30 percent, the leads are unqualified or the triage call is weak, so fix messaging and the qualifying questions. If show is under 60 percent, work the gap between booking and demo. If close is under 25 percent of shows, record the demos, qualify harder upstream, and compare closers.
+
+QUESTION 3: SPEED TO LEAD
+
+The rule: first call attempt inside 5 minutes, then work the lead hard on day one. I want 6 to 8 total attempts across calls, texts and email in the first 48 hours, then a longer tail over 14 days before the lead drops to a nurture track.
+
+Why: a lead form lead decays by the hour. The installer filled in your form on their lunch break and they are still thinking about it. Call them while the intent is hot and your contact rate roughly doubles. Speed to lead is the cheapest show-rate fix that exists because it costs labor, not media.
+
+Good example: lead lands at 2:04pm, the SDR calls at 2:06, no answer, texts at 2:10 referencing the form answers, calls again at 4:30, sends an email that evening with a case study, calls next morning, texts midday. Booked by attempt five.
+
+Bad example: the SDR batch-calls all of yesterday's leads the next morning at 10am. Half the intent is gone and the ones who answer are the ones with nothing better to do.
+
+The numbers: contact rate should roughly double calling inside 5 minutes versus inside a day. Track time-to-first-attempt and contact rate per SDR every week. Every extra hour of delay costs you bookings.
+
+QUESTION 4: CUTTING NO-SHOWS
+
+The rule: the confirmation page does the selling, not the calendar. Urgency video first, then value-dense emails that open at 40 to 60 percent, one human touch before the call, and Hammer Them retargeting once the audience has about 150 people in it.
+
+Why: a reminder says you have a call. A pre-frame says here is exactly what we will cover, here is proof it works, and here is what it costs you to keep missing installs. People show up for the second one.
+
+Good example: the booking confirmation page plays a 2 minute video of Brad explaining what happens on the demo and what a price-qualified survey actually looks like. Day before, an email with an installer case study. Morning of, a text with the agenda. Hour before, a call from Michael.
+
+Bad example: a calendar invite and one automated email 24 hours out saying reminder, your demo is tomorrow. That is a reminder, not a selling system.
+
+The numbers: 60 percent show is the line, 70 percent is good. Emails should open at 40 to 60 percent, and if you are at 20 percent your deliverability is broken, so fix that before adding emails. Add one email at a time and only while opens hold.
+
+QUESTION 5: PACKAGING THE OFFER AND MAKING THE GUARANTEE BELIEVABLE
+
+The rule: sell the outcome in the installer's math, not your deliverables. Lead with the pay-per-appointment entry offer as the foot in the door, ascend to the growth package and retainers, and make the guarantee believable by defining exactly what counts as an appointment and exactly what happens if you miss.
+
+Why: installers have been burned by agencies and bad leads. Specificity is the antidote. Maximum £200 per confirmed survey, if a survey cannot be quoted we replace it, and here is the math on 10 surveys versus one extra install, beats guaranteed results every single time.
+
+Good example: 10 price-qualified surveys in your diary in 30 days. Every survey is qualified on property type and budget before it is booked. If one cannot be quoted, we replace it. £2,000, and we fund the ad spend.
+
+Bad example: we guarantee a maximum cost per appointment. With no definition of appointment, no replacement terms and no numbers, that reads as a red flag, because a vague guarantee signals desperation, not confidence.
+
+The numbers: your £200 per appointment with £180 in bulk is a clean ladder. The front end should roughly break even on acquisition, and at £190 per lead with 40 percent booking you are at £475 per booked demo, so the pay-per-appointment batch has to be priced against that reality. The retainer is where the margin lives.
+
+QUESTION 6: PRICE ON THE CALL VERSUS BEFORE IT
+
+The rule: anchor a range before the call, give the exact number on the demo. Put packages typically run £2,000 to £10,000 depending on volume into the lead form or the triage call, then present exact pricing on the demo after the value is built.
+
+Why: a range before the call filters the tyre-kickers so you stop paying £190 for leads who cannot spend £4,000, and it kills sticker shock on the demo. Full price before the demo suppresses bookings, and no price signal at all wastes leads.
+
+Good example: the triage call ends with, so you know, most installers start with the 10-survey package at £2,000, and the retainers run £6,000 to £10,000. On the demo we will work out which one fits your capacity. The demo then prices against their install math.
+
+Bad example: hiding price completely, then dropping £10,000 in minute 40 of the demo. That is where the I need to think about it objections come from.
+
+The numbers: if you are getting price shock on demos, the range was not anchored early enough. If bookings drop after adding the range, the range is too high for the traffic, which is a messaging problem, not a reason to hide price.
+
+QUESTION 7: WEBINARS FOR INSTALLERS
+
+The rule: yes, but as the second engine, not the first. Run a single live webinar on a weekly or biweekly cadence, promote it 3 to 5 days out on a lifetime budget with ads off 1 to 3 hours before start, and drive the pitch to a booked demo, never direct to checkout at your ticket.
+
+Why: installers are a narrow, skeptical B2B niche. A webinar lets you teach the install math, show signed-off case studies and handle the agencies-burned-me objection live, which warms them far more than a lead form. But a call funnel will out-convert it per lead, so the webinar is for volume and trust, and the call funnel is for efficiency.
+
+Good example: registration ads with founder talking heads teasing one specific outcome, like how this installer went from 6 to 20 installs a month without discounting. Six emails and four to six texts across the promotion window, heaviest on the day. The live webinar teaches for two thirds, pitches for one third, and the call to action is booking a demo with Brad.
+
+Bad example: promoting a webinar 14 days out to a cold B2B audience, no replay strategy, pitch buried in the last 10 minutes. Interest decays daily in a niche this small.
+
+The numbers: cost per registration £10 to £30, and the best ones I see run £5 to £10. Opt-in 20 percent for a narrow niche. Live show 30 percent ideal, 20 percent average, under 15 percent is bad. 80 percent of peak still there at the pitch, 30 percent of people at the pitch book a demo, 70 percent of those show, and 35 percent or more close. Replay emails go out immediately after and run 3 to 5 days.
+
+QUESTION 8: VIDEO AND VSL FUNNELS VERSUS LEAD FORMS
+
+The rule: a video funnel beats a straight lead form when the market needs educating before they will hand over details, when your cost per lead is inflated by low intent, or when you have hit the volume ceiling on lead forms. The video's job is to warm them, then you retarget viewers to the lead form.
+
+Why: installers who have been burned will not fill a form for a stranger. Watching 3 minutes of Brad explaining the mechanism builds the trust the form needs. You are paying for attention first and leads second, and the leads that come through are warmer.
+
+Good example: a top-of-funnel video, 3 to 5 minutes of Brad breaking down why installers get bad leads and what price qualification changes, optimized for ThruPlay. Retarget the 50 percent and 75 percent viewers with the lead form ads. The form now converts people who already know you.
+
+Bad example: running the full 20 minute backend VSL as a cold ad and judging it in 48 hours. Long form cold needs volume and patience, and it usually only works as a retargeting layer.
+
+The numbers: judge the video on hook rate and hold rate first, then cost per lead from the retargeting layer. If the video funnel's cost per booked demo beats the lead form funnel's, shift budget to it. If not, it stays as a support layer.
+
+QUESTION 9: BUDGET SPLIT AND WHEN TO SCALE
+
+The rule: about 90 percent of spend goes to what is proven, 10 percent to tests. Inside the 90 percent, the call funnel gets the majority, retargeting and Hammer Them get a fixed slice, the webinar gets its own per-event budget from the math, and testing runs as its own Thunderdome structure.
+
+Why: you scale what works and you never stop testing, because every funnel fatigues eventually. Separating test money from scale money stops the most common mistake, which is starving the winner to fund experiments.
+
+Good example on a £9,000 month: £6,000 scaling the proven call funnel winners, £1,000 on Hammer Them and retargeting, £1,500 on webinar promotion as its own event budget, £500 on Thunderdome testing new creatives one ad set at a time.
+
+Bad example: splitting evenly four ways because it feels balanced. That underfunds the proven engine and gives every test too little money to read.
+
+The numbers: scale a working campaign 10 to 30 percent a day while cost per lead and cost per demo hold. Read a new campaign for 48 to 72 hours before cutting anything. Every ad set has a ceiling, so push budget up in steps, and when cost per demo breaks your £160 KPI, pull back to where it held and coast. Launch 25 to 30 genuinely different creatives per test, 15 at minimum.
+
+QUESTION 10: THE FIVE WEEKLY NUMBERS
+
+The rule: cost per qualified lead, lead-to-demo rate, demo show rate, demo-to-sale close rate, and cash collected versus spend. Look at them in funnel order every single week.
+
+Why: each one tells you exactly what to do. Cost per lead high means hook and creative. Lead-to-demo low means qualification or the triage call. Show rate low means the gap between booking and demo. Close rate low means the closer or the leads. Cash versus spend is the only verdict that matters.
+
+Good example: the Monday review shows cost per lead crept from £150 to £190 over three weeks while everything else held. That is fatigue, so you run the fatigue protocol and change nothing else.
+
+Bad example: the team reviews impressions, reach and engagement every week. None of those pay salaries.
+
+The numbers: cost per lead against your £80 target, lead-to-demo against 40 percent or better, show against 60 percent, close against 25 percent of shows, and cash collected within about 30 days against spend. Judge money on cash collected, not contracts signed.
+
+QUESTION 11: CASE STUDIES
+
+The rule: get permission to use client wins in your agreement up front, capture the result the week it happens, film one problem-action-result clip per client, and deploy each testimonial against the prospect who most resembles them.
+
+Why: a signed-off result is your entire moat in a market full of burned installers. But a testimonial from a 2-install operation means nothing to a 15-install operation. Proximity is what makes it land.
+
+Good example: the agreement includes marketing rights. When an installer hits 20 installs a month, Charlie films a 90 second clip that same week: what their lead flow looked like, what InstallrHub did, what the numbers are now. That clip becomes an ad, a pre-demo email, and a slide in Brad's demo.
+
+Bad example: chasing testimonials at renewal time when the client is busy, getting a text quote with no numbers in it, and parking it on the website where nobody sees it.
+
+The numbers: one new filmed case study per month minimum, and every demo should include at least one testimonial matched to that installer's size. Track which case studies show up in won deals versus lost ones and double down on the winners.
+
+QUESTION 12: 90 DAYS, WEEK BY WEEK
+
+The rule: month one is data and speed, month two is conversion, month three is scale. One variable at a time, and never touch a working campaign while you fix a broken stat.
+
+Why: you cannot scale a funnel you cannot measure, and you cannot measure it until every step has a real count. Fixing measurement first means every later change is attributable.
+
+Good example: weeks 1 and 2, rebuild the numbers sheet from raw counts and reconcile the £140 versus £475 contradiction. Weeks 3 and 4, install the 5-minute speed-to-lead SOP and the confirmation page system. Month 2, launch the 25 to 30 creative batch, the Thunderdome test structure and the weekly webinar cadence. Month 3, scale the winners 10 to 30 percent a day and add a second message angle.
+
+Bad example: starting day one by relaunching all campaigns with new targeting, new creative and a new offer simultaneously. If it works you will not know why, and if it fails you will not know what broke.
+
+The numbers: by day 30, every funnel step has a verified count and speed to lead is under 5 minutes. By day 60, show rate is at 60 percent or better and cost per lead is trending toward target. By day 90, spend is up 30 to 50 percent with cost per demo holding, and the webinar is running on a fixed cadence.

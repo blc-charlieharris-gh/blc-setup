@@ -51,6 +51,7 @@ commas, colons or a new sentence.
   voiceover, the navy InstallrHub screen, strong end card. Presenter-only re-cuts hold attention
   but click less. Image ads often beat video for us, so a video has to earn its place.
 - Lengths asked for most recently: a mix of about 35s and about 60s per angle.
+- Hook patterns, angles, script timings, and when to judge or switch off an ad: `ih-meta-ads-strategy`.
 
 ### Real people, shown when they speak
 - When a real person speaks, **show them**: on camera, or their face in picture-in-picture over a
@@ -160,7 +161,7 @@ commas, colons or a new sentence.
 ### Claims and numbers
 Read `references/claims.md` before writing any line with a number or a client in it. The short
 version: strongest honest framing; never a survey count next to £ won; never anything that
-reveals our fee; "our **best** installers close at over 56%"; buyer-intent advertising, never
+reveals our fee; no close rates (LJP's 56% is out since 23 Nov); buyer-intent advertising, never
 "premium"; once a wording is decided, use it.
 
 ---

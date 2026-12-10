@@ -15,8 +15,7 @@ Hub data. Never guess a number, name, date or result. If it isn't signed off, as
 - A survey count next to £ won ("£67k from 53 surveys"): it gives away the close rate.
 - Anything that reveals our fee or lets someone work out what we charge; "4x/5x money back";
   our booking rate (% of enquiries booked); cost per quote or survey unless signed off.
-- Close rates that aren't signed off. "Our installers close at over 56%" (only one does): say
-  "our **best** installers close at over 56%". "Close over 50% of your quotes" as an outcome is fine.
+- Close rates. LJP's 56% close rate is OUT (Charlotte 23 Nov: the Hub had 5 won of 13 decided quotes, 38%). No close rate in any ad unless Charlotte re-checks and signs one off. "Close over 50% of your quotes" as an outcome is fine.
 - Quotes still out, pipeline values, surveys still to come.
 - "Premium", "well-targeted" or "targeted local ads" for our ads. Use buyer-intent advertising,
   hyper-targeted local ads, intent-based marketing or our homeowner enquiry engine, mixed.

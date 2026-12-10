@@ -1,0 +1,141 @@
+JEREMY HAYNES AI: INSTALLRHUB FUNNEL PLAYBOOK (10 Dec 2026, his words as given, answer to question batch 5: funnels)
+Kept for the record. The rules the team follows are in ../SKILL.md (sections 13 to 19), checked against our own figures and rules.
+
+INSTALLRHUB FUNNEL PLAYBOOK
+Brad, here's the full pass. Same format as before: the rule, why, a good and a bad example, and the numbers I use for each of your ten questions. But before any of it, your own numbers need sorting, because right now they're telling you two different stories.
+
+YOUR NUMBERS FIRST
+
+You gave me 553 form opens, 17 leads and 7 demos from 30 Nov to 9 Dec. At £190 a lead that's about £3,230 of spend on this test, which puts it at roughly £460 per demo, not £140. Those two numbers cannot both describe the same campaign. Either the £140 is coming from the webinar or the main call funnel, or your tracking is mixing sources. Until one dashboard says one thing, every other number is a guess. That's the first fix, before any creative or targeting change.
+
+Second problem: your targets fight each other. At 4 in 10 leads booking a demo, £80 a lead produces £200 a demo, which is over your £160 target. To hit £160 a demo at a 40% booking rate you need about £64 a lead, or you lift the booking rate toward 50% and keep £80. Pick which lever you're actually pulling.
+
+Third: 3.1% of form opens becoming a lead is the weakest stat in your whole path. A dialed instant form turns a third or more of openers into leads. Yours turns 3 in 100. The form is the leak. Not the ads, not the demo. Work the form.
+
+1. FUNNEL TYPES FOR A B2B SERVICE LIKE YOURS
+
+The rule: pick the funnel by two things, how much education the buyer needs before they'll take a sales call, and how much intent you need per lead. Cost and conversion rates follow from that choice, not the other way round.
+
+Why: every funnel is a trade between volume and intent. Low friction buys more leads at lower quality, high friction buys fewer leads at higher quality. Match it to what your closer can handle and what your economics need, then stop second guessing it.
+
+Lead form to call is the fastest and cheapest to test, you get data in 1 to 3 days, but lead forms get the worst lead quality feedback from sales teams of any funnel type. It fits when you need volume fast and a setter can triage. Cost is ad spend only. Form open to lead should run 20 to 40% when dialed in, lead to booked 30 to 50% with fast speed to lead, show rate about 60%.
+
+Landing page to call is the workhorse for high ticket B2B. The page filters before the form, 3 to 5% of link clicks become booked calls, cost per call runs higher but quality is much better. Needs a page and proper pixel events.
+
+A VSL funnel is video then application. Its weakness is play rate, cold traffic often won't sit through it. Better for warm traffic. The DSL deck sales letter fixes that by replacing the video with an embedded deck the buyer consumes at their own pace, which raises consumption of the sales message before the ask. Good when you have strong social content.
+
+A webinar is the deepest education and the best fit for complex or trust heavy offers, and the most expensive to test, 10 to 25k to do it properly. Opt-in 20 to 50% depending on niche breadth, live show 20 to 30%, 80% still there at the pitch, 30% of those book a call, 70% of those show, 35% or better close.
+
+A challenge funnel is a multi day virtual event, huge commitment, about 70% show when paid, 10 to 20% free. It's mostly a B2C info product play and the wrong tool for busy trade business owners.
+
+A lead magnet is the lowest friction and lowest intent, it needs a nurture machine behind it. AI lead magnets sit between a call funnel and a webinar, roughly half and half, done for you value that doubles as a hidden application. A quiz funnel is calculator style engagement plus segmentation, a good front door to a call funnel. A pure application funnel is the highest friction and highest intent, use it when qualified volume matters more than cost per lead. A video funnel runs top of funnel video then retargets viewers to a lead form, it warms a cold B2B audience before the ask.
+
+Good example: an installer agency running a page with application and calendar combined, 4% of clicks booking, £180 a call, closers happy with quality. Bad example: an instant form with twelve questions, 3% completion, setters dialling tyre kickers all day at £190 a lead.
+
+The numbers I use: CPM 30 to 80 dollars as a US reference, your UK trade niche will read differently so judge on cost per demo and cash ROAS. Link click through 2% or better with 1.5% as the floor. Clicks to booked call 3 to 5%. First call show about 60%, 70% is good. Close about 25% of shows on a one call close.
+
+2. WHICH TWO I'D RUN FOR YOU
+
+The rule: run the funnel that matches how your buyer already buys, plus one that educates the ones who aren't ready yet.
+
+For InstallrHub that's the call funnel, upgraded off instant forms onto a landing page with the application and calendar combined, and the webinar you already run. Here's why. Your demo economics already work, £140 against a £160 target, so the machine behind the lead is fine. The problem is upstream, lead cost and form completion, and a page with a real application fixes both by filtering before the form ever opens. The webinar already produces 30% of your customers, and it's the right tool for installers who've been burned by an agency or bought garbage leads and need trust built before they'll take a call from Brad.
+
+Why not the rest: lead forms alone buy the cheapest, lowest intent leads in the market, and your £190 is the receipt for that. VSL play rates are weak on cold B2B. Challenges are a B2C play. Quizzes and lead magnets are front doors, not funnels, bolt them on later. The AI lead magnet is your third test once these two are stable, not before.
+
+Good example: a call funnel and a webinar feeding one sales team, each covering the other's weakness, volume from one, trust from the other. Bad example: five funnel types live on a £9k monthly budget, none of them gets enough spend to read, you learn nothing from any of them.
+
+The numbers I use: one funnel gets about 90% of spend while it proves itself, 10% goes to tests. Two funnels is the ceiling until you're well past your current £55k a month.
+
+3. YOUR BEST VERSION OF EACH
+
+The rule: every step either qualifies the buyer or moves them to the next step. If a step does neither, cut it.
+
+Call funnel, step by step. The ad opens with a three second callout naming exactly who it's for, heat pump and solar installers doing 6 plus installs a month who want 20, founder talking head or news style static, one promise, one call to action. The landing page headline repeats the ad almost word for word so the click feels confirmed. Short deck or a two minute video, then the application and the calendar embedded together on one page, so nobody completes the form and vanishes before booking. Application questions do the qualifying: installs per month, current lead sources, capacity, who makes the decision, timeline. The confirmation page leads with urgency, urgency video first, then exactly what happens on the demo. Your setter calls within minutes, speed to lead, triages and frames the call. Pre-call sequence is value dense emails and texts, day before and day of. Demo with Brad. On a no, tag the objection and route the follow-up by objection.
+
+Webinar, step by step. Registration ads to a registration page. Weekly live slot. Promote it 3 to 5 days out on a lifetime budget with ads off 1 to 3 hours before start. Three stage structure: surface the problem, show the examples and proof, make the ask. The pitch books calls straight into the same back end as the call funnel from booking onward, so you maintain one show rate machine instead of two.
+
+Good example: ad says heat pump installers doing 6 plus installs a month, page repeats it, form asks installs per month, demo booked on the same page. Bad example: ad promises more leads, page talks about the agency, form asks for name and email only, everyone books, nobody qualifies, Brad burns his calendar.
+
+The numbers I use: page opt-in or application completion 20 to 50%, clicks to booked call 3 to 5%, show 60% or better, and every question on the form has to earn its place by filtering someone out.
+
+4. LEAD MAGNETS FOR INSTALLERS
+
+The rule: a lead magnet for installers must do two jobs at once, attract the owner with capacity and qualify them by the numbers they type in. If it can't qualify, it's just a bribe.
+
+Ten ideas. An appointments to revenue calculator, how many price-qualified surveys you need to hit your install target and what that's worth. A cost per appointment breakeven calculator against their margins. Your installer MOT, which you already have, made the flagship. A grant and scheme breakdown for heat pumps written for installers, not homeowners. A benchmark report on appointment to install conversion rates in the trade. A price qualification script showing the exact questions that protect margin. A survey no-show follow-up swipe file. A teardown video of a real installer's lead flow, what was broken and what fixed it. A quiz scoring their lead flow health. A seasonal demand forecast tool for their patch.
+
+First one I'd make: the calculator. Highest perceived value, it forces them to enter their own numbers, and every answer is a qualification question. That's the AI lead magnet pattern, done for you value that doubles as an application. The MOT comes second because it audits them, and an audit creates the appetite for the fix you sell.
+
+Good example: a calculator that asks installs per month and current lead sources, then shows the gap in appointments and revenue. Bad example: a 40 page PDF guide nobody opens that qualifies nobody.
+
+The numbers I use: lead magnet opt-in 20 to 50% of clicks depending on friction, but judge it on how many magnet leads ever book, if that's under 10% the magnet is attracting the wrong people.
+
+5. TOP, MIDDLE AND BOTTOM OF FUNNEL
+
+The rule: cold buys the hook, warm buys the trust, hot buys the offer. Each stage needs different creative, and you move people between stages with retargeting, not with more cold spend.
+
+Top of funnel for a cold B2B audience needs the callout and the problem, thumb stop creative that names who it's for, no offer pressure yet. Middle needs proof and mechanism, testimonials, how the price qualification actually works, answers to the unspoken objection that they've been burned before. Bottom needs the offer, the guarantee, urgency and a direct call to action.
+
+You move people down by binning them by action. Video viewers flow into middle bins, page visitors and form openers who didn't book flow into bottom bins, and each bin gets creative matched to what they did. A retargeting audience starts earning its keep around 150 people, that's when high frequency Hammer Them style delivery is safe. Below that you're paying to show the same three ads to the same twelve people. Segment bins by source and by action, never mix a form opener with a demo no-show, they need opposite messages.
+
+Good example: three bins by action, 150 plus people each, different creative per bin, frequency doing the work. Bad example: one retargeting audience containing everyone including past buyers, same ad eight times a week, people hiding your ads.
+
+The numbers I use: 150 people minimum per bin, video view thresholds at 25, 50, 75 and 95% to separate casual from engaged, frequency 2 or higher on warm is fine, on cold it's a fatigue warning.
+
+6. HOW TO TELL WHICH STEP IS BROKEN
+
+The rule: money first, then funnel order, then one stat at a time.
+
+Check cash ROAS over 30 days and cash collected per booked call before naming any leak. If that's strong, the funnel works, scale it and stop tinkering. Then name the funnel type and line every stat up in funnel order against its normal number for that funnel. Divide normal by actual for rates, actual by normal for costs. The biggest result is the bottleneck, and it's the easiest to double, because doubling only brings it back to normal. A stat already near normal can't realistically double. Fix one stat at a time, and dig into why it's low before choosing the fix, don't reach for the stock answer of new creative.
+
+For your test: form open to lead at 3.1% is the biggest gap in the path, lead to demo at 40% is strong, demo cost is under target. Work the form. Shorten it, sharpen the qualifying questions, and check whether the audience is full of accidental openers.
+
+Good example: you spot the 3.1% form completion, fix the form only, nothing else changes, and you can see exactly what the fix did. Bad example: you see £190 leads, so you rewrite all 20 ads, rebuild the page and change the form in the same week, and learn nothing because everything moved at once.
+
+The numbers I use: the funnel order for you is click through, form open to lead, lead to booked demo, show rate, close rate, with cost per lead and cost per demo as the money readout at each joint.
+
+7. BOOKING TO SHOW
+
+The rule: the gap between booking and the call is where show rate is won, and every touch in that gap has a job.
+
+Keep 72 hours as the max between booking and the call, 24 hours is ideal. Show rate degrades the further out they book, though if your leads arrive under educated, add a little time for consumption. The confirmation page leads with urgency, urgency video first, then what the demo covers. Emails are value dense, not reminders, they should answer the questions the buyer is quietly researching anyway. Opens should run 40 to 60%, if you're sitting at 20% your deliverability is broken and you fix that before adding a single email. SMS mirrors the emails with one liners and links. One human touch, your setter calls to confirm and frame the call. Once the booked-but-not-shown audience passes about 150 people, run Hammer Them retargeting against it. Day before and day of get the heaviest touches.
+
+Good example: 24 hour booking window, urgency video on confirmation, five value emails, a setter call, 60% plus show. Bad example: demos booked ten days out, two reminder emails, 30% show and everyone blames lead quality.
+
+The numbers I use: show 60% normal, 70% good, the 30s are terrible. Email opens 40 to 60% on pre-call sequences.
+
+8. AFTER THE CALL
+
+The rule: a no is a not yet with a reason attached, and the reason decides the follow-up.
+
+Tag the disposition on every call, price, timing, trust, partner, not now. Route each objection to its matching sequence instead of one generic drip, because a price objection and a timing objection need opposite messages. Rotate the hooks so each touch leads with a different reason to buy. Between asks, send value driven emails with no call to action at all, that's what builds the trust that closes them later. Front load the first 30 days, then monthly touches out to 6 to 12 months. Your cycle runs 2 to 4 weeks so most decisions land inside 90 days, but the long tail pays for itself because the lead is already paid for. For the ones worth Brad's time, a weekly cleanup call re-engages the best unclosed leads live.
+
+Good example: price objection tagged, they get a payment frame email three days later, they close a month later and the CRM shows exactly why. Bad example: every no gets the same just checking in email forever until the lead dies of boredom.
+
+The numbers I use: front load 30 days, monthly after that to 12 months, and judge the whole thing on reactivated revenue per 100 leads, not on open rates.
+
+9. REACTIVATING OLD LEADS
+
+The rule: old leads are the cheapest revenue in the business, and they respond to new information, not to the same pitch said louder.
+
+Run a database reactivation campaign on your own list, the same one you sell to installers, which is the best kind of proof. Lead with what's new since they came in, a fresh case study, a changed offer frame, a new guarantee angle, real urgency if it's true. Blitz the old lead custom audience with genuinely new creative. Have your telesales team work the list by phone at the same time, the ad creates the familiarity and the call converts it. Expect a spike, not a drip, one strong push beats a slow sprinkle every time.
+
+Good example: a reactivation push with a new case study and a real deadline books ten demos in a week from leads you'd written off. Bad example: monthly just bumping this emails for a year, training the list to ignore you.
+
+The numbers I use: judge it on booked demos and cash per 100 old leads contacted, and run it as a campaign, a defined window with a start and an end, not a permanent drip.
+
+10. TRACKING END TO END
+
+The rule: every ad carries its name all the way to cash, or you're optimizing blind.
+
+UTMs on every ad. Hidden fields on the form and the page pass campaign and ad name into the CRM with the lead. Standard events mapped for every step of the funnel so the pixel learns from the right actions. One dashboard with each step's rate and cost side by side. Cash collected per booked call per source. 30 day cash ROAS. Weekly review, one bottleneck at a time.
+
+And know this: Meta counts opening the form as a link click, so the click through rate you can read off that number is fiction. Judge ads on cost per lead and cost per demo, and let the CRM tell you which ad actually brought the sale. When Meta's story and the CRM's story disagree, the CRM wins, because Meta gets paid either way.
+
+Good example: every demo in the CRM shows the ad that produced the lead, you kill the £300 ads and scale the £80 ones with confidence. Bad example: Meta says the campaign works, the CRM says the closed deals came from a different campaign, and nobody knows which number to believe, so nobody scales anything.
+
+The numbers I use: one source of truth, the CRM, reconciled against Meta spend weekly. If the two disagree by more than about 10%, fixing that gap is the task, not the ads.
+
+WHERE I'D START
+
+Fix the tracking reconciliation first, because your £460 and £140 can't both be true. Then rebuild the form, 3.1% completion is the leak and it's the cheapest thing on this list to fix. Then move the call funnel onto a page with the application and calendar combined. The calculator lead magnet is the next test after that. One change at a time, and read each one before you make the next.

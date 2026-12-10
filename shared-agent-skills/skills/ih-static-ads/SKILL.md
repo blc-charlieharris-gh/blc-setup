@@ -25,10 +25,11 @@ Plain UK English everywhere, **no em dashes** (on the ad, in notes, in messages)
 
 ## Step 1. Brief, facts and date
 
+Hook patterns, angles and what makes a static work for installers: `ih-meta-ads-strategy` (sections 4 to 8).
+
 - Read the brief and the winners it names. Each mock-up builds on a named winner (its hook, angle
   or look) and changes one thing.
-- **Claims only from the signed-off facts file** the brief names (Nov 2026:
-  `videos-for-charlotte/ih-ads-1116/FACTS.md`; it may move into ih-video-ads). A claim already in
+- **Claims only from the signed-off facts file** in `ih-video-ads/FACTS.md`. A claim already in
   approved, live copy is fine to reuse: say so once on the page. Never guess a number. Raise a claim
   concern once, then use the person's wording.
 - **Webinar date and time from the Hub event**, never guessed:

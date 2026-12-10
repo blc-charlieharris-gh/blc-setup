@@ -1,0 +1,354 @@
+InstallrHub demo pre-call email sequence: 10 emails, all from Brad (founder) to heat pump and solar installers who have booked a 30-minute demo call. Each email has a short video. {{...}} are merge fields.
+
+Please assess the copy. To me they feel too wordy. For each email: what to cut, what to keep, and a tighter version that keeps the case studies, figures and video links exactly as they are.
+
+==========
+
+EMAIL 1  (sent straight after booking)
+Subject: Your demo call: {{call_time}}
+
+Hi {{first_name}},
+
+Two things before your call with {{call_with}} on {{call_time}}.
+
+1. Accept the calendar invite. It came from {{call_with}}, that's who you'll be speaking to. One click and you're locked in.
+
+Add to Google Calendar · Outlook · Apple
+
+2. Skim this page so we can skip the basics and get straight to the numbers: CLICK HERE
+
+On the call we'll look at your business and run through the numbers and the ROI. Over the next couple of days I'll send a few short emails covering what comes up most on these calls: what month one actually looks like, what it costs, and what happens if it doesn't work. Each one has a short video.
+
+Any questions before then, just reply.
+
+Speak soon,
+
+Brad Clark
+InstallrHub
+
+-----------
+
+Your demo call
+
+📅 {{call_time}}
+
+🔗 Join the call:
+{{meet_link}}
+
+==========
+
+EMAIL 2  (sent 2 hours after booking)
+Subject: Why you attract low quality leads
+
+Hi {{first_name}},
+
+Here's the pattern almost every installer we speak to has lived through.
+
+The quality of organic enquiries and referrals is great. High trust, high intent and they convert well.
+
+But whenever they spend money on purchasing leads or running ads, the enquiries look fine on paper.
+
+Your team rings them, books them in, someone drives out and burns 2-3 hours on a survey. Then the number comes out and it's "we'll think about it" or "we're getting other quotes."
+
+They're not being difficult. They were interested, not in pain.
+
+Interested gets you a quote. Pain gets you a £10,000 sale. A homeowner with a working boiler and reasonable bills will take a free quote all day. A homeowner with a 30-year-old oil boiler that barely heats the house and oil prices doubling? That's pain. That's intent. That's a sale.
+
+So here's what we do differently, in 4 minutes: https://youtu.be/fzbFVsN7UZc
+
+Short version: we advertise to intent, not interest: off-gas properties, oil heating, EVs, high-usage homes. Then our booking team (ex-installers, not a call centre) checks the property against YOUR criteria, builds a real estimate in Spruce or EasyPV, and tells the homeowner the number before anything gets booked.
+
+If they flinch at the number, you never see the appointment. You never drive to it.
+
+That's the difference between an enquiry and a sales opportunity, and it's why our appointments convert better than bought leads.
+
+We'll go through your exact criteria on the call with {{call_with}} on {{call_time}}.
+
+Brad Clark
+InstallrHub
+
+-----------
+
+Your demo call
+
+📅 {{call_time}}
+
+🔗 Join the call:
+{{meet_link}}
+
+==========
+
+EMAIL 3  (sent 4 hours after booking)
+Subject: From 25 installs a month to 250.
+
+Hi {{first_name}},
+
+SmartWay Energy had enquiries coming in, that wasn't the problem. The problem was cost per install was far too high and too much of the team's week was going on people who were never going to move forward.
+
+After switching to us: consistent surveys, installs followed, and they went from around 20-25 a month to over 250. 700+ completed and counting.
+
+🎥 Hafiz from SmartWay explains the journey (4 mins): WATCH HERE
+
+And they're not the only ones. GasWorx get £10 back for every £1 they spend, and LJP Plumbing & Heating are hiring more engineers to keep up with demand.
+
+Here's the part worth your attention: the ads were the smallest part of it. A campaign can only hand you an opportunity. What SmartWay did was build the machinery around it so opportunities stopped falling through the floor.
+
+Speed of follow-up. A homeowner who enquires Tuesday evening and hears nothing until Thursday has spent two days getting quotes elsewhere. SmartWay got response time down to minutes, and the same enquiries suddenly produced far more surveys. Nothing changed except the speed.
+
+A process behind the survey. Before: survey out, quote emailed days later, chase whoever remembered. After: every stage had an owner and a timeframe, and quotes got walked through on a call instead of sent cold. That's the difference between converting 20% and 40% on identical opportunities.
+
+Database reactivation. They were sitting on hundreds of old enquiries and quotes nobody had time to work through. Our telesales team called them. A meaningful number turned into installs, jobs already paid for, sitting in a spreadsheet.
+
+Faster follow-up means more surveys from the same spend. Tighter process means more installs from the same surveys. Reactivation means revenue from work paid for years ago. That's what a 10x looks like from the inside. Not a magic ad.
+
+Your call with {{call_with}} on {{call_time}} is about which of those three is worth the most in your business: how fast enquiries get followed up, what happens between survey and signed job, and what's sitting in your CRM untouched.
+
+For a lot of installers, one of those three is worth more than the campaigns.
+
+Brad Clark
+InstallrHub
+
+-----------
+
+Your demo call
+
+📅 {{call_time}}
+
+🔗 Join the call:
+{{meet_link}}
+
+==========
+
+EMAIL 4  (sent 1 day before the call)
+Subject: You've probably been burned before. Here's why.
+
+Hi {{first_name}},
+
+We've done hundreds of these calls, and almost everyone who books has a version of the same story.
+
+One installer paid an agency £20,000 up front and £7,000 a month. It ran for months and produced almost nothing.
+
+Another had someone on £1,000 a month for his website and Facebook. When he finally checked, she had never once logged into his Google account.
+
+Another was told his enquiries were fine, right up until every customer said they thought they'd signed up for a free system.
+
+So when someone tells us they've been burned, we don't get defensive. But it's worth being precise about what actually went wrong, because it's almost always one of two things.
+
+🎥 Watch this before your call: https://youtu.be/cs56OMz5t6U
+
+One: the service you bought wasn't the service you needed. Thousands into a Meta campaign, ads weren't the problem but nothing existed behind them. No qualification, no fast follow-up, no reviews, a site that didn't convert. Water into a bucket full of holes. The honest answer is this can happen with us too if we get it wrong, which is exactly why we do a call instead of a checkout page. After 150+ installers we know who does well with us, and if we don't think it's you, we'll say so on the call rather than take the money.
+
+Two: the provider didn't deliver what they promised. This one you protect against contractually, so we do. We guarantee a maximum cost per booked, price-qualified appointment, in writing, in the agreement. Fall short and you choose: we substitute appointments from our own campaigns at our cost, or we refund the shortfall in cash. That's not a promise in a sales meeting. It's a clause.
+
+One thing worth doing before the call: think back on what actually caused the last partnership to fail. Not just that it failed, the specific why. Was it the leads? Your internal process? The wrong service entirely? Even if it was entirely their fault, you signed the deal, so the review is yours to own.
+
+If there's a specific thing you're protecting against, bring it to the call with {{call_with}} on {{call_time}}. Or reply here and tell me now, I'll make sure it gets covered.
+
+Brad Clark
+InstallrHub
+
+-----------
+
+Your demo call
+
+📅 {{call_time}}
+
+🔗 Join the call:
+{{meet_link}}
+
+==========
+
+EMAIL 5  (sent 6 hours before the call)
+Subject: What actually happens in your first month
+
+Hi {{first_name}},
+
+I want to set expectations properly, because overpromising here is how installers end up disappointed.
+
+The honest version: your first month is not your best month. Anyone who says they'll switch on a campaign and hit target volume in week two is guessing. Campaigns have a learning period. We shorten it a lot: we manage serious ad spend across this industry and already know which angles work for heat pumps and solar, so we're not experimenting with your budget from a standing start. But month one is still where we find the winners for your area and your offer.
+
+🎥 An honest breakdown: https://youtu.be/o68Y6EfqiWk
+
+Here's why that matters less than it sounds. If we fall short of the agreed cost per appointment while the campaign finds its feet, we substitute with in-house appointments or refund the difference. Your diary doesn't go empty while we optimise. That's the whole point of it being a guarantee rather than a target.
+
+And month one isn't just ads. It's where we front-load everything that doesn't depend on a warmed-up campaign:
+
+Reviews. Our team phones your past customers within the first couple of weeks. Most installers we speak to have fewer than ten reviews while asking homeowners to trust them with £14,000+. Ten or fifteen genuine reviews changes what happens when someone Googles you the night before their survey, and it lifts close rate on every appointment you sit, including ones you generated yourself. We also work referrals and upsells: one or two of those can pay for months of ad spend.
+
+Website. If yours needs work, we rebuild it. Built to convert, built to be found.
+
+Sales training. One-to-one on quoting and follow-up, plus the full course, then weekly group sessions with other installers. Often the fastest measurable return of anything we do, because it works on the opportunities you already have.
+
+Database reactivation. Our telesales team calls your old leads and quotes. Sometimes that alone brings in jobs before the campaigns hit their stride.
+
+In practical terms: setup takes about seven days from onboarding. First appointments in the diary within a couple of weeks. First deals shortly after, depending on your sales cycle. Then it gets better, because cost per appointment comes down as the campaign learns: same budget, more appointments.
+
+Sean at SWH Electrical, a solar installer, had tried bought leads ("really poor quality, constantly chasing") and paid another company a large monthly fee that didn't work out either. When we told him the first week would be quiet and the second week it would start coming in, his answer was "I don't think that'll happen." It did. They've gone from two or three solar surveys a week to two or three a day, and are doing about 15 installs through us right now.
+
+🎥 Sean in his own words: https://installrhub.com/videos/testimonials/installer-swh-sean.mp4
+
+On the call with {{call_with}} on {{call_time}} we'll map this against your actual capacity: how many installs a week you can genuinely handle, and how fast it makes sense to ramp.
+
+Any questions, just reply.
+
+Brad
+InstallrHub
+
+==========
+
+EMAIL 6  (sent 4.5 hours before the call)
+Subject: Ask anyone pitching you this question
+
+Hi {{first_name}},
+
+Here's a question worth asking anyone pitching you marketing, including us: how many of your clients are still with you after six months?
+
+It's uncomfortable because it's hard to fake. Anyone can show you a good first month. Retention is the only metric in this industry that can't be cherry-picked.
+
+When Joe from Impact Energy came to us, he'd been round the houses: big promises, complicated contracts, lead suppliers selling enquiries that never became projects. He wasn't looking for another pitch. He wanted something that worked and someone who'd tell him the truth about what it could do.
+
+His words: "Other companies promise the world and never deliver. They were honest about what they could do, and they did it."
+
+🎥 Watch Joe's story: https://youtu.be/j36Qz9rXIfQ
+
+Three things keep installers with us, and none of them are the ads.
+
+We tell you what month one really looks like and try to over deliver. We're reachable: our installers have a WhatsApp group with the team running their account, and when something needs changing, it changes that day, not after a monthly reporting call. And we say no: not every installer who books a call gets an offer. If we don't think we can produce a return for you, we'll say so on the call. A client who doesn't get results doesn't stay.
+
+Anything on your mind before the call, hit reply.
+
+Brad Clark
+InstallrHub
+
+-----------
+
+Your demo call
+
+📅 {{call_time}}
+
+🔗 Join the call:
+{{meet_link}}
+
+==========
+
+EMAIL 7  (sent 3 hours before the call)
+Subject: What this costs (and the only number that matters)
+
+Hey {{first_name}},
+
+I'll be as straight as I can before we've spoken.
+
+The short version: for most installers this lands in the low five figures all in, and almost nobody pays it in one lump. It can be spread to work around your cashflow.
+
+🎥 This video breaks it down: https://youtu.be/W-i4Qm1ZeJM
+
+Two things worth being clear on. Our fee and your ad budget are two different things: the ad spend goes from your card directly to Meta, we never touch it, you own the account and can see every penny. And I can't give you an exact figure in an email because it genuinely depends on your goals, your capacity and what needs building. An installer with a strong site, good reviews and a working sales process needs a very different engagement to one starting from scratch. That's why we do a call rather than run a checkout page.
+
+Now the number that actually matters. Forget the total: the question is whether more comes back in profit than goes out.
+
+Take our guaranteed maximum cost per appointment. Take a typical gross profit on a heat pump or solar install, £2,000 to £3,500 for most of the installers we work with. Run the maths across a six-month engagement including fee and ad spend.
+
+The average installer needs to convert around 7% of the appointments we book to break even on the entire investment. Seven percent. Roughly one in fourteen.
+
+If you're sitting at a 20-30% close rate (normal for a competent installer who runs a proper survey and walks through the quote on a call) the arithmetic isn't close. And that's calculated on the guaranteed worst case. When we beat it, and we usually do, the maths improves further.
+
+A real one: LJP Plumbing & Heating, a heat pump installer in Suffolk, have won £67k of work in the few weeks they've been with us.
+
+🎥 Sophie from LJP on how it's gone: https://youtu.be/oLzbmXdhs4Y
+
+If you genuinely couldn't close one in fourteen qualified, price-primed appointments, there's something else to fix first, and that's a conversation worth having, because we can usually help. But that's a sales process problem, not a marketing spend problem.
+
+One thing said plainly: if you're looking for the cheapest possible leads, we're not the right fit. There are providers who'll beat us on price, and I'd rather tell you now than three months in. What we do is a comprehensive package (websites, branding, reviews, telesales, campaigns, sales training) because that's what produces installs rather than enquiries.
+
+On the call with {{call_with}} on {{call_time}} we'll run those numbers against yours (your job value, your margin, your close rate) so you see it for your business, not an industry average. If the numbers don't stack up, that's completely fine too.
+
+Speak soon,
+
+Brad Clark
+InstallrHub
+
+==========
+
+EMAIL 8  (sent 2 hours before the call)
+Subject: What 200+ installers get wrong when they scale
+
+Hi {{first_name}},
+
+Your call with {{call_with}} is in a couple of hours. Two things worth your time before then.
+
+First, this conversation with Remi from Q Smart, one of the UK's largest MCS umbrella providers, working with 300+ heat pump and solar installers. He sees more installer businesses up close than almost anyone.
+
+🎥 Watch it here (20 mins, or skip to the good bit): https://www.youtube.com/watch?v=J6ADmqrmXaI
+
+His core point, and it matches everything we see: capacity is almost never the constraint. Most installers who feel stuck have vans, teams and accreditations sitting underused while the owner chases homeowners who were never going to buy. The bottleneck isn't delivery. It's consistent demand from people who can actually pay.
+
+Second, three questions {{call_with}} will almost certainly ask:
+
+1. What's your single biggest lead generation problem right now?
+2. What have you already tried, and what do you think went wrong?
+3. If qualified surveys arrived every week, how many installs could you actually handle?
+
+That last one matters more than people expect. No point building a machine that produces more work than you can deliver, and no point holding back if the capacity is sitting there.
+
+If anything changes before the call, just let us know.
+
+Brad Clark
+InstallrHub
+
+-----------
+
+Your demo call
+
+📅 {{call_time}}
+
+🔗 Join the call:
+{{meet_link}}
+
+==========
+
+EMAIL 9  (sent 1 hour before the call)
+Subject: The worst case, in full
+
+Hi {{first_name}},
+
+Most installers assess marketing spend by imagining the worst case. Fair enough, you've probably got a specific memory driving it. So let's do it properly, because it's the thing nobody selling you marketing will discuss honestly.
+
+There are three ways this could go wrong. Here's what happens in each 🎥: https://youtu.be/PV0WpVJGBMQ
+
+Failure one: we don't deliver the volume. There's a performance guarantee written into every agreement: a minimum number of booked appointments, calculated and agreed before you sign anything, not decided afterwards. Say across six months you're guaranteed 60 appointments and we deliver 50. Ten short. You choose: we refund you for the ten, or we supply them from our own campaigns at our cost. Your call, not ours. You're only ever paying for booked surveys. And either way you keep everything else: the website, the reviews, the sales training, the reactivated database. All of it stays yours and keeps working long after we've stopped. That's the part most installers have never been offered: the last agency left them with nothing but an invoice history.
+
+Failure two: we hit the volume but the appointments are rubbish. This is the one that's actually happened to you, isn't it? Nobody's last provider said "we missed the target." They said the numbers were fine and the leads were dead. Here's why it's structurally different here. The criteria are built with you, around the jobs you actually want: property suitability, your postcodes, your job types. Then our booking team (people who've worked for installers, not a generic call centre) speaks to the homeowner properly and gives them a real contribution figure based on your pricing. They have to be comfortable with that number before an appointment exists at all. So a booked appointment here means something specific: property checked, budget known, intent verified. And when we book something, you get to review and reject it if it's not a fit.
+
+Failure three: the appointments are good and you can't convert them. The one installers rarely say out loud. You've seen the maths in my last email: around 7% to break even, calculated on the guaranteed worst case. If you're closing 20-30% of the surveys you sit, you're at three to four times break-even. And if converting one in fourteen genuinely would be a struggle, that's a sales process problem, not a marketing problem, and it's fixable. Full revamp of your online presence so homeowners trust you before you arrive. One-to-one sales training. Quotes discussed on a call instead of read alone on a phone screen.
+
+The floor, in short: volume guaranteed in writing, quality built around your criteria, and conversion support if that's where the problem sits. Underneath all three, you keep the website, the reviews, the training and the reactivated database even if the campaign side went wrong entirely.
+
+That's the worst case. It's not nothing (nobody's pretending it's risk-free) but it's a long way from what most installers imagine when they think about spending money on marketing.
+
+We've spent this whole email on the downside because it's what you're actually thinking about. On the call with {{call_with}} on {{call_time}} we'll spend the time on the upside instead, using your numbers rather than industry averages.
+
+If there's a specific thing that went wrong last time, bring it. It's genuinely useful to know what you're protecting against.
+
+Brad Clark
+InstallrHub
+
+==========
+
+EMAIL 10  (sent 20 minutes before the call)
+Subject: We'll be starting shortly
+
+Hi {{first_name}},
+
+Your call with {{call_with}} starts in about 20 minutes.
+
+🔗 Join here:
+{{meet_link}}
+
+Quick frame for the conversation: we'll look at your pipeline, where enquiries are being won or lost, and show you how InstallrHub would bring you more work, using your areas and the jobs you want.
+
+Whether we work together or not, you'll leave with a clear picture of what the next stage of growth looks like for you.
+
+See you shortly,
+
+Brad Clark
+InstallrHub

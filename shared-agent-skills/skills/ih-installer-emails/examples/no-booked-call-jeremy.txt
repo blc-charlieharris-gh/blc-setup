@@ -1,0 +1,151 @@
+EMAIL 1
+Cut: The "Right now we're generating hundreds of qualified surveys every week" paragraph. It's a claim, not a proof, and it sits between the mechanism and the two videos, so it slows the reader down right before the links. The "Either way, keep an eye on your inbox" preview paragraph also goes: the reader's next action is the button or the videos, not your editorial calendar. The "One of the team will give you a ring" line stays but moves to the end, after the ask, so the reader knows what happens next either way.
+Subject: you're in. here's the qualified leads breakdown
+
+Hi {{first_name}},
+
+Brad here from InstallrHub. You asked about getting more qualified solar and heat pump appointments, so this first email is just to make sure you get what you came for.
+
+The short version of how we generate qualified appointments: we run the Meta campaigns ourselves, every homeowner gets contacted by our in-house team before anything reaches your diary, and they're price-qualified against your actual pricing before they're booked. So what turns up in your calendar is a homeowner who's been spoken to, qualified and booked into a slot, not a name and a phone number you have to chase.
+
+The installers getting the most out of it are businesses doing 6+ installs a month who want to be at 20+.
+
+Two things worth five minutes before we speak:
+
+First, this client interview with Jones & Baker, a solar installer who scaled to 50 installs a month: watch the interview (https://www.youtube.com/watch?v=GbLUGb2Jrak)
+
+Second, a short video on how we work with installers, what's included and what the appointments look like: how InstallrHub works (https://www.youtube.com/watch?v=tr7Q8fdz9YY)
+
+If you'd rather skip ahead, grab a slot for a call here:
+
+👉 Book your free strategy call
+
+One of the team will give you a ring to chat it through either way.
+
+Speak soon,
+
+Brad Clark
+InstallrHub
+@@@
+EMAIL 2
+Cut: The "This is why every homeowner we book is contacted by our in-house team first and price-qualified against your actual pricing" paragraph: that's the mechanism from Email 1, restated. Also cut "More on the consistency side of this tomorrow", a preview of your own sequence that adds nothing to the decision. The "sat on the sofa bored" line stays, it's the most human line in the email.
+Subject: the £25 lead vs the homeowner ready to buy
+
+Hi {{first_name}},
+
+Quick one, and this is the single most expensive misunderstanding in the installer market.
+
+A lot of installers shop for leads on price. £25 a lead sounds great until you look at what that £25 actually buys.
+
+Most cheap leads are homeowners at the very start of their journey. They clicked a generic ad about grants, they're curious about costs, they're probably sat on the sofa bored. No real intent to get anything installed this quarter. Your sales team spends the afternoon calling people who were never going to buy.
+
+Homeowners actively comparing installers are a different animal. They've already decided they want solar or a heat pump. They're researching companies, comparing options, and they usually have a real trigger behind it. Rising oil prices, a new EV that needs charging at home, a build project that's reached the stage where the heating system has to be decided.
+
+That's a completely different conversation for whoever answers your phone. Same effort to quote, wildly different close rate.
+
+We'd rather send you 40 real opportunities than 200 enquiries.
+
+I recorded a short video on exactly how we qualify, worth a watch if you want the detail: how we qualify (https://www.youtube.com/watch?v=fzbFVsN7UZc)
+
+If you'd like to see what that looks like for your area:
+
+👉 Book your free strategy call
+
+Speak soon,
+
+Brad Clark
+InstallrHub
+@@@
+EMAIL 3
+Cut: The "That's the whole game" paragraph, a summary of the paragraph above it. The Q Smart and Spruce paragraph also goes: it's a partner name-drop that interrupts the argument, and at day one the reader cares whether the pipeline works, not admin platforms. If you want to keep the partnership signal, it belongs on the call.
+Subject: why busy installers still have quiet months
+
+Hi {{first_name}},
+
+Most renewable installers don't actually struggle with demand. They struggle with consistency.
+
+One month the diary is full. They can't fully explain which inputs got them there, but they know they can do it. The next month survey numbers slow down, the pipeline dries up, and the sales team ends up chasing old enquiries instead of quoting fresh opportunities.
+
+That stop-start pattern is what stops installation businesses scaling, because you can't hire, invest or plan around a pipeline you can't predict.
+
+The installers growing fastest have fixed this with four inputs running every single week: a consistent flow of qualified survey opportunities, proper homeowner qualification before the booking, structured follow-up so nothing leaks, and the operational systems to handle the volume when it arrives.
+
+I go through this in a short video here: why most installers fail to scale (https://www.youtube.com/watch?v=J6ADmqrmXaI)
+
+If your goal over the next 12 to 24 months is a more predictable installation business, this is the stuff that matters, and it's what we'd go through on a call:
+
+👉 Book your free strategy call
+
+Speak soon,
+
+Brad Clark
+InstallrHub
+@@@
+EMAIL 4
+Cut: The "One thing we see time and again" paragraph: the same point as the four-things list from a different angle. The guarantee paragraph gets tightened: the reader only needs the mechanism and the choice, not the framing around it.
+Subject: the 4 things separating installers that scale
+
+Hi {{first_name}},
+
+The fastest-growing installation businesses aren't the ones generating the most enquiries. They're the ones with a system that consistently turns demand into installs.
+
+It comes down to four things. A predictable pipeline of qualified survey opportunities. A mechanism to prioritise the homeowners showing clear buying signals. A sales process that converts more surveys into installs. And an online presence that lets them command premium prices without losing the close.
+
+Here's what that looks like in practice for one of our installers, Impact Energy, who did 50+ installs in their first 2 months: watch their story (https://www.youtube.com/watch?v=j36Qz9rXIfQ). Worth a few minutes.
+
+On the risk side, because I know this is the question everyone has and nobody asks: for our custom campaign packages we guarantee a maximum cost per appointment based on your ad spend. If the numbers haven't hit it by the end of the term, the difference comes back to you or comes off your next fee. And on the pay per appointment model, if a survey can't be quoted because the property isn't suitable or the homeowner cancels, it gets replaced. You're not paying for duds.
+
+If you want to see what the numbers would look like for your business, book a chat here:
+
+👉 Book your free strategy call
+
+Speak soon,
+
+Brad Clark
+InstallrHub
+@@@
+EMAIL 5
+Cut: Almost nothing, the best email in the sequence: short, personal, a real question and an easy out. The only trim is "Totally fine, but", which loses nothing of the tone.
+Subject: quick question (reply welcome)
+
+Hi {{first_name}},
+
+Brad here. Quick one and I'll get out of your inbox.
+
+You've had a few emails from me and some calls from the team about how we generate qualified appointments for installers, but we haven't managed to speak properly yet. I'd rather fix the actual problem than keep sending you stuff you didn't want.
+
+So which is it:
+
+Is there a better time to catch you? Or is there something about how we work that I haven't explained properly that you want to know before speaking?
+
+Just reply with a word or two and I'll either sort it or leave you alone. Or if it's easier, pick a time that suits you:
+
+👉 Book your free strategy call
+
+Brad Clark
+InstallrHub
+@@@
+EMAIL 6
+Cut: The "Second" paragraph is the weaker of the two. "The ones who wait usually end up having this same conversation a year later with the same diary" is good, but the setup around it ("didn't get there by waiting for the market to settle", "tested us properly") is filler. Tighten to the line that lands. The "everything I've sent is yours to use" line stays, a graceful exit.
+Subject: last one from me
+
+Hi {{first_name}},
+
+Last email from me on this, then I'll leave you to it.
+
+Two things worth knowing before I go.
+
+First, if you're doing 6+ installs a month and want to be at 20+, the gap is almost never effort or skill. It's that the pipeline feeding you is inconsistent, so every month starts with uncertainty about where the work is coming from. That's the specific problem we solve, and we back it with a guaranteed maximum cost per appointment.
+
+Second, the installers we work with didn't get there by waiting. They tested us properly and scaled from there. The ones who wait usually end up having this same conversation a year later with the same diary.
+
+If you want to see whether we'd be a fit, the calendar's here:
+
+👉 Book your free strategy call
+
+If not, genuinely no hard feelings, and everything I've sent over the past week is yours to use.
+
+All the best,
+
+Brad Clark
+InstallrHub

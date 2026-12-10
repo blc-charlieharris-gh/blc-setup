@@ -1,0 +1,200 @@
+EMAIL 1
+Cut: "We're not necessarily saying go with us. You may have spoken to other companies or have other avenues" goes: it dilutes the point and reads as uncertainty rather than grace. The "Not chasing, just making sure each piece actually gets seen" paragraph is cut to one line, the reader doesn't need the reasoning behind the sequence. The £20-30k / £60-90k maths stays, and the "number one mistake" line stays but tightens.
+Subject: everything we talked about, in one place
+
+Hi {{first_name}},
+
+Great speaking with you. Before you go back to running the business, I wanted to put everything in one place so you're not relying on memory or scrolling through your inbox for the next three weeks.
+
+We've built you a page. On it you'll find how our guarantee actually works, walked through on our real agreement. How the payments are structured, including the finance option where your first payment isn't for 30 days. Exactly what the first 30 days look like after you sign. And straight answers to the questions everyone asks at this stage, like what if I've been burned before, and what happens if it doesn't work.
+
+Over the next couple of weeks I'll send you one thing at a time from that page. Watch what's relevant, ignore the rest.
+
+One thing before you dive in. Every month you run not at capacity has a cost. If your average install is worth £2-3k in profit and you're not at capacity, every 10 installs you're not doing is £20-30k a month not in your pocket. If you could handle another 30, that's £60-90k a month walking past you. The main thing is just to do something. The number one mistake I've seen taking hundreds of these calls is installers frozen into not making decisions out of fear or bad previous experiences.
+
+Start here: ▶ Watch this first [link to their after-your-demo#watch-start]
+
+And if the answer's no or not yet, just give me a call and say so. We're big boys. If there's a question the page doesn't answer, just reply to this email.
+
+Open your page [link to their after-your-demo]
+
+Speak soon,
+
+Brad Clark
+InstallrHub
+@@@
+EMAIL 2
+Cut: "Two things worth knowing" is one idea spread over two sentences; compressed into one paragraph. The closing "Everything from the demo is on your page" line is the third time the reader has seen it in two emails, so it goes and the reply line does the work.
+Subject: the guarantee, on the actual agreement
+
+Hi {{first_name}},
+
+The one thing everyone wants to hear properly is the guarantee, so here it is in plain terms.
+
+For the retainer packages, we write a maximum cost per appointment into your agreement. For every £120-140 spent on Meta, you get one confirmed appointment. That's in the contract, not a verbal promise. At the end of the term we look at the actual numbers. If we promised 30 appointments and delivered 27, we refund you the difference on the 3 missed. Or if you're continuing with us, it comes straight off your next fee.
+
+The guarantee is the worst case, not the target. We have accounts running at £40-70 per appointment, and the goal is to get you there so the guarantee never even gets mentioned again. And the appointments have to meet the qualification criteria we agree before we start. Your locations, your property types, your pricing. Dud appointments (rare) and cancellations don't count toward anything.
+
+On the growth and pay-per-appointment packages it's even more direct. If a lead can't be quoted or the customer cancels the survey, it gets replaced. You don't pay for dead appointments.
+
+Full walkthrough on the agreement here: ▶ See the guarantee on our real agreement [link to their after-your-demo#watch-guarantee]
+
+Any questions on how it'd be structured for your numbers, just reply here.
+
+Speak soon,
+
+Brad Clark
+InstallrHub
+@@@
+EMAIL 3
+Cut: Only "Here's the number that matters" inside the Conversions section, a signpost the reader doesn't need; the 8% figure carries itself. The northeast case study is the best proof in the sequence and stays whole.
+Subject: what happens if it doesn't work
+
+Hi {{first_name}},
+
+Most installers think about marketing spend with the worst case in mind, which is fair. So here are the three ways things can go wrong and exactly what we do in each.
+
+Volume. Before you spend anything, we agree a minimum number of appointments based on your investment. If we fall short, we refund the difference, and you keep everything we built. Website, sales training, review campaigns, all of it stays yours.
+
+Quality. Every appointment has to meet the criteria we agreed upfront. Your checks, your prices, your locations. If it doesn't, it doesn't hit your diary.
+
+Conversions. The average installer needs to convert just 8% of the price-qualified appointments we provide to break even. Most are already at three to four times that before they come on board. And if sales is the weak link, we rebuild it with you. One-to-one training, weekly sessions, the whole process from survey to quote to follow-up.
+
+We had a solar installer in the northeast where all three went wrong at once. Cost per appointment over £200 in the first five weeks, cancellations piling up, no closes from the visits. We rebuilt their website at no extra cost because it was still talking about Eco4 funding, cleaned up a 3-star Google rating that was full of year-old Eco4 complaints, reworked their pricing around 0-deposit finance, ran a one-to-one sales session, and paused our management fees for a few weeks while we sorted it. Within a week they were at about £60 per booking.
+
+That's the worst case. It's recoverable, and you're not carrying it alone.
+
+Full breakdown here: ▶ See what we do if it goes wrong [link to their after-your-demo#watch-happens]
+
+Speak soon,
+
+Brad Clark
+InstallrHub
+@@@
+EMAIL 4
+Cut: Almost nothing, the best email in the sequence: the live dashboard is the strongest trust asset and the email gets out of its way. "Not a case study PDF, not a screenshot from a good month" loses its second half, and "updated in real time" moves up next to the link.
+Subject: real numbers, right now
+
+Hi {{first_name}},
+
+Quick one today, and it's the thing most agencies will never show you.
+
+This is our live client dashboard of installers who are happy to share this information (we can't include everybody). Not a case study PDF.
+
+Actual current numbers from installers we're working with right now, updated in real time: See this week's real numbers, live [link to their dashboard]
+
+Spend, appointments delivered, cost per appointment. You can see for yourself what the accounts are actually producing this week, not what we claim they produced once.
+
+If you want, open it next to the guarantee video from the other day. The guarantee is the floor. The dashboard is what we're actually doing.
+
+Questions on what you're seeing, you know where I am, just reply.
+
+Speak soon,
+
+Brad Clark
+InstallrHub
+@@@
+EMAIL 5
+Cut: The online-presence paragraph and the sales-process paragraph are the same idea (we fix the foundations, not just the ads) from two angles, merged into one paragraph that keeps the 25%+ target and ends on "if the infrastructure's already there, we just scale".
+Subject: how this is different to what you tried before
+
+Hi {{first_name}},
+
+You mentioned previous lead gen, so let me draw the line clearly.
+
+We're not a lead provider chucking names and numbers as cheaply as possible. And we're not generalists. No Google Ads, no SEO, no other industries. We do one thing: price-qualified appointments for installers, plus the systems around those appointments that turn them into sales.
+
+In practice that means if your online presence needs fixing before we spend a penny on ads, we fix it first. Website rebuilt, reviews sorted, socials looking like a professional outfit. Leads convert better when the business they land on looks like it can be trusted, and that foundation is what lets you charge the prices you actually want to charge. If your sales process is the gap, we sit down with you one-to-one and rebuild it, plus weekly group sessions and the full training course, with the target of converting 25%+ of what you visit. And if the infrastructure's already there, we just scale. Appointments into your calendar week after week from a booking team that's vetted and qualified for installers before.
+
+More detail here: ▶ See why we're not another lead provider [link to their after-your-demo#watch-different]
+
+Speak soon,
+
+Brad Clark
+InstallrHub
+@@@
+EMAIL 6
+Cut: The growth package paragraph ("Close 1 or 2 which covers everything then we scale from there") reads like a rushed afterthought; tightened to two clean sentences. The closing "Everything from the demo is on your page" line goes. Jeremy's view: switch this email on. Money is the one objection that grows with time, and this email explains a structure, it doesn't reveal a price.
+Subject: the money, fully broken down
+
+Hi {{first_name}},
+
+The money question.
+
+For our usual retainer packages there are two separate costs and that's where most people get confused.
+
+First, our fee. That covers the website build, social setup and content plan, database reactivation, managed campaigns, the appointment booking team, and sales process support. Most clients pay upfront, but if that doesn't suit your cash flow, we work with a finance company called iwoca and you can spread it over 3 or 12 months. The part people like: with finance, your first payment isn't for 30 days. The campaigns are live and appointments are being booked before your first payment leaves your account.
+
+Second, ad spend. This isn't our money and it isn't our fee. You link your own card to the ad account and Meta bills it directly as campaigns run, day by day. Every penny visible in your own Ads Manager, 24/7. We never touch it.
+
+Run your own numbers here: Run your own numbers now [link to their forecast]. Plug in your average job value and close rate and see what the appointments are actually worth to you. Nobody argues with their own math.
+
+Our growth package, for installers not ready to run their own campaigns, is simpler. One fee covers the full foundational build plus 10 price-qualified appointments. Close one or two and it's covered itself, then we scale from there.
+
+If you want to talk through which structure fits, just reply here.
+
+Speak soon,
+
+Brad Clark
+InstallrHub
+@@@
+EMAIL 7
+Cut: Jeremy suggested breaking the onboarding paragraph in two, but his tighter version is word for word the same as today's. Nothing changes in this email.
+Subject: your first 30 days, step by step
+
+Hi {{first_name}},
+
+One of the biggest hesitations at this stage is not knowing what actually happens after you sign, so here's the whole runway.
+
+Day one, you're sent a short onboarding form, about ten minutes. Service areas, pricing, your qualification criteria. Charlie and Erin take it from there, building your creatives and getting the website ready. Within a few days you're on a kick off call with Brad or Kornelius to map goals and make sure everything's aligned. While that's happening we sort the foundations, website, sales process session, all of it. Then the campaign gets built, audiences, creative, tracking.
+
+Campaigns go live within one to three weeks depending on how quickly we get what we need from you. And usually within seven days of launch, the first bookings land in your calendar and quotes start going out, qualified by our telesales team.
+
+Signature to first appointments, under a month. That's the whole thing.
+
+Full walkthrough with the team here: ▶ See your first 30 days, step by step [link to their after-your-demo#watch-30-days]
+
+Speak soon,
+
+Brad Clark
+InstallrHub
+@@@
+EMAIL 8
+Cut: The "Worth 20 minutes if you're still on the fence" setup goes; "someone on there has almost certainly been in your exact position" is the line that lands. The "I'll make the introduction myself" offer moves up next to it.
+Subject: don't take our word for it
+
+Hi {{first_name}},
+
+At this point you've had the guarantee, the worst case scenarios, the process, and the money. The only thing left is proof from people who've actually done it.
+
+Two things. First, you're welcome to hear from the installers we're currently working with. Just say the word and we'll put you in touch with 3 installers currently working with us and you can ask whatever you need.
+
+Second, we've got a playlist of client interviews on YouTube where they talk about the experience in their own words, including what almost stopped them signing: ▶ Hear it from installers like you [link to their interviews]
+
+Someone on there has almost certainly been in your exact position, burned before, unsure, and sat where you're sitting now. If any of them sounds like your situation and you want to ask them anything, I'll make the introduction myself.
+
+Speak soon,
+
+Brad Clark
+InstallrHub
+@@@
+EMAIL 9
+Cut: Almost nothing, the right close. "No chasing, that's genuinely not how we work" goes, and "whatever you decide, get something moving" becomes its own sentence before the standing-still line, the best line in the sequence.
+Subject: closing the loop
+
+Hi {{first_name}},
+
+Last one from me, and then I'll leave you to it.
+
+You've seen the demo, the guarantee, the dashboard, the process, and the people. If the timing's wrong or the answer's no, that's completely fine, just say so and I'll close the file.
+
+If it's a yes or a not yet with a date on it, tell me that too and I'll plan around it.
+
+And if there's one question none of this answered, reply here and we'll settle it. Everything from the demo is still on your page: Open your page [link to their after-your-demo]
+
+Either way, thanks for the time on the demo. Whatever you decide, get something moving. Standing still is the most expensive option on the table.
+
+Speak soon,
+
+Brad Clark
+InstallrHub
