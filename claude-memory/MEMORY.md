@@ -150,3 +150,6 @@
 - [Jeremy AI know-how into skills (12-10)](project_jeremy_ai_knowledge_skills_1210.md): membership ending; email skill done; social, ads, strategy, landing pages, funnels next, then one pack for the team
 - [Jeremy AI = extract knowledge, not strategy (12-10)](feedback_jeremy_extract_knowledge_not_strategy_1210.md): reusable formulas/templates/examples; dated figures in a separate note
 - [Skills: no stale data, team checks own numbers (12-10)](feedback_skills_no_stale_data_team_checks_own_1210.md): rules only, say where to look up live; never 'check with Charlotte'
+- [Paused clients, no Paul; Xmas cut (12-11)](project_pauls_clients_not_ours_1211.md): My Eco Move, My Energy Care, Renerji, Retrofit, Eco Green = PAUSED (voice), never flag; creative tests block budget cuts
+- [IH social posting off GHL (12-11)](project_ih_social_posting_off_ghl_1211.md): Hub Social media page, Cherry writes, Charlotte approves; no LinkedIn app, YouTube API off
+- [Erin hours line (12-11)](project_erin_hours_line_1211.md): super admin only, task times, change rounds 15m/10m, campaign check 5m/client

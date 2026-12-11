@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-11 (Elect FCA verified, Christmas cuts, Gas Worx hours, IH social page)
+
+### Hub
+- Social media page live at /ih-social (#3933, #3936, #3937): Facebook words, picture and video posts tested end to end; YouTube connect built (Owner still to connect).
+- Gas Worx portal hours fix: bases with their own hours editable, clash pop-up on Locations; both bases share one set of hours, Mondays off.
+
+### Ads
+- Elect: Meta FCA verification worked. Heat pump 117 live in Instant Form - Regional, 107 and 108 approved and off, 6 and 71 off, rejected 116 deleted.
+- Christmas cuts: NIBE, SWH, Elect, Outlook and Ezeco to 20%; Hydra 10 cold £215 to £150. Infused, Core Electrics, Cozy Home paused; Green Tide only AS02 and AS03 on.
+- Advantage audience off script for Plumb Guys AS02 (meta-access branch script/advantage-off-1211, not merged).
+
+### Sites and clients
+- Jones and Baker domain moved from Wix to Vercel, www live, bare domain redirects.
+- Castle Eco: domain move plan emailed to Dean. Bear Hug Energy Google profile access accepted.
+
 ## 2026-12-10 (Hydra 10, video funnels live, nurture wording, marketplace cards, Elect FCA)
 
 ### Hub

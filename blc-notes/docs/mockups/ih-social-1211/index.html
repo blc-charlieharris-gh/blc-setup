@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social media (mock-up, round 1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:14px/1.5 Inter,system-ui,sans-serif;color:#0f172a;background:#e2e8f0}
+button{font:inherit;cursor:pointer}
+.intro{max-width:1440px;margin:0 auto;padding:20px 24px 8px}
+.intro h1{font-size:20px;margin:0 0 4px}
+.intro p{margin:2px 0;color:#475569}
+.path{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.path button{background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:6px 12px;font-size:13px}
+.path button.on{background:#0b111b;color:#fff;border-color:#0b111b}
+.doing{background:#fef9c3;border:1px solid #fde047;border-radius:8px;padding:8px 12px;margin:6px 0 12px;font-size:13px}
+.frame{max-width:1440px;margin:0 auto 40px;background:#070b12;background-image:radial-gradient(60% 55% at 22% 0%,rgba(52,74,104,.55) 0%,rgba(13,18,27,0) 70%);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-height:760px}
+.top{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:#cbd5e1}
+.top b{color:#fff}
+.body{display:flex;flex:1}
+.side{width:220px;padding:10px 12px;color:#94a3b8;font-size:13px;flex:none}
+.side .sec{font-size:12px;letter-spacing:.04em;margin:14px 8px 6px;color:#64748b}
+.side a{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:8px;color:#cbd5e1;text-decoration:none}
+.side a.on{background:#172131;color:#fff}
+.count{font:500 12px 'JetBrains Mono',monospace;color:#fbbf24}
+.sheet{flex:1;background:#fbfbfc;border-top-left-radius:16px;padding:28px 36px}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.ph h2{margin:0;font-size:24px;font-weight:600}
+.ph p{margin:2px 0 0;color:#64748b}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #e2e8f0;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{background:none;border:0;padding:8px 12px;color:#64748b;border-bottom:2px solid transparent}
+.tabs button.on{color:#0f172a;border-color:#4a9e4f;font-weight:600}
+.btn{border-radius:8px;padding:8px 14px;border:1px solid #e2e8f0;background:#fff;color:#334155;font-weight:500}
+.btn:hover{background:#f8fafc}
+.btn.go{background:#357539;border-color:#357539;color:#fff}
+.btn.go:hover{background:#2f6b33}
+.btn.red{color:#b91c1c;border-color:#fecaca}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:#64748b;font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;border-radius:999px;padding:2px 9px;border:1px solid #e2e8f0;background:#f8fafc;color:#334155;white-space:nowrap}
+.st-draft{background:#f1f5f9}
+.st-sent{background:#fef3c7;border-color:#fde68a;color:#92400e}
+.st-back{background:#ffe4e6;border-color:#fecdd3;color:#9f1239}
+.st-booked{background:#dbeafe;border-color:#bfdbfe;color:#1e40af}
+.st-posted{background:#dcfce7;border-color:#bbf7d0;color:#166534}
+.st-failed{background:#fee2e2;border-color:#fecaca;color:#991b1b}
+.acc{width:20px;height:20px;border-radius:5px;display:inline-grid;place-items:center;color:#fff;font:700 10px Inter}
+.fb{background:#1877f2}.li{background:#0a66c2}.br{background:#0a66c2;border-radius:50%}.yt{background:#dc2626}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{background:#fff;border:1px solid #e2e8f0;border-radius:12px;min-height:300px;padding:8px}
+.day h4{margin:0 0 8px;font-size:12px;color:#64748b;font-weight:600}
+.day.today h4{color:#357539}
+.post{border:1px solid #e2e8f0;border-radius:10px;padding:7px;margin-bottom:7px;background:#fff;text-align:left;width:100%}
+.post:hover{border-color:#94a3b8}
+.post .t{font:500 12px 'JetBrains Mono',monospace;color:#334155}
+.post .x{font-size:12px;color:#334155;margin:4px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.thumb{height:46px;border-radius:6px;background:linear-gradient(135deg,#cbd5e1,#94a3b8);display:grid;place-items:center;color:#fff;font-size:11px;margin-bottom:5px}
+.list .li-row{display:grid;grid-template-columns:110px minmax(0,1fr) 150px 130px 120px;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid #f1f5f9}
+.grp{font-weight:600;margin:16px 0 4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+label{display:block;font-size:12px;color:#475569;margin:12px 0 4px;font-weight:500}
+textarea,input[type=text],input[type=date],input[type=time]{width:100%;font:inherit;font-size:14px;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;background:#fff}
+textarea{min-height:120px;resize:vertical}
+.tick{display:flex;align-items:center;gap:8px;border:1px solid #e2e8f0;border-radius:10px;padding:9px 10px;margin-bottom:6px;background:#fff}
+.tick.on{border-color:#4a9e4f;background:#f0fdf4}
+.tick small{color:#64748b;margin-left:auto;font-size:12px}
+.drop{border:1.5px dashed #cbd5e1;border-radius:10px;padding:14px;text-align:center;color:#64748b;font-size:13px}
+.prev{border:1px solid #e2e8f0;border-radius:12px;padding:12px;background:#fff;margin-bottom:10px}
+.prev .img{height:150px;border-radius:8px;background:linear-gradient(135deg,#94a3b8,#475569);margin-top:8px;display:grid;place-items:center;color:#fff;font-size:12px}
+.note{background:#fff1f2;border:1px solid #fecdd3;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px;color:#881337}
+.moved{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;font-size:13px;color:#1e3a8a;margin:10px 0}
+.ok{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px 12px;font-size:13px;color:#14532d;margin:10px 0}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.modal.show{display:flex}
+.modal .card{max-width:860px;width:100%;max-height:92vh;overflow:auto}
+.accrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;gap:10px;flex-wrap:wrap}
+.tb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tb .col{background:#f1f5f9;border-radius:12px;padding:10px;min-height:260px}
+.tb h4{margin:0 0 8px;font-size:13px}
+.task{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px}
+.task.new{border-color:#4a9e4f;box-shadow:0 0 0 2px #dcfce7}
+.who{font-size:12px;color:#475569;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin-bottom:14px}
+@media(max-width:900px){.side{display:none}.week{grid-template-columns:minmax(0,1fr)}.day{min-height:0}.grid2{grid-template-columns:minmax(0,1fr)}.list .li-row{grid-template-columns:minmax(0,1fr)}.tb{grid-template-columns:minmax(0,1fr)}.sheet{padding:18px}}
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Social media in the Hub: mock-up, round 1</h1>
+  <p>Example posts and times only. Click the steps below, or click around the page itself.</p>
+  <div class="path" id="path"></div>
+  <div class="doing" id="doing"></div>
+</div>
+
+<div class="frame">
+  <div class="top"><span><b>InstallrHub</b> Hub</span><span class="muted" style="color:#94a3b8" id="whoTop">Signed in as Cherry</span></div>
+  <div class="body">
+    <nav class="side">
+      <div class="sec">INSTALLRHUB</div>
+      <a>Marketing</a><a>Sales Model</a><a>Sales kit</a><a>Link builder</a><a>Blog</a><a>Email</a>
+      <a class="on">Social media <span class="count" id="navCount">2</span></a>
+      <a>Branding</a><a>Events</a>
+      <div class="sec">TEAM</div><a id="navTasks">Taskboard</a>
+    </nav>
+    <main class="sheet" id="sheet"></main>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="card" id="modalBody"></div></div>
+
+<script>
+{
+const A={fb:{n:'InstallrHub Facebook',c:'fb',l:'f'},li:{n:'InstallrHub LinkedIn page',c:'li',l:'in'},br:{n:"Brad's LinkedIn",c:'br',l:'B'},yt:{n:'YouTube',c:'yt',l:'▶'}};
+const DAYS=['Mon 14','Tue 15','Wed 16','Thu 17','Fri 18','Sat 19','Sun 20'];
+let posts=[
+ {id:1,day:0,time:'13:00',text:'Most installers lose the job before they ever quote it. Here is what a booked survey looks like when the enquiry is answered in 10 minutes.',acc:['fb','li'],st:'posted',media:'picture'},
+ {id:2,day:1,time:'08:00',text:'Three things I wish I had known when I started taking heat pump leads from ads.',acc:['br'],st:'booked',media:''},
+ {id:3,day:2,time:'13:00',text:'One enquiry, two outcomes. Same homeowner, same week. The only difference was who called first.',acc:['fb','li'],st:'sent',media:'picture',past:true},
+ {id:4,day:2,time:'15:00',text:'Enquiry to booked survey in 10 minutes',acc:['yt'],st:'booked',media:'video',ytTitle:'Enquiry to booked survey in 10 minutes'},
+ {id:5,day:3,time:'08:00',text:'Why I stopped paying for shared leads, and what we do now instead.',acc:['br'],st:'sent',media:''},
+ {id:6,day:3,time:'13:00',text:'Your website is your first survey. Is yours doing the job?',acc:['fb','li'],st:'back',media:'picture',note:'Love it, but use the new blog picture, not the old one. And drop the last line.'},
+ {id:7,day:4,time:'16:00',text:'Their ad vs ours: what changes when the ad speaks to the homeowner, not the installer.',acc:['fb','li','yt'],st:'draft',media:'video',ytTitle:'Their ad vs ours'},
+ {id:8,day:0,time:'16:00',text:'The oil ad that books surveys',acc:['fb'],st:'failed',media:'video',err:'Facebook said the video is still processing. Try again in a few minutes.'}
+];
+const ST={draft:['Draft','st-draft'],sent:['Waiting for approval','st-sent'],back:['Sent back','st-back'],booked:['Booked','st-booked'],posted:['Posted','st-posted'],failed:['Failed','st-failed']};
+let view='cal',who='cherry',edit=null,msg='',cur=0;
+const steps=[
+ ['cal','cherry','1. The calendar','Cherry opens Social media. Every post this week, with where it goes and where it is up to.'],
+ ['write','cherry','2. Cherry writes a post','Cherry presses New post, ticks where it goes (any mix), picks a time, then Send for approval.'],
+ ['approve','charlotte','3. Charlotte approves','Charlotte opens To approve. The 1pm Wednesday post has passed its time, so approving moves it to the same time the next day.'],
+ ['back','cherry','4. Sent back','Charlotte sent a post back with a note. Cherry sees the note on top, fixes it and sends it again.'],
+ ['brad','brad','5. Brad approves his own','A post for Brad\'s LinkedIn lands on Brad\'s Taskboard as a task. He opens it and approves, edits or sends it back.'],
+ ['list','charlotte','6. Booked, posted, failed','The list view. Failed posts say why in plain words and have Try again. Booked posts can be taken back.'],
+ ['settings','charlotte','7. Settings','Where each account is connected and when its sign-in runs out.']
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icons=a=>a.map(k=>`<span class="acc ${A[k].c}" title="${A[k].n}">${A[k].l}</span>`).join(' ');
+const chip=s=>`<span class="chip ${ST[s][1]}">${ST[s][0]}</span>`;
+const approver=p=>p.acc.includes('br')&&p.acc.length===1?'Brad':p.acc.includes('br')?'Charlotte and Brad':'Charlotte';
+function go(i){cur=i;const s=steps[i];view=s[0];who=s[1];msg='';closeM();
+ if(view==='write'){openWrite(null);view='cal'}
+ if(view==='approve'){view='list';render();openApprove(posts.find(p=>p.id===3));return}
+ if(view==='back'){view='cal';render();openWrite(posts.find(p=>p.id===6));return}
+ if(view==='brad'){view='tasks'}
+ render();}
+function render(){
+ $('#path').innerHTML=steps.map((s,i)=>`<button data-step="${i}" class="${i===cur?'on':''}">${s[2]}</button>`).join('');
+ $('#doing').textContent=steps[cur][3];
+ $('#whoTop').textContent='Signed in as '+(who==='cherry'?'Cherry':who==='brad'?'Brad':'Charlotte');
+ const waiting=posts.filter(p=>p.st==='sent'&&!(p.acc.length===1&&p.acc[0]==='br')).length;
+ const back=posts.filter(p=>p.st==='back').length;
+ $('#navCount').textContent=who==='cherry'?back:waiting;
+ document.querySelectorAll('.side a').forEach(a=>a.classList.toggle('on',view==='tasks'?a.id==='navTasks':a.textContent.startsWith('Social')));
+ if(view==='tasks')return renderTasks();
+ if(view==='settings')return renderSettings();
+ const head=`<div class="ph"><div><h2>Social media</h2><p>Write, approve and book InstallrHub's posts. Brad's LinkedIn posts go to Brad to approve.</p></div>
+  <div class="row"><button class="btn go" data-new>New post</button></div></div>
+  <div class="tabs"><button data-view="cal" class="${view==='cal'?'on':''}">Calendar</button><button data-view="list" class="${view==='list'?'on':''}">List</button><button data-view="settings">Settings</button></div>${msg}`;
+ $('#sheet').innerHTML=head+(view==='list'?renderList():renderCal());
+}
+function renderCal(){
+ return `<div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="row"><button class="btn">‹</button><b>Week of Mon 14 Dec</b><button class="btn">›</button></div><span class="muted">Today: Wed 16 Dec, 2:10pm</span></div>
+ <div class="week">${DAYS.map((d,i)=>`<div class="day ${i===2?'today':''}"><h4>${d} Dec</h4>${posts.filter(p=>p.day===i).sort((a,b)=>a.time.localeCompare(b.time)).map(p=>`
+  <button class="post" data-open="${p.id}">${p.media?`<div class="thumb">${p.media}</div>`:''}<div class="row" style="justify-content:space-between"><span class="t">${p.time}</span>${icons(p.acc)}</div><div class="x">${esc(p.text)}</div>${chip(p.st)}</button>`).join('')||'<div class="muted">Nothing booked</div>'}</div>`).join('')}</div>`;
+}
+function renderList(){
+ const groups=[['To approve',p=>p.st==='sent'],['Sent back',p=>p.st==='back'],['Drafts',p=>p.st==='draft'],['Booked',p=>p.st==='booked'],['Failed',p=>p.st==='failed'],['Posted',p=>p.st==='posted']];
+ return `<div class="card list">${groups.map(([g,f])=>{const ps=posts.filter(f);return `<div class="grp">${g} <span class="count" style="color:#64748b">${ps.length}</span></div>`+(ps.length?ps.map(p=>`<div class="li-row"><span class="t" style="font:500 13px 'JetBrains Mono'">${DAYS[p.day]} Dec ${p.time}</span><span>${esc(p.text)}</span><span>${icons(p.acc)}</span><span>${chip(p.st)}</span><span class="row">${actBtn(p)}</span></div>`).join(''):'<div class="muted" style="padding:6px 4px">None</div>')}).join('')}</div>`;
+}
+function actBtn(p){
+ if(p.st==='sent')return `<button class="btn" data-open="${p.id}">${who==='cherry'?'Open':'Approve…'}</button>`;
+ if(p.st==='failed')return `<button class="btn go" data-retry="${p.id}">Try again</button>`;
+ if(p.st==='booked')return `<button class="btn" data-takeback="${p.id}">Take it back</button>`;
+ if(p.st==='posted')return `<a class="btn" href="#" onclick="return false">See post</a>`;
+ return `<button class="btn" data-open="${p.id}">Open</button>`;
+}
+function openWrite(p){
+ edit=p?JSON.parse(JSON.stringify(p)):{id:Date.now(),day:4,time:'13:00',text:'',acc:['fb','li'],st:'draft',media:'',ytTitle:''};
+ drawWrite();showM();
+}
+function drawWrite(){
+ const p=edit,mine=who==='cherry';
+ const tick=k=>`<label class="tick ${p.acc.includes(k)?'on':''}" style="margin:0 0 6px"><input type="checkbox" data-acc="${k}" ${p.acc.includes(k)?'checked':''}> <span class="acc ${A[k].c}">${A[k].l}</span> ${A[k].n}<small>${k==='br'?'Brad approves':k==='yt'?'Needs a video':'Charlotte approves'}</small></label>`;
+ $('#modalBody').innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">${p.st==='back'?'Sent back to you':posts.some(x=>x.id===p.id)?'Edit post':'New post'}</h3><button class="btn" data-close>Close</button></div>
+ ${p.note?`<div class="note" style="margin-top:12px"><b>Charlotte's note:</b> ${esc(p.note)}</div>`:''}
+ <div class="grid2" style="margin-top:8px"><div>
+  <label>Where it goes (tick any)</label>${['fb','li','br','yt'].map(tick).join('')}
+  <label>Words</label><textarea id="w">${esc(p.text)}</textarea>
+  <div class="muted" style="margin-top:4px"><a href="#" onclick="return false">Different words for one account</a></div>
+  ${p.acc.includes('yt')?`<label>YouTube title</label><input type="text" id="ytt" value="${esc(p.ytTitle||'')}">`:''}
+  <label>Picture or video</label><div class="drop">${p.media?`<b>${p.media} added</b> · <a href="#" onclick="return false">change</a>`:'Drop a picture or video here, or <a href="#" onclick="return false">pick from the Library</a>'}</div>
+  <div class="row" style="margin-top:12px"><div style="flex:1"><label style="margin-top:0">Day</label><input type="date" value="2026-12-${String(14+p.day).padStart(2,'0')}"></div><div style="flex:1"><label style="margin-top:0">Time (UK)</label><input type="time" value="${p.time}"></div></div>
+ </div><div>
+  <label>Preview</label>${p.acc.length?p.acc.map(k=>`<div class="prev"><div class="row"><span class="acc ${A[k].c}">${A[k].l}</span><b style="font-size:13px">${k==='br'?'Brad Clark':'InstallrHub'}</b><span class="muted">${A[k].n}</span></div><div style="margin-top:6px;font-size:13px">${k==='yt'?'<b>'+esc(p.ytTitle||'Title goes here')+'</b>':esc(p.text||'Your words show here')}</div>${p.media?`<div class="img">${p.media}</div>`:''}</div>`).join(''):'<div class="muted">Tick an account to see it.</div>'}
+  ${p.acc.includes('yt')&&p.media!=='video'?'<div class="note">YouTube needs a video. Add one or untick YouTube.</div>':''}
+ </div></div>
+ <div class="row" style="justify-content:flex-end;margin-top:16px">
+  ${mine?`<button class="btn" data-save>Save draft</button><button class="btn go" data-send ${(!p.acc.length||(p.acc.includes('yt')&&p.media!=='video'))?'disabled style="opacity:.5"':''}>Send for approval</button>`:`<button class="btn" data-close>Cancel</button><button class="btn go" data-approve-edit>Save and approve</button>`}
+ </div>`;
+}
+function openApprove(p){
+ edit=p;const isBrad=who==='brad';
+ $('#modalBody').innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">Approve this post</h3><button class="btn" data-close>Close</button></div>
+ <div class="who" style="margin-top:12px">From Cherry · for ${p.acc.map(k=>A[k].n).join(', ')} · ${DAYS[p.day]} Dec at ${p.time}</div>
+ ${p.past?`<div class="moved">This time (${DAYS[p.day]} Dec, ${p.time}) has passed. Approving books it for <b>${DAYS[p.day+1]} Dec at ${p.time}</b>, the same time the next day. You can change it in Edit.</div>`:''}
+ <div class="grid2"><div>${p.acc.map(k=>`<div class="prev"><div class="row"><span class="acc ${A[k].c}">${A[k].l}</span><b style="font-size:13px">${k==='br'?'Brad Clark':'InstallrHub'}</b></div><div style="margin-top:6px;font-size:13px">${esc(p.text)}</div>${p.media?`<div class="img">${p.media}</div>`:''}</div>`).join('')}</div>
+ <div><label>Send it back with a note (optional)</label><textarea id="bk" placeholder="What needs changing"></textarea>
+ <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn red" data-sendback>Send back</button><button class="btn" data-edit>Edit</button><button class="btn go" data-approve>Approve</button></div></div></div>`;
+ showM();
+}
+function renderTasks(){
+ $('#sheet').innerHTML=`<div class="ph"><div><h2>Taskboard</h2><p>Brad's board</p></div></div>
+ <div class="tb"><div class="col"><h4>To do</h4>
+  <div class="task new"><b>Approve LinkedIn post: Thu 17 Dec, 8am</b><div class="muted" style="margin:4px 0">From Cherry · Social media</div><div style="font-size:13px;color:#334155">"Why I stopped paying for shared leads, and what we do now instead."</div><div class="row" style="margin-top:8px"><button class="btn go" data-open="5">Open and approve</button></div></div>
+  <div class="task">Record the January webinar intro</div></div>
+  <div class="col"><h4>Doing</h4><div class="task">Case study call notes</div></div>
+  <div class="col"><h4>Done</h4><div class="task muted">Approve LinkedIn post: Tue 15 Dec, 8am</div></div></div>
+  <p class="muted" style="margin-top:10px">The task closes itself when Brad approves or sends it back. If Cherry takes the post back, the task goes too.</p>`;
+}
+function renderSettings(){
+ const r=(k,s,btn)=>`<div class="accrow"><span class="row"><span class="acc ${A[k].c}">${A[k].l}</span><b>${A[k].n}</b></span><span class="muted">${s}</span>${btn}</div>`;
+ $('#sheet').innerHTML=`<div class="ph"><div><h2>Social media</h2><p>Write, approve and book InstallrHub's posts.</p></div></div>
+ <div class="tabs"><button data-view="cal">Calendar</button><button data-view="list">List</button><button class="on">Settings</button></div>
+ <div class="card"><b>Connected accounts</b><p class="muted" style="margin:2px 0 6px">Only Charlotte can connect or reconnect.</p>
+ ${r('fb','Connected through our Meta system user. No sign-in to renew.','<span class="chip st-posted">Connected</span>')}
+ ${r('li','Waiting for LinkedIn to approve our request (sent 11 Dec).','<button class="btn" disabled style="opacity:.5">Connect</button>')}
+ ${r('br','Brad signs in once, after LinkedIn approves. Lasts about 60 days.','<button class="btn" disabled style="opacity:.5">Send Brad the link</button>')}
+ ${r('yt','Connected as InstallrHub (@installrhub). Videos go up private until YouTube\'s check passes.','<span class="chip st-sent">Private only</span>')}
+ </div><p class="muted" style="margin-top:10px">A week before a sign-in runs out, this page and the menu count warn, with a Reconnect button.</p>`;
+}
+function showM(){$('#modal').classList.add('show')}
+function closeM(){$('#modal').classList.remove('show')}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,input,a');if(!t)return;const d=t.dataset;
+ if(d.step!==undefined)return go(+d.step);
+ if(d.view){view=d.view;msg='';return render()}
+ if(d.new!==undefined)return openWrite(null);
+ if(d.close!==undefined)return closeM();
+ if(d.open){const p=posts.find(x=>x.id==d.open);
+   if(p.st==='sent'&&who!=='cherry'){if(who==='brad'){view='cal'}return openApprove(p)}
+   if(p.st==='sent'&&who==='cherry'){msg='';return openReadOnly(p)}
+   return openWrite(p)}
+ if(d.acc){const k=d.acc;edit.text=$('#w').value;edit.acc=t.checked?[...edit.acc,k]:edit.acc.filter(x=>x!==k);if(k==='yt'&&t.checked&&!edit.media)edit.media='';return drawWrite()}
+ if(d.save!==undefined){save('draft');msg=`<div class="ok">Saved as a draft.</div>`;closeM();return render()}
+ if(d.send!==undefined){save('sent');const b=edit.acc.includes('br'),o=edit.acc.some(k=>k!=='br');msg=`<div class="ok">Sent for approval: ${[o?'Charlotte':'',b?'Brad (on his Taskboard)':''].filter(Boolean).join(' and ')}.</div>`;closeM();return render()}
+ if(d.approve!==undefined){const p=edit;if(p.past){p.day+=1;p.past=false;p.moved=true}p.st='booked';closeM();
+   msg=`<div class="ok">Approved and booked for ${DAYS[p.day]} Dec at ${p.time}${p.moved?' (moved from the day before, its time had passed)':''}.${p.acc.includes('fb')?' Facebook will post it itself.':''}</div>`;
+   if(who==='brad'){view='tasks';render();$('#sheet').insertAdjacentHTML('afterbegin',msg);return}return render()}
+ if(d.sendback!==undefined){edit.st='back';edit.note=$('#bk').value||'Please have another look.';closeM();msg=`<div class="ok">Sent back to Cherry with your note.</div>`;if(who==='brad'){view='tasks'}return render()}
+ if(d.edit!==undefined){openWrite(edit);return}
+ if(d.approveEdit!==undefined){edit.text=$('#w').value;save('booked');msg=`<div class="ok">Your changes are saved and the post is booked.</div>`;closeM();return render()}
+ if(d.retry){posts.find(x=>x.id==d.retry).st='booked';msg=`<div class="ok">Trying again. It's booked.</div>`;return render()}
+ if(d.takeback){const p=posts.find(x=>x.id==d.takeback);p.st='draft';msg=`<div class="ok">Taken back. It's off the schedule and back in Drafts; it needs approving again.</div>`;return render()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='w'&&edit)edit.text=e.target.value;if(e.target.id==='ytt'&&edit)edit.ytTitle=e.target.value});
+function openReadOnly(p){$('#modalBody').innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">Waiting for ${approver(p)}</h3><button class="btn" data-close>Close</button></div><p class="muted">Locked while it waits. Press Take it back to change it.</p><div class="prev">${esc(p.text)}</div><div class="row" style="justify-content:flex-end"><button class="btn" data-takeback="${p.id}" data-close>Take it back</button></div>`;showM()}
+function save(st){edit.st=st;delete edit.note;const i=posts.findIndex(x=>x.id===edit.id);if(i>=0)posts[i]=edit;else posts.push(edit)}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+render();
+}
+</script>
+</body>
+</html>
