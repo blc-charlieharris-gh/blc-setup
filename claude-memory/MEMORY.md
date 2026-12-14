@@ -43,6 +43,7 @@
 - [Hub-only DB: we remove it](feedback_hub_only_db_we_remove.md): Serafim only gets items that affect the app
 
 - [Results end yesterday, orders live (10-20, 11-02)](feedback_results_end_yesterday_orders_live.md): period figures to latestCompleteDay (UK day); since-the-start totals include today (Meta hourly); survey order counts live
+- [Hub GHL removal never touches telesales (12-14)](feedback_hub_ghl_removal_never_touch_telesales_1214.md): Hub-only removal, CRM lead path unchanged, Serafim side is his
 - [GHL removal from the Hub (10-21, +10-25)](project_ghl_removal_hub.md): GHL out altogether, calendars last; 10-25 FULL GHL audit first; no duplicates; plan-ghl-removal-1024.md
 - [Hub order after 10-28](project_hub_order_after_1028.md): portal final sweep, then GHL removal, then resume the audit
 - **Video ads: use the ih-video-ads skill** (19 Nov): rules, voices, claims, cuts, music, review, paused upload (~/.claude/skills/ih-video-ads). Video notes kept below hold extra history and client facts.
@@ -153,3 +154,8 @@
 - [Paused clients, no Paul; Xmas cut (12-11)](project_pauls_clients_not_ours_1211.md): My Eco Move, My Energy Care, Renerji, Retrofit, Eco Green = PAUSED (voice), never flag; creative tests block budget cuts
 - [IH social posting off GHL (12-11)](project_ih_social_posting_off_ghl_1211.md): Hub Social media page, Cherry writes, Charlotte approves; no LinkedIn app, YouTube API off
 - [Erin hours line (12-11)](project_erin_hours_line_1211.md): super admin only, task times, change rounds 15m/10m, campaign check 5m/client
+- [Say CRM, not app (12-14)](feedback_say_crm_not_app.md): Serafim side is "the CRM" in tasks and briefs
+- [Erin project task style (12-14)](feedback_erin_project_task_style_1214.md): opportunity tone, outcomes not methods, research then discuss, no deadlines
+- [VSL = 16:9 premium (12-14)](feedback_vsl_landscape_premium_1214.md): landing VSL landscape, "£10k production" look, never shaky Brad phone clips; VO + steady Brad + testimonials + back-end + Seedance
+- [One session, one set of steps (12-14)](feedback_one_session_one_set_of_steps_1214.md): never relay another session's steps; end this session once work moves
+- [Ad checks: live clients only (12-14)](feedback_ad_checks_skip_churned_paused_clients.md): never list churned/paused accounts as findings

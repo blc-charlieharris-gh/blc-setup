@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-14 (CRM surveys in the Hub, Meta survey bookings, IH social, Christmas IH cut)
+
+### Hub
+- CRM-booked surveys count in orders, rates, funnel and Actions checks (#3958, #3960, #3961, #3962); Status shows amber "Meta behind" when leads still arrive (#3963); 8 unused Targeting functions removed (#3964).
+- Survey bookings sent to Meta hourly for 13 clients after a 48h hold, CRM bookings included (#3965 to #3967); new datasets for NIBE, SWH, Gas Worx, Madola, Everflow, Ezeco.
+- IH social: Change it on scheduled posts, tracked links per post, video playback, content calendar (#3955 to #3959). Reopened finished jobs ask "Needs their approval?" (#3947); client card campaigns newest first (#3944); IH meta-sync fixed (#3945).
+
+### Site
+- Client MOT booking off GHL, nothing on installrhub.com books through GHL (#322). Installer MOT growth pack as a deck on feat/mot-part2-1214 (not merged).
+
+### Ads
+- IH Christmas cut to £60 a day: MOF off, TOF £10 (148, 51, 52, YT-C21, YT-C04), Hydra 10 £50 (cold £35, warm £15).
+
+### Crew
+- SWH website finished again; Erin given 7 January projects and portal ownership. 23 to 27 Dec Facebook posts scheduled from the Hub.
+
 ## 2026-12-11 (Elect FCA verified, Christmas cuts, Gas Worx hours, IH social page)
 
 ### Hub
