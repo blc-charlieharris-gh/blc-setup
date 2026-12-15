@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Word-free bokeh background for the intro and outro (dark, soft warm-white circles drifting), like the payment video's. ?t=<seconds> */
+*{margin:0}html,body{width:1920px;height:1080px;overflow:hidden;background:radial-gradient(900px 600px at 50% 45%,#3a4a40,#1a211d 55%,#0c100e)}
+i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,250,235,var(--a)) 0%,rgba(255,250,235,calc(var(--a)*.75)) 55%,rgba(255,250,235,0) 72%)}
+</style></head><body><script>
+const t=+new URLSearchParams(location.search).get('t')||0;let s=7;const R=()=>(s=(s*9301+49297)%233280)/233280;
+for(let k=0;k<70;k++){const d=20+R()*90,blur=R()<.5?4:0,a=(.12+R()*.5).toFixed(2),x=R()*1920,y=R()*1080,vx=(R()-.5)*14,vy=-6-R()*12,ph=R()*6.28;
+ const X=((x+vx*t)%1980+1980)%1980-30,Y=((y+vy*t+Math.sin(t*.4+ph)*8)%1140+1140)%1140-30;
+ document.body.insertAdjacentHTML('beforeend',`<i style="--a:${a};width:${d}px;height:${d}px;left:${X}px;top:${Y}px;filter:blur(${blur+ (d>80?3:0)}px)"></i>`);}
+</script></body></html>
