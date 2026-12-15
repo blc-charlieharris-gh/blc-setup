@@ -54,7 +54,7 @@ def build():
         speed = c / d if c > d and n not in CARDS else 1.0
         z = "drawbox=color=black@0.35:t=fill," if n in CARDS else ""  # dim the bokeh so the words read
         if n == 10:
-            z = "trim=start=4," + z  # a different stretch of bokeh from the intro
+            z = "trim=start=4,setpts=PTS-STARTPTS," + z  # a different stretch of bokeh from the intro
         if zoom:  # crop around the action so the words read on a phone
             fz, cx, cy = zoom
             cx, cy = round(cx * K), round(cy * K)

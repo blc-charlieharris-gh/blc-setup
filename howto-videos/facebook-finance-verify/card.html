@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;background:transparent;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;overflow:hidden;text-align:center}
+img{height:84px}.k{font-size:30px;color:#7dd87f;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:92px;font-weight:800;letter-spacing:-.02em;line-height:1.08;text-shadow:0 4px 30px rgba(0,0,0,.4)}h1.m{font-size:68px}
+.s{font-size:34px;color:#d5dde6}.l{display:grid;gap:24px;text-align:left}
+.l div{display:flex;gap:26px;align-items:center;background:rgba(22,29,43,.88);border-radius:20px;padding:26px 40px 26px 28px;font-size:42px;font-weight:600}
+.l b{width:60px;height:60px;border-radius:50%;background:#3a9a4a;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}.g{color:#7dd87f}
+</style></head><body><script>
+const row=(a)=>`<div class="l">${a.map((t,i)=>`<div><b>${i+1}</b><span>${t}</span></div>`).join('')}</div>`, logo='<img src="logo-white.svg">';
+document.body.innerHTML={
+ intro:`${logo}<div class="k">Finance ads</div><h1>Get verified on Facebook<br>for finance ads</h1>`,
+ before:`<div class="k">Before you start</div><h1 class="m">You need to do this yourself</h1>${row(['Look your business up: <span class="g">register.fca.org.uk</span>','Check you can <span class="g">answer that phone</span> or <span class="g">open that inbox</span>'])}<div class="s">Not right? Ask your finance broker to update it.</div>`,
+ code:`<div class="k">Then Facebook sends a code</div><h1 class="m">Show it's really your business</h1>${row(['Choose <span class="g">phone</span> or <span class="g">email</span>','<span class="g">Type in the code</span> you get'])}<div class="s">It goes to the phone or email on your FCA register entry.</div>`,
+ outro:`${logo}<h1 class="m">That's it: we'll take it from here</h1><div class="s">Stuck? Message us from the Help tab in your portal</div>`,
+}[new URLSearchParams(location.search).get('s')];
+</script></body></html>
