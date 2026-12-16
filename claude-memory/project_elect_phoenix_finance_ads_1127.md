@@ -1,12 +1,14 @@
 ---
 name: project_elect_phoenix_finance_ads_1127
-description: 8 Dec REVERSED - Phoenix banner ads caused Meta rejections, HP 94-104 archived; no-banner HP 107-117 with Al; banned words still apply
+description: 15 Dec - banner ads allowed again (HP 131 not rejected after FCA verification); Phoenix banned words still apply; HP 107/108/117 reworded
 metadata:
   node_type: memory
   type: project
   originSessionId: 3bd91c20-546e-4a5b-a51b-893e09a35778
   modified: 2026-11-27T13:18:42.564Z
 ---
+
+**15 Dec 2026 (overrides the 8 Dec line below):** after Elect's FCA verification, Meta did not reject the banner ad. Heat pump 131 (generic "Finance Available" banner, ad 52583169636769) was switched on 15 Dec 11:47 (Charlie via Claude) and is running, with Elect's finance wording in the post text. Charlotte: the banner goes on all finance ads for clients who need one (only Elect now); built in the launch session, mock-up awaiting her OK. Same day, on her yes, HP 107, 108 and 117 post text changed from "check your eligibility today and see" to "get in touch today to see" (meta-access/elect_wording_1215.py, old versions in elect_wording_1215_backup_*.json). HP 117 is a live finance ad with no banner. Budget goes back up after 26 Dec.
 
 **8 Dec 2026 (overrides the banner rule below):** the Phoenix-banner ads were causing Meta rejections, so Charlotte had Heat pump 94 to 104 archived (creative_assets.status='archived', SQL she ran). They are off the Library and the portal (hub_ad_previews_public skips archived; client page shows only the latest round, 2dfaffcd = HP 107-117). Never test or relaunch banner versions. The no-banner remakes HP 107 to 117 (general designs, no Elect logo) went to Al on 7 Dec; test those once he approves. Erin's branded static ad 3 also used the banner: don't save it with one. Phoenix's banned words in copy still apply.
 

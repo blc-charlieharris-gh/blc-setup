@@ -1,15 +1,12 @@
 ---
 name: reference-update-lines-dont-take-back-review-builds
-description: "Client update Builds step sending lines to a build awaiting client review does NOT take it back; press Take it back by hand (known gap, won't be built)"
+description: "Fixed 15 Dec 2026 for every Crew build (LIVE, PR 3975, checked 15 Dec 13:08): a change on a build with the client takes it back by itself"
 metadata:
   node_type: memory
   type: reference
   originSessionId: 6b2e5da6-ec4f-4bf4-9c30-b359d2fbd957
-  modified: 2026-11-26T16:23:33.789Z
 ---
 
-Sending a client update's lines to a build that is with the client (website ready_to_preview, crew job ready_for_review) moves nothing: it keeps saying "Awaiting their review". Only Add a task on an approved/finished build, the last open question answered on the preview page, Request changes, or Take it back move it back to us. Approve stays blocked while answers are still to go in, so a stale version can't be approved.
+**Websites (Charlie 15 Dec, after Everflow):** anything to change on a website that's with the client takes it off their portal (Coming soon, Being built) until the new version is published, every round on or off: Request changes, last question answered, Add to crew builds with a website note (Hub page and the connector's sort_client_update), sent back or approved with feedback. Live 15 Dec (PR 3975, SQL and five functions checked). Detail: repo `.claude/memory/project_website_off_portal_while_changing_1215.md`. This replaces the 26 Nov "won't be built" answer ([[project-no-hub-building-1126]]).
 
-Found 26 Nov 2026 on Core Electrics. Fix was proposed and declined: no Hub building ([[project-no-hub-building-1126]]).
-
-**How to apply:** if she asks why a build still says awaiting review after an update, explain this and point her to Take it back on that job, or to publish the new version. Don't propose the code fix again.
+**Logo, Google, Facebook (Charlie 15 Dec: "fix it for the rest of the crew builds as well"):** the same routes, same PR, plus crew-files and one SQL function. Logo = Coming soon; Google and Facebook keep the old version marked "We're updating this". A live website or finished logo reopened with Add a task keeps showing the one they have.

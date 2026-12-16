@@ -9,7 +9,7 @@ metadata:
 ---
 
 - **Guarantee:** set from the budget and ad spend, "in writing". Never mention refunds. Never claim installers run ads on their own ad account.
-- **Call wording:** the CTA is "Book your strategy call". Never write "demo", "free" or "30 minutes", and never name who hosts the call (e.g. Brad).
+- **Call wording (15 Dec, replaces the 25 Nov rule):** the call can go by different names (strategy call, demo, free, 30-minute session). Charlotte tests different calls to action, so never flag the wording as a mismatch. Still never name who hosts the call (e.g. Brad).
 - **Headlines:** a small line then a large line, with no orphan words. All ad angles share the same two sizes.
 - **Before/after scores:** the Hub's checklist scores can show as rings, but headlines must sell the outcome ("A complete Facebook rebrand that builds trust"), never "scored 4, now 13". Charlotte calls the scores made up.
 - **Assets:** use only real Hub assets: real Google/Facebook builds, real post designs and the real portal look. Don't feature weak client brands (EcoHeat).

@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-15 (site audits complete, survey bookings set-up, finance banners, lost leads)
+
+### Hub
+- Site audits can be marked complete from the Hub and Claude (#3993); audits are now a slideshow on the portal, links last 30 days (#3996, #3998); a job begun early can finish before the form or call (#3997).
+- Survey bookings to Meta: a set-up step in the Hub and Claude, sent with the main Meta login, Actions card at 50 bookings (#3978, #3980, #3982).
+- Builds with changes come off the portal themselves (#3975); Claude can mark client changes as updated (#3987). Screenshots on client updates (#3970, #3973).
+- Finance: Meta FCA verification (#3974), one-ad-at-a-time launch window with the client's banner (#3984), banner on approvals and "Don't run ads with rates" (#3990, #3992), banner on the portal Finance page (#3995).
+- Lost leads from the CRM count, 28 filled in (#3971, #3979, #3981, #3991); only the CRM churns a client (#3968); 140 National Eco leads deleted (#3969). Package changes without an email (#3985, #3994). Clearer Actions cards and portal hours (#3983, #3986).
+
+### Site
+- 28 Oct blog post forwards to the 3 Nov one (#323).
+
+### Ads
+- Elect: Heat pump 131 (Phoenix banner) on, Ad3 off, banned "check your eligibility" wording changed on 107, 108 and 117. IH MOF: 24 ad sets' top age 55 to 65.
+
+### Clients
+- Heatwise and Solar Air site audits complete. Core Electrics campaign task closed (client paused).
+
 ## 2026-12-14 (CRM surveys in the Hub, Meta survey bookings, IH social, Christmas IH cut)
 
 ### Hub

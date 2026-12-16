@@ -16,3 +16,5 @@ A VSL (video sales letter for the IH landing pages) is NOT a Meta ad. Charlotte 
 
 **Why:** the landing page VSL sells a high-ticket service; ad-style captions and phone footage look cheap.
 **How to apply:** for any VSL, plan a 16:9 treatment with a premium look first and get her OK before building; the ih-video-ads rules (claims, clean cuts, music, no orphans) still apply. Related: [[project_strategy_call_landing_1202]].
+
+**15 Dec 2026:** Charlotte OKed Ryan (director, Jones & Baker, from his public YouTube interview) for the strategy-call VSL. Not added to FACTS.md; ask before using him in other ads. She also caught Brad and installer clips going quiet: level every speaker separately (about -16 LUFS each), never only the whole film.

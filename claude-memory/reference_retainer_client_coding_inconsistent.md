@@ -46,3 +46,6 @@ targeting intelligence. Separate decision about those functions.
 See [[reference_is_retainer_means_buys_calling]], [[reference_client_billing_models]].
 
 **Update 2026-09-25:** the Hub's own code reads `companies.is_marketplace` (not `is_active`) for "marketplace", and BOTH flags can disagree with what was sold: National Eco is `is_marketplace=true, is_retainer=false` but `packages.offer='retainer'`. For anything the Hub decides (e.g. `clients.tier` 'marketplace', migration 20260925140000), derive from `companies.packages` (offer / surveysIncluded / surveysCount), not the flags.
+
+**Live / Paused / Churned = the Hub's own status (Charlotte 15 Dec 2026):** read `client_onboarding.status` (Manage clients; 'active' = Live, 'paused', 'churned', 'onboarding'), never `companies.status` or `companies.is_active`. Madola read "active" in `companies` while the Hub had them Paused since 7 Dec. No onboarding record: use the rule in `_shared/crmTelesales.js` teleStatus. She can mark a client churned in the Hub herself, not only in the CRM.
+**Why:** I told her a paused client was active. **How to apply:** check this before saying anything about a client being live, paused or churned.
