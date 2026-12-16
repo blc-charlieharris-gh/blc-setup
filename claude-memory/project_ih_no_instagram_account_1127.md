@@ -12,3 +12,6 @@ Charlotte 27 Nov 2026: "We don't have an Instagram account." The IG id 178414736
 
 **Why:** I told her to create an IG audience in Ads Manager; there is nothing to create it from.
 **How to apply:** IH warm audiences = video viewers, website visitors, Facebook page engagers, lead form openers. No IG lists, no IG to-dos. Related: [[project_ih_ads_tof_mof_1109]], [[project-remind-social-organic-apis-1123]].
+
+
+**16 Dec 2026, again:** I told her a £5,000 client (Heat Wise) came from "our Instagram bio". The tags said so (utm_medium=bio, utm_content=installrhub, referrer instagram.com), but that is the link on our FACEBOOK page. With no IG page, an instagram.com visit on it almost certainly means they tapped our name on an ad. Count it as an ad, which one unknown, never organic social (Heat Wise, Virtue, MAG, Swift Renewables, J r Heating). Likely, not proven. The site and CRM still label them Organic social: fix in the reporting build.

@@ -13,3 +13,5 @@ When work moves to another session, don't repeat or relay that session's instruc
 **Why:** Charlotte (14 Dec 2026): "I get so confused at what I'm supposed to do in what session. If this session isn't needed anymore, it needs to be ended."
 
 **How to apply:** After handing work to a new session, say one line at most, then offer to archive this one. Related: [[feedback-main-session-vs-work-sessions-1130]].
+
+**16 Dec, again:** "I've asked repeatedly not to give me links from other sessions." The inbox session gave her the fixes session's merge link as its own step 1 (it had started that session and its finished report came back), then the fixes session gave the same link, and the same fix was merged twice (#3999 and #4001). So: when another session's report arrives, pass on nothing (no links, steps or summary); at most "Waiting on the <name> session. Carry on there." Put the rule in the first message of any session I start. One list of what's still hers, links once, check what's merged before listing. Now written into /session-start, /session-end and /prime-project (Crew skills 0.9.12, branch fix/sessions-own-work-only-1216).

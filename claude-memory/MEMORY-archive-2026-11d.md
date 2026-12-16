@@ -38,3 +38,10 @@ Moved from MEMORY.md on 16 Dec to keep the index small. The linked files are unc
 - [Package surveys = £200; RSS left at 8 (12-02)](project_package_surveys_valued_200_1202.md): unknown survey price counts £200 each in profit; RSS 20 bought, Brad's 8 stays
 - [Strategy-call landing page (12-02)](project_strategy_call_landing_1202.md): live; ?h= keys per ad, own form + Lead on form fill, case studies, Brad's video until a VSL
 - [Build task comes back; pause card per fill-up (12-02)](reference_hub_build_task_comes_back_1202.md): job in build + builder remakes a deleted task, move the job; pause/Live cards now carry the fill-up round (#3820)
+- [Footage clips: no end card (11-22)](feedback_footage_no_end_card.md): strip the 9.3s IH end card + outro shot from library clips; baked captions OK
+- [Verify audit findings are reachable (11-25)](feedback_verify_audit_findings_reachability.md): trace the entry point before reporting
+- [Supabase flood = realtime reload x signing (11-26)](feedback_realtime_refetch_times_signing_flood.md): 155k crew-logo signs/hr, cached links + debounce, how to find floods in logs
+- [Per-ad costs within one ad set (11-27)](feedback_per_ad_costs_within_one_adset.md): never sum an ad's spend across ad sets; 79 "£214" was really £170 in Hydra 3
+- [Media connector 11-27: save_to_library + MAGI-2](project_media_connector_library_magi_1127.md): check then save with Hub finishing steps (v15); MAGI-2 needs Higgsfield Contact Sales
+- [Site audit: With the client before the portal click works (11-27)](feedback_site_audit_with_client_before_portal_click.md): Ready to read shows but does nothing until the job is moved; ask the board column before reading code
+- [Vercel DNS: give the recommended records (12-01)](feedback_vercel_recommended_dns_records.md): add domain to project, read /v6/domains/<d>/config rank 1 (2 A + project CNAME), never generic; no client logins

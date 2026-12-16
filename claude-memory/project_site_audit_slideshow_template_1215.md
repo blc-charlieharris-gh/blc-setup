@@ -21,3 +21,5 @@ What they asked for and approved:
 **Links:** the portal link ending `#website` never expires but needs sign-in by emailed link. The slideshow's own address (`?pk=`) needs no sign-in and lasts 30 days (Charlotte's choice, 15 Dec: an hour "doesn't seem very helpful"). Taking the audit off the portal doesn't stop a copied link.
 
 **Logos:** the Hub's automatic redraw of a small logo came out with a cream box and broken strapline. Look at both versions on light AND dark before using them, show Charlotte, then `brand_files`.
+
+**Simcott (done 16 Dec):** published and task Done, score 56, new design 92. Source in BLC/site-audit-simcott-1216/hub-source (home.html is the savings-led homepage to copy from). Charlotte's corrections are now in the kit and the crew-website skill (0.9.13). To make a 30-day link: open the client's portal as staff, press Open your audit, copy the `?pk=` address. Solar Air's audit still shows the old stock 85+.

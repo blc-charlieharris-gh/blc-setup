@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-16 (CRM payments and lost leads arriving, IH reporting matches the CRM, Castle Eco live)
+
+### Hub
+- InstallrHub reporting: Marketing, Performance and Dashboard count the same way and match the CRM; money in beside ROAS, cost per demo booked, shown and client (#4022, #4029 to #4031, #4033, #4034, #4039, #4040). CRM payments feed money in and client cards (#4036, #4037).
+- CRM: cancellations count (#4004), double-booked customers and old cancels fixed, 17 more lost leads filled in (#4010, #4012, #4016, #4018). The CRM now sends lost leads itself (from 14:59).
+- Onboarding form's Finish setup and Need help? fixed (#3999, #4001); refused launches can be cleared (#4000); no "back on the Taskboard" card while with the approver (#4002).
+- Hub no longer freezes on Loading (#4006).
+- Social media and blog in one place, tracked links on posts and articles (#4007 to #4009).
+- Sales kit: testimonial store, website pages, Live client results as a trust link (#4011, #4013 to #4015, #4017, #4019).
+- Nurture: landing page leads join, first email waits 10 minutes (#4020, #4021). Ad answers always make a task (#4024, #4026); finished and reopened job steps (#4023, #4025).
+- Erin's hours against 35, times can be typed over (#4032, #4038). Site audit clients called that (#4035). Portal survey answers no longer squashed (#4041).
+- Crew skills: each session gives only its own links and steps (#4003), better site audits (#4005), monthly website care (#4027), /prime-project updates the skills (#4028).
+
+### Site
+- installrhub.com: article opens counted, two sets of testimonials, strategy call page starts with day and time, installer's email screenshot removed (#324 to #329). Installer MOT mock-up on feat/mot-part2-1214 (not merged, waiting on team sign-off).
+
+### Ads
+- Off: LMG Solar 175, Ezeco Solar 31 and Solar 143, IH MOF-YT-BRAD2 (MOF is paused anyway). IH January landing page campaign built, switched off. All 24 MOF ad sets only show to form fillers (meta-access #57, #58).
+- Gas Worx: old test ended, new test Heat pump 43 v 77 with Meta for approval. Elect: 4 ads resent with the plain banner, approved.
+
+### Clients
+- Castle Eco live on castleecosolutions.co.uk. Castle Eco, SWH, and Jones and Baker set to "We host it". Simcott site audit published. Cotswold's onboarding form in. Solar Air guarantee set to £120 (heat pump).
+
 ## 2026-12-15 (site audits complete, survey bookings set-up, finance banners, lost leads)
 
 ### Hub

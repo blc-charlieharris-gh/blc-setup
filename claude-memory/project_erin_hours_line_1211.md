@@ -19,3 +19,7 @@ design pick makes it a full build again. Work dated by her uploads / board moves
 
 **Why:** "done this week" by completed_at gave 41h (approval dates, every website round as a build); right answer ~29.5h.
 **How to apply:** when asked how much Erin did or has lined up, use these rules; never mention the tracking to Erin.
+
+**16 Dec (LIVE, PR 4032):** Charlotte's question is "how many hours do I need to FIND for Erin": 35 - done - still lined up this week. Exact times, never rounded (she couldn't see under 0.5h). One image on its own card 15m, same video for another client 30m, filing an approved design 0m, repeating jobs only the runs left, due after Sunday = later. Still guesses until she gives a time: WhatsApp check 30m, strategy projects 1h, Facebook comments, Instagram check, accuracy check.
+
+**16 Dec (later, PR 4038, live):** Charlotte changes any standard time herself on the board: Erin's board > How each is timed (table hub_task_times; built-in times in src/lib/taskHours.js are only the starting values). Don't offer to change times in code, point her there.
