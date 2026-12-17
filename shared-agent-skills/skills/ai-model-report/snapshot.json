@@ -1,0 +1,1802 @@
+{
+ "date": "2026-12-17",
+ "higgsfield": {
+  "alibaba/happy-horse/v1.1/reference-to-video": {
+   "price": null
+  },
+  "alibaba/happy-wan-prime/text-to-video": {
+   "price": null
+  },
+  "alibaba/happy-wan/text-to-video": {
+   "price": null
+  },
+  "alibaba/qwen-image-3/text-to-image": {
+   "price": null
+  },
+  "alibaba/wan-3.0-prime/image-to-video": {
+   "price": [
+    "1080p $0.21",
+    "480p $0.051",
+    "720p $0.105"
+   ]
+  },
+  "alibaba/wan-3.0-prime/reference-to-video": {
+   "price": [
+    "1080p $0.21",
+    "1080p $0.4341",
+    "480p $0.051",
+    "480p $0.1013",
+    "720p $0.105",
+    "720p $0.2084"
+   ]
+  },
+  "alibaba/wan-3.0-prime/text-to-video": {
+   "price": [
+    "1080p $0.21",
+    "480p $0.051",
+    "720p $0.105"
+   ]
+  },
+  "alibaba/wan-3.0/image-to-video": {
+   "price": [
+    "1080p $0.15",
+    "480p $0.0375",
+    "720p $0.075"
+   ]
+  },
+  "alibaba/wan-3.0/reference-to-video": {
+   "price": [
+    "1080p $0.15",
+    "1080p $0.3011",
+    "480p $0.0375",
+    "480p $0.0747",
+    "720p $0.075",
+    "720p $0.1493"
+   ]
+  },
+  "alibaba/wan-3.0/text-to-video": {
+   "price": [
+    "1080p $0.15",
+    "480p $0.0375",
+    "720p $0.075"
+   ]
+  },
+  "bytedance/seedance-2.0/image-to-video": {
+   "price": [
+    "1080p $0.4293",
+    "480p $0.0804",
+    "4k $0.8907",
+    "720p $0.1735"
+   ]
+  },
+  "bytedance/seedance-2.0/reference-to-video": {
+   "price": [
+    "1080p $0.4293",
+    "1080p $0.5183",
+    "480p $0.0804",
+    "480p $0.0991",
+    "4k $0.8907",
+    "4k $1.0669",
+    "720p $0.1735",
+    "720p $0.2128"
+   ]
+  },
+  "bytedance/seedance-2.0/text-to-video": {
+   "price": [
+    "1080p $0.4293",
+    "480p $0.0804",
+    "4k $0.8907",
+    "720p $0.1735"
+   ]
+  },
+  "bytedance/seedance-2.5/finalize-draft": {
+   "price": [
+    "1080p $0.6518",
+    "1080p $0.7858",
+    "4k $1.1052",
+    "4k $1.2309"
+   ]
+  },
+  "bytedance/seedance-2.5/image-to-video": {
+   "price": [
+    "1080p $0.6518",
+    "480p $0.1177",
+    "4k $1.1052",
+    "720p $0.2647"
+   ]
+  },
+  "bytedance/seedance-2.5/reference-to-video": {
+   "price": [
+    "1080p $0.6518",
+    "1080p $0.7858",
+    "480p $0.1177",
+    "480p $0.1387",
+    "4k $1.1052",
+    "4k $1.2309",
+    "720p $0.2647",
+    "720p $0.3264"
+   ]
+  },
+  "bytedance/seedance-2.5/text-to-video": {
+   "price": [
+    "1080p $0.6518",
+    "480p $0.1177",
+    "4k $1.1052",
+    "720p $0.2647"
+   ]
+  },
+  "bytedance/seedance-2.5/video-edit": {
+   "price": [
+    "1080p $0.7858",
+    "480p $0.1387",
+    "4k $1.2309",
+    "720p $0.3264"
+   ]
+  },
+  "bytedance/seedance-2.5/video-extend": {
+   "price": [
+    "1080p $0.7858",
+    "480p $0.1387",
+    "4k $1.2309",
+    "720p $0.3264"
+   ]
+  },
+  "bytedance/seedream/v5.0/pro/text-to-image": {
+   "price": null
+  },
+  "higgsfield-ai/soul/standard": {
+   "price": null
+  },
+  "higgsfield-ai/soul/v2/standard": {
+   "price": null
+  },
+  "higgsfield/ai-influencer": {
+   "price": null
+  },
+  "higgsfield/cinema-studio/4.0": {
+   "price": null
+  },
+  "higgsfield/genjutsu-light/motion-transfer/v1.0": {
+   "price": [
+    "1080p $0.2936",
+    "480p $0.0739",
+    "720p $0.1471"
+   ]
+  },
+  "higgsfield/genjutsu-light/object-swap/v1.0": {
+   "price": [
+    "1080p $0.2936",
+    "480p $0.0739",
+    "720p $0.1471"
+   ]
+  },
+  "higgsfield/genjutsu/motion-transfer/v1.0": {
+   "price": [
+    "1080p $0.8346",
+    "480p $0.154",
+    "720p $0.3446"
+   ]
+  },
+  "higgsfield/genjutsu/object-swap/v1.0": {
+   "price": [
+    "1080p $0.8346",
+    "480p $0.154",
+    "720p $0.3446"
+   ]
+  },
+  "ideogram/v4.0": {
+   "price": null
+  },
+  "kling-image/v4.0/edit": {
+   "price": [
+    "2k $0.063",
+    "4k $0.094",
+    "8k $0.157"
+   ]
+  },
+  "kling-image/v4.0/edit/series": {
+   "price": [
+    "2k $0.063",
+    "4k $0.094",
+    "8k $0.157"
+   ]
+  },
+  "kling-image/v4.0/text-to-image": {
+   "price": [
+    "2k $0.063",
+    "4k $0.094",
+    "8k $0.157"
+   ]
+  },
+  "kling-image/v4.0/text-to-image/series": {
+   "price": [
+    "2k $0.063",
+    "4k $0.094",
+    "8k $0.157"
+   ]
+  },
+  "kling-video/motion-control/pro": {
+   "price": null
+  },
+  "kling-video/v3.0-turbo/text-to-video": {
+   "price": null
+  },
+  "kling-video/v3.0/4k/text-to-video": {
+   "price": null
+  },
+  "kling-video/v3.0/pro/image-to-video": {
+   "price": null
+  },
+  "kling-video/v3.0/std/image-to-video": {
+   "price": null
+  },
+  "kling-video/v3/motion-control/pro": {
+   "price": null
+  },
+  "kling-video/v4.0-flash/image-to-video": {
+   "price": [
+    "720p $0.094"
+   ]
+  },
+  "kling-video/v4.0-flash/reference-to-video": {
+   "price": [
+    "720p $0.063",
+    "720p $0.094"
+   ]
+  },
+  "kling-video/v4.0-flash/text-to-video": {
+   "price": [
+    "720p $0.094"
+   ]
+  },
+  "kling-video/v4.0-flash/video-edit": {
+   "price": [
+    "720p $0.063"
+   ]
+  },
+  "kling-video/v4.0/image-to-video": {
+   "price": [
+    "1080p $0.1879",
+    "1080p $0.2349",
+    "4k $0.549",
+    "4k $0.627",
+    "720p $0.1257"
+   ]
+  },
+  "kling-video/v4.0/reference-to-video": {
+   "price": [
+    "1080p $0.1879",
+    "1080p $0.2336",
+    "1080p $0.2349",
+    "1080p $0.2806",
+    "4k $0.329",
+    "4k $0.368",
+    "4k $0.549",
+    "4k $0.627",
+    "720p $0.1257",
+    "720p $0.1544"
+   ]
+  },
+  "kling-video/v4.0/text-to-video": {
+   "price": [
+    "1080p $0.1879",
+    "1080p $0.2349",
+    "4k $0.549",
+    "4k $0.627",
+    "720p $0.1257"
+   ]
+  },
+  "kling-video/v4.0/video-edit": {
+   "price": [
+    "1080p $0.2336",
+    "1080p $0.2806",
+    "4k $0.329",
+    "4k $0.368",
+    "720p $0.1544"
+   ]
+  },
+  "kling-video/v4.5-preview/finalize-draft": {
+   "price": [
+    "1080p $0.197"
+   ]
+  },
+  "kling-video/v4.5-preview/image-to-video": {
+   "price": [
+    "1080p $0.197",
+    "480p $0.049"
+   ]
+  },
+  "kling-video/v4.5-preview/text-to-video": {
+   "price": [
+    "1080p $0.197",
+    "480p $0.049"
+   ]
+  },
+  "marketing-studio/image": {
+   "price": null
+  },
+  "minimax/h3-highspeed/text-to-video": {
+   "price": null
+  },
+  "minimax/h3-lite/text-to-video": {
+   "price": null
+  },
+  "recraft/v4.1/text-to-image": {
+   "price": null
+  },
+  "sand/magi-2/text-to-video": {
+   "price": null
+  },
+  "workflows/ads-studio": {
+   "price": null
+  },
+  "workflows/genjutsu": {
+   "price": null
+  },
+  "workflows/graphic-ads": {
+   "price": null
+  },
+  "workflows/product-shots": {
+   "price": null
+  },
+  "xai/grok-imagine-image-2.0": {
+   "price": null
+  },
+  "z-image/turbo": {
+   "price": null
+  }
+ },
+ "openrouter": {
+  "alibaba/happyhorse-1.0": {
+   "added": "2026-06-24",
+   "kind": "video",
+   "price": {
+    "duration_seconds_1080p": "0.1694",
+    "duration_seconds_720p": "0.0988"
+   },
+   "sizes": [
+    "720p",
+    "1080p"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "alibaba/happyhorse-1.1": {
+   "added": "2026-06-24",
+   "kind": "video",
+   "price": {
+    "duration_seconds_1080p": "0.1278",
+    "duration_seconds_720p": "0.0988"
+   },
+   "sizes": [
+    "720p",
+    "1080p"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "alibaba/happywan": {
+   "added": "2026-12-07",
+   "kind": "video",
+   "price": {
+    "duration_seconds_1080p": "0.2",
+    "duration_seconds_480p": "0.05",
+    "duration_seconds_720p": "0.1",
+    "input_video_seconds_1080p": "0.2",
+    "input_video_seconds_480p": "0.05",
+    "input_video_seconds_720p": "0.1"
+   },
+   "sizes": [
+    "480p",
+    "720p",
+    "1080p"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "alibaba/happywan-prime": {
+   "added": "2026-12-07",
+   "kind": "video",
+   "price": {
+    "duration_seconds_1080p": "0.28",
+    "duration_seconds_480p": "0.068",
+    "duration_seconds_4k": "0.51",
+    "duration_seconds_4k_hdr": "0.59",
+    "duration_seconds_720p": "0.14",
+    "input_video_seconds_1080p": "0.168",
+    "input_video_seconds_480p": "0.0408",
+    "input_video_seconds_4k": "0.31",
+    "input_video_seconds_720p": "0.084"
+   },
+   "sizes": [
+    "480p",
+    "720p",
+    "1080p",
+    "4K"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "alibaba/wan-3.0": {
+   "added": "2026-08-24",
+   "kind": "video",
+   "price": {
+    "duration_seconds_1080p": "0.2",
+    "duration_seconds_480p": "0.05",
+    "duration_seconds_720p": "0.1",
+    "input_video_seconds_1080p": "0.2",
+    "input_video_seconds_480p": "0.05",
+    "input_video_seconds_720p": "0.1"
+   },
+   "sizes": [
+    "480p",
+    "720p",
+    "1080p"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "alibaba/wan-3.0-prime": {
+   "added": "2026-08-27",
+   "kind": "video",
+   "price": {
+    "duration_seconds_1080p": "0.28",
+    "duration_seconds_480p": "0.068",
+    "duration_seconds_720p": "0.14",
+    "input_video_seconds_1080p": "0.28",
+    "input_video_seconds_480p": "0.068",
+    "input_video_seconds_720p": "0.14"
+   },
+   "sizes": [
+    "480p",
+    "720p",
+    "1080p"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "black-forest-labs/flux-3-1-image": {
+   "added": "2026-12-03",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000269461077844311",
+    "image_token": "0.00000269461077844311",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "black-forest-labs/flux-3-1-video": {
+   "added": "2026-12-09",
+   "kind": "video",
+   "price": {
+    "cents_per_second_output_high_1080p": "22",
+    "cents_per_second_output_high_2k": "28",
+    "cents_per_second_output_high_4k": "41",
+    "cents_per_second_output_high_720p": "12",
+    "cents_per_second_output_low_1080p": "20",
+    "cents_per_second_output_low_2k": "26",
+    "cents_per_second_output_low_4k": "39",
+    "cents_per_second_output_low_720p": "10",
+    "cents_per_second_reference_high_1080p": "23",
+    "cents_per_second_reference_high_2k": "30",
+    "cents_per_second_reference_high_4k": "44",
+    "cents_per_second_reference_high_720p": "13",
+    "cents_per_second_reference_low_1080p": "21",
+    "cents_per_second_reference_low_2k": "28",
+    "cents_per_second_reference_low_4k": "42",
+    "cents_per_second_reference_low_720p": "11"
+   },
+   "sizes": [
+    "720p",
+    "1080p",
+    "2K",
+    "4K"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "black-forest-labs/flux-3-image": {
+   "added": "2026-10-01",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000982035928143713",
+    "image_token": "0.00000982035928143713",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "black-forest-labs/flux-3-image-klein": {
+   "added": "2026-10-15",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000191616766467066",
+    "image_token": "0.00000191616766467066",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "black-forest-labs/flux-3-video": {
+   "added": "2026-08-04",
+   "kind": "video",
+   "price": {
+    "cents_per_second_output": "15",
+    "cents_per_second_output_1080p": "24",
+    "cents_per_second_output_2k": "28",
+    "cents_per_second_output_4k": "41",
+    "cents_per_second_output_720p": "15",
+    "cents_per_second_video_continuation_1080p": "27",
+    "cents_per_second_video_continuation_2k": "31",
+    "cents_per_second_video_continuation_4k": "45",
+    "cents_per_second_video_continuation_720p": "21"
+   },
+   "sizes": [
+    "720p",
+    "1080p",
+    "2K",
+    "4K"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "black-forest-labs/flux-video-edit": {
+   "added": "2026-09-10",
+   "kind": "video",
+   "price": {
+    "cents_per_second_output": "3"
+   },
+   "sizes": null,
+   "takes": [
+    "text",
+    "video"
+   ]
+  },
+  "black-forest-labs/flux-video-upscale": {
+   "added": "2026-08-19",
+   "kind": "video",
+   "price": {
+    "cents_per_megapixel_second_creative": "5",
+    "cents_per_megapixel_second_precise": "3.5"
+   },
+   "sizes": null,
+   "takes": [
+    "video"
+   ]
+  },
+  "black-forest-labs/flux.2-flex": {
+   "added": "2025-11-25",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.0000146484375",
+    "image_token": "0.0000146484375",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "black-forest-labs/flux.2-klein-4b": {
+   "added": "2026-01-14",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000341796875",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "black-forest-labs/flux.2-max": {
+   "added": "2025-12-16",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00001708984375",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "black-forest-labs/flux.2-pro": {
+   "added": "2025-11-25",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000732421875",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "bytedance-seed/seedream-4.5": {
+   "added": "2025-12-23",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image": "0",
+    "image_output": "0.00000958083832335329",
+    "image_token": "0.00000958083832335329",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "bytedance-seed/seedream-5-0-flash": {
+   "added": "2026-10-01",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image": "0",
+    "image_output": "0.00000431137724550898",
+    "image_token": "0.00000431137724550898",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "bytedance-seed/seedream-5-0-lite": {
+   "added": "2026-08-13",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image": "0",
+    "image_output": "0.00000838323353293413",
+    "image_token": "0.00000838323353293413",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "bytedance-seed/seedream-5-0-pro": {
+   "added": "2026-08-13",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image": "0.003",
+    "image_output": "0.0000107784431137725",
+    "image_token": "0.0000107784431137725",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "bytedance-seed/seedream-5-5": {
+   "added": "2026-11-12",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image": "0.008",
+    "image_output": "0.00000479041916167665",
+    "image_token": "0.00000479041916167665",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "bytedance/seedance-2.0": {
+   "added": "2026-04-15",
+   "kind": "video",
+   "price": {
+    "video_tokens": "0.000007",
+    "video_tokens_1080p": "0.0000077",
+    "video_tokens_1080p_with_video_input": "0.0000047",
+    "video_tokens_4k": "0.000004",
+    "video_tokens_4k_with_video_input": "0.0000024",
+    "video_tokens_with_video_input": "0.0000043",
+    "video_tokens_without_audio": "0.000007"
+   },
+   "sizes": [
+    "480p",
+    "720p",
+    "1080p",
+    "4K"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "bytedance/seedance-2.0-fast": {
+   "added": "2026-04-15",
+   "kind": "video",
+   "price": {
+    "video_tokens": "0.0000056",
+    "video_tokens_with_video_input": "0.0000033",
+    "video_tokens_without_audio": "0.0000056"
+   },
+   "sizes": [
+    "480p",
+    "720p"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "bytedance/seedance-2.0-mini": {
+   "added": "2026-08-12",
+   "kind": "video",
+   "price": {
+    "video_tokens": "0.0000035",
+    "video_tokens_with_video_input": "0.0000021",
+    "video_tokens_without_audio": "0.0000035"
+   },
+   "sizes": [
+    "480p",
+    "720p"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "bytedance/seedance-2.5": {
+   "added": "2026-08-07",
+   "kind": "video",
+   "price": {
+    "video_tokens": "0.0000107",
+    "video_tokens_1080p": "0.0000117",
+    "video_tokens_1080p_with_video_input": "0.000007",
+    "video_tokens_with_video_input": "0.0000064",
+    "video_tokens_without_audio": "0.0000107"
+   },
+   "sizes": [
+    "480p",
+    "720p",
+    "1080p"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "bytedance/seedance-2.5-flash": {
+   "added": "2026-11-17",
+   "kind": "video",
+   "price": {
+    "video_tokens": "0.000007",
+    "video_tokens_with_video_input": "0.0000043",
+    "video_tokens_without_audio": "0.000007"
+   },
+   "sizes": [
+    "480p",
+    "720p"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "google/gemini-2.5-flash-image": {
+   "added": "2025-10-07",
+   "kind": "image",
+   "price": {
+    "audio": "0.000001",
+    "completion": "0.0000025",
+    "image": "0.0000003",
+    "image_output": "0.00003",
+    "input_audio_cache": "0.0000001",
+    "input_cache_read": "0.00000003",
+    "input_cache_write": "0.0000000833333333333333",
+    "internal_reasoning": "0.0000025",
+    "prompt": "0.0000003",
+    "web_search": "0.014"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "google/gemini-3-pro-image": {
+   "added": "2026-06-18",
+   "kind": "image",
+   "price": {
+    "audio": "0.000002",
+    "completion": "0.000012",
+    "image": "0.000002",
+    "image_output": "0.00012",
+    "input_audio_cache": "0.0000002",
+    "input_cache_read": "0.0000002",
+    "input_cache_write": "0.000000375",
+    "internal_reasoning": "0.000012",
+    "prompt": "0.000002",
+    "web_search": "0.014"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "google/gemini-3-pro-image-preview": {
+   "added": "2025-11-20",
+   "kind": "image",
+   "price": {
+    "audio": "0.000002",
+    "completion": "0.000012",
+    "image": "0.000002",
+    "image_output": "0.00012",
+    "input_audio_cache": "0.0000002",
+    "input_cache_read": "0.0000002",
+    "input_cache_write": "0.000000375",
+    "internal_reasoning": "0.000012",
+    "prompt": "0.000002",
+    "web_search": "0.014"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "google/gemini-3.1-flash-image": {
+   "added": "2026-06-18",
+   "kind": "image",
+   "price": {
+    "completion": "0.000003",
+    "image_output": "0.00006",
+    "prompt": "0.0000005",
+    "web_search": "0.014"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "google/gemini-3.1-flash-image-preview": {
+   "added": "2026-02-26",
+   "kind": "image",
+   "price": {
+    "completion": "0.000003",
+    "image_output": "0.00006",
+    "prompt": "0.0000005",
+    "web_search": "0.014"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "google/gemini-3.1-flash-lite-image": {
+   "added": "2026-06-30",
+   "kind": "image",
+   "price": {
+    "completion": "0.0000015",
+    "image_output": "0.00003",
+    "prompt": "0.00000025",
+    "web_search": "0.014"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "google/gemini-nano-banana-2.1": {
+   "added": "2026-10-06",
+   "kind": "image",
+   "price": {
+    "completion": "0.0000075",
+    "image_output": "0.00003",
+    "prompt": "0.0000015",
+    "web_search": "0.014"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "google/gemini-nano-banana-3": {
+   "added": "2026-12-08",
+   "kind": "image",
+   "price": {
+    "completion": "0.0000075",
+    "image_output": "0.00003",
+    "prompt": "0.0000015",
+    "web_search": "0.014"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "google/gemini-omni-1.1-flash": {
+   "added": "2026-11-04",
+   "kind": "video",
+   "price": {
+    "duration_seconds_with_audio": "0.104256",
+    "duration_seconds_with_audio_360p": "0.023172",
+    "duration_seconds_with_audio_4k": "0.208512",
+    "duration_seconds_with_audio_720p": "0.069504"
+   },
+   "sizes": [
+    "720p",
+    "1080p",
+    "4K",
+    "360p"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "google/gemini-omni-1.2-flash": {
+   "added": "2026-11-05",
+   "kind": "video",
+   "price": {
+    "duration_seconds_with_audio": "0.104256",
+    "duration_seconds_with_audio_360p": "0.023172",
+    "duration_seconds_with_audio_4k": "0.208512",
+    "duration_seconds_with_audio_720p": "0.069504"
+   },
+   "sizes": [
+    "720p",
+    "1080p",
+    "4K",
+    "360p"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "google/veo-3.1": {
+   "added": "2026-03-23",
+   "kind": "video",
+   "price": {
+    "duration_seconds_with_audio": "0.40",
+    "duration_seconds_with_audio_4k": "0.60",
+    "duration_seconds_without_audio": "0.20",
+    "duration_seconds_without_audio_4k": "0.40"
+   },
+   "sizes": [
+    "720p",
+    "1080p",
+    "4K"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "google/veo-3.1-fast": {
+   "added": "2026-04-24",
+   "kind": "video",
+   "price": {
+    "duration_seconds_with_audio": "0.12",
+    "duration_seconds_with_audio_4k": "0.30",
+    "duration_seconds_with_audio_720p": "0.10",
+    "duration_seconds_without_audio": "0.10",
+    "duration_seconds_without_audio_4k": "0.25",
+    "duration_seconds_without_audio_720p": "0.08"
+   },
+   "sizes": [
+    "720p",
+    "1080p",
+    "4K"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "google/veo-3.1-lite": {
+   "added": "2026-04-23",
+   "kind": "video",
+   "price": {
+    "duration_seconds_with_audio": "0.08",
+    "duration_seconds_with_audio_720p": "0.05",
+    "duration_seconds_without_audio": "0.05",
+    "duration_seconds_without_audio_720p": "0.03"
+   },
+   "sizes": [
+    "720p",
+    "1080p"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "heygen/avatar-iv": {
+   "added": "2026-08-24",
+   "kind": "video",
+   "price": {
+    "duration_seconds": "0.05"
+   },
+   "sizes": [
+    "720p",
+    "1080p"
+   ],
+   "takes": [
+    "image",
+    "audio"
+   ]
+  },
+  "heygen/heygen-avatar-6": {
+   "added": "2026-11-17",
+   "kind": "video",
+   "price": {
+    "duration_seconds_1080p": "0.1",
+    "duration_seconds_2k": "0.145"
+   },
+   "sizes": [
+    "1080p",
+    "2K"
+   ],
+   "takes": [
+    "audio"
+   ]
+  },
+  "heygen/heygen-avatar-6-turbo": {
+   "added": "2026-11-17",
+   "kind": "video",
+   "price": {
+    "duration_seconds_1080p": "0.05",
+    "duration_seconds_2k": "0.0875"
+   },
+   "sizes": [
+    "1080p",
+    "2K"
+   ],
+   "takes": [
+    "audio"
+   ]
+  },
+  "heygen/heygen-video-1": {
+   "added": "2026-09-30",
+   "kind": "video",
+   "price": {
+    "duration_seconds_1080p": "0.075",
+    "duration_seconds_2k": "0.075",
+    "duration_seconds_480p": "0.02",
+    "duration_seconds_768p": "0.035",
+    "long_duration_seconds_1080p": "0.075",
+    "long_duration_seconds_2k": "0.075",
+    "long_duration_seconds_480p": "0.02",
+    "long_duration_seconds_768p": "0.035",
+    "long_reference_duration_seconds_1080p": "0.08",
+    "long_reference_duration_seconds_2k": "0.095",
+    "long_reference_duration_seconds_480p": "0.025",
+    "long_reference_duration_seconds_768p": "0.05",
+    "reference_duration_seconds_1080p": "0.08",
+    "reference_duration_seconds_2k": "0.095",
+    "reference_duration_seconds_480p": "0.025",
+    "reference_duration_seconds_768p": "0.05",
+    "reference_input_images": "0.04"
+   },
+   "sizes": [
+    "480p",
+    "768p",
+    "1080p",
+    "2K"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "krea/k3-edit": {
+   "added": "2026-10-15",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image": "0.02",
+    "image_output": "0.0000143712574850299",
+    "image_token": "0.0000143712574850299",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "krea/krea-2-large": {
+   "added": "2026-07-20",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.0000143712574850299",
+    "image_token": "0.0000143712574850299",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "krea/krea-2-medium": {
+   "added": "2026-07-20",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000718562874251497",
+    "image_token": "0.00000718562874251497",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "krea/krea-2-medium-turbo": {
+   "added": "2026-07-20",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000359281437125749",
+    "image_token": "0.00000359281437125749",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "meta/muse-image": {
+   "added": "2026-08-26",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000239520958083832",
+    "image_token": "0.00000239520958083832",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "meta/muse-image-2": {
+   "added": "2026-12-16",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000239520958083832",
+    "image_token": "0.00000239520958083832",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "meta/muse-video-2": {
+   "added": "2026-12-16",
+   "kind": "video",
+   "price": {
+    "video_input_seconds": "0.08",
+    "video_output_seconds_720p": "0.08"
+   },
+   "sizes": [
+    "720p"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "microsoft/mai-image-2.6": {
+   "added": "2026-09-04",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.000038",
+    "image_token": "0.000038",
+    "prompt": "0.000005"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "microsoft/mai-image-2.6-flash": {
+   "added": "2026-09-04",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.000019",
+    "image_token": "0.000019",
+    "prompt": "0.00000175"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "microsoft/mai-image-2.7": {
+   "added": "2026-11-17",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.000034",
+    "image_token": "0.000034",
+    "prompt": "0.000005"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "microsoft/mai-image-2.7-flash": {
+   "added": "2026-11-17",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00001",
+    "image_token": "0.00001",
+    "prompt": "0.00000175"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "minimax/hailuo-2.3": {
+   "added": "2026-04-20",
+   "kind": "video",
+   "price": {
+    "duration_seconds": "0.0817"
+   },
+   "sizes": [
+    "1080p"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "minimax/hailuo-3": {
+   "added": "2026-07-30",
+   "kind": "video",
+   "price": {
+    "duration_seconds": "0.13",
+    "reference_images": "0.04"
+   },
+   "sizes": [
+    "2K"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "minimax/hailuo-3-max": {
+   "added": "2026-09-02",
+   "kind": "video",
+   "price": {
+    "duration_seconds": "0.08",
+    "duration_seconds_480p": "0.05",
+    "duration_seconds_768p": "0.08"
+   },
+   "sizes": [
+    "768p",
+    "480p"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "minimax/minimax-h3-image": {
+   "added": "2026-11-10",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.0000038",
+    "image_token": "0.0000038",
+    "prompt": "0.0000023"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "minimax/minimax-h3-image-highspeed": {
+   "added": "2026-11-11",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.0000076",
+    "image_token": "0.0000076",
+    "prompt": "0.0000023"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "openai/gpt-5.4-image-2": {
+   "added": "2026-04-21",
+   "kind": "image",
+   "price": {
+    "completion": "0.000015",
+    "image_output": "0.00003",
+    "input_cache_read": "0.000002",
+    "prompt": "0.000008",
+    "web_search": "0.01"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "openai/gpt-image-2": {
+   "added": "2026-06-24",
+   "kind": "image",
+   "price": {
+    "completion": "0.000008",
+    "image_output": "0.00003",
+    "input_cache_read": "0.000002",
+    "prompt": "0.000008"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "openai/gpt-image-2.5-flare": {
+   "added": "2026-09-09",
+   "kind": "image",
+   "price": {
+    "completion": "0.000008",
+    "image_output": "0.00003",
+    "input_cache_read": "0.000002",
+    "prompt": "0.000008"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "openai/gpt-image-2.5-sunburst": {
+   "added": "2026-09-09",
+   "kind": "image",
+   "price": {
+    "completion": "0.000008",
+    "image_output": "0.00003",
+    "input_cache_read": "0.000002",
+    "prompt": "0.000008"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "openai/gpt-image-2.6-flare": {
+   "added": "2026-11-04",
+   "kind": "image",
+   "price": {
+    "completion": "0.000008",
+    "image_output": "0.00003",
+    "input_cache_read": "0.000002",
+    "input_cache_write": "0.00001",
+    "prompt": "0.000008"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "openai/gpt-image-2.6-sunburst": {
+   "added": "2026-11-04",
+   "kind": "image",
+   "price": {
+    "completion": "0.000008",
+    "image_output": "0.00003",
+    "input_cache_read": "0.000002",
+    "input_cache_write": "0.00001",
+    "prompt": "0.000008"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "qwen/qwen-image-2.1-pro": {
+   "added": "2026-10-17",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image": "0",
+    "image_output": "0.0000110179640718563",
+    "image_token": "0.0000110179640718563",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "qwen/qwen-image-2.1-turbo": {
+   "added": "2026-10-17",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image": "0",
+    "image_output": "0.00000440718562874251",
+    "image_token": "0.00000440718562874251",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "qwen/qwen-image-3": {
+   "added": "2026-08-05",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image": "0.003",
+    "image_output": "0.00000718562874251497",
+    "image_token": "0.00000718562874251497",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "qwen/qwen-image-3-pro": {
+   "added": "2026-08-05",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image": "0.003",
+    "image_output": "0.00000958083832335329",
+    "image_token": "0.00000958083832335329",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "recraft/recraft-v2": {
+   "added": "2026-12-03",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000526946107784431",
+    "image_token": "0.00000526946107784431",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "recraft/recraft-v3": {
+   "added": "2026-05-07",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000958083832335329",
+    "image_token": "0.00000958083832335329",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "recraft/recraft-v4": {
+   "added": "2026-05-07",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000958083832335329",
+    "image_token": "0.00000958083832335329",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "recraft/recraft-v4-pro": {
+   "added": "2026-05-07",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.0000598802395209581",
+    "image_token": "0.0000598802395209581",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "recraft/recraft-v4-pro-vector": {
+   "added": "2026-05-13",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.0000718562874251497",
+    "image_token": "0.0000718562874251497",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "recraft/recraft-v4-styles": {
+   "added": "2026-08-26",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000838323353293413",
+    "image_token": "0.00000838323353293413",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "recraft/recraft-v4-styles-pro": {
+   "added": "2026-08-26",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.0000239520958083832",
+    "image_token": "0.0000239520958083832",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "recraft/recraft-v4-styles-pro-vector": {
+   "added": "2026-08-26",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.0000287425149700599",
+    "image_token": "0.0000287425149700599",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "recraft/recraft-v4-styles-vector": {
+   "added": "2026-08-26",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.0000119760479041916",
+    "image_token": "0.0000119760479041916",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "recraft/recraft-v4-vector": {
+   "added": "2026-05-13",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.0000191616766467066",
+    "image_token": "0.0000191616766467066",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "recraft/recraft-v4.1": {
+   "added": "2026-05-13",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000838323353293413",
+    "image_token": "0.00000838323353293413",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "recraft/recraft-v4.1-flash": {
+   "added": "2026-09-23",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000167664670658683",
+    "image_token": "0.00000167664670658683",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "recraft/recraft-v4.1-flash-v2": {
+   "added": "2026-11-13",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000167664670658683",
+    "image_token": "0.00000167664670658683",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "recraft/recraft-v4.1-pro": {
+   "added": "2026-05-13",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.0000502994011976048",
+    "image_token": "0.0000502994011976048",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "recraft/recraft-v4.1-pro-vector": {
+   "added": "2026-05-13",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.0000718562874251497",
+    "image_token": "0.0000718562874251497",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "recraft/recraft-v4.1-utility": {
+   "added": "2026-05-13",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000838323353293413",
+    "image_token": "0.00000838323353293413",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "recraft/recraft-v4.1-utility-pro": {
+   "added": "2026-05-13",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.0000502994011976048",
+    "image_token": "0.0000502994011976048",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "recraft/recraft-v4.1-vector": {
+   "added": "2026-05-13",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.0000191616766467066",
+    "image_token": "0.0000191616766467066",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "recraft/remove-background": {
+   "added": "2026-12-04",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000239520958083832",
+    "image_token": "0.00000239520958083832",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "runway/aleph-2": {
+   "added": "2026-07-29",
+   "kind": "video",
+   "price": {
+    "cents_per_second_output": "28",
+    "minimum_cents_per_generation": "56"
+   },
+   "sizes": null,
+   "takes": [
+    "video"
+   ]
+  },
+  "runway/gen-4.5": {
+   "added": "2026-07-29",
+   "kind": "video",
+   "price": {
+    "cents_per_second_output": "12"
+   },
+   "sizes": [
+    "720p"
+   ],
+   "takes": []
+  },
+  "sourceful/riverflow-v2-fast": {
+   "added": "2026-02-02",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000479041916167665",
+    "image_token": "0.00000479041916167665",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "sourceful/riverflow-v2-pro": {
+   "added": "2026-02-02",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.0000359281437125749",
+    "image_token": "0.0000359281437125749",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "sourceful/riverflow-v2.5-fast": {
+   "added": "2026-06-04",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.00000455089820359281",
+    "image_token": "0.00000455089820359281",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "sourceful/riverflow-v2.5-pro": {
+   "added": "2026-06-04",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.0000311377245508982",
+    "image_token": "0.0000311377245508982",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "sourceful/riverflow-v2.6-pro": {
+   "added": "2026-10-29",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.0000311377245508982",
+    "image_token": "0.0000311377245508982",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "tbc/mischief-1": {
+   "added": "2026-10-30",
+   "kind": "video",
+   "price": {
+    "cents_per_video_output_second_480p": "0.5",
+    "cents_per_video_output_second_720p": "1"
+   },
+   "sizes": [
+    "480p",
+    "720p"
+   ],
+   "takes": [
+    "text",
+    "image"
+   ]
+  },
+  "tencent/hy-image-v3.5-preview": {
+   "added": "2026-10-05",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.0000016",
+    "image_token": "0.0000016",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "tencent/hy-world-2.1-panorama": {
+   "added": "2026-11-13",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image_output": "0.0000016",
+    "image_token": "0.0000016",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "x-ai/grok-imagine-image-2.0": {
+   "added": "2026-08-11",
+   "kind": "image",
+   "price": {
+    "completion": "0",
+    "image": "0.01",
+    "image_output": "0.00000958083832335329",
+    "image_token": "0.00000958083832335329",
+    "prompt": "0"
+   },
+   "sizes": null,
+   "takes": null
+  },
+  "x-ai/grok-imagine-video": {
+   "added": "2026-05-18",
+   "kind": "video",
+   "price": {
+    "cents_per_image_input": "0.2",
+    "cents_per_video_output_second_480p": "5",
+    "cents_per_video_output_second_720p": "7"
+   },
+   "sizes": [
+    "480p",
+    "720p"
+   ],
+   "takes": []
+  },
+  "x-ai/grok-imagine-video-1.5": {
+   "added": "2026-07-20",
+   "kind": "video",
+   "price": {
+    "cents_per_image_input": "1",
+    "cents_per_video_output_second_1080p": "25",
+    "cents_per_video_output_second_480p": "8",
+    "cents_per_video_output_second_720p": "14"
+   },
+   "sizes": [
+    "480p",
+    "720p",
+    "1080p"
+   ],
+   "takes": []
+  },
+  "x-ai/grok-imagine-video-1.5-lite": {
+   "added": "2026-10-06",
+   "kind": "video",
+   "price": {
+    "cents_per_image_input": "1",
+    "cents_per_video_output_second_1080p": "14",
+    "cents_per_video_output_second_480p": "2",
+    "cents_per_video_output_second_720p": "3"
+   },
+   "sizes": [
+    "480p",
+    "720p",
+    "1080p"
+   ],
+   "takes": []
+  }
+ }
+}

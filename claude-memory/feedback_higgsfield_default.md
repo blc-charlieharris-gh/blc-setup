@@ -1,15 +1,13 @@
 ---
 name: feedback-higgsfield-default
-description: "Always use Higgsfield for any image or video generation; if the user did not name a model, ask which model before generating"
-metadata: 
-  node_type: memory
+description: "Make all images, videos and voices through the Hub media tool (installrhub-media), never the Higgsfield CLI or Higgsfield's own connector"
+metadata:
   type: feedback
-  originSessionId: 7c025f6b-6d22-4f5d-a4c3-4119ac2951d9
 ---
 
-For ALL image and video creation, use the Higgsfield CLI (see [[project-higgsfield]]). Do not reach for other image/video generators.
+Updated 17 Dec 2026 (replaces the old "always use the Higgsfield CLI" rule). All images, videos and voices go through the Hub media tool (installrhub-media), which uses our API accounts and logs the cost. Never generate with the `higgsfield` command line or Higgsfield's own connector: both spend the old Team plan's credits, which is being cancelled.
 
-If the user has not specified which Higgsfield model to use, ASK them which model before generating. Do not pick one silently.
+Ask which model before generating (compare_models, then Charlotte picks).
 
-**Why:** Charlotte wants generation centralised on Higgsfield (billing, workspace, consistency) and wants control over which model is used since models differ in cost and output (e.g. nano_banana_2 = 2 credits, gpt_image_2 = 7 credits).
-**How to apply:** Before generating, confirm BLC Promotions workspace, then either use the model the user named or ask. Estimate cost with `higgsfield generate cost <model> ...`. Related: [[project-higgsfield]], [[feedback-ads-location]].
+**Why:** two Higgsfield pots caused top-ups to the wrong one in Nov and Dec 2026. See [[higgsfield-hub-api-only-1217]].
+**How to apply:** the CLI is only for reading the Team plan balance until it ends.

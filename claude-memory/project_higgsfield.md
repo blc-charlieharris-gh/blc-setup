@@ -7,6 +7,9 @@ metadata:
   originSessionId: d2444d13-fd9a-4d8b-b164-cf945900dc7f
 ---
 
+**OUT OF DATE (17 Dec 2026):** this is the old Team plan route, being cancelled. Don't generate this way: use the Hub media tool, see [[feedback-higgsfield-default]].
+
+
 The `meta-access` BLC project can generate images/video via the official **Higgsfield CLI** (`higgsfield`, aliases `higgs`; note `hf` is only an internal subcommand alias, NOT a binary). Installed globally via npm at `/opt/homebrew/bin/higgsfield`.
 
 - Auth: browser OAuth (`higgsfield auth login`), no API key. Signed in as charlieharris@blc-promotions.com. Creds in `~/.config/higgsfield/credentials.json`.

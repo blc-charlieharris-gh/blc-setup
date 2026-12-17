@@ -15,3 +15,5 @@ As of 2026-11-20 there are TWO OpenRouter accounts, so Charlotte's boss was chec
 **Agreed plan, do it at the next top-up:** boss makes a key called "Hub Supabase" on the main org and sends it to Charlotte privately; she pastes it over the Supabase secret; Claude then runs a cheap media-mcp test (account-level model/privacy settings differ per account). Ask Serafim whether the app uses OpenRouter and which account. Then only the main org gets topped up. Top-up page: openrouter.ai/settings/credits (pick the org in the top-left switcher).
 
 Used by `meta-access/outputs/gasworx-video/gen_music.py` (Lyria music). Never grep the filesystem for keys (the classifier blocks it as credential exploration).
+
+**17 Dec 2026: looks already merged.** The main org key's own usage for the day ($0.5539) matched the Hub connector's OpenRouter log for the day to the cent, so the Supabase secret appears to be on the main org key now. The second account should need no more top-ups. Not checked: what Serafim's CRM uses, and any balance left on the second account.

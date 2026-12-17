@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026-12-17 (Go High Level out of the Hub, ad text by finance type, Emails sent, Solar Air campaign)
+
+### Hub
+- Off Go High Level apart from social: lost leads and WhatsApp opt-outs match the CRM (#4043), calls and survey notes (#4044, #4045), sequence emails check the CRM before every send (#4046). Seen working: a booked lead came off Lead Nurture.
+- Second demos get their pre-call emails; "Missed their call" sequence added, switched off until the wording is approved (#4049).
+- Ad text by finance type: three types of text and headline, checked on every launch route (#4048).
+- Sales kit: Emails sent tab, what a prospect has been sent, opened and clicked, with their trust links (#4057, #4060). Trust link opens can reach the CRM (#4052). Sent links layout (#4042).
+- Actions: no "set them to Paused" for clients already Paused, a card when Open for telesales is left ticked with all surveys used, clearer needs-more-leads card (#4055, #4056).
+- Claude and the Hub can change an ad set's postcodes and turn Advantage audience off (#4053, #4054). Connect their campaign steps update together (#4058).
+- Portal: NIBE date picker (#4047), website review opens Finance (#4050). Client clean-up finance lists show live clients only (#4051).
+- Weekly AI model report: first one done, /prime-project says when the next is due, from 24 Dec (#4059).
+- Three Bills rant drafts approved by mistake, sent back to Erin (#4061).
+
+### Site
+- Duplicate reviews article taken down, its address forwards to the 4 Nov one (#330).
+
+### Ads
+- Off: Hydra 10 warm ad set, LMG Solar 137 (Solar 58 on instead, still £13 a day), NIBE Advantage audience (Ad2 came back on after the new review, left on).
+- Elect back to £50 a day, Christmas changes are dated tasks. Marketplace AS01 to AS07 confirmed off.
+- Everflow Solar 189 and 201 rejected (FCA step not finished on Facebook), both off. Solar Air heat pump campaign built, off.
+- Copy script checks ad text against the design and client (meta-access #59).
+
+### Clients
+- Cozy Home set Live. Core Electrics and Renewable Sales and Service unticked from Open for telesales (all surveys used).
+- Heat Wise switched from site audit to a new website. Everflow website round 7 with the client. Solar Air's new Facebook page has its banner, picture and introduction.
+
+### Tidy
+- 467 old mock-up files removed from the notes folder. VSL files moved to Google Drive.
+
 ## 2026-12-16 (CRM payments and lost leads arriving, IH reporting matches the CRM, Castle Eco live)
 
 ### Hub

@@ -27,3 +27,6 @@ Also: validating an ad set against an existing CBO campaign fails with "same opt
 **Added 2026-11-14 (Hydra build, `meta-access/outputs/strategy_1112/hydra_fix_thumbs_1114.py`):**
 - A video uploaded by `file_url` and used straight away: its `thumbnails` uri goes stale. The ads then show WITH_ISSUES 2446386 "Image not found". Upload the Hub `poster.jpg` to `/adimages` and give `thumbnail_hash` instead of `thumbnail_url` (never both).
 - 10 creatives plus 30 ads plus 21 uploads pushed the IH account's usage past 100%. Calls still went through, at about 2 minutes each. Budget around 1 hour for a 30-ad build.
+
+**Added 2026-12-17 (Solar Air test ad):**
+- `/adcreatives` refused with subcode 1487194 ("object not visible to you or restricted to certain account types") reads like a page or Instagram access problem, but it was a payment hold: `account_status` 3. Read `account_status` first. Meta support cleared it and the same creative then passed with nothing else changed. Nothing was owed and the billing page gave the client no button to press.

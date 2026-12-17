@@ -9,3 +9,5 @@ Charlotte 2026-10-13 ("I'm always having to correct you"): the heat pump grant (
 
 **Why:** Claude kept defaulting to £7,500 only, and copy (Crew AI writer, ads) came out without the stronger oil/LPG offer.
 **How to apply:** any copy, prompt or check that mentions the heat pump grant uses these two figures and the March 2027 end date; in the Hub the AI writer's prompt reads them from src/lib/grantFacts.js (one place). After March 2027, ask Charlotte what replaces it.
+
+**Corrected again 2026-12-17** (a Heat Wise grant comparison gave BUS as £7,500 only): the note existed but its pointer sat only in the Oct archive index, so it never loaded. Pointer now in MEMORY.md; keep it there until the boost ends. Scotland has its own grant (Home Energy Scotland), so BUS figures never go on a Scottish client's site, e.g. Heat Wise. See also [[reference-bus-grant-oil-lpg-9k]].

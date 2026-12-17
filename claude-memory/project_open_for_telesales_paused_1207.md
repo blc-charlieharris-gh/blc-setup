@@ -21,3 +21,9 @@ ticked client still has went_live_at empty, so the Onboarding tick may not reach
 **Why:** Charlotte wanted the already-built tick to just work, without Serafim building anything.
 **How to apply:** "keep a client open for telesales" = Paused + tick (not Live). Next step for Madola: Paused, then tick.
 Related: [[project-crm-orders-live-gates-booking-1124]].
+
+**17 Dec 2026:** Charlotte said three marketplace clients had been ticked by misunderstanding. A client still owed surveys
+while ads are off (Christmas) should be LIVE with campaigns paused, not Paused + tick ("the status was what needed changing,
+not the tick box"). Cozy Home was set Live; Core Electrics and Renewable Sales and Service unticked (all surveys used).
+My Energy Care stays Paused on purpose. The tick never comes off by itself when the order is used up (only on a status
+change), so an Actions card now asks to untick it (PR 4055). Check surveys left before ticking anyone.

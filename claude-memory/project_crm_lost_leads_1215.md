@@ -28,3 +28,5 @@ The Hub takes the CRM's `lead_lost` and `lead_lost_undone` (crm-events, `_shared
 **16 Dec, about 16:20, Charlotte: the CRM has been updated, so payments and lost leads should now be sent.** Payments confirmed arriving (15:00 on). She wants lost leads done as its own session on 17 Dec: check they arrive (step 1), check reasons and no double counting against the `crm-fill:` rows, then fill anything missed since 16 Dec 11:41.
 **Arriving since 16 Dec 14:59** as `tele_lead_lost`: 5 by 16:13, all 5 with a `crm:` row in `lead_lost_events`. For 17 Dec: 2 of the 5 came with reason "other" and show no reason in the Hub; 1 (`ho:meta:1567923721836144`) matched no Hub lead, so no name or client; then sweep the gap from 16 Dec 11:41 to 14:30.
 Same session: Performance's "top lost reasons" column times out over a month (InstallrHub, Nov). Cause: `ad_top_lost_reasons` joins `lead_intake_events` per lost row on COALESCE(ghl_contact_id, raw->>'crm_source_ref'); check for a matching index or split the join.
+
+**17 Dec: done.** The CRM sends them from 16 Dec 14:30 and all 37 so far are in the Hub with their reasons.

@@ -60,3 +60,9 @@ Claude over docs/pages for Serafim.
 
 
 **12-09 (calendars):** only two GHL calendars still take bookings: Brad catch-up 6ggFBGtzBNRH7ctKmw1l (also the onboarding form's kickoff call) and Access Call - Charlie zmZLaMrgLn9ywp9w5gdA; old Onboarding o3IPDucRtZtsioEQDiNB unused since 11-10. GHL sends those clients' confirmation/reminders; Hub booked-call sequences cover CRM discovery/demo only. Charlotte: Hub will add catch-up/access/onboarding booked-call sequences (reuse bookedCalls.js joins), but WAIT for Serafim's word on how his replacement calendar passes bookings across. Explain calendars to her simply, no build/code lists.
+
+**DONE 17 Dec 2026 (PRs 4043 to 4046, 4049):** apart from social media (Charlotte moving it 17 Dec), the Hub no longer depends on GHL:
+lead forms, emails, texts, portal survey changes, WhatsApp opt-outs, calendars. GHL itself is NOT cancelled; the old app still uses it (Serafim).
+CRM demos 1 to 16 Dec match exactly. Known gaps: the CRM doesn't send installer lost reasons; homeowner "Other" only says more with a note.
+No-show sequence (`missed-call`) is in the Hub switched off with old wording; approved wording comes from https://claude.ai/artifact/Djxb8mBYYthANWFQ4yRdm4.
+Parked by her: lost, didn't-close, cancelled-call and shorter rebooked sequences.
