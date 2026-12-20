@@ -8,6 +8,8 @@ metadata:
   modified: 2026-09-21T13:39:53.558Z
 ---
 
+> **Old app (18 Dec 2026):** app.installrhub.com is being retired (still used a little), the team is moving to crm.installrhub.com. Kept as history; check the CRM first. See [[feedback-say-crm-not-app]].
+
 On 2026-09-21 the telesales number was changed to 07446919125 (+447446919125), but only in GHL. The app.installrhub.com dialer uses our own Twilio account, so the GHL change did not carry over.
 
 How the dialer picks its caller ID (agent-call-start): the agent's own agent_numbers row, then the system's is_default row, then the AGENT_CALLER_NUMBER secret (leads only). No leads default was set, so the secret was in use: +447447180243 (846 calls in the 7 days to 09-21). +447576597601 ("Telesales — new outbound caller ID") exists but was never made default.

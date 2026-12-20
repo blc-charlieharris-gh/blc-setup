@@ -8,6 +8,8 @@ metadata:
   modified: 2026-09-03T07:45:21.389Z
 ---
 
+> **Old app (18 Dec 2026):** app.installrhub.com is being retired (still used a little), the team is moving to crm.installrhub.com. Kept as history; check the CRM first. See [[feedback-say-crm-not-app]].
+
 The actual `app.installrhub.com` dashboard frontend (`serafimparente-blc/InstallrHub-Dashboard` on GitHub) is **not cloned locally** anywhere under `/Users/charlotteharris/Documents/BLC`. Confirmed by an exhaustive Explore agent search (grepped for Supabase auth calls, dialer-specific code, checked every local `.git` remote) on 2026-09-02: zero hits.
 
 What IS local, and easy to mistake for it:

@@ -8,6 +8,8 @@ metadata:
   modified: 2026-09-02T13:49:46.608Z
 ---
 
+> **Old app (18 Dec 2026):** app.installrhub.com is being retired (still used a little), the team is moving to crm.installrhub.com. Kept as history; check the CRM first. See [[feedback-say-crm-not-app]].
+
 app.installrhub.com (the InstallrHub Dashboard) has a custom agent→homeowner
 calling feature for telesales/admin staff, built on Twilio Voice + Supabase
 edge functions in the shared `ozmyjrzleejbqxqphbut` project — **not** a

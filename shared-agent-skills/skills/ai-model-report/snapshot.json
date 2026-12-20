@@ -1,7 +1,13 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-20",
  "higgsfield": {
+  "alibaba/happy-horse/text-to-video": {
+   "price": null
+  },
   "alibaba/happy-horse/v1.1/reference-to-video": {
+   "price": null
+  },
+  "alibaba/happy-horse/v1.1/text-to-video": {
    "price": null
   },
   "alibaba/happy-wan-prime/text-to-video": {
@@ -82,12 +88,7 @@
    ]
   },
   "bytedance/seedance-2.0/text-to-video": {
-   "price": [
-    "1080p $0.4293",
-    "480p $0.0804",
-    "4k $0.8907",
-    "720p $0.1735"
-   ]
+   "price": null
   },
   "bytedance/seedance-2.5/finalize-draft": {
    "price": [
@@ -118,20 +119,10 @@
    ]
   },
   "bytedance/seedance-2.5/text-to-video": {
-   "price": [
-    "1080p $0.6518",
-    "480p $0.1177",
-    "4k $1.1052",
-    "720p $0.2647"
-   ]
+   "price": null
   },
   "bytedance/seedance-2.5/video-edit": {
-   "price": [
-    "1080p $0.7858",
-    "480p $0.1387",
-    "4k $1.2309",
-    "720p $0.3264"
-   ]
+   "price": null
   },
   "bytedance/seedance-2.5/video-extend": {
    "price": [
@@ -218,6 +209,18 @@
   "kling-video/motion-control/pro": {
    "price": null
   },
+  "kling-video/o3/first-last-frame": {
+   "price": null
+  },
+  "kling-video/omni/first-last-frame": {
+   "price": null
+  },
+  "kling-video/v2.5-turbo/standard/image-to-video": {
+   "price": null
+  },
+  "kling-video/v2.6/pro/text-to-video": {
+   "price": null
+  },
   "kling-video/v3.0-turbo/text-to-video": {
    "price": null
   },
@@ -228,6 +231,9 @@
    "price": null
   },
   "kling-video/v3.0/std/image-to-video": {
+   "price": null
+  },
+  "kling-video/v3.0/std/text-to-video": {
    "price": null
   },
   "kling-video/v3/motion-control/pro": {
@@ -312,6 +318,12 @@
     "480p $0.049"
    ]
   },
+  "lightricks/ltx-2.5/text-to-video/fast": {
+   "price": null
+  },
+  "lightricks/ltx-2.5/text-to-video/pro": {
+   "price": null
+  },
   "marketing-studio/image": {
    "price": null
   },
@@ -321,25 +333,49 @@
   "minimax/h3-lite/text-to-video": {
    "price": null
   },
+  "minimax/hailuo-2.3/standard/text-to-video": {
+   "price": null
+  },
+  "pixverse/v6/text-to-video": {
+   "price": null
+  },
   "recraft/v4.1/text-to-image": {
    "price": null
   },
   "sand/magi-2/text-to-video": {
    "price": null
   },
+  "wan/v2.6/text-to-video": {
+   "price": null
+  },
+  "wan/v2.7/text-to-video": {
+   "price": null
+  },
   "workflows/ads-studio": {
+   "price": null
+  },
+  "workflows/cinema-studio-4-0": {
    "price": null
   },
   "workflows/genjutsu": {
    "price": null
   },
+  "workflows/genjutsu/object-swap": {
+   "price": null
+  },
   "workflows/graphic-ads": {
+   "price": null
+  },
+  "workflows/marketplace-design": {
    "price": null
   },
   "workflows/product-shots": {
    "price": null
   },
   "xai/grok-imagine-image-2.0": {
+   "price": null
+  },
+  "xai/grok-imagine-video/v1.5/reference-to-video": {
    "price": null
   },
   "z-image/turbo": {
@@ -770,6 +806,27 @@
    "sizes": [
     "480p",
     "720p"
+   ],
+   "takes": [
+    "text"
+   ]
+  },
+  "bytedance/seedance-2.6": {
+   "added": "2026-12-18",
+   "kind": "video",
+   "price": {
+    "video_tokens": "0.0000117",
+    "video_tokens_1080p": "0.0000128",
+    "video_tokens_1080p_with_video_input": "0.0000077",
+    "video_tokens_4k": "0.0000052",
+    "video_tokens_4k_with_video_input": "0.0000032",
+    "video_tokens_with_video_input": "0.000007",
+    "video_tokens_without_audio": "0.0000117"
+   },
+   "sizes": [
+    "720p",
+    "1080p",
+    "4K"
    ],
    "takes": [
     "text"
@@ -1797,6 +1854,2944 @@
     "1080p"
    ],
    "takes": []
+  }
+ },
+ "openrouter_text": {
+  "aion-labs/aion-2.0": {
+   "added": "2026-02-23",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000016",
+    "prompt": "0.0000008"
+   }
+  },
+  "aion-labs/aion-3.0": {
+   "added": "2026-07-07",
+   "kind": "text",
+   "price": {
+    "completion": "0.000006",
+    "prompt": "0.000003"
+   }
+  },
+  "aion-labs/aion-3.0-mini": {
+   "added": "2026-07-07",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000014",
+    "prompt": "0.0000007"
+   }
+  },
+  "aion-labs/aion-3.5": {
+   "added": "2026-09-23",
+   "kind": "text",
+   "price": {
+    "completion": "0.000006",
+    "prompt": "0.000003"
+   }
+  },
+  "aion-labs/aion-3.5-mini": {
+   "added": "2026-09-23",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000014",
+    "prompt": "0.0000007"
+   }
+  },
+  "aion-labs/aion-rp-llama-3.1-8b": {
+   "added": "2025-02-04",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000016",
+    "prompt": "0.0000008"
+   }
+  },
+  "amazon/ergo-1.0": {
+   "added": "2026-12-01",
+   "kind": "text",
+   "price": {
+    "completion": "0.000003",
+    "prompt": "0.000001"
+   }
+  },
+  "amazon/ergo-1.0:tee": {
+   "added": "2026-12-01",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000265",
+    "prompt": "0.00000085"
+   }
+  },
+  "amazon/nova-2-lite-v1": {
+   "added": "2025-12-02",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000275",
+    "prompt": "0.00000033"
+   }
+  },
+  "amazon/nova-lite-v1": {
+   "added": "2024-12-05",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000024",
+    "prompt": "0.00000006"
+   }
+  },
+  "amazon/nova-micro-v1": {
+   "added": "2024-12-05",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000014",
+    "prompt": "0.000000035"
+   }
+  },
+  "amazon/nova-pro-v1": {
+   "added": "2024-12-05",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000032",
+    "prompt": "0.0000008"
+   }
+  },
+  "anthropic/claude-fable-5": {
+   "added": "2026-06-09",
+   "kind": "text",
+   "price": {
+    "completion": "0.00005",
+    "prompt": "0.00001"
+   }
+  },
+  "anthropic/claude-fable-5.1": {
+   "added": "2026-09-01",
+   "kind": "text",
+   "price": {
+    "completion": "0.00005",
+    "prompt": "0.00001"
+   }
+  },
+  "anthropic/claude-fable-5.2": {
+   "added": "2026-11-09",
+   "kind": "text",
+   "price": {
+    "completion": "0.00004",
+    "prompt": "0.000008"
+   }
+  },
+  "anthropic/claude-haiku-4.5": {
+   "added": "2025-10-15",
+   "kind": "text",
+   "price": {
+    "completion": "0.000005",
+    "prompt": "0.000001"
+   }
+  },
+  "anthropic/claude-haiku-5.5": {
+   "added": "2026-10-07",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000005",
+    "prompt": "0.0000001"
+   }
+  },
+  "anthropic/claude-mythos-5": {
+   "added": "2026-10-29",
+   "kind": "text",
+   "price": {
+    "completion": "0.00005",
+    "prompt": "0.00001"
+   }
+  },
+  "anthropic/claude-mythos-5.1": {
+   "added": "2026-10-29",
+   "kind": "text",
+   "price": {
+    "completion": "0.00005",
+    "prompt": "0.00001"
+   }
+  },
+  "anthropic/claude-mythos-5.2": {
+   "added": "2026-11-09",
+   "kind": "text",
+   "price": {
+    "completion": "0.00004",
+    "prompt": "0.000008"
+   }
+  },
+  "anthropic/claude-opus-4.1": {
+   "added": "2025-08-05",
+   "kind": "text",
+   "price": {
+    "completion": "0.000075",
+    "prompt": "0.000015"
+   }
+  },
+  "anthropic/claude-opus-4.5": {
+   "added": "2025-11-24",
+   "kind": "text",
+   "price": {
+    "completion": "0.000025",
+    "prompt": "0.000005"
+   }
+  },
+  "anthropic/claude-opus-4.6": {
+   "added": "2026-02-04",
+   "kind": "text",
+   "price": {
+    "completion": "0.000025",
+    "prompt": "0.000005"
+   }
+  },
+  "anthropic/claude-opus-4.7": {
+   "added": "2026-04-16",
+   "kind": "text",
+   "price": {
+    "completion": "0.000025",
+    "prompt": "0.000005"
+   }
+  },
+  "anthropic/claude-opus-4.8": {
+   "added": "2026-05-27",
+   "kind": "text",
+   "price": {
+    "completion": "0.000025",
+    "prompt": "0.000005"
+   }
+  },
+  "anthropic/claude-opus-5": {
+   "added": "2026-07-24",
+   "kind": "text",
+   "price": {
+    "completion": "0.000025",
+    "prompt": "0.000005"
+   }
+  },
+  "anthropic/claude-opus-5.5": {
+   "added": "2026-09-22",
+   "kind": "text",
+   "price": {
+    "completion": "0.00002",
+    "prompt": "0.000004"
+   }
+  },
+  "anthropic/claude-sonnet-4.5": {
+   "added": "2025-09-29",
+   "kind": "text",
+   "price": {
+    "completion": "0.000015",
+    "prompt": "0.000003"
+   }
+  },
+  "anthropic/claude-sonnet-4.6": {
+   "added": "2026-02-17",
+   "kind": "text",
+   "price": {
+    "completion": "0.000015",
+    "prompt": "0.000003"
+   }
+  },
+  "anthropic/claude-sonnet-5": {
+   "added": "2026-06-30",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.000002"
+   }
+  },
+  "anthropic/claude-sonnet-5.5": {
+   "added": "2026-09-28",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.000002"
+   }
+  },
+  "baidu/ernie-5.5-flash-preview": {
+   "added": "2026-11-10",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000113",
+    "prompt": "0.00000028"
+   }
+  },
+  "baidu/ernie-light-dt-1.0-intl": {
+   "added": "2026-11-10",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000394",
+    "prompt": "0.00000113"
+   }
+  },
+  "bytedance-seed/seed-2-1-turbo": {
+   "added": "2026-08-12",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000025",
+    "prompt": "0.0000005"
+   }
+  },
+  "bytedance-seed/seed-2.0-lite": {
+   "added": "2026-03-10",
+   "kind": "text",
+   "price": {
+    "completion": "0.000002",
+    "prompt": "0.00000025"
+   }
+  },
+  "bytedance-seed/seed-2.0-mini": {
+   "added": "2026-02-26",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000004",
+    "prompt": "0.0000001"
+   }
+  },
+  "bytedance/ui-tars-1.5-7b": {
+   "added": "2025-07-22",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000002",
+    "prompt": "0.0000001"
+   }
+  },
+  "cognitivecomputations/dolphin-mistral-24b-venice-edition": {
+   "added": "2025-07-09",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000009",
+    "prompt": "0.0000002"
+   }
+  },
+  "cohere/command-a": {
+   "added": "2025-03-13",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.0000025"
+   }
+  },
+  "cohere/command-a-plus": {
+   "added": "2026-09-22",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000015",
+    "prompt": "0.0000003"
+   }
+  },
+  "cohere/command-r-08-2024": {
+   "added": "2024-08-30",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000006",
+    "prompt": "0.00000015"
+   }
+  },
+  "cohere/command-r-plus-08-2024": {
+   "added": "2024-08-30",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.0000025"
+   }
+  },
+  "cohere/command-r7b-12-2024": {
+   "added": "2024-12-14",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000015",
+    "prompt": "0.0000000375"
+   }
+  },
+  "deepseek/deepseek-chat": {
+   "added": "2024-12-26",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000010287",
+    "prompt": "0.0000002574"
+   }
+  },
+  "deepseek/deepseek-chat-v3-0324": {
+   "added": "2025-03-24",
+   "kind": "text",
+   "price": {
+    "completion": "0.000001",
+    "prompt": "0.00000025"
+   }
+  },
+  "deepseek/deepseek-chat-v3.1": {
+   "added": "2025-08-21",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000095",
+    "prompt": "0.00000025"
+   }
+  },
+  "deepseek/deepseek-r1-0528": {
+   "added": "2025-05-28",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000215",
+    "prompt": "0.0000005"
+   }
+  },
+  "deepseek/deepseek-v3.1-terminus": {
+   "added": "2025-09-22",
+   "kind": "text",
+   "price": {
+    "completion": "0.000001",
+    "prompt": "0.00000027"
+   }
+  },
+  "deepseek/deepseek-v3.2": {
+   "added": "2025-12-01",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000038",
+    "prompt": "0.00000026"
+   }
+  },
+  "deepseek/deepseek-v3.2-exp": {
+   "added": "2025-09-29",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000041",
+    "prompt": "0.00000027"
+   }
+  },
+  "deepseek/deepseek-v4-flash": {
+   "added": "2026-04-24",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000018",
+    "prompt": "0.00000009"
+   }
+  },
+  "deepseek/deepseek-v4-flash-0731": {
+   "added": "2026-07-31",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000018",
+    "prompt": "0.00000006"
+   }
+  },
+  "deepseek/deepseek-v4-flash-vision-exp": {
+   "added": "2026-08-21",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000006468",
+    "prompt": "0.0000002156"
+   }
+  },
+  "deepseek/deepseek-v4-pro": {
+   "added": "2026-04-24",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000015082",
+    "prompt": "0.000000881228"
+   }
+  },
+  "deepseek/deepseek-v4-pro-0813": {
+   "added": "2026-08-12",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000198",
+    "prompt": "0.00000066"
+   }
+  },
+  "deepseek/deepseek-v4.1-flash": {
+   "added": "2026-09-10",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000048",
+    "prompt": "0.00000005"
+   }
+  },
+  "deepseek/deepseek-v4.1-flash-1017": {
+   "added": "2026-10-17",
+   "kind": "text",
+   "price": {
+    "completion": "0.000000294",
+    "prompt": "0.000000098"
+   }
+  },
+  "deepseek/deepseek-v4.1-flash-1017:tee": {
+   "added": "2026-10-17",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000012",
+    "prompt": "0.0000003"
+   }
+  },
+  "deepseek/deepseek-v4.1-flash-1214": {
+   "added": "2026-12-14",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000006",
+    "prompt": "0.000000034"
+   }
+  },
+  "deepseek/deepseek-v4.1-flash-1214:tee": {
+   "added": "2026-12-14",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000014",
+    "prompt": "0.00000055"
+   }
+  },
+  "elorian/glimpse": {
+   "added": "2026-10-17",
+   "kind": "text",
+   "price": {
+    "completion": "0.000003",
+    "prompt": "0.0000006"
+   }
+  },
+  "fireworks/ember-1": {
+   "added": "2026-09-24",
+   "kind": "text",
+   "price": {
+    "completion": "0.000015",
+    "prompt": "0.000003"
+   }
+  },
+  "google/gemini-2.5-flash-image": {
+   "added": "2025-10-07",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000025",
+    "prompt": "0.0000003"
+   }
+  },
+  "google/gemini-2.5-flash-lite": {
+   "added": "2025-07-22",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000004",
+    "prompt": "0.0000001"
+   }
+  },
+  "google/gemini-2.5-pro-preview": {
+   "added": "2025-06-05",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.00000125"
+   }
+  },
+  "google/gemini-3-flash-preview": {
+   "added": "2025-12-17",
+   "kind": "text",
+   "price": {
+    "completion": "0.000003",
+    "prompt": "0.0000005"
+   }
+  },
+  "google/gemini-3-pro-image": {
+   "added": "2026-06-18",
+   "kind": "text",
+   "price": {
+    "completion": "0.000012",
+    "prompt": "0.000002"
+   }
+  },
+  "google/gemini-3-pro-image-preview": {
+   "added": "2025-11-20",
+   "kind": "text",
+   "price": {
+    "completion": "0.000012",
+    "prompt": "0.000002"
+   }
+  },
+  "google/gemini-3.1-flash-image": {
+   "added": "2026-06-18",
+   "kind": "text",
+   "price": {
+    "completion": "0.000003",
+    "prompt": "0.0000005"
+   }
+  },
+  "google/gemini-3.1-flash-image-preview": {
+   "added": "2026-02-26",
+   "kind": "text",
+   "price": {
+    "completion": "0.000003",
+    "prompt": "0.0000005"
+   }
+  },
+  "google/gemini-3.1-flash-lite": {
+   "added": "2026-05-07",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000015",
+    "prompt": "0.00000025"
+   }
+  },
+  "google/gemini-3.1-flash-lite-image": {
+   "added": "2026-06-30",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000015",
+    "prompt": "0.00000025"
+   }
+  },
+  "google/gemini-3.1-flash-lite-preview": {
+   "added": "2026-03-03",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000015",
+    "prompt": "0.00000025"
+   }
+  },
+  "google/gemini-3.1-pro-preview": {
+   "added": "2026-02-19",
+   "kind": "text",
+   "price": {
+    "completion": "0.000012",
+    "prompt": "0.000002"
+   }
+  },
+  "google/gemini-3.1-pro-preview-customtools": {
+   "added": "2026-02-25",
+   "kind": "text",
+   "price": {
+    "completion": "0.000012",
+    "prompt": "0.000002"
+   }
+  },
+  "google/gemini-3.5-flash": {
+   "added": "2026-05-19",
+   "kind": "text",
+   "price": {
+    "completion": "0.000009",
+    "prompt": "0.0000015"
+   }
+  },
+  "google/gemini-3.5-flash-lite": {
+   "added": "2026-07-21",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000025",
+    "prompt": "0.0000003"
+   }
+  },
+  "google/gemini-3.6-flash": {
+   "added": "2026-07-21",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000375",
+    "prompt": "0.00000075"
+   }
+  },
+  "google/gemini-3.7-flash": {
+   "added": "2026-08-13",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000375",
+    "prompt": "0.00000075"
+   }
+  },
+  "google/gemini-3.8-flash": {
+   "added": "2026-09-02",
+   "kind": "text",
+   "price": {
+    "completion": "0.000004125",
+    "prompt": "0.000000825"
+   }
+  },
+  "google/gemini-4-argon": {
+   "added": "2026-10-13",
+   "kind": "text",
+   "price": {
+    "completion": "0.00002",
+    "prompt": "0.000004"
+   }
+  },
+  "google/gemini-4-carbon": {
+   "added": "2026-11-10",
+   "kind": "text",
+   "price": {
+    "completion": "0.00002",
+    "prompt": "0.000004"
+   }
+  },
+  "google/gemini-4-hydrogen": {
+   "added": "2026-11-12",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000075",
+    "prompt": "0.0000015"
+   }
+  },
+  "google/gemini-4-neon": {
+   "added": "2026-11-18",
+   "kind": "text",
+   "price": {
+    "completion": "0.000015",
+    "prompt": "0.000003"
+   }
+  },
+  "google/gemini-helium": {
+   "added": "2026-12-18",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000075",
+    "prompt": "0.0000015"
+   }
+  },
+  "google/gemini-nano-banana-2.1": {
+   "added": "2026-10-06",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000075",
+    "prompt": "0.0000015"
+   }
+  },
+  "google/gemini-nano-banana-3": {
+   "added": "2026-12-08",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000075",
+    "prompt": "0.0000015"
+   }
+  },
+  "google/gemini-omni-1.1-flash": {
+   "added": "2026-11-04",
+   "kind": "text",
+   "price": {
+    "completion": "0.000009",
+    "prompt": "0.0000015"
+   }
+  },
+  "google/gemini-omni-1.2-flash": {
+   "added": "2026-11-05",
+   "kind": "text",
+   "price": {
+    "completion": "0.000009",
+    "prompt": "0.0000015"
+   }
+  },
+  "google/gemma-2-27b-it": {
+   "added": "2024-07-13",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000065",
+    "prompt": "0.00000065"
+   }
+  },
+  "google/gemma-3-12b-it": {
+   "added": "2025-03-13",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000015",
+    "prompt": "0.00000005"
+   }
+  },
+  "google/gemma-3-27b-it": {
+   "added": "2025-03-12",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000045",
+    "prompt": "0.00000008"
+   }
+  },
+  "google/gemma-3-4b-it": {
+   "added": "2025-03-13",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000001",
+    "prompt": "0.00000005"
+   }
+  },
+  "google/gemma-4-26b-a4b-it": {
+   "added": "2026-04-03",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000016875",
+    "prompt": "0.00000005625"
+   }
+  },
+  "google/gemma-4-26b-a4b-it:tee": {
+   "added": "2026-04-03",
+   "kind": "text",
+   "price": {
+    "completion": "0.000000117",
+    "prompt": "0.000000032"
+   }
+  },
+  "google/gemma-4-31b-it": {
+   "added": "2026-04-02",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000004",
+    "prompt": "0.0000002"
+   }
+  },
+  "google/gemma-4-31b-it:tee": {
+   "added": "2026-04-02",
+   "kind": "text",
+   "price": {
+    "completion": "0.000000296",
+    "prompt": "0.000000096"
+   }
+  },
+  "google/lyria-3-clip-preview": {
+   "added": "2026-03-30",
+   "kind": "text",
+   "price": {
+    "completion": "0",
+    "prompt": "0"
+   }
+  },
+  "google/lyria-3-pro-preview": {
+   "added": "2026-03-30",
+   "kind": "text",
+   "price": {
+    "completion": "0",
+    "prompt": "0"
+   }
+  },
+  "google/lyria-4": {
+   "added": "2026-12-15",
+   "kind": "text",
+   "price": {
+    "completion": "0",
+    "prompt": "0"
+   }
+  },
+  "gryphe/mythomax-l2-13b": {
+   "added": "2023-07-02",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000011",
+    "prompt": "0.00000008"
+   }
+  },
+  "ibm-granite/granite-4.2-8b": {
+   "added": "2026-08-31",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000015",
+    "prompt": "0.00000006"
+   }
+  },
+  "inclusionai/ling-3.0-flash": {
+   "added": "2026-07-23",
+   "kind": "text",
+   "price": {
+    "completion": "0.000000063",
+    "prompt": "0.000000021"
+   }
+  },
+  "inclusionai/ling-3.1-flash": {
+   "added": "2026-10-02",
+   "kind": "text",
+   "price": {
+    "completion": "0.000000225",
+    "prompt": "0.000000075"
+   }
+  },
+  "inclusionai/ling-3.2-air": {
+   "added": "2026-11-25",
+   "kind": "text",
+   "price": {
+    "completion": "0.000001",
+    "prompt": "0.0000005"
+   }
+  },
+  "inclusionai/ling-3.2-flash": {
+   "added": "2026-11-13",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000009",
+    "prompt": "0.0000003"
+   }
+  },
+  "inclusionai/lingsante-3.1-air-vl": {
+   "added": "2026-11-26",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000036",
+    "prompt": "0.00000012"
+   }
+  },
+  "inference-net/schematron-v2-small": {
+   "added": "2026-09-12",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000023",
+    "prompt": "0.00000005"
+   }
+  },
+  "inference-net/schematron-v2-turbo": {
+   "added": "2026-09-12",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000015",
+    "prompt": "0.00000003"
+   }
+  },
+  "juice/juice-1": {
+   "added": "2026-12-15",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000176",
+    "prompt": "0.0000032"
+   }
+  },
+  "kt/midm-k-3.0-pro": {
+   "added": "2026-11-05",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000008",
+    "prompt": "0.0000002"
+   }
+  },
+  "liquid/lfm-2.5-24b-a2b": {
+   "added": "2026-10-13",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000007",
+    "prompt": "0.00000005"
+   }
+  },
+  "liquid/lfm-3-1.7b": {
+   "added": "2026-11-06",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000002",
+    "prompt": "0.00000008"
+   }
+  },
+  "meta-llama/llama-3.1-70b-instruct": {
+   "added": "2024-07-23",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000072",
+    "prompt": "0.00000072"
+   }
+  },
+  "meta-llama/llama-3.1-8b-instruct": {
+   "added": "2024-07-23",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000008",
+    "prompt": "0.00000005"
+   }
+  },
+  "meta-llama/llama-3.2-3b-instruct": {
+   "added": "2024-09-25",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000033",
+    "prompt": "0.00000005"
+   }
+  },
+  "meta-llama/llama-3.3-70b-instruct": {
+   "added": "2024-12-06",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000079",
+    "prompt": "0.00000059"
+   }
+  },
+  "meta-llama/llama-4-maverick": {
+   "added": "2025-04-05",
+   "kind": "text",
+   "price": {
+    "completion": "0.000001",
+    "prompt": "0.00000035"
+   }
+  },
+  "meta-llama/llama-4-scout": {
+   "added": "2025-04-05",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000003",
+    "prompt": "0.0000001"
+   }
+  },
+  "meta-llama/llama-guard-4-12b": {
+   "added": "2025-04-30",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000018",
+    "prompt": "0.00000018"
+   }
+  },
+  "meta/muse-ember": {
+   "added": "2026-11-09",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000005",
+    "prompt": "0.0000001"
+   }
+  },
+  "meta/muse-ember-1.1": {
+   "added": "2026-12-08",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000035",
+    "prompt": "0.00000007"
+   }
+  },
+  "meta/muse-glimmer-1.5": {
+   "added": "2026-12-18",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000012",
+    "prompt": "0.0000003"
+   }
+  },
+  "meta/muse-glimmer-30b": {
+   "added": "2026-08-09",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000012",
+    "prompt": "0.0000003"
+   }
+  },
+  "meta/muse-spark-1.1": {
+   "added": "2026-07-16",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000425",
+    "prompt": "0.00000125"
+   }
+  },
+  "meta/muse-spark-1.2": {
+   "added": "2026-08-05",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000425",
+    "prompt": "0.00000125"
+   }
+  },
+  "meta/muse-spark-1.3": {
+   "added": "2026-09-02",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000425",
+    "prompt": "0.00000125"
+   }
+  },
+  "meta/muse-spark-open": {
+   "added": "2026-10-15",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000425",
+    "prompt": "0.00000125"
+   }
+  },
+  "meta/muse-wonder": {
+   "added": "2026-10-12",
+   "kind": "text",
+   "price": {
+    "completion": "0.00002",
+    "prompt": "0.000004"
+   }
+  },
+  "microsoft/phi-4": {
+   "added": "2025-01-10",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000014",
+    "prompt": "0.00000007"
+   }
+  },
+  "minimax/minimax-m2.5": {
+   "added": "2026-02-12",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000012",
+    "prompt": "0.0000003"
+   }
+  },
+  "minimax/minimax-m2.7": {
+   "added": "2026-03-18",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000018",
+    "prompt": "0.0000006"
+   }
+  },
+  "minimax/minimax-m3": {
+   "added": "2026-05-31",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000012",
+    "prompt": "0.0000003"
+   }
+  },
+  "minimax/minimax-m3.1-flash": {
+   "added": "2026-10-19",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000006",
+    "prompt": "0.00000015"
+   }
+  },
+  "minimax/minimax-m4": {
+   "added": "2026-12-03",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000031",
+    "prompt": "0.0000008"
+   }
+  },
+  "mistralai/codestral-2508": {
+   "added": "2025-08-01",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000009",
+    "prompt": "0.0000003"
+   }
+  },
+  "mistralai/ministral-14b-2512": {
+   "added": "2025-12-02",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000002",
+    "prompt": "0.0000002"
+   }
+  },
+  "mistralai/ministral-3b-2512": {
+   "added": "2025-12-02",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000001",
+    "prompt": "0.0000001"
+   }
+  },
+  "mistralai/ministral-8b-2512": {
+   "added": "2025-12-02",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000015",
+    "prompt": "0.00000015"
+   }
+  },
+  "mistralai/mistral-5-flash": {
+   "added": "2026-12-17",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000024",
+    "prompt": "0.000000084"
+   }
+  },
+  "mistralai/mistral-5-nano": {
+   "added": "2026-12-17",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000012",
+    "prompt": "0.000000042"
+   }
+  },
+  "mistralai/mistral-large-2512": {
+   "added": "2025-12-01",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000015",
+    "prompt": "0.0000005"
+   }
+  },
+  "mistralai/mistral-large-4-0": {
+   "added": "2026-10-06",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000021",
+    "prompt": "0.0000007"
+   }
+  },
+  "mistralai/mistral-medium-3-5": {
+   "added": "2026-04-30",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000075",
+    "prompt": "0.0000015"
+   }
+  },
+  "mistralai/mistral-nemo": {
+   "added": "2024-07-19",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000003",
+    "prompt": "0.000000029"
+   }
+  },
+  "mistralai/mistral-small-24b-instruct-2501": {
+   "added": "2025-01-30",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000008",
+    "prompt": "0.00000005"
+   }
+  },
+  "mistralai/mistral-small-2603": {
+   "added": "2026-03-16",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000006",
+    "prompt": "0.00000015"
+   }
+  },
+  "mistralai/mistral-small-3.1-24b-instruct": {
+   "added": "2025-03-17",
+   "kind": "text",
+   "price": {
+    "completion": "0.000000555",
+    "prompt": "0.000000351"
+   }
+  },
+  "mistralai/mistral-small-3.2-24b-instruct": {
+   "added": "2025-06-20",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000002",
+    "prompt": "0.000000075"
+   }
+  },
+  "mistralai/pixtral-large-2502": {
+   "added": "2026-11-20",
+   "kind": "text",
+   "price": {
+    "completion": "0.000006",
+    "prompt": "0.000002"
+   }
+  },
+  "mistralai/voxtral-small-24b-2507": {
+   "added": "2025-10-30",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000003",
+    "prompt": "0.0000001"
+   }
+  },
+  "moonshotai/kimi-k2.5": {
+   "added": "2026-01-27",
+   "kind": "text",
+   "price": {
+    "completion": "0.000003",
+    "prompt": "0.0000006"
+   }
+  },
+  "moonshotai/kimi-k2.6": {
+   "added": "2026-04-20",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000341",
+    "prompt": "0.00000065"
+   }
+  },
+  "moonshotai/kimi-k2.7-code": {
+   "added": "2026-06-12",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000035",
+    "prompt": "0.00000063"
+   }
+  },
+  "moonshotai/kimi-k3": {
+   "added": "2026-07-16",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000159",
+    "prompt": "0.000000192"
+   }
+  },
+  "moonshotai/kimi-k3.1-pro": {
+   "added": "2026-10-23",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000081",
+    "prompt": "0.000000207"
+   }
+  },
+  "moonshotai/kimi-k3:tee": {
+   "added": "2026-07-16",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000095",
+    "prompt": "0.00000185"
+   }
+  },
+  "morph/morph-v3-fast": {
+   "added": "2025-07-07",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000012",
+    "prompt": "0.0000008"
+   }
+  },
+  "morph/morph-v3-large": {
+   "added": "2025-07-07",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000019",
+    "prompt": "0.0000009"
+   }
+  },
+  "motif-technologies/motif-3": {
+   "added": "2026-11-02",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000012",
+    "prompt": "0.0000003"
+   }
+  },
+  "nex-agi/nex-ic": {
+   "added": "2026-12-17",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000024",
+    "prompt": "0.0000006"
+   }
+  },
+  "nousresearch/hermes-4-405b": {
+   "added": "2025-08-26",
+   "kind": "text",
+   "price": {
+    "completion": "0.000003",
+    "prompt": "0.000001"
+   }
+  },
+  "nvidia/nemotron-3-nano-30b-a3b": {
+   "added": "2025-12-14",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000024",
+    "prompt": "0.00000006"
+   }
+  },
+  "nvidia/nemotron-3-super-120b-a12b": {
+   "added": "2026-03-11",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000004",
+    "prompt": "0.000000075"
+   }
+  },
+  "nvidia/nemotron-3-ultra-550b-a55b": {
+   "added": "2026-06-04",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000012",
+    "prompt": "0.0000003"
+   }
+  },
+  "nvidia/nemotron-3.5-lightning": {
+   "added": "2026-08-11",
+   "kind": "text",
+   "price": {
+    "completion": "0.000000096",
+    "prompt": "0.00000002"
+   }
+  },
+  "nvidia/nemotron-3.5-super-vl": {
+   "added": "2026-10-15",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000047",
+    "prompt": "0.00000015"
+   }
+  },
+  "nvidia/switchyard": {
+   "added": "2026-09-21",
+   "kind": "text",
+   "price": {
+    "completion": "-1",
+    "prompt": "-1"
+   }
+  },
+  "openai/gpt-4.1": {
+   "added": "2025-04-14",
+   "kind": "text",
+   "price": {
+    "completion": "0.000008",
+    "prompt": "0.000002"
+   }
+  },
+  "openai/gpt-4.1-mini": {
+   "added": "2025-04-14",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000016",
+    "prompt": "0.0000004"
+   }
+  },
+  "openai/gpt-4.1-nano": {
+   "added": "2025-04-14",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000004",
+    "prompt": "0.0000001"
+   }
+  },
+  "openai/gpt-4o": {
+   "added": "2024-05-13",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.0000025"
+   }
+  },
+  "openai/gpt-4o-2024-05-13": {
+   "added": "2024-05-13",
+   "kind": "text",
+   "price": {
+    "completion": "0.000015",
+    "prompt": "0.000005"
+   }
+  },
+  "openai/gpt-4o-2024-08-06": {
+   "added": "2024-08-06",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.0000025"
+   }
+  },
+  "openai/gpt-4o-2024-11-20": {
+   "added": "2024-11-20",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.0000025"
+   }
+  },
+  "openai/gpt-4o-mini": {
+   "added": "2024-07-18",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000006",
+    "prompt": "0.00000015"
+   }
+  },
+  "openai/gpt-4o-mini-2024-07-18": {
+   "added": "2024-07-18",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000006",
+    "prompt": "0.00000015"
+   }
+  },
+  "openai/gpt-5": {
+   "added": "2025-08-07",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.00000125"
+   }
+  },
+  "openai/gpt-5-mini": {
+   "added": "2025-08-07",
+   "kind": "text",
+   "price": {
+    "completion": "0.000002",
+    "prompt": "0.00000025"
+   }
+  },
+  "openai/gpt-5-nano": {
+   "added": "2025-08-07",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000004",
+    "prompt": "0.00000005"
+   }
+  },
+  "openai/gpt-5.1": {
+   "added": "2025-11-13",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.00000125"
+   }
+  },
+  "openai/gpt-5.1-codex": {
+   "added": "2025-11-13",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.00000125"
+   }
+  },
+  "openai/gpt-5.1-codex-max": {
+   "added": "2025-12-04",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.00000125"
+   }
+  },
+  "openai/gpt-5.1-codex-mini": {
+   "added": "2025-11-13",
+   "kind": "text",
+   "price": {
+    "completion": "0.000002",
+    "prompt": "0.00000025"
+   }
+  },
+  "openai/gpt-5.2": {
+   "added": "2025-12-10",
+   "kind": "text",
+   "price": {
+    "completion": "0.000014",
+    "prompt": "0.00000175"
+   }
+  },
+  "openai/gpt-5.2-chat": {
+   "added": "2025-12-10",
+   "kind": "text",
+   "price": {
+    "completion": "0.000014",
+    "prompt": "0.00000175"
+   }
+  },
+  "openai/gpt-5.2-codex": {
+   "added": "2026-01-14",
+   "kind": "text",
+   "price": {
+    "completion": "0.000014",
+    "prompt": "0.00000175"
+   }
+  },
+  "openai/gpt-5.2-pro": {
+   "added": "2025-12-10",
+   "kind": "text",
+   "price": {
+    "completion": "0.000168",
+    "prompt": "0.000021"
+   }
+  },
+  "openai/gpt-5.3-codex": {
+   "added": "2026-02-24",
+   "kind": "text",
+   "price": {
+    "completion": "0.000014",
+    "prompt": "0.00000175"
+   }
+  },
+  "openai/gpt-5.4": {
+   "added": "2026-03-05",
+   "kind": "text",
+   "price": {
+    "completion": "0.000015",
+    "prompt": "0.0000025"
+   }
+  },
+  "openai/gpt-5.4-image-2": {
+   "added": "2026-04-21",
+   "kind": "text",
+   "price": {
+    "completion": "0.000015",
+    "prompt": "0.000008"
+   }
+  },
+  "openai/gpt-5.4-mini": {
+   "added": "2026-03-17",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000045",
+    "prompt": "0.00000075"
+   }
+  },
+  "openai/gpt-5.4-nano": {
+   "added": "2026-03-17",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000125",
+    "prompt": "0.0000002"
+   }
+  },
+  "openai/gpt-5.4-pro": {
+   "added": "2026-03-05",
+   "kind": "text",
+   "price": {
+    "completion": "0.00018",
+    "prompt": "0.00003"
+   }
+  },
+  "openai/gpt-5.5": {
+   "added": "2026-04-24",
+   "kind": "text",
+   "price": {
+    "completion": "0.00003",
+    "prompt": "0.000005"
+   }
+  },
+  "openai/gpt-5.5-pro": {
+   "added": "2026-04-24",
+   "kind": "text",
+   "price": {
+    "completion": "0.00018",
+    "prompt": "0.00003"
+   }
+  },
+  "openai/gpt-5.6-cyber": {
+   "added": "2026-10-29",
+   "kind": "text",
+   "price": {
+    "completion": "0.000075",
+    "prompt": "0.0000125"
+   }
+  },
+  "openai/gpt-5.6-luna": {
+   "added": "2026-07-09",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000012",
+    "prompt": "0.0000002"
+   }
+  },
+  "openai/gpt-5.6-luna-pro": {
+   "added": "2026-07-09",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000012",
+    "prompt": "0.0000002"
+   }
+  },
+  "openai/gpt-5.6-sol": {
+   "added": "2026-07-09",
+   "kind": "text",
+   "price": {
+    "completion": "0.00003",
+    "prompt": "0.000005"
+   }
+  },
+  "openai/gpt-5.6-sol-pro": {
+   "added": "2026-07-09",
+   "kind": "text",
+   "price": {
+    "completion": "0.00003",
+    "prompt": "0.000005"
+   }
+  },
+  "openai/gpt-5.6-terra": {
+   "added": "2026-07-09",
+   "kind": "text",
+   "price": {
+    "completion": "0.000012",
+    "prompt": "0.000002"
+   }
+  },
+  "openai/gpt-5.6-terra-pro": {
+   "added": "2026-07-09",
+   "kind": "text",
+   "price": {
+    "completion": "0.000012",
+    "prompt": "0.000002"
+   }
+  },
+  "openai/gpt-6-astra": {
+   "added": "2026-09-04",
+   "kind": "text",
+   "price": {
+    "completion": "0.00005",
+    "prompt": "0.00001"
+   }
+  },
+  "openai/gpt-6-astra-pro": {
+   "added": "2026-09-04",
+   "kind": "text",
+   "price": {
+    "completion": "0.00005",
+    "prompt": "0.00001"
+   }
+  },
+  "openai/gpt-6-luna": {
+   "added": "2026-09-22",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000005",
+    "prompt": "0.0000001"
+   }
+  },
+  "openai/gpt-6-luna-pro": {
+   "added": "2026-09-22",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000005",
+    "prompt": "0.0000001"
+   }
+  },
+  "openai/gpt-6-sol": {
+   "added": "2026-09-22",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.000002"
+   }
+  },
+  "openai/gpt-6-sol-pro": {
+   "added": "2026-09-22",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.000002"
+   }
+  },
+  "openai/gpt-6.1-sol": {
+   "added": "2026-09-29",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.000002"
+   }
+  },
+  "openai/gpt-6.1-sol-pro": {
+   "added": "2026-09-29",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.000002"
+   }
+  },
+  "openai/gpt-6.1-terra": {
+   "added": "2026-10-26",
+   "kind": "text",
+   "price": {
+    "completion": "0.000005",
+    "prompt": "0.000001"
+   }
+  },
+  "openai/gpt-6.1-terra-pro": {
+   "added": "2026-10-26",
+   "kind": "text",
+   "price": {
+    "completion": "0.000005",
+    "prompt": "0.000001"
+   }
+  },
+  "openai/gpt-6.2-astra": {
+   "added": "2026-11-17",
+   "kind": "text",
+   "price": {
+    "completion": "0.00004",
+    "prompt": "0.000008"
+   }
+  },
+  "openai/gpt-6.2-astra-pro": {
+   "added": "2026-11-17",
+   "kind": "text",
+   "price": {
+    "completion": "0.00004",
+    "prompt": "0.000008"
+   }
+  },
+  "openai/gpt-6.2-sol": {
+   "added": "2026-11-17",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.000002"
+   }
+  },
+  "openai/gpt-6.2-sol-pro": {
+   "added": "2026-11-17",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.000002"
+   }
+  },
+  "openai/gpt-6.3-astra": {
+   "added": "2026-12-11",
+   "kind": "text",
+   "price": {
+    "completion": "0.00004",
+    "prompt": "0.000008"
+   }
+  },
+  "openai/gpt-audio": {
+   "added": "2026-01-19",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.0000025"
+   }
+  },
+  "openai/gpt-audio-mini": {
+   "added": "2026-01-19",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000024",
+    "prompt": "0.0000006"
+   }
+  },
+  "openai/gpt-chat-latest": {
+   "added": "2026-05-05",
+   "kind": "text",
+   "price": {
+    "completion": "0.00003",
+    "prompt": "0.000005"
+   }
+  },
+  "openai/gpt-oss-120b": {
+   "added": "2025-08-05",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000017",
+    "prompt": "0.000000037"
+   }
+  },
+  "openai/gpt-oss-20b": {
+   "added": "2025-08-05",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000013",
+    "prompt": "0.00000003"
+   }
+  },
+  "openai/gpt-oss-safeguard-20b": {
+   "added": "2025-10-29",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000036",
+    "prompt": "0.00000017"
+   }
+  },
+  "particle-ai/particle-1": {
+   "added": "2026-10-28",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000005",
+    "prompt": "0.00000007"
+   }
+  },
+  "perceptron/perceptron-mk1": {
+   "added": "2026-05-12",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000015",
+    "prompt": "0.00000015"
+   }
+  },
+  "perceptron/perceptron-mk1.5": {
+   "added": "2026-09-25",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000015",
+    "prompt": "0.00000015"
+   }
+  },
+  "perplexity/sonar": {
+   "added": "2025-01-27",
+   "kind": "text",
+   "price": {
+    "completion": "0.000001",
+    "prompt": "0.000001"
+   }
+  },
+  "perplexity/sonar-deep-research": {
+   "added": "2025-03-07",
+   "kind": "text",
+   "price": {
+    "completion": "0.000008",
+    "prompt": "0.000002"
+   }
+  },
+  "perplexity/sonar-pro": {
+   "added": "2025-03-07",
+   "kind": "text",
+   "price": {
+    "completion": "0.000015",
+    "prompt": "0.000003"
+   }
+  },
+  "perplexity/sonar-pro-search": {
+   "added": "2025-10-30",
+   "kind": "text",
+   "price": {
+    "completion": "0.000015",
+    "prompt": "0.000003"
+   }
+  },
+  "perplexity/sonar-reasoning-pro": {
+   "added": "2025-03-07",
+   "kind": "text",
+   "price": {
+    "completion": "0.000008",
+    "prompt": "0.000002"
+   }
+  },
+  "prime-intellect/intellect-4": {
+   "added": "2026-12-19",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000004",
+    "prompt": "0.0000001"
+   }
+  },
+  "prism-ml/ternary-bonsai-2-27b": {
+   "added": "2026-09-18",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000005",
+    "prompt": "0.000000075"
+   }
+  },
+  "prism-ml/ternary-bonsai-2-9b": {
+   "added": "2026-10-16",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000013",
+    "prompt": "0.00000008"
+   }
+  },
+  "qwen/qwen-2.5-72b-instruct": {
+   "added": "2024-09-19",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000004",
+    "prompt": "0.00000036"
+   }
+  },
+  "qwen/qwen-2.5-coder-32b-instruct": {
+   "added": "2024-11-11",
+   "kind": "text",
+   "price": {
+    "completion": "0.000001",
+    "prompt": "0.00000066"
+   }
+  },
+  "qwen/qwen-plus": {
+   "added": "2025-02-01",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000078",
+    "prompt": "0.00000026"
+   }
+  },
+  "qwen/qwen2.5-vl-72b-instruct": {
+   "added": "2025-02-01",
+   "kind": "text",
+   "price": {
+    "completion": "0.000001",
+    "prompt": "0.0000008"
+   }
+  },
+  "qwen/qwen3-14b": {
+   "added": "2025-04-28",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000024",
+    "prompt": "0.00000012"
+   }
+  },
+  "qwen/qwen3-235b-a22b-2507": {
+   "added": "2025-07-21",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000055",
+    "prompt": "0.00000009"
+   }
+  },
+  "qwen/qwen3-30b-a3b": {
+   "added": "2025-04-28",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000005",
+    "prompt": "0.00000012"
+   }
+  },
+  "qwen/qwen3-30b-a3b-instruct-2507": {
+   "added": "2025-07-29",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000003",
+    "prompt": "0.0000001"
+   }
+  },
+  "qwen/qwen3-32b": {
+   "added": "2025-04-28",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000028",
+    "prompt": "0.00000008"
+   }
+  },
+  "qwen/qwen3-coder": {
+   "added": "2025-07-23",
+   "kind": "text",
+   "price": {
+    "completion": "0.000001",
+    "prompt": "0.0000003"
+   }
+  },
+  "qwen/qwen3-coder-30b-a3b-instruct": {
+   "added": "2025-07-31",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000006",
+    "prompt": "0.00000015"
+   }
+  },
+  "qwen/qwen3-coder-flash": {
+   "added": "2025-09-17",
+   "kind": "text",
+   "price": {
+    "completion": "0.000000975",
+    "prompt": "0.000000195"
+   }
+  },
+  "qwen/qwen3-coder-next": {
+   "added": "2026-02-04",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000008",
+    "prompt": "0.00000012"
+   }
+  },
+  "qwen/qwen3-next-80b-a3b-instruct": {
+   "added": "2025-09-11",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000011",
+    "prompt": "0.0000001"
+   }
+  },
+  "qwen/qwen3-vl-235b-a22b-instruct": {
+   "added": "2025-09-24",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000019",
+    "prompt": "0.00000021"
+   }
+  },
+  "qwen/qwen3-vl-30b-a3b-instruct": {
+   "added": "2025-10-07",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000006",
+    "prompt": "0.00000015"
+   }
+  },
+  "qwen/qwen3-vl-8b-instruct": {
+   "added": "2025-10-14",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000075",
+    "prompt": "0.00000025"
+   }
+  },
+  "qwen/qwen3.5-122b-a10b": {
+   "added": "2026-02-25",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000208",
+    "prompt": "0.00000026"
+   }
+  },
+  "qwen/qwen3.5-27b": {
+   "added": "2026-02-25",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000026",
+    "prompt": "0.00000026"
+   }
+  },
+  "qwen/qwen3.5-27b:tee": {
+   "added": "2026-02-25",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000188",
+    "prompt": "0.000000225"
+   }
+  },
+  "qwen/qwen3.5-35b-a3b": {
+   "added": "2026-02-25",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000075",
+    "prompt": "0.000000065"
+   }
+  },
+  "qwen/qwen3.5-397b-a17b": {
+   "added": "2026-02-16",
+   "kind": "text",
+   "price": {
+    "completion": "0.000003",
+    "prompt": "0.00000045"
+   }
+  },
+  "qwen/qwen3.5-9b": {
+   "added": "2026-03-10",
+   "kind": "text",
+   "price": {
+    "completion": "0.000000088",
+    "prompt": "0.00000006"
+   }
+  },
+  "qwen/qwen3.5-flash-02-23": {
+   "added": "2026-02-25",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000026",
+    "prompt": "0.000000065"
+   }
+  },
+  "qwen/qwen3.5-plus-02-15": {
+   "added": "2026-02-16",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000156",
+    "prompt": "0.00000026"
+   }
+  },
+  "qwen/qwen3.5-plus-20260420": {
+   "added": "2026-04-27",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000018",
+    "prompt": "0.0000003"
+   }
+  },
+  "qwen/qwen3.6-27b": {
+   "added": "2026-04-27",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000032",
+    "prompt": "0.00000045"
+   }
+  },
+  "qwen/qwen3.6-27b:tee": {
+   "added": "2026-04-27",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000304",
+    "prompt": "0.00000031"
+   }
+  },
+  "qwen/qwen3.6-35b-a3b": {
+   "added": "2026-04-27",
+   "kind": "text",
+   "price": {
+    "completion": "0.000000878",
+    "prompt": "0.000000117"
+   }
+  },
+  "qwen/qwen3.6-flash": {
+   "added": "2026-04-27",
+   "kind": "text",
+   "price": {
+    "completion": "0.000001125",
+    "prompt": "0.0000001875"
+   }
+  },
+  "qwen/qwen3.6-plus": {
+   "added": "2026-04-02",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000195",
+    "prompt": "0.000000325"
+   }
+  },
+  "qwen/qwen3.7-flash": {
+   "added": "2026-07-27",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000013",
+    "prompt": "0.00000003"
+   }
+  },
+  "qwen/qwen3.7-max": {
+   "added": "2026-05-21",
+   "kind": "text",
+   "price": {
+    "completion": "0.000004425",
+    "prompt": "0.000001475"
+   }
+  },
+  "qwen/qwen3.7-plus": {
+   "added": "2026-06-03",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000128",
+    "prompt": "0.00000032"
+   }
+  },
+  "qwen/qwen3.8-2.4t-a95b": {
+   "added": "2026-08-12",
+   "kind": "text",
+   "price": {
+    "completion": "0.000006",
+    "prompt": "0.000002"
+   }
+  },
+  "qwen/qwen3.8-27b": {
+   "added": "2026-08-14",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000196",
+    "prompt": "0.00000006"
+   }
+  },
+  "qwen/qwen3.8-27b:tee": {
+   "added": "2026-08-14",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000156",
+    "prompt": "0.000000075"
+   }
+  },
+  "qwen/qwen3.8-flash": {
+   "added": "2026-08-26",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000047",
+    "prompt": "0.00000015"
+   }
+  },
+  "qwen/qwen3.8-max-0902": {
+   "added": "2026-09-03",
+   "kind": "text",
+   "price": {
+    "completion": "0.000006",
+    "prompt": "0.000002"
+   }
+  },
+  "qwen/qwen3.8-max-prime": {
+   "added": "2026-09-23",
+   "kind": "text",
+   "price": {
+    "completion": "0.000012",
+    "prompt": "0.000004"
+   }
+  },
+  "qwen/qwen3.8-omni-flash": {
+   "added": "2026-09-21",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000047",
+    "prompt": "0.00000015"
+   }
+  },
+  "qwen/qwen4-35b-a3b": {
+   "added": "2026-12-04",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000015",
+    "prompt": "0.00000002"
+   }
+  },
+  "qwen/qwen4-35b-a3b:tee": {
+   "added": "2026-12-04",
+   "kind": "text",
+   "price": {
+    "completion": "0.000000175",
+    "prompt": "0.000000029"
+   }
+  },
+  "qwen/qwen4-max": {
+   "added": "2026-11-16",
+   "kind": "text",
+   "price": {
+    "completion": "0.000004275",
+    "prompt": "0.000001425"
+   }
+  },
+  "radixark/daisyrose-27b": {
+   "added": "2026-11-21",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000025",
+    "prompt": "0.0000002"
+   }
+  },
+  "reflection/beam-1.0-501b-a23b": {
+   "added": "2026-10-16",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000004",
+    "prompt": "0.000000125"
+   }
+  },
+  "rekaai/reka-edge": {
+   "added": "2026-03-20",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000001",
+    "prompt": "0.0000001"
+   }
+  },
+  "rekaai/reka-flash-3": {
+   "added": "2025-03-12",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000002",
+    "prompt": "0.0000001"
+   }
+  },
+  "relace/relace-apply-3": {
+   "added": "2025-09-26",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000125",
+    "prompt": "0.00000085"
+   }
+  },
+  "relace/relace-search": {
+   "added": "2025-12-08",
+   "kind": "text",
+   "price": {
+    "completion": "0.000003",
+    "prompt": "0.000001"
+   }
+  },
+  "ricursiveai/ripple-65b-preview": {
+   "added": "2026-11-04",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000006",
+    "prompt": "0.0000002"
+   }
+  },
+  "sakana/fugu-max": {
+   "added": "2026-09-11",
+   "kind": "text",
+   "price": {
+    "completion": "0.000006",
+    "prompt": "0.000002"
+   }
+  },
+  "sakana/fugu-ultra": {
+   "added": "2026-06-24",
+   "kind": "text",
+   "price": {
+    "completion": "0.00003",
+    "prompt": "0.000005"
+   }
+  },
+  "sakana/fugu-ultra-v2": {
+   "added": "2026-09-11",
+   "kind": "text",
+   "price": {
+    "completion": "0.00003",
+    "prompt": "0.000005"
+   }
+  },
+  "sakana/sakana-namazu": {
+   "added": "2026-08-11",
+   "kind": "text",
+   "price": {
+    "completion": "0.000006",
+    "prompt": "0.0000019"
+   }
+  },
+  "sao10k/l3-lunaris-8b": {
+   "added": "2024-08-13",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000005",
+    "prompt": "0.00000004"
+   }
+  },
+  "scaledown/extract": {
+   "added": "2026-10-13",
+   "kind": "text",
+   "price": {
+    "completion": "0",
+    "prompt": "0.00000004"
+   }
+  },
+  "scaledown/summarize": {
+   "added": "2026-10-13",
+   "kind": "text",
+   "price": {
+    "completion": "0",
+    "prompt": "0.00000004"
+   }
+  },
+  "stepfun/step-3.7-flash": {
+   "added": "2026-05-28",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000115",
+    "prompt": "0.0000002"
+   }
+  },
+  "stepfun/step-5": {
+   "added": "2026-11-30",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000027",
+    "prompt": "0.000001"
+   }
+  },
+  "tencent/hy-mt2-1.8b": {
+   "added": "2026-08-20",
+   "kind": "text",
+   "price": {
+    "completion": "0.000000177",
+    "prompt": "0.000000044"
+   }
+  },
+  "tencent/hy-mt2-30b-a3b": {
+   "added": "2026-08-20",
+   "kind": "text",
+   "price": {
+    "completion": "0.000000295",
+    "prompt": "0.000000074"
+   }
+  },
+  "tencent/hy-mt2-7b": {
+   "added": "2026-08-19",
+   "kind": "text",
+   "price": {
+    "completion": "0.000000295",
+    "prompt": "0.000000074"
+   }
+  },
+  "tencent/hy4": {
+   "added": "2026-11-04",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000012505",
+    "prompt": "0.000000417"
+   }
+  },
+  "tencent/hy4-flash": {
+   "added": "2026-11-16",
+   "kind": "text",
+   "price": {
+    "completion": "0.000000281",
+    "prompt": "0.00000007"
+   }
+  },
+  "thedrummer/cydonia-24b-v4.1": {
+   "added": "2025-09-27",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000005",
+    "prompt": "0.0000003"
+   }
+  },
+  "thedrummer/skyfall-36b-v2": {
+   "added": "2025-03-10",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000008",
+    "prompt": "0.00000055"
+   }
+  },
+  "thedrummer/unslopnemo-12b": {
+   "added": "2024-11-08",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000004",
+    "prompt": "0.0000004"
+   }
+  },
+  "thinkingmachines/inkling": {
+   "added": "2026-07-17",
+   "kind": "text",
+   "price": {
+    "completion": "0.000005",
+    "prompt": "0.0000012"
+   }
+  },
+  "thinkingmachines/inkling-2-mini": {
+   "added": "2026-11-21",
+   "kind": "text",
+   "price": {
+    "completion": "0.000000099",
+    "prompt": "0.00000002475"
+   }
+  },
+  "thinkingmachines/inkling-2-mini:tee": {
+   "added": "2026-11-21",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000024",
+    "prompt": "0.00000006"
+   }
+  },
+  "thinkingmachines/inkling-2-small": {
+   "added": "2026-11-09",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000005",
+    "prompt": "0.00000015"
+   }
+  },
+  "thinkingmachines/inkling-small": {
+   "added": "2026-07-30",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000012",
+    "prompt": "0.00000045"
+   }
+  },
+  "tngtech/deepseek-r1t2-chimera": {
+   "added": "2025-07-08",
+   "kind": "text",
+   "price": {
+    "completion": "0.000002625",
+    "prompt": "0.000001"
+   }
+  },
+  "typesafe/jev-router": {
+   "added": "2026-09-25",
+   "kind": "text",
+   "price": {
+    "completion": "-1",
+    "prompt": "-1"
+   }
+  },
+  "upstage/solar-mini-4-5": {
+   "added": "2026-11-24",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000012",
+    "prompt": "0.00000003"
+   }
+  },
+  "upstage/solar-pro-4-contributor": {
+   "added": "2026-11-24",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000036",
+    "prompt": "0.00000009"
+   }
+  },
+  "upstage/solar-pro4": {
+   "added": "2026-08-10",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000006",
+    "prompt": "0.00000015"
+   }
+  },
+  "writer/palmyra-x5": {
+   "added": "2026-01-21",
+   "kind": "text",
+   "price": {
+    "completion": "0.000006",
+    "prompt": "0.0000006"
+   }
+  },
+  "x-ai/grok-4.20": {
+   "added": "2026-03-31",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000025",
+    "prompt": "0.00000125"
+   }
+  },
+  "x-ai/grok-4.20-multi-agent": {
+   "added": "2026-03-31",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000025",
+    "prompt": "0.00000125"
+   }
+  },
+  "x-ai/grok-4.3": {
+   "added": "2026-05-01",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000025",
+    "prompt": "0.00000125"
+   }
+  },
+  "x-ai/grok-4.5": {
+   "added": "2026-07-08",
+   "kind": "text",
+   "price": {
+    "completion": "0.000006",
+    "prompt": "0.000002"
+   }
+  },
+  "x-ai/grok-4.6": {
+   "added": "2026-08-12",
+   "kind": "text",
+   "price": {
+    "completion": "0.000006",
+    "prompt": "0.000002"
+   }
+  },
+  "x-ai/grok-4.7": {
+   "added": "2026-09-21",
+   "kind": "text",
+   "price": {
+    "completion": "0.000006",
+    "prompt": "0.000002"
+   }
+  },
+  "xiaomi/mimo-v2.6-flash": {
+   "added": "2026-09-21",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000028",
+    "prompt": "0.00000014"
+   }
+  },
+  "xiaomi/mimo-v2.6-flash-mopd": {
+   "added": "2026-11-23",
+   "kind": "text",
+   "price": {
+    "completion": "0.000001",
+    "prompt": "0.0000005"
+   }
+  },
+  "xiaomi/mimo-v2.6-pro": {
+   "added": "2026-09-21",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000087",
+    "prompt": "0.000000435"
+   }
+  },
+  "xiaomi/mimo-v2.6-pro-ultraspeed": {
+   "added": "2026-09-21",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000087",
+    "prompt": "0.00000435"
+   }
+  },
+  "z-ai/glm-4.5-air": {
+   "added": "2025-07-25",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000011",
+    "prompt": "0.0000002"
+   }
+  },
+  "z-ai/glm-4.6": {
+   "added": "2025-09-30",
+   "kind": "text",
+   "price": {
+    "completion": "0.000002",
+    "prompt": "0.0000005"
+   }
+  },
+  "z-ai/glm-4.6v": {
+   "added": "2025-12-08",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000009",
+    "prompt": "0.0000003"
+   }
+  },
+  "z-ai/glm-4.7": {
+   "added": "2025-12-22",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000175",
+    "prompt": "0.0000004"
+   }
+  },
+  "z-ai/glm-4.7-flash": {
+   "added": "2026-01-19",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000004",
+    "prompt": "0.0000000605"
+   }
+  },
+  "z-ai/glm-5": {
+   "added": "2026-02-11",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000192",
+    "prompt": "0.0000006"
+   }
+  },
+  "z-ai/glm-5.1": {
+   "added": "2026-04-07",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000295",
+    "prompt": "0.00000094"
+   }
+  },
+  "z-ai/glm-5.1:tee": {
+   "added": "2026-04-07",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000295",
+    "prompt": "0.00000094"
+   }
+  },
+  "z-ai/glm-5.2": {
+   "added": "2026-06-16",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000242",
+    "prompt": "0.00000062"
+   }
+  },
+  "z-ai/glm-5.3": {
+   "added": "2026-08-18",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000014",
+    "prompt": "0.0000000697"
+   }
+  },
+  "z-ai/glm-5.3-flash": {
+   "added": "2026-08-26",
+   "kind": "text",
+   "price": {
+    "completion": "0.000000184",
+    "prompt": "0.000000042"
+   }
+  },
+  "z-ai/glm-5.3-flash:tee": {
+   "added": "2026-08-26",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000005",
+    "prompt": "0.00000008"
+   }
+  },
+  "z-ai/glm-5.3-flashx": {
+   "added": "2026-09-18",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000125",
+    "prompt": "0.00000037"
+   }
+  },
+  "z-ai/glm-5.3-flashx-legal": {
+   "added": "2026-11-02",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000125",
+    "prompt": "0.00000037"
+   }
+  },
+  "z-ai/glm-5.3-prime": {
+   "added": "2026-09-23",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000528",
+    "prompt": "0.00000168"
+   }
+  },
+  "z-ai/glm-5.4": {
+   "added": "2026-12-02",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000044",
+    "prompt": "0.0000014"
+   }
+  },
+  "z-ai/glm-5v-turbo": {
+   "added": "2026-04-01",
+   "kind": "text",
+   "price": {
+    "completion": "0.000004",
+    "prompt": "0.0000012"
+   }
+  },
+  "~anthropic/claude-fable-latest": {
+   "added": "2026-06-09",
+   "kind": "text",
+   "price": {
+    "completion": "0.00004",
+    "prompt": "0.000008"
+   }
+  },
+  "~anthropic/claude-haiku-latest": {
+   "added": "2026-04-27",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000005",
+    "prompt": "0.0000001"
+   }
+  },
+  "~anthropic/claude-opus-latest": {
+   "added": "2026-04-21",
+   "kind": "text",
+   "price": {
+    "completion": "0.00002",
+    "prompt": "0.000004"
+   }
+  },
+  "~anthropic/claude-sonnet-latest": {
+   "added": "2026-04-27",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.000002"
+   }
+  },
+  "~deepseek/deepseek-flash-latest": {
+   "added": "2026-09-14",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000006",
+    "prompt": "0.000000034"
+   }
+  },
+  "~deepseek/deepseek-flash-latest:tee": {
+   "added": "2026-09-14",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000014",
+    "prompt": "0.00000055"
+   }
+  },
+  "~deepseek/deepseek-pro-latest": {
+   "added": "2026-09-14",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000198",
+    "prompt": "0.00000066"
+   }
+  },
+  "~deepseek/deepseek-v4-flash-latest": {
+   "added": "2026-08-01",
+   "kind": "text",
+   "price": {
+    "completion": "0.00000018",
+    "prompt": "0.00000006"
+   }
+  },
+  "~google/gemini-carbon-latest": {
+   "added": "2026-11-30",
+   "kind": "text",
+   "price": {
+    "completion": "0.00002",
+    "prompt": "0.000004"
+   }
+  },
+  "~google/gemini-flash-latest": {
+   "added": "2026-04-27",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000075",
+    "prompt": "0.0000015"
+   }
+  },
+  "~google/gemini-helium-latest": {
+   "added": "2026-12-18",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000075",
+    "prompt": "0.0000015"
+   }
+  },
+  "~google/gemini-neon-latest": {
+   "added": "2026-11-30",
+   "kind": "text",
+   "price": {
+    "completion": "0.000015",
+    "prompt": "0.000003"
+   }
+  },
+  "~google/gemini-pro-latest": {
+   "added": "2026-04-27",
+   "kind": "text",
+   "price": {
+    "completion": "0.00002",
+    "prompt": "0.000004"
+   }
+  },
+  "~moonshotai/kimi-latest": {
+   "added": "2026-04-27",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000159",
+    "prompt": "0.000000192"
+   }
+  },
+  "~moonshotai/kimi-latest:tee": {
+   "added": "2026-04-27",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000095",
+    "prompt": "0.00000185"
+   }
+  },
+  "~moonshotai/kimi-pro-latest": {
+   "added": "2026-11-30",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000081",
+    "prompt": "0.000000207"
+   }
+  },
+  "~openai/gpt-astra-latest": {
+   "added": "2026-09-11",
+   "kind": "text",
+   "price": {
+    "completion": "0.00004",
+    "prompt": "0.000008"
+   }
+  },
+  "~openai/gpt-luna-latest": {
+   "added": "2026-09-11",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000005",
+    "prompt": "0.0000001"
+   }
+  },
+  "~openai/gpt-mini-latest": {
+   "added": "2026-04-27",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000045",
+    "prompt": "0.00000075"
+   }
+  },
+  "~openai/gpt-sol-latest": {
+   "added": "2026-09-11",
+   "kind": "text",
+   "price": {
+    "completion": "0.00001",
+    "prompt": "0.000002"
+   }
+  },
+  "~openai/gpt-terra-latest": {
+   "added": "2026-09-11",
+   "kind": "text",
+   "price": {
+    "completion": "0.000005",
+    "prompt": "0.000001"
+   }
+  },
+  "~unbiased/pareto-latest": {
+   "added": "2026-10-14",
+   "kind": "text",
+   "price": {
+    "completion": "-1",
+    "prompt": "-1"
+   }
+  },
+  "~x-ai/grok-latest": {
+   "added": "2026-07-08",
+   "kind": "text",
+   "price": {
+    "completion": "0.000006",
+    "prompt": "0.000002"
+   }
+  },
+  "~z-ai/glm-flash-latest": {
+   "added": "2026-08-27",
+   "kind": "text",
+   "price": {
+    "completion": "0.000000184",
+    "prompt": "0.000000042"
+   }
+  },
+  "~z-ai/glm-flash-latest:tee": {
+   "added": "2026-08-27",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000005",
+    "prompt": "0.00000008"
+   }
+  },
+  "~z-ai/glm-latest": {
+   "added": "2026-08-19",
+   "kind": "text",
+   "price": {
+    "completion": "0.0000044",
+    "prompt": "0.0000014"
+   }
   }
  }
 }

@@ -15,5 +15,7 @@ Live 2 Dec 2026 (site PRs 305 to 308). A separate test from Hydra, with its own 
 - Testimonials are mini case studies (team feedback): GasWorx featured, then LJP, HQ Group, Harvard, SWH (Brad's webinar clip). New figures are in FACTS.md under "Added 2 Dec".
 - Team page: https://claude.ai/artifact/2MxzYfc2jkrCmT7UrCawcZ
 
+**18 Dec (site PRs 333, 334), replaces the video and pop-up above:** no VSL. The calendar and questions are on the page as one form (`data-side`, `js/booking.js`), the green result boxes and four ticks are gone, and there are nine interviews (3 rows of 3). New key heat-pumps-affordable (150). The demo calendar only offers the next 72 hours (her rule, 10 Dec), so Fridays and holidays show few times; none free falls back to "leave your details". Test bookings: an email ending @installrhub.test is kept out of telesales and the CRM makes nothing, so it can't prove a real diary booking. When the VSL is ready, the video block is in git history before PR 333.
+
 **Why:** the team wanted a simple page (headline, video, opt-in, proof) whose headline always matches the ad clicked.
 **How to apply:** for a new ad on this page, add a key, then check the sticker on a phone. Never show raw URL text. Related: [[feedback_landing-page-copy-rules]], [[feedback_simple-landing-rich-thank-you]].

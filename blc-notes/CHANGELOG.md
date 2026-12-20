@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-20 (18 to 20 Dec: sales hand-offs, sign-in links, good leads, every AI model)
+
+### Hub
+- Every OpenRouter and Higgsfield model usable by name, ours recommended first (#4088). Waiting to merge: `fix/hidden-higgsfield-models-1220`, finds versions Higgsfield's main lists leave out.
+- Onboarding asks site audit and new website as two questions, with separate tasks and a short site audit form (#4090 to #4092, #4094).
+- Good leads and good demos with their cost, nightly Meta, Hub and CRM check (#4093). Hidden campaigns and accounts with over 1,000 ads count in full (#4085, #4089). One payment tag, the CRM's (#4086, #4087).
+- Portal sign-in links that last, copied in one press (#4063, #4068, #4069, #4073, #4079). Onboarding form's last page fixed (#4076).
+- Tasks can go to sales' Today in the CRM (#4067, #4072, #4077).
+- Off the old app: links, wording and call summaries use the CRM (#4066, #4074, #4081, #4084). Survey settings, heat pump prices and booking alerts reach the CRM (#4080, #4082, #4083).
+- Social: first comments, previews, YouTube connect and disconnect, by hand until Google approves (#4062, #4064, #4065, #4070, #4075, #4078). Client card on narrow windows (#4071).
+
+### Site
+- /strategy-call: calendar and questions as one form, heat pump headline for ad 150 (#333, #334). Good lead rule on every form, registered page for the rest (#335, #336). YouTube wording in privacy and terms (#332). Pitch film for Aaron Spicer (#331).
+
+### Ads
+- Landing page campaign live at £25 a day beside the instant forms at £25. InstallrHub 150 LP rejected by Meta. Demo tracking on for the five live Hydra 10 ads.
+- Bear Hug live 18 Dec at £35 a day, back to £82 on 28 Dec. Solar Air and Simcott built, off until 28 Dec. Elect finance ads swapped. Everflow passed the FCA check; Solar 201 cleared, off; Solar 189 lost its appeal.
+
+### Clients
+- Logos fixed: Bear Hug, Solar Air, Cotswold Heat Pumps.
+
 ## 2026-12-17 (Go High Level out of the Hub, ad text by finance type, Emails sent, Solar Air campaign)
 
 ### Hub

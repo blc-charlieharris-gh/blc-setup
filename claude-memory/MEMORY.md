@@ -1,6 +1,6 @@
 # Memory Index
 
-- [Meta create-payload gotchas](feedback_meta_api_create_payload_gotchas.md): custom_conversion_id alone, validate_only, stale video thumbs, 1487194 = payment hold
+- [Meta create-payload gotchas](feedback_meta_api_create_payload_gotchas.md): custom_conversion_id alone, stale video thumbs, 1487194 = payment hold, instant form ads need the pixel in tracking_specs or demos show 0
 - [IH standard URL tags](feedback_installrhub_standard_url_tags.md)…
 - [Check every gate on the path (11-20)](feedback_check_every_gate_on_the_path.md): "let X through" = trace button to DB, every refusal vs real data, then after-effects; Core Live hit a 2nd gate
 - [Survey bookings to Meta (12-15)](project_survey_bookings_to_meta_1215.md): set-up step in Hub + Claude; test with the sender's own login; refusals are silent; Helix dataset = IncreaseFlow
@@ -10,11 +10,11 @@
 - [Merge link for everything (10-15, 10-26)](feedback_always_give_merge_link.md): PRs AND the handoff go on a branch, pushed, close leads with the link; never "commit these yourself"
 - [Audit findings: simple + fix/pros/cons/impact](feedback_audit_findings_simple_with_options.md): numbered, plain words, no open-ended lists…
 - [Archive, Sep 2026](MEMORY-archive-2026-09.md): also Gas…
-- [Archive, Oct 2026](MEMORY-archive-2026-10.md): older Oct lines incl 10-18/10-19 plans and the 10-21 to 10-31 feedback (test lists, handoff commit, clean-up, Erin info, worktrees)
-- [Archive, 1-5 Nov 2026](MEMORY-archive-2026-11a.md): GHL fallback, pbcopy UTF-8, Resend, OpenRouter key, Serafim checks, no Deno, refetch main, clipboard, merged not deployed, drift switch…
-- [Archive, 6-12 Nov 2026](MEMORY-archive-2026-11b.md): IH cost per demo, Not paid holds, finance ask, IH TOF/MOF, mock-ups in pane, site audits, Madola, clean-ups, ad hooks, GHL DND, client-facing docs, dev-tier limit, survey claims, video pipeline, 50MB cap, reporting rules
-- [Archive, 14-19 Nov 2026](MEMORY-archive-2026-11c.md): video ads, ad copy, media connector, IH claims, Hydra, access guides, Meta forms, webinar emails, Elect finance, payment hold, OpenRouter accounts
-- [Archive, 20 Nov to 2 Dec 2026](MEMORY-archive-2026-11d.md): project and reference notes: Claude connector, Crew pull-out, trust page, strategy-call page, tracking, orders, Elect/Infused/Everflow/Heatrite facts, portal and Hub gaps
+- [Archive, Oct 2026](MEMORY-archive-2026-10.md): older Oct plans and 10-21 to 10-31 feedback (test lists, handoff commit, clean-up, Erin info, worktrees)
+- [Archive, 1-5 Nov 2026](MEMORY-archive-2026-11a.md): GHL fallback, pbcopy UTF-8, Resend, OpenRouter key, no Deno, refetch main, merged not deployed…
+- [Archive, 6-12 Nov 2026](MEMORY-archive-2026-11b.md): IH cost per demo, Not paid holds, IH TOF/MOF, site audits, ad hooks, GHL DND, dev-tier limit, video pipeline, 50MB cap, reporting rules
+- [Archive, 14-19 Nov 2026](MEMORY-archive-2026-11c.md): video ads, ad copy, media connector, Hydra, access guides, Meta forms, webinar emails, Elect finance, OpenRouter accounts
+- [Archive, 20 Nov to 2 Dec 2026](MEMORY-archive-2026-11d.md): Claude connector, Crew pull-out, trust page, strategy-call page, tracking, orders, client facts, portal and Hub gaps
 - [Archive, Dec 2026](MEMORY-archive-2026-12.md): site audit slideshow, builds leaving the portal, CRM lost leads, Loom help videos, make_copy timeouts, old IH ads plan, Jeremy AI skills, plpgsql CASE
 - [GHL mirror is hourly, sync before broadcasts](feedback_ghl_mirror_is_hourly_before_broadcasts.md): audience reads the Hub mirror not GHL live, up…
 - **Lead ingest gotchas:** [unique slug collides](feedback_unique_slug_from_content.md) · [silent fallbacks hide dead features](feedback_silent_fallbacks_hide_dead_features.md) · [Destination inert](feedback_landing_route_lookup_keys_empty.md) · [raw whitelists drop payloads](feedback_hardcoded_raw_whitelists_drop_payloads.md)
@@ -37,7 +37,7 @@
 - [Serafim sign-off & handoffs](feedback_serafim_signoff_and_handoffs.md): never bypass sign-off, surgical notes only
 - [Check git history before building](feedback_check_history_before_building.md): features get added then removed; search log/-G…
 - [Shared tree on another branch: edit in a worktree](feedback_shared_tree_on_other_branch_edit_in_worktree.md): check branch + behind count first, stale files…
-- [Hub work is ours, Serafim = app only](feedback_serafim_items_batched_at_end.md): Hub edge fns/tables/his Hub notes = we fix…
+- [Hub work is ours, Serafim = CRM only](feedback_serafim_items_batched_at_end.md): Hub edge fns/tables/his Hub notes = we fix…
 - [Audit = full page, hidden + linked](feedback_audit_full_page_hidden_and_linked.md): every card vs live data, folded sections…
 - [No Supabase write for Claude](reference_blc_supabase_cli_wrapper.md): Charlotte deploys edge fns (paste single-file…
 - [Hub costs = Hub side only](feedback_hub_costs_hub_side_only.md): Supabase shared with the app; lead with Hub…
@@ -48,7 +48,7 @@
 - [Results end yesterday, orders live (10-20, 11-02)](feedback_results_end_yesterday_orders_live.md): period figures to latestCompleteDay (UK day); since-the-start totals include today (Meta hourly); survey order counts live
 - [Hub GHL removal never touches telesales (12-14)](feedback_hub_ghl_removal_never_touch_telesales_1214.md): Hub-only removal, CRM lead path unchanged, Serafim side is his
 - [GHL removal from the Hub (DONE 12-17)](project_ghl_removal_hub.md): Hub off GHL apart from social; matches the CRM; gaps = installer lost reasons, homeowner "Other"; no-show sequence waits for approved wording
-- **Video ads: use the ih-video-ads skill** (19 Nov): rules, voices, claims, cuts, music, review, paused upload (~/.claude/skills/ih-video-ads). Video notes kept below hold extra history and client facts.
+- **Video ads: use the ih-video-ads skill** (19 Nov): video notes below hold extra history and client facts.
 - [Video edit polish (11-22)](feedback_video_edit_polish_1122.md): no orphan words/split phrases, B&W ok never dark, stamps on the voice, bridge every jump, let clips finish
 - [IH ad claims rules (11-16, 11-17, 11-23)](feedback_ih_ad_claims_rules_1116.md): 23 Nov one client's figures beat combined, LJP 56% out (38%), FACTS.md now in the ih-video-ads skill; no survey count next to £ won, £15/£10 back per £1 on ad spend, only LJP close rate, NIBE unnamed, ads = hyper-targeted/buyer-intent, never off-oil
 - [No Hub building (11-26; lifted 11-28 for the Claude connector)](project_no_hub_building_1126.md): "I can't build anything on the hub anymore"; no new Hub features or mock-ups, ask before any Hub code, workaround first
@@ -98,15 +98,15 @@
 - [Never change ad copy on a build (12-09)](feedback_never_change_ad_copy_on_build.md): reused creatives go over exactly as they run; flag a claim once, never cut it
 - [Nothing runs from this Mac (12-09)](feedback_nothing_runs_from_this_mac_1209.md): no local scheduled tasks/cron; timed sends by hand or server-side, ask first
 - [Check Hub "Sent to them" too (12-08)](feedback_check_hub_sent_before_saying_not_sent.md): Hub emails leave no Gmail copy; check both before saying not sent
-- [IH Hydra 10 go-live (12-10)](project_ih_hydra10_golive_1210.md): Hydra 10 replaced H3/7/9, TOF+MOF on, 3-sec rule, 25% watchers, read Mon 14 Dec
+- [IH Hydra 10 + landing page test (12-10, 12-18)](project_ih_hydra10_golive_1210.md): LP test LIVE 18 Dec, £25 LP + £25 forms, heat pump ad 150 in both; never run lp_test golive; page facts in project_strategy_call_landing_1202.md
 - [Jeremy AI = extract knowledge, not strategy (12-10)](feedback_jeremy_extract_knowledge_not_strategy_1210.md): reusable formulas/templates/examples; dated figures in a separate note
 - [Skills: no stale data, team checks own numbers (12-10)](feedback_skills_no_stale_data_team_checks_own_1210.md): rules only, say where to look up live; never 'check with Charlotte'
 - [Paused clients, no Paul; Xmas cut (12-11)](project_pauls_clients_not_ours_1211.md): My Eco Move, My Energy Care, Renerji, Retrofit, Eco Green = PAUSED (voice), never flag; creative tests block budget cuts
 - [IH social posting off GHL (12-11)](project_ih_social_posting_off_ghl_1211.md): Hub Social media page, Cherry writes, Charlotte approves; no LinkedIn app, YouTube API off
-- [Erin hours line (12-11)](project_erin_hours_line_1211.md): super admin only, task times, change rounds 15m/10m, campaign check 5m/client; 12-16 shows hours to find vs 35, exact times; she edits times herself under How each is timed
-- [Say CRM, not app (12-14)](feedback_say_crm_not_app.md): Serafim side is "the CRM" in tasks and briefs
+- [Erin hours line (12-11)](project_erin_hours_line_1211.md): super admin only; hours to find vs 35, exact times; she edits times herself under How each is timed
+- [CRM = crm.installrhub.com, never app.installrhub.com (12-14, 12-18)](feedback_say_crm_not_app.md): the old app and GHL are both going (still used a little), never open or link the app; say "the CRM"; old address still carries live links, so check before it is switched off
 - [Erin project task style (12-14)](feedback_erin_project_task_style_1214.md): opportunity tone, outcomes not methods, research then discuss, no deadlines
-- [VSL = 16:9 premium (12-14)](feedback_vsl_landscape_premium_1214.md): landing VSL landscape, "£10k production" look, never shaky Brad phone clips; VO + steady Brad + testimonials + back-end + Seedance
+- [VSL = 16:9 premium (12-14)](feedback_vsl_landscape_premium_1214.md): landing VSL landscape, "£10k production" look, never shaky Brad phone clips
 - [One session, one set of steps (12-14, 12-16)](feedback_one_session_one_set_of_steps_1214.md): NEVER pass on another session's merge links or steps, even one I started whose report lands here (same fix got merged twice); end this session once work moves
 - [Ad checks: live clients only (12-14)](feedback_ad_checks_skip_churned_paused_clients.md): never list churned/paused accounts as findings
 - [NIBE Advantage audience OFF since 17 Dec](feedback_nibe_advantage_leave_on_1215.md): areas kept; judge lead quality early Jan, then maybe a wider off-gas list; Elect and LMG ad reviews are Erin's job
@@ -123,10 +123,16 @@
 - [Client email: their words first, one note (12-16)](feedback_client_email_explain_then_one_note_1216.md): who, what they said, what they want, then steps; never a guess as their request; one Send back note for Erin
 - [Sales location checker (12-16)](project_sales_location_checker_1216.md): town + radius rated by estimated cost per booked survey; counts alone mean nothing; data is a snapshot to 15 Dec
 - [Handed to sales = done (12-17)](feedback_handed_to_sales_is_done_1217.md): stop raising work once Kornelius or Brad has it; no rechecks or diary checks
-- [Two Higgsfield pots (12-17)](project_higgsfield_hub_api_only_1217.md): Team plan CANCELLED, use its credits by 7 Jan 2027, then disconnect Higgsfield from Erin's and Charlotte's Claudes and use the Hub API only; `higgsfield account status` shows the balance
+- [Two Higgsfield pots (12-17)](project_higgsfield_hub_api_only_1217.md): Team plan CANCELLED, use its credits by 7 Jan 2027, then Hub API only
 - [Don't soften winning ad copy (12-17)](feedback_dont_soften_winning_ad_copy_1217.md): winners word for word; savings claims, £9,000 off and the renting hook are fine; strict only on her finance rules
 - [Never touch API location targeting (12-17)](feedback_never_touch_api_location_targeting_1217.md): ads show only in their areas, set by API; back out if Ads Manager asks to update location; dated budget changes = tasks, by hand
 - [Form approval = portal approval (12-17)](feedback_form_approval_counts_live_only_1217.md): never re-ask for approved finance; chase live clients only; check their website footer first, ask them to "confirm"
 - [BUS grant: £7,500, or up to £9,000 for oil/LPG homes until March 2027 (10-13, 12-17)](project_heat_pump_grant_amounts.md): ALWAYS give both figures, England and Wales only; Scotland = Home Energy Scotland
 - [Claude's task comments don't reach Messages (12-17)](reference_claude_task_comments_not_in_messages_1217.md): give her the words to paste
-- [Weekly AI model report (12-17)](project_weekly_ai_model_report_1217.md): report only, she decides tests and Hub changes; one living doc, ai-model-report skill
+- [Weekly AI model report (12-17)](project_weekly_ai_model_report_1217.md): report only, she decides tests and Hub changes; one living doc, ai-model-report skill; Artificial Analysis = core source; Hub should allow ALL models, recommend never limit (12-20)
+- [Direct portal link = one-time sign-in link (12-18)](feedback_client_direct_signin_link_1218.md): add them to the team, make it myself, one press only; never the ?k= link; live call = shortest route
+- [Inbox session = not the task board (12-18)](feedback_inbox_session_not_task_board_1218.md): inbox, Actions, Hub messages, CRM WhatsApps only; never pull in board approvals or tasks
+- [Send tasks to sales in the CRM (12-18)](project_send_tasks_to_sales_crm_1218.md): LIVE, New task > Sales goes to their Today; key point in the title; replies/tick-offs parked, need a CRM change, do not raise again
+- [Live in the Hub is not live on Meta (12-18)](feedback_live_in_hub_check_meta_1218.md): check Meta itself before saying ads are running
+- [Read onboarding_drafts first (12-18)](feedback_read_onboarding_drafts_first_1218.md): unfinished forms still hold answers; check before saying a client hasn't told us
+- [Site audit then website (12-20)](project_audit_then_website_1220.md): two sales questions, two separate tasks never merged, short audit form, website job asks the rest (no second form)

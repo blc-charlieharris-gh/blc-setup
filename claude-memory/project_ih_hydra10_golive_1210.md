@@ -26,3 +26,10 @@ Live 10 Dec 2026 on Charlotte's yes (checked with Jeremy AI first; brief in BLC/
 - NEVER use DTO Warm Harvest's 162 leads at £30 as proof TOF works: its video-watcher list was nearly empty until 11 Nov, so Meta picked most of those people.
 - Demo bookings on Meta: use event totals, not the hourly breakdown, which lags and misses some.
 - MOF-YT-BRAD2 ("10 to 20 minute chat") ads switched OFF 16 Dec, Brad: the call is 45 minutes. Keep it off when MOF restarts (23 videos left). The website says 30 minutes and books 45 on purpose (Charlotte, 5 Oct).
+
+**18 Dec, LP test LIVE (Charlotte, without the VSL, not waiting for January):**
+- LP ad set £25 a day: 152, 84, 79, 150. Off: 62, 72, 51, 148. Hydra 10 Cold £35 to £25 a day: 152, 84, 79, 157, 150. Shared £50 in all.
+- 150 = heat pump twin of 152 (same layout, GasWorx photo), approved by her. Form ad 120251755663930731, LP ad 120251755667320731 (h=heat-pumps-affordable).
+- Website-StrategyCall-Leads-90d is now left out of Hydra 10 Cold. NOT done: adding it to MOF, or leaving it out of Hydra 10 Warm (paused). Do NOT run `lp_test_1210.py golive`: it would edit every MOF ad set too.
+- Changing an ad set's audience sends its ads back through Meta's review (cleared within minutes). Tell her before doing it.
+- One test Lead on 18 Dec is in the LP numbers.

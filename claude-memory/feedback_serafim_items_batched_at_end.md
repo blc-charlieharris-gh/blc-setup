@@ -8,6 +8,8 @@ metadata:
   modified: 2026-10-12T17:39:10.737Z
 ---
 
+**18 Dec 2026:** "the app" below means Serafim's side, now the CRM at crm.installrhub.com; the old app is being retired ([[feedback-say-crm-not-app]]).
+
 Charlotte 2026-09-28 (page 6 Status), two rules:
 1. "dont send serafim anything, anything for serafim is to be assessed and sent over at the end, same with anything he has written back."
 2. Correction the same evening: "we are end to end hub, he is the app. if this or any other of his notes relate to the hub, it's us not him to sort." I had parked the marketing-status-check edge fn change "for Serafim". Wrong: that fn lives in the Hub repo (supabase/functions/marketing-status-check) and is ours.

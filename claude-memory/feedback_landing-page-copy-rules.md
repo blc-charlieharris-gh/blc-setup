@@ -18,4 +18,6 @@ metadata:
 
 - **2 Dec update (Charlotte):** on the simple /strategy-call ad page the button is "Get your free demo" and opens the form as a pop-up, like her example (unorthodox.digital/getyourads). Her newer wording wins over the 25 Nov call rule there.
 
+- **18 Dec update (Charlotte), replaces the pop-up:** calendar one side, questions the other, one form on the page, no pop-up.
+
 **How to apply:** check any IH landing or ad page copy against this list before showing it. Related: [[reference_hub-crew-checklists]].

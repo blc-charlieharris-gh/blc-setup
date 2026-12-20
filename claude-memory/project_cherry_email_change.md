@@ -8,6 +8,8 @@ metadata:
   modified: 2026-09-03T07:45:31.625Z
 ---
 
+> **Old app (18 Dec 2026):** app.installrhub.com is being retired (still used a little), the team is moving to crm.installrhub.com. Kept as history; check the CRM first. See [[feedback-say-crm-not-app]].
+
 Cherry Sanglitan-Tadeo (staff, id `2fc2cef0-9efe-47b5-9fc9-03a6fe54bff1`, admin_role `admin`, hub_role `team_member`) had her login email changed from `cmsanglitan123@gmail.com` to `cherry@blc-promotions.com` on 2026-09-02, via direct SQL against `auth.users`, `auth.identities`, and `profiles` in the shared InstallrHub Supabase project (the MCP connection is read-only, so Charlotte ran the SQL herself from the Supabase SQL Editor).
 
 **Why:** Requested by Charlotte to move Cherry onto a BLC-branded address. One `profiles` row backs both app.installrhub.com and the hub (admin_role / hub_role columns on the same row), so the single update covers both surfaces.

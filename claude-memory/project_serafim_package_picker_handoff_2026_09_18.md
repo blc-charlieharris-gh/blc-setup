@@ -8,6 +8,8 @@ metadata:
   modified: 2026-09-19T12:29:51.426Z
 ---
 
+> **Old app (18 Dec 2026):** app.installrhub.com is being retired (still used a little), the team is moving to crm.installrhub.com. Kept as history; check the CRM first. See [[feedback-say-crm-not-app]].
+
 **RESOLVED 2026-09-19.** Serafim changed the plan from "add 4 fields to his picker" to "his
 system only tracks marketplace/retainer/both, everything else is the hub's own domain" — see
 `marketing-agent/src/pages/hub/OnboardingPicker.jsx` (`/onboarding-picker?company_id=`, built

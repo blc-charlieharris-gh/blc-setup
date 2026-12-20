@@ -8,6 +8,8 @@ metadata:
   modified: 2026-11-02T21:05:22.164Z
 ---
 
+> **Old app (18 Dec 2026):** app.installrhub.com is being retired (still used a little), the team is moving to crm.installrhub.com. Kept as history; check the CRM first. See [[feedback-say-crm-not-app]].
+
 Webinar deck for 4 Nov 2026 (site `webinar-deck/`, published to marketing-agent /present/loan-scheme-ready-e43e96), figures set 2 Nov 2026:
 - Survey counts INCLUDE later-cancelled bookings (Charlotte chose this 11-02). The Hub's client reports use the standing rule (cancelled left out), so deck numbers are 15-35% higher than reports. Don't "fix" one to match the other without asking.
 - Oil ad = Library "Heat pump 11" (f1f631d5…), woman in blue shirt; its original file name is "£9,000 Heat Pump Grant", so never call it grant-free. Deck shows its 4 installer clients only (Greentide accounts are ours, left out): 99 / 43 / 43% / £61.

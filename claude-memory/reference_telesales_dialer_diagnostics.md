@@ -8,6 +8,8 @@ metadata:
   modified: 2026-09-03T07:47:22.395Z
 ---
 
+> **Old app (18 Dec 2026):** app.installrhub.com is being retired (still used a little), the team is moving to crm.installrhub.com. Kept as history; check the CRM first. See [[feedback-say-crm-not-app]].
+
 Entry point for diagnosing telesales dialer problems ("can't dial", "stuck
 on a call", "hit the limit", agent name + symptom). Charlotte flagged
 2026-09-02 that this effectively needs to be a "telesales" section
