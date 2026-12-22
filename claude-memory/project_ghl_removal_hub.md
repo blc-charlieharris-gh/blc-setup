@@ -66,3 +66,21 @@ lead forms, emails, texts, portal survey changes, WhatsApp opt-outs, calendars. 
 CRM demos 1 to 16 Dec match exactly. Known gaps: the CRM doesn't send installer lost reasons; homeowner "Other" only says more with a note.
 No-show sequence (`missed-call`) is in the Hub switched off with old wording; approved wording comes from https://claude.ai/artifact/Djxb8mBYYthANWFQ4yRdm4.
 Parked by her: lost, didn't-close, cancelled-call and shorter rebooked sequences.
+
+**CORRECTION 21 Dec 2026:** the 17 Dec "DONE" above was wrong. The Hub's own person id (`ih` + 22, `_shared/personId.js`, 2 Nov) covered
+leads and webinar people only; new client contacts (`company_members`) still got a GHL id through the `ghl-sync` triggers.
+Fix: branch `fix/client-contacts-hub-id-1221` (check it merged). Still to stop, with Serafim: `member_contact_sync_enabled`
+(edits to existing contacts) and the `sync-sales-appointments` cron (old app sales pages read that table).
+**Why:** Charlotte had asked for the Hub id at the start and was annoyed to find a gap. **How to apply:** before saying a removal is
+done, list every place that writes the thing, including database triggers and crons, not just Hub code.
+
+**21 Dec 2026, live:** Hub ID for client contacts (#4111) and both GHL copies off (#4113, settings `member_contact_sync_enabled`,
+`sales_appointments_sync_enabled` = false). Hub needs GHL for nothing but social (Charlotte doing it). Before the old app's website
+closes: redirect app.installrhub.com (/leads to crew portal, /onboarding, /client-onboarding and /i to the Hub form, /admin to the CRM,
+keep /email-logo.png and /email-logo-dark.png). Open: does the CRM cover marketplace pay-per-survey claims (last one 3 Dec)?
+Client WhatsApps and the weekly availability check are Serafim's.
+Redirects built 21 Dec: branch `feat/old-app-redirects-1221` (check merged). They do nothing until app.installrhub.com is moved to the Hub's Vercel project (marketing-agent), the last step on closing day. Marketplace claims = old marketplace, not the Hub's concern (Charlotte 21 Dec), don't raise again.
+
+**State at the end of 21 Dec 2026:** redirects merged and live (#4114). Hub side finished apart from social. The database stays for now;
+the last old code (pre 13 Dec survey changes, pay per lead sending) comes out when the database goes. Charlotte: "Every time I ask,
+you're finding something else." **How to apply:** don't list the database, the old code or the marketplace again when she asks if it's done.

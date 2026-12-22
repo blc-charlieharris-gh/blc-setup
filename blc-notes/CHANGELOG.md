@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-21 (Hub fixes day, rejected IH ads, client reports, reviews for all brand work)
+
+### Hub
+- Nightly Meta sync no longer cut off (meta-sync 124). Every ad the Hub launches is linked to where its bookings go (#4099).
+- Client SOPs written in the Hub and read by telesales in the CRM; Live but ads off warning; surveys on days off card (#4102 to #4108).
+- Library designs carry the areas they name, region filter and launch warning (#4100). Solar 8 labelled 22 Dec.
+- Solar and heat pump prices in one place: onboarding form, client card, portal, sent to the CRM (#4112, #4115).
+- Off GHL and the old app: Hub IDs for new contacts, both GHL copies off, sign-up form, old app redirects (#4110, #4111, #4113, #4114).
+- Posts card: Add to my taskboard, and goes once it's there (#4109). Slow Facebook bookings can't get stuck.
+- Logo jobs send 1 to 5 options; website designs go to the client to pick from (#4116, #4117).
+- Client review covers website, logo, Google and Facebook (#4121). Missed their call no-show emails live (#4122). Three unpaid clients off Manage clients (#4123). Client update cards back on Actions (#4125). Duracell badge in Elements (#4124).
+
+### Site
+- /strategy-call headline to match InstallrHub 158.
+
+### Ads
+- InstallrHub 150 and 150 LP rejected (loan wording), off with 79, 79 LP and 157. InstallrHub 158 (Warm Homes Scheme) in both campaigns; 159 in the Library as a backup.
+- 29 live ads linked for bookings. LJP £50 to £30 a day until 5 Jan, NIBE £10 to £20, Gas Worx 162 on, 43 and 77 off, Bear Hug out-of-area postcodes out.
+- Facebook comments on live client ads: 28 hidden, 2 deleted, 14 replies.
+
+### Clients
+- 9 client reports sent. Infused and Gas Worx asked for a review. Designs out to Stellar (picked option 4) and Solar Air; CP Heating logo options sent; Everflow round 10 with the Duracell badge.
+
 ## 2026-12-20 (18 to 20 Dec: sales hand-offs, sign-in links, good leads, every AI model)
 
 ### Hub

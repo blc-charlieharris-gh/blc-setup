@@ -33,3 +33,9 @@ Live 10 Dec 2026 on Charlotte's yes (checked with Jeremy AI first; brief in BLC/
 - Website-StrategyCall-Leads-90d is now left out of Hydra 10 Cold. NOT done: adding it to MOF, or leaving it out of Hydra 10 Warm (paused). Do NOT run `lp_test_1210.py golive`: it would edit every MOF ad set too.
 - Changing an ad set's audience sends its ads back through Meta's review (cleared within minutes). Tell her before doing it.
 - One test Lead on 18 Dec is in the LP numbers.
+
+**21 Dec: loan wording rejected, now "Warm Homes Scheme":**
+- Meta rejected 150 and 150 LP for "promoting loans" (needs a verified finance business). New ads say Warm Homes Scheme and "government support", never "loan" on the picture or in the text.
+- InstallrHub 158 (heat pump) launched from the Hub into both: form ad 120251789248030731, LP ad 120251789260190731, goes on by itself once Meta approves. 159 (solar) is only the backup if 152 is rejected. Charlotte: never replace an ad that is working.
+- Off: 150, 79, 157 and their LP versions. On: 152 and 84 in both. Budgets stay £25 a day each (her decision, 3 ads each).
+- The Hub refuses a ? in the web page, so Hub-launched LP ads get their headline from the ad id: AD_ANGLES in site-installrhub js/strategy-call.js.
