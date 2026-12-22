@@ -1,9 +1,11 @@
 ---
 name: reference_blc_supabase_cli_wrapper
-description: Claude has NO Supabase write access - Charlotte deploys edge fns (single-file paste from ~/Code/BLC/_deploy) and runs SQL herself; blc-supabase wrapper is read-only use
+description: Claude has no direct Supabase write; SUPERSEDED 12-22 for deploys/SQL: every Hub edge fn or SQL change ships its own supabase/on-merge file so her merge runs it (see feedback_hub_pr_always_carries_on_merge_file)
 metadata:
   type: reference
 ---
+
+**12-22 update: the paste/dashboard steps below are OLD. Charlotte never deploys or pastes now; the PR carries `supabase/on-merge/<date>-<what>.txt` and her merge runs it. See [[feedback_hub_pr_always_carries_on_merge_file]].**
 
 Plain `supabase` CLI on the laptop (Charlotte's MacBook Air, where her other projects live) is logged into Charlotte's personal account (only "charlotte@switchleads.co.uk's Project" listed); the BLC/InstallrHub project `ozmyjrzleejbqxqphbut` isn't reachable with it. Supabase MCP is read-only.
 

@@ -39,3 +39,5 @@ Live 10 Dec 2026 on Charlotte's yes (checked with Jeremy AI first; brief in BLC/
 - InstallrHub 158 (heat pump) launched from the Hub into both: form ad 120251789248030731, LP ad 120251789260190731, goes on by itself once Meta approves. 159 (solar) is only the backup if 152 is rejected. Charlotte: never replace an ad that is working.
 - Off: 150, 79, 157 and their LP versions. On: 152 and 84 in both. Budgets stay £25 a day each (her decision, 3 ads each).
 - The Hub refuses a ? in the web page, so Hub-launched LP ads get their headline from the ad id: AD_ANGLES in site-installrhub js/strategy-call.js.
+
+**22 Dec: LP test switched OFF** (paused on Meta 10:39, Charlotte): £90 since 18 Dec, 25 link clicks, no real leads. Live since then: Hydra 10 Cold £25 a day (152, 84, 158) and TOF £10 a day (5 x £2). Scaling back up is a Hub task due 29 Dec.
