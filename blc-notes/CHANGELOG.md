@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-23 (who gets which emails, off GoHighLevel and the old app, link checks, SWH handed over)
+
+### Hub
+- Trend on the Dashboard, Performance and the ad pop-up counts today (#4179).
+- Links between the Hub, CRM, portal and Meta checked every 2 hours, shown on Status and in /prime-project (#4177, #4178).
+- Lead record sync to the CRM built, switched off until Serafim is ready (#4176).
+- Hub and portal off GoHighLevel and the old app, except pay per lead alerts; the Hub picks up STOP replies itself (#4169, #4174).
+- Emails: who gets every sequence and broadcast shown; lost and won people come off; the mailing list follows the CRM (#4160, #4165, #4167, #4170, #4172, #4173).
+- Good Facebook form leads sent to Meta hourly; the Action counts 200 good leads Meta has had (#4161, #4162).
+- InstallrHub's and Brad's LinkedIn both stay signed in (#4163). Brad's Hub jobs go to Today in the CRM (#4168, #4171).
+- Access guides link to Loom (#4164). Taskboard weekly hours for big projects (#4166). Client card shows their upload page (#4153). New task asks One-off or Project (#4175).
+
+### Site
+- Outlook Energy's clip on the five after-booking pages, in place of an HQ Group clip (#339).
+
+### Ads
+- Elect down to £15 a day, £50 booked on Meta for 28 to 30 Dec, both Christmas rules and budget sharing off.
+- Gas Worx ad set £60 to £20 a day. Green Tide AS05-Solar-Finance-Yorkshire1 off. InstallrHub 158 stays on until 28 Dec.
+
+### Clients
+- SWH: website live on their own Vercel, no longer hosted by us.
+- Castle Eco: finance wording corrected on the review link, not live yet. CP Heating: logo options on a silver van sent to Chris.
+
 ## 2026-12-21 (Hub fixes day, rejected IH ads, client reports, reviews for all brand work)
 
 ### Hub

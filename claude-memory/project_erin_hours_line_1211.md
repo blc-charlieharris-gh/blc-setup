@@ -23,3 +23,7 @@ design pick makes it a full build again. Work dated by her uploads / board moves
 **16 Dec (LIVE, PR 4032):** Charlotte's question is "how many hours do I need to FIND for Erin": 35 - done - still lined up this week. Exact times, never rounded (she couldn't see under 0.5h). One image on its own card 15m, same video for another client 30m, filing an approved design 0m, repeating jobs only the runs left, due after Sunday = later. Still guesses until she gives a time: WhatsApp check 30m, strategy projects 1h, Facebook comments, Instagram check, accuracy check.
 
 **16 Dec (later, PR 4038, live):** Charlotte changes any standard time herself on the board: Erin's board > How each is timed (table hub_task_times; built-in times in src/lib/taskHours.js are only the starting values). Don't offer to change times in code, point her there.
+
+**Since 23 Dec 2026:** big projects carry a weekly time (New task > Project, or See the work), with the week's projected total and the next 4 weeks at the top. Campaign checks count 5 minutes per client a week. Charlotte types the weekly hours; none were in on 23 Dec.
+
+**Never in anything Erin can read:** no What's new entry, task comment, session note filed on a client, or team handoff may mention Erin's hours or this tracking. **Why:** the handoff goes to the whole team and Charlotte will tell Erin herself, when she chooses. **How to apply:** at /handoff, drop the hours lines from the session notes before saving.
